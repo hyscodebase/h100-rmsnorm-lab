@@ -1,7 +1,7 @@
 # H100 paired projection measurements
 
-State: **collecting**. Accepted 58 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 6.
-Measured paired windows: 196. Coordinated CUDA events: 132.78 min. Measured wall time: 132.78 min. In-window NVML samples: 7703.
+State: **collecting**. Accepted 59 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 6.
+Measured paired windows: 200. Coordinated CUDA events: 136.01 min. Measured wall time: 136.01 min. In-window NVML samples: 7893.
 
 ## Fresh historical controls
 
@@ -27,7 +27,7 @@ Measured paired windows: 196. Coordinated CUDA events: 132.78 min. Measured wall
 | 4204 | [+1.192%](raw/records/paired-w4096-s4204.json) | [+0.829%](raw/records/paired-w5120-s4204.json) | [+0.930%](raw/records/paired-w6144-s4204.json) | [+0.535%](raw/records/paired-w8192-s4204.json) | [+0.848%](raw/records/paired-w11008-s4204.json) | [+0.183%](raw/records/paired-w12288-s4204.json) | +1.008 |
 | 4205 | [+1.501%](raw/records/paired-w4096-s4205.json) | [+1.145%](raw/records/paired-w5120-s4205.json) | [+1.299%](raw/records/paired-w6144-s4205.json) | [+0.871%](raw/records/paired-w8192-s4205.json) | [+1.199%](raw/records/paired-w11008-s4205.json) | [+0.630%](raw/records/paired-w12288-s4205.json) | +0.871 |
 | 4206 | [+1.485%](raw/records/paired-w4096-s4206.json) | [+1.177%](raw/records/paired-w5120-s4206.json) | [+1.307%](raw/records/paired-w6144-s4206.json) | [+0.915%](raw/records/paired-w8192-s4206.json) | [+1.409%](raw/records/paired-w11008-s4206.json) | [+0.355%](raw/records/paired-w12288-s4206.json) | +1.130 |
-| 4207 | [+1.650%](raw/records/paired-w4096-s4207.json) | [+1.202%](raw/records/paired-w5120-s4207.json) | [+1.311%](raw/records/paired-w6144-s4207.json) | — | — | [+0.624%](raw/records/paired-w12288-s4207.json) | — |
+| 4207 | [+1.650%](raw/records/paired-w4096-s4207.json) | [+1.202%](raw/records/paired-w5120-s4207.json) | [+1.311%](raw/records/paired-w6144-s4207.json) | — | [+1.342%](raw/records/paired-w11008-s4207.json) | [+0.624%](raw/records/paired-w12288-s4207.json) | — |
 
 Median primary contrast across complete seeds: +0.873 percentage points.
 
