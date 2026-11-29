@@ -337,6 +337,32 @@ def main(allow_interim=False):
                 expected = correction
         check(rows == expected, "memory-only high-shape selection")
     grid = {(n, w) for w, h in high.items() for n in (512, 1536, h)}
+    first = [
+        (high[12288], 12288),
+        (512, 4096),
+        (1536, 12288),
+        (high[4096], 4096),
+        (512, 12288),
+        (1536, 4096),
+    ]
+    schedule = []
+    for i, seed in enumerate(range(6101, 6121)):
+        rotation = i % len(first)
+        schedule.extend((seed, n, w) for n, w in first[rotation:] + first[:rotation])
+    ordered = sorted(
+        (v for v in unit_rows.values() if v["kind"] == "scaling" and v["status"] == "measured"),
+        key=lambda v: v["started_utc"],
+    )
+    observed = [tuple(int(v[k]) for k in ("seed", "rows", "width")) for v in ordered]
+    check(observed == schedule[: len(observed)], "preregistered time order")
+    nxt = design["next_registered_primary"]
+    if len(observed) < len(schedule):
+        check(
+            tuple(nxt[k] for k in ("seed", "rows", "width")) == schedule[len(observed)],
+            "next registered cell",
+        )
+    else:
+        check(nxt is None, "complete registered grid")
     complete = sorted(s for s, v in complete_cells.items() if v.keys() == grid)
     check(complete == design["complete_scaling_seeds"], "complete scaling seeds")
     expected = {

@@ -223,6 +223,21 @@ def full_report():
     for u in units:
         if u["kind"] == "scaling" and u["gain_pct"] is not None:
             by_seed[u["seed"]][(u["rows"], u["width"])] = u
+    next_primary = None
+    if high:
+        expected = [
+            (seed, rows, width) for i, seed in enumerate(d.SEEDS) for rows, width in r.shape_order(high, i)
+        ]
+        observed = [
+            (u["seed"], u["rows"], u["width"])
+            for u in units
+            if u["kind"] == "scaling" and u["status"] == "measured"
+        ]
+        if observed != expected[: len(observed)]:
+            raise ValueError("The observed timing sequence differs from the registered rotation")
+        if len(observed) < len(expected):
+            seed, rows, width = expected[len(observed)]
+            next_primary = {"seed": seed, "rows": rows, "width": width, "key": d.key(rows, width, seed)}
     contrasts = []
     complete = []
     for seed, cells in sorted(by_seed.items()):
@@ -266,6 +281,7 @@ def full_report():
         "registered_start_utc": datetime.fromtimestamp(d.START, timezone.utc).isoformat(),
         "registered_end_utc": datetime.fromtimestamp(d.END, timezone.utc).isoformat(),
         "high_shapes": high,
+        "next_registered_primary": next_primary,
         "complete_scaling_seeds": complete,
         "width_contrasts": contrasts,
         "seed_4210_complete": completed_ten,
@@ -503,6 +519,15 @@ def write_outputs(closed=False):
                 "",
             ]
         )
+        if summary["next_registered_primary"]:
+            nxt = summary["next_registered_primary"]
+            lines.extend(
+                [
+                    f"The next unmeasured primary cell in the recorded rotation is seed {nxt['seed']}, "
+                    f"{nxt['rows']:,} rows and output width {nxt['width']:,}.",
+                    "",
+                ]
+            )
     lines.extend(
         [
             "## Reproduce or resume",
