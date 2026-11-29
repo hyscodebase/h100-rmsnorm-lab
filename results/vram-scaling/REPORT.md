@@ -1,6 +1,6 @@
 # Batch size, VRAM residency and fused RMSNorm on one H100
 
-The November 29 follow-up is collecting. 21 checkpoints have closed receipts. There are 12 valid scaled timing cases and 2 complete six-condition seeds.
+The November 29 follow-up is collecting. 22 checkpoints have closed receipts. There are 13 valid scaled timing cases and 2 complete six-condition seeds.
 
 ## Continuation of the earlier comparison
 
@@ -16,7 +16,7 @@ Rates and relative gains below are medians across the available independent timi
 | 1,536 | 4,096 | 2 | 8.323 | 8.805 | +5.793% | 2 / 2 | 18.06 | 12.00 | 42.50% |
 | 3,328 | 4,096 | 2 | 8.750 | 8.903 | +1.741% | 2 / 2 | 39.06 | 26.00 | 89.74% |
 | 512 | 12,288 | 2 | 4.414 | 4.431 | +0.400% | 2 / 0 | 8.13 | 6.00 | 22.80% |
-| 1,536 | 12,288 | 2 | 4.704 | 4.483 | -4.698% | 0 / 0 | 24.13 | 18.00 | 64.24% |
+| 1,536 | 12,288 | 3 | 4.658 | 4.569 | -3.799% | 1 / 1 | 24.13 | 18.00 | 64.24% |
 | 2,048 | 12,288 | 2 | 4.680 | 4.872 | +4.184% | 2 / 2 | 32.13 | 24.00 | 84.95% |
 
 ### Device memory calibration
@@ -44,15 +44,15 @@ The final two columns give descriptive, within-seed changes in absolute rows/s. 
 
 ## Resource observations
 
-The union of remote checkpoint intervals covers 51.86 minutes. The 60 coordinated CUDA periods total 29.18 minutes. Their 1,710 observed sensor samples give median GPU activity 100.0%, median power 698.5 W and peak VRAM 71.48 GiB. Peak sampled power was 709.0 W and peak temperature was 58 °C.
+The union of remote checkpoint intervals covers 54.75 minutes. The 64 coordinated CUDA periods total 30.80 minutes. Their 1,806 observed sensor samples give median GPU activity 100.0%, median power 698.5 W and peak VRAM 71.48 GiB. Peak sampled power was 709.0 W and peak temperature was 58 °C.
 
 Setup, validation and host transfers are included in process wall time. Qualification-only samples have their own markers in the export. The hourly table splits process intervals at the boundary, assigns a whole CUDA period to its finish hour, and bins each sensor sample by its timestamp. The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.
 
 [Protocol](../../experiments/vram-scaling/PLAN.md) · [Source pin](source-pin.json) · [Units and hashes](units.csv) · [Backend periods](periods.csv) · [Device samples](device-samples.csv) · [Hourly device use](hours.csv) · [Machine-readable summary](summary.json)
 
-In the descriptive order check, 10/12 scaled cases favored fusion in both orders and 1 favored split in both. 1 cases changed sign or included a zero. Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)
+In the descriptive order check, 11/13 scaled cases favored fusion in both orders and 1 favored split in both. 1 cases changed sign or included a zero. Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)
 
-The before/after NVML snapshots found zero active compute processes at both boundaries of 18/18 checkpoints with process-count observations.
+The before/after NVML snapshots found zero active compute processes at both boundaries of 19/19 checkpoints with process-count observations.
 
 ## Reproduce or resume
 
