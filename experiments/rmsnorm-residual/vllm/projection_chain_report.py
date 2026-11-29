@@ -63,7 +63,8 @@ def verify_record(record, seed, anchor, sources, revision, *, workload=protocol.
     if record["gate_passed"] != passed or (timing is not None) != (passed and seed in workload.timing_seeds):
         raise ValueError("The recorded gate or timing eligibility differs.")
     if timing:
-        verify_measurement(seed, timing, backends=protocol.BACKENDS, rows=protocol.ROWS, fields=protocol.OUTPUT_FIELDS,
+        verify_measurement(seed, timing, backends=protocol.BACKENDS, period_s=workload.period_s,
+                           rows=protocol.ROWS, fields=protocol.OUTPUT_FIELDS,
                            field_widths={protocol.DOWNSTREAM_FIELD: workload.downstream_width})
     if record["effect"] != protocol.chain_effect(timing):
         raise ValueError("The recorded chain effect differs from the measured rates.")

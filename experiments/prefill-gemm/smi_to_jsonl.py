@@ -26,12 +26,11 @@ def convert(fields):
             continue
         if math.isfinite(value) and value >= 0:
             values[name] = value
-    if all(value is None for value in values.values()):
-        return None
     if values["util_pct"] is not None and values["util_pct"] > 100:
         return None
     if values["memory_busy_pct"] is not None and values["memory_busy_pct"] > 100:
         values["memory_busy_pct"] = None
+    # A timestamp with all metrics missing marks a gap in power integration.
     return {"timestamp_utc": stamp.isoformat(), **values}
 
 

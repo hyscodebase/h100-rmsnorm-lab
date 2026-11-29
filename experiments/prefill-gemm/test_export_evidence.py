@@ -4,6 +4,8 @@ import csv
 import io
 import json
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from datetime import timedelta
@@ -92,6 +94,30 @@ class EvidenceExport(unittest.TestCase):
         self.assertEqual(row["supplemental_samples"], "3")
         self.assertEqual(row["supplemental_observed_energy_estimate_j"], "")
         self.assertEqual(float(row["supplemental_observed_power_duration_s"]), 0)
+
+    def test_smi_csv_power_integration_resumes_after_missing_reading(self):
+        converter = Path(__file__).with_name("smi_to_jsonl.py")
+        for columns in (5, 10):
+            with self.subTest(columns=columns):
+                rows = []
+                for second, power in enumerate(("100", "N/A", "100", "120")):
+                    stamp = self.start + timedelta(seconds=second)
+                    fields = [stamp.strftime("%Y/%m/%d %H:%M:%S.%f"), "N/A", "N/A", "N/A", power]
+                    rows.append(", ".join(fields + ["N/A"] * (columns - len(fields))))
+                converted = subprocess.run(
+                    [sys.executable, str(converter)], input="\n".join(rows) + "\n",
+                    text=True, capture_output=True, check=True,
+                )
+                (self.logs / "gemm-smi.jsonl").write_text(converted.stdout)
+                output = self.output / str(columns)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    evidence.export(self.results, output, self.logs)
+                with (output / "run-index.csv").open() as stream:
+                    result = next(csv.DictReader(stream))
+                self.assertEqual(float(result["supplemental_observed_energy_estimate_j"]), 110)
+                self.assertEqual(float(result["supplemental_observed_power_duration_s"]), 1)
+                self.assertEqual(int(result["supplemental_samples"]), 4)
+                self.assertEqual(int(result["supplemental_power_w_count"]), 3)
 
     def test_failed_primary_query_breaks_short_power_interval(self):
         checkpoint = json.loads((self.results / f"{self.task}.json").read_bytes())

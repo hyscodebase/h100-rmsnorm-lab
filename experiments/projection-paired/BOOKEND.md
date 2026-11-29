@@ -1,0 +1,7 @@
+# Late-session repeatability controls
+
+The main paired study has priority until its next 48-second-period checkpoint no longer fits the existing time budget. If a shorter complete timing case still fits before 19:29:27 KST, repeat the initial control at output width 4,096 and seed 178. Next in order are width 12,288 and seed 182, then width 6,144 and seed 186. These are the first timing seeds at the three historical widths. The selection was fixed after all nine historical reruns and before the first fresh six-width seed.
+
+The late collection can begin only within the final 315 seconds, after the primary worker has saved its time boundary. The original historical sources, in-process NVML, four-output numerical qualification from earlier today, backend order, six-second timing periods and session cutoff apply to every repeat. Each late process has a 110-second limit and the local dispatcher reserves 15 additional seconds before a new submission. A distinct campaign revision gives the late runs a separate remote cache. Every accepted result must have a producing receipt and raw bytes, with matching input, binary, reference and source checks.
+
+For each completed case report late minus early fused gain in percentage points and the absolute rates in both runs. These repeated observations describe within-session repeatability on this device. They contribute zero additional independent seeds to the primary comparison. A partial set is permissible when the time window closes. A saved result or cache can be verified after the cutoff without new GPU work.
