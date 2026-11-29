@@ -1,7 +1,7 @@
 # H100 paired projection measurements
 
-State: **collecting**. Accepted 10 checkpoints, including 7/9 historical timing pairs. Complete six-width seeds: 0.
-Measured paired windows: 28. Coordinated CUDA events: 2.99 min. Measured wall time: 2.99 min. In-window NVML samples: 176.
+State: **collecting**. Accepted 11 checkpoints, including 8/9 historical timing pairs. Complete six-width seeds: 0.
+Measured paired windows: 32. Coordinated CUDA events: 3.41 min. Measured wall time: 3.41 min. In-window NVML samples: 200.
 
 ## Fresh historical controls
 
@@ -14,6 +14,7 @@ Measured paired windows: 28. Coordinated CUDA events: 2.99 min. Measured wall ti
 | 12,288 | [183](raw/records/historical-w12288-s183.json) | +0.362% | +0.344% | -0.018 |
 | 4,096 | [179](raw/records/historical-w4096-s179.json) | +1.359% | +1.273% | -0.086 |
 | 12,288 | [184](raw/records/historical-w12288-s184.json) | +0.536% | +0.649% | +0.113 |
+| 4,096 | [180](raw/records/historical-w4096-s180.json) | +1.309% | +1.167% | -0.142 |
 
 ## Common-seed fused throughput gain over the split chain
 
