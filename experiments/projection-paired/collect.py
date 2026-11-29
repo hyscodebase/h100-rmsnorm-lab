@@ -336,6 +336,7 @@ def main():
     parser.add_argument("--max-units", type=int, default=100)
     args = parser.parse_args()
     STATE.mkdir(exist_ok=True, parents=True)
+    (STATE / ".worker.lock").touch(exist_ok=True)
     if args.pause:
         MARKER.touch()
         print("Paused before the next submission.")
