@@ -9,6 +9,7 @@ from pathlib import Path
 from statistics import median
 import subprocess
 
+import bookend
 import evidence
 import study
 from tables import csv_bytes
@@ -70,7 +71,7 @@ def width_records(revision, as_of):
         }
 
 
-def projection_records(saved):
+def projection_records(saved, late=False):
     for job, rec in saved.items():
         raw = rec["result"]
         periods, samples = [], []
@@ -82,9 +83,11 @@ def projection_records(saved):
                     v = slot["values"]
                     samples.append((timestamp(slot["utc"]), v.get("gpu_busy_pct"), v.get("power_w"),
                                     v.get("vram_used_mib"), v.get("temperature_c")))
-        path = evidence.RECORDS / f"{job.key}.json"
+        folder = bookend.RECORDS if late else evidence.RECORDS
+        path = folder / f"{job.key}.json"
         yield {
-            "study": "projection-" + job.kind, "unit": job.key, "seed": job.seed, "width": job.width,
+            "study": "projection-bookend" if late else "projection-" + job.kind,
+            "unit": "late-" + job.key if late else job.key, "seed": job.seed, "width": job.width,
             "start_utc": raw["started_utc"], "end_utc": raw["finished_utc"],
             "benchmark_wall_s": raw["wall_seconds"], "periods": periods, "samples": samples,
             "latency_cuda_s": None, "eligible_width_phases": None,
@@ -169,7 +172,7 @@ def round_rows(saved):
                 }
 
 
-def write_report(output, units, width_revision, as_of, saved):
+def write_report(output, units, width_revision, as_of, saved, late):
     rows = [unit_row(u) for u in units]
     rounds = list(round_rows(saved))
     hours = []
@@ -196,6 +199,7 @@ def write_report(output, units, width_revision, as_of, saved):
         ("projection-historical", "Matched reruns of archived timing cases"),
         ("projection-qualify", "Numerical qualifications for common-seed measurements"),
         ("projection-paired", "New common-seed width measurements"),
+        ("projection-bookend", "Late repeats of an earlier same-day control"),
     ]:
         text.append(f"| {label} | {counts[name]} |")
     text.extend(["", "## Matched comparisons", "",
@@ -231,6 +235,15 @@ def write_report(output, units, width_revision, as_of, saved):
                      "had higher fused throughput in both individual backend orders. "
                      "Each case contributes two orders and one registered gain. "
                      "[Per-round rates, order and gains](order-check.csv)"])
+    if late:
+        text.extend(["", "### Late same-day checks", "",
+                     "| Width | Seed | Early gain | Late gain | Change |",
+                     "|---:|---:|---:|---:|---:|"])
+        for job, rec in late.items():
+            a, b = evidence.effect(saved[job]["result"]), evidence.effect(rec["result"])
+            text.append(f"| {job.width:,} | {job.seed} | {a:+.3f}% | {b:+.3f}% | {b-a:+.3f} pp |")
+        text.extend(["", "Each late process reused the earlier same-day control's source, input, backend order and numerical qualification. "
+                     "These repeats contribute no additional independent seeds. [Absolute early and late rates](bookend/comparisons.csv)"])
     text.extend(["", "## Observed device usage", "",
         "| Time (KST) | Completed units | Benchmark wall min | Timed CUDA min | In-period samples | Median GPU busy | Median / peak power W | Peak VRAM MiB | Peak °C |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
@@ -252,10 +265,12 @@ def write_report(output, units, width_revision, as_of, saved):
         "Their sampling rates differ. Percent busy and power summarize those samples only.",
         "", "[Per-unit audit and SHA-256](session-units.csv) · [Hourly sources and metrics](session-hours.csv) · "
         "[Absolute throughput and paired gains](comparisons.csv) · [Backend periods](periods.csv) · "
-        f"[Width-dispatch evidence]({REPO_URL}/blob/{width_revision}/results/width-dispatch/PROGRESS.md)",
+        f"[Width-dispatch evidence]({REPO_URL}/blob/{width_revision}/results/width-dispatch/PROGRESS.md) · "
+        "[Cumulative Korean portfolio PDF](../../output/pdf/H100_RMSNorm_연구누적기록.pdf)",
         "", "Rebuild on CPU from this checkout with the width history available locally.", "",
         "~~~sh", f"python3 experiments/projection-paired/session_report.py --width-revision {width_revision} --as-of {iso_utc(as_of)}",
-        "~~~", ""])
+        "~~~", "", "The PDF uses Matplotlib, pypdf and Noto Sans KR. Its last three pages contain this comparison and the hourly data.",
+        "", "~~~sh", f"python3 experiments/projection-paired/session_pdf.py --width-revision {width_revision}", "~~~", ""])
     output.mkdir(parents=True, exist_ok=True)
     (output / "SESSION.md").write_text("\n".join(text))
     if rows:
@@ -278,11 +293,15 @@ def main():
         parser.error("The snapshot must follow the scheduled start.")
     revision = subprocess.check_output(["git", "rev-parse", "--verify", "--end-of-options",
                                         args.width_revision + "^{commit}"], cwd=study.ROOT, text=True).strip()
-    saved = {j: r for j, r in evidence.load_saved(evidence.checked_pin()).items()
+    primary = evidence.checked_pin()
+    all_saved = evidence.load_saved(primary)
+    saved = {j: r for j, r in all_saved.items()
              if timestamp(r["result"]["finished_utc"]) <= as_of}
-    units = [*width_records(revision, as_of), *projection_records(saved)]
+    late = {j: r for j, r in bookend.load_closed(all_saved, bookend.checked_revision(primary)).items()
+            if timestamp(r["result"]["finished_utc"]) <= as_of}
+    units = [*width_records(revision, as_of), *projection_records(saved), *projection_records(late, late=True)]
     units.sort(key=lambda u: timestamp(u["start_utc"]))
-    print(json.dumps(write_report(args.output, units, revision, as_of, saved), indent=2))
+    print(json.dumps(write_report(args.output, units, revision, as_of, saved, late), indent=2))
 
 
 if __name__ == "__main__":
