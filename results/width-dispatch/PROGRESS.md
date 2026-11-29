@@ -1,11 +1,11 @@
 # H100 width dispatch measurements
 
-23/24 registered units completed at 32,768 BF16 rows. Latest saved measurement (UTC) `2026-11-29T06:31:09.009455+00:00`.
-There were 26 submissions and 23 accepted measurements. Two early SSH submissions and the first driver check at width 4107 ended before timing.
+24/24 registered units completed at 32,768 BF16 rows. Latest saved measurement (UTC) `2026-11-29T06:34:05.435885+00:00`.
+There were 27 submissions and 24 accepted measurements. Two early SSH submissions and the first driver check at width 4107 ended before timing.
 All completed units passed the numerical, replay and memory checks.
 
-**50.71 minutes** of sustained CUDA-event measurements, 10,328 device samples, and **6/92** phases eligible for activity estimates.
-Recorded samples have median/peak GPU busy 100.0/100.0%, median/peak power 588.3/699.9 W, peak VRAM 5,078 MiB and peak temperature 55 °C. Sparse traces are retained as diagnostics. Each formal activity claim requires the phase coverage audit.
+**52.92 minutes** of sustained CUDA-event measurements, 10,834 device samples, and **8/96** phases eligible for activity estimates.
+Recorded samples have median/peak GPU busy 100.0/100.0%, median/peak power 589.0/699.9 W, peak VRAM 5,078 MiB and peak temperature 55 °C. Sparse traces are retained as diagnostics. Each formal activity claim requires the phase coverage audit.
 
 ## Paired measurements
 
@@ -36,14 +36,15 @@ Rates are logical input plus output GB/s. Gains compare the four-row candidate w
 | [55 / 4109](raw/checkpoints/s55-w4109.json) | 2,610.16 | 2,332.74 | 1,870.47 | +11.89% | +39.55% | yes |
 | [55 / 4111](raw/checkpoints/s55-w4111.json) | 2,609.20 | 2,334.19 | 1,871.74 | +11.78% | +39.40% | yes |
 | [55 / 4113](raw/checkpoints/s55-w4113.json) | 2,609.03 | 2,334.59 | 1,873.88 | +11.76% | +39.23% | yes |
+| [55 / 4116](raw/checkpoints/s55-w4116.json) | 2,952.12 | 3,015.87 | 2,882.32 | -2.11% | +2.42% | no |
 
 ## Decision
 
-The next registered unit is `s55-w4116`.
-A width qualifies after the candidate beats both references by at least 5% in all three seeds.
+Widths clearing both references in all three seeds: 4107, 4109, 4111, 4113.
+Registered odd/even split reproduced on these eight widths: True.
 
 ## Evidence
 
-Accepted units by benchmark revision: `d42481aef66b` (2), `2a38f189c879` (21).
+Accepted units by benchmark revision: `d42481aef66b` (2), `2a38f189c879` (22).
 The first width-4107 attempt stopped before any measured work. Its original archive and the resumed measurement have separate source and run identities.
 [Plan](../../experiments/width-dispatch/PLAN.md) · [Continuation and attempt rules](../../experiments/width-dispatch/RESUME.md) · [Original preflight failure](raw/archives/driver-preflight-d42481a/checkpoints/s53-w4107.json) · [Current audit](raw/partial-audit.json) · [PR #67](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/67)
