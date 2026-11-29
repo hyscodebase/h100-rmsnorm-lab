@@ -1,7 +1,7 @@
 # H100 paired projection measurements
 
-State: **collecting**. Accepted 28 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 1.
-Measured paired windows: 76. Coordinated CUDA events: 36.03 min. Measured wall time: 36.03 min. In-window NVML samples: 2081.
+State: **collecting**. Accepted 29 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 1.
+Measured paired windows: 80. Coordinated CUDA events: 39.26 min. Measured wall time: 39.26 min. In-window NVML samples: 2267.
 
 ## Fresh historical controls
 
@@ -22,7 +22,7 @@ Measured paired windows: 76. Coordinated CUDA events: 36.03 min. Measured wall t
 | Seed | 4,096 | 5,120 | 6,144 | 8,192 | 11,008 | 12,288 | 4,096 minus 12,288 (pp) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 4201 | [+1.215%](raw/records/paired-w4096-s4201.json) | [+0.862%](raw/records/paired-w5120-s4201.json) | [+1.079%](raw/records/paired-w6144-s4201.json) | [+0.480%](raw/records/paired-w8192-s4201.json) | [+0.818%](raw/records/paired-w11008-s4201.json) | [+0.394%](raw/records/paired-w12288-s4201.json) | +0.821 |
-| 4202 | [+1.395%](raw/records/paired-w4096-s4202.json) | [+1.171%](raw/records/paired-w5120-s4202.json) | [+1.411%](raw/records/paired-w6144-s4202.json) | [+0.954%](raw/records/paired-w8192-s4202.json) | — | — | — |
+| 4202 | [+1.395%](raw/records/paired-w4096-s4202.json) | [+1.171%](raw/records/paired-w5120-s4202.json) | [+1.411%](raw/records/paired-w6144-s4202.json) | [+0.954%](raw/records/paired-w8192-s4202.json) | — | [+0.519%](raw/records/paired-w12288-s4202.json) | — |
 
 Median primary contrast across complete seeds: +0.821 percentage points.
 
