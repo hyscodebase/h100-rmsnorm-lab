@@ -90,11 +90,16 @@ def accepted():
 
 
 def resource_summary(units, periods, samples, start, stop):
-    lower = datetime.fromtimestamp(start,timezone.utc)
-    upper = datetime.fromtimestamp(stop,timezone.utc)
-    intervals = [(max(datetime.fromisoformat(u["started_utc"]),lower),
-                  min(datetime.fromisoformat(u["finished_utc"]),upper)) for u in units]
-    active = sum((end-begin).total_seconds() for begin,end in intervals if end>begin)
+    lower = datetime.fromtimestamp(start, timezone.utc)
+    upper = datetime.fromtimestamp(stop, timezone.utc)
+    intervals = [
+        (
+            max(datetime.fromisoformat(u["started_utc"]), lower),
+            min(datetime.fromisoformat(u["finished_utc"]), upper),
+        )
+        for u in units
+    ]
+    active = sum((end - begin).total_seconds() for begin, end in intervals if end > begin)
     b = [x for x in periods if start <= stamp(x["finished_utc"]) < stop]
     s = [x for x in samples if x["in_period"] and start <= stamp(x["utc"]) < stop]
 
@@ -236,6 +241,8 @@ def full_report():
                         "low_gain_pct": low["gain_pct"],
                         "high_gain_pct": hi["gain_pct"],
                         "high_minus_low_pp": hi["gain_pct"] - low["gain_pct"],
+                        "fused_rows_s_change_pct": 100 * (hi["fused_rows_s"] / low["fused_rows_s"] - 1),
+                        "split_rows_s_change_pct": 100 * (hi["split_rows_s"] / low["split_rows_s"] - 1),
                     }
                 )
     old = r.read(r.ev.OUT / "summary.json")
@@ -413,16 +420,26 @@ def write_outputs(closed=False):
                 "",
                 "### Matched change at high versus baseline rows",
                 "",
-                "| Width | Complete low/high pairs | Median gain change (pp) | Range (pp) |",
-                "|---:|---:|---:|---:|",
+                "| Width | Low/high pairs | Median fusion gain change (pp) | Range (pp) | Fused rows/s change | Split rows/s change |",
+                "|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for width in d.WIDTHS:
-            c = [v["high_minus_low_pp"] for v in contrasts if v["width"] == width]
+            pairs = [v for v in contrasts if v["width"] == width]
+            c = [v["high_minus_low_pp"] for v in pairs]
             if c:
                 lines.append(
-                    f"| {width:,} | {len(c)} | {median(c):+.3f} | {min(c):+.3f} to {max(c):+.3f} |"
+                    f"| {width:,} | {len(c)} | {median(c):+.3f} | {min(c):+.3f} to {max(c):+.3f} | "
+                    f"{median([v['fused_rows_s_change_pct'] for v in pairs]):+.2f}% | "
+                    f"{median([v['split_rows_s_change_pct'] for v in pairs]):+.2f}% |"
                 )
+        lines.extend(
+            [
+                "",
+                "The final two columns give descriptive, within-seed changes in absolute rows/s. "
+                "Increasing rows changes the matrix dimensions, graph work and memory residency together.",
+            ]
+        )
     lines.extend(
         [
             "",
@@ -435,6 +452,7 @@ def write_outputs(closed=False):
             f"Peak sampled power was {fmt(res['peak_power_w'], 1)} W and peak temperature was {fmt(res['peak_c'], 0)} °C.",
             "",
             "Setup, validation and host transfers are included in process wall time. Qualification-only samples have their own markers in the export. "
+            "The hourly table splits process intervals at the boundary, assigns a whole CUDA period to its finish hour, and bins each sensor sample by its timestamp. "
             "The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.",
             "",
             "[Protocol](../../experiments/vram-scaling/PLAN.md) · [Source pin](source-pin.json) · [Units and hashes](units.csv) · "
@@ -485,6 +503,20 @@ def write_outputs(closed=False):
                 "",
             ]
         )
+    lines.extend(
+        [
+            "## Reproduce or resume",
+            "",
+            "On a checkout with the historical commits, rebuild the tables with "
+            "`python3 experiments/vram-scaling/report.py` during collection and add `--closed` after the cutoff. "
+            "The closing ZIP can be checked offline by extracting it and running `python3 -I verify.py`.",
+            "",
+            "Inside its registered window the finite GPU supervisor accepts "
+            "`python3 experiments/vram-scaling/session.py --pause` and `--resume`. "
+            "A pause takes effect between checkpoints. A resume validates completed receipts and continues at the first missing cell.",
+            "",
+        ]
+    )
     r.io_utils.atomic(d.ARTIFACT / "REPORT.md", "\n".join(lines).encode())
     print(
         summary["state"],

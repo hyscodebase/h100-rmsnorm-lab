@@ -1,6 +1,6 @@
 # Batch size, VRAM residency and fused RMSNorm on one H100
 
-The November 29 follow-up is collecting. 15 checkpoints have closed receipts. There are 6 valid scaled timing cases and 1 complete six-condition seeds.
+The November 29 follow-up is collecting. 21 checkpoints have closed receipts. There are 12 valid scaled timing cases and 2 complete six-condition seeds.
 
 ## Continuation of the earlier comparison
 
@@ -12,12 +12,12 @@ Rates and relative gains below are medians across the available independent timi
 
 | Rows | Output width | Seeds | Split, M rows/s | Fused, M rows/s | Gain | Positive / ≥1% | Active tensors GiB | Reference GiB | NVML residency |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 512 | 4,096 | 1 | 7.905 | 8.002 | +1.227% | 1 / 1 | 6.06 | 4.00 | 15.50% |
-| 1,536 | 4,096 | 1 | 8.306 | 8.783 | +5.739% | 1 / 1 | 18.06 | 12.00 | 42.50% |
-| 3,328 | 4,096 | 1 | 8.752 | 8.901 | +1.702% | 1 / 1 | 39.06 | 26.00 | 89.74% |
-| 512 | 12,288 | 1 | 4.417 | 4.436 | +0.428% | 1 / 0 | 8.13 | 6.00 | 22.80% |
-| 1,536 | 12,288 | 1 | 4.658 | 4.397 | -5.596% | 0 / 0 | 24.13 | 18.00 | 64.24% |
-| 2,048 | 12,288 | 1 | 4.815 | 4.879 | +1.322% | 1 / 1 | 32.13 | 24.00 | 84.95% |
+| 512 | 4,096 | 2 | 7.908 | 8.003 | +1.205% | 2 / 2 | 6.06 | 4.00 | 15.50% |
+| 1,536 | 4,096 | 2 | 8.323 | 8.805 | +5.793% | 2 / 2 | 18.06 | 12.00 | 42.50% |
+| 3,328 | 4,096 | 2 | 8.750 | 8.903 | +1.741% | 2 / 2 | 39.06 | 26.00 | 89.74% |
+| 512 | 12,288 | 2 | 4.414 | 4.431 | +0.400% | 2 / 0 | 8.13 | 6.00 | 22.80% |
+| 1,536 | 12,288 | 2 | 4.704 | 4.483 | -4.698% | 0 / 0 | 24.13 | 18.00 | 64.24% |
+| 2,048 | 12,288 | 2 | 4.680 | 4.872 | +4.184% | 2 / 2 | 32.13 | 24.00 | 84.95% |
 
 ### Device memory calibration
 
@@ -35,19 +35,27 @@ The selected 2,048-row qualification at width 12,288 reached 84.95% of reported 
 
 ### Matched change at high versus baseline rows
 
-| Width | Complete low/high pairs | Median gain change (pp) | Range (pp) |
-|---:|---:|---:|---:|
-| 4,096 | 1 | +0.475 | +0.475 to +0.475 |
-| 12,288 | 1 | +0.894 | +0.894 to +0.894 |
+| Width | Low/high pairs | Median fusion gain change (pp) | Range (pp) | Fused rows/s change | Split rows/s change |
+|---:|---:|---:|---:|---:|---:|
+| 4,096 | 2 | +0.536 | +0.475 to +0.597 | +11.24% | +10.66% |
+| 12,288 | 2 | +3.783 | +0.894 to +6.673 | +9.94% | +6.03% |
+
+The final two columns give descriptive, within-seed changes in absolute rows/s. Increasing rows changes the matrix dimensions, graph work and memory residency together.
 
 ## Resource observations
 
-The union of remote checkpoint intervals covers 34.31 minutes. The 36 coordinated CUDA periods total 19.39 minutes. Their 1,136 observed sensor samples give median GPU activity 100.0%, median power 698.6 W and peak VRAM 71.48 GiB. Peak sampled power was 708.7 W and peak temperature was 58 °C.
+The union of remote checkpoint intervals covers 51.86 minutes. The 60 coordinated CUDA periods total 29.18 minutes. Their 1,710 observed sensor samples give median GPU activity 100.0%, median power 698.5 W and peak VRAM 71.48 GiB. Peak sampled power was 709.0 W and peak temperature was 58 °C.
 
-Setup, validation and host transfers are included in process wall time. Qualification-only samples have their own markers in the export. The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.
+Setup, validation and host transfers are included in process wall time. Qualification-only samples have their own markers in the export. The hourly table splits process intervals at the boundary, assigns a whole CUDA period to its finish hour, and bins each sensor sample by its timestamp. The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.
 
 [Protocol](../../experiments/vram-scaling/PLAN.md) · [Source pin](source-pin.json) · [Units and hashes](units.csv) · [Backend periods](periods.csv) · [Device samples](device-samples.csv) · [Hourly device use](hours.csv) · [Machine-readable summary](summary.json)
 
-In the descriptive order check, 5/6 scaled cases favored fusion in both orders and 0 favored split in both. 1 cases changed sign or included a zero. Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)
+In the descriptive order check, 10/12 scaled cases favored fusion in both orders and 1 favored split in both. 1 cases changed sign or included a zero. Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)
 
-The before/after NVML snapshots found zero active compute processes at both boundaries of 12/12 checkpoints with process-count observations.
+The before/after NVML snapshots found zero active compute processes at both boundaries of 18/18 checkpoints with process-count observations.
+
+## Reproduce or resume
+
+On a checkout with the historical commits, rebuild the tables with `python3 experiments/vram-scaling/report.py` during collection and add `--closed` after the cutoff. The closing ZIP can be checked offline by extracting it and running `python3 -I verify.py`.
+
+Inside its registered window the finite GPU supervisor accepts `python3 experiments/vram-scaling/session.py --pause` and `--resume`. A pause takes effect between checkpoints. A resume validates completed receipts and continues at the first missing cell.

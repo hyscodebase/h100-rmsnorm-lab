@@ -139,12 +139,20 @@ def effect(pdf, n, summary, groups):
         c = [r for r in summary["width_contrasts"] if r["width"] == w]
         if c:
             dif = [x["high_minus_low_pp"] for x in c]
-            rows.append((f"{w:,}", len(c), f"{median(dif):+.3f}", f"{min(dif):+.3f} ~ {max(dif):+.3f}"))
+            rows.append(
+                (
+                    f"{w:,}",
+                    len(c),
+                    f"{median(dif):+.3f}",
+                    f"{median(x['fused_rows_s_change_pct'] for x in c):+.2f}%",
+                    f"{median(x['split_rows_s_change_pct'] for x in c):+.2f}%",
+                )
+            )
     layout.grid(
         f,
         0.373,
-        ["출력 폭", "대응 시드", "변화 중앙값 (%p)", "최소 ~ 최대 (%p)"],
-        [0.153, 0.362, 0.581, 0.822],
+        ["출력 폭", "대응 시드", "이득 변화 (%p)", "융합 처리량 변화", "분리 처리량 변화"],
+        [0.134, 0.299, 0.469, 0.675, 0.862],
         rows,
         step=0.045,
     )
@@ -152,8 +160,8 @@ def effect(pdf, n, summary, groups):
         f,
         0.077,
         0.202,
-        "옅은 점은 개별 시드, 선은 측정된 시드들의 중앙값입니다. 표는 같은 시드 안에서 큰 배치의 융합 이득에서\n"
-        "512행의 이득을 뺀 값입니다. 위 그래프의 가로 점선은 실용 기준인 1%입니다.",
+        "옅은 점은 개별 시드, 선은 행 수별 중앙값, 가로 점선은 융합 이득 1%입니다. 표는 동일 시드에서 512행과\n"
+        "큰 배치를 비교한 중앙값입니다. 마지막 두 열은 각 구현이 초당 처리한 행 수의 변화율입니다.",
         9,
         MUTED,
         linespacing=1.6,

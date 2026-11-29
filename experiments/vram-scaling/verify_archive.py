@@ -20,6 +20,15 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def json_sha(value):
+    return sha(json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode())
+
+
+def upstream(result):
+    fp = result["numerical"]["source_fingerprints"]
+    return (fp["stream_input_sha256"], fp["weight_sha256"], fp["projection_weight_sha256"][0])
+
+
 def check(ok, why):
     if not ok:
         raise ValueError(why)
@@ -64,6 +73,8 @@ def main(allow_interim=False):
     )
     prior = ZipFile(io.BytesIO(prior_bytes))
     old_prefix = "results/projection-paired/raw/records/"
+    old_pin = json.loads(prior.read("results/projection-paired/source-pin.json"))
+    anchor_4210 = json.loads(prior.read(old_prefix + "paired-w8192-s4210.json"))["result"]
     old_contrasts = {}
     old_seed = {}
 
@@ -140,14 +151,27 @@ def main(allow_interim=False):
         v = rec["result"]
         w, rows, seed = map(int, (row["width"], row["rows"], row["seed"]))
         check(v["rows"] == rows and v["seed"] == seed and v["gate_passed"], p.stem + " numerical gate")
-        if not continuation:
+        if continuation:
+            qualification = json.loads(prior.read(old_prefix + f"qualify-w{w}-s4200.json"))["result"]
+            check(
+                v["code_revision"] == pin["continuation_benchmark"] == old_pin["campaign_revision"]
+                and v["source_sha256"] == old_pin["source_sha256"]
+                and upstream(v) == upstream(anchor_4210),
+                p.stem + " historical source and upstream inputs",
+            )
+        else:
+            qualification = None if seed == 6100 else load(p.parent / f"r{rows}-w{w}-s6100.json")["result"]
             check(
                 v["code_revision"] == pin["revision"] and v["source_sha256"] == pin["manifest"],
                 p.stem + " pin",
             )
-            fp = v["numerical"]["source_fingerprints"]
-            common = (fp["stream_input_sha256"], fp["weight_sha256"], fp["projection_weight_sha256"][0])
+            check(rec["source_manifest_sha256"] == json_sha(pin["manifest"]), p.stem + " manifest digest")
+            common = upstream(v)
             check(fingerprints.setdefault((rows, seed), common) == common, p.stem + " upstream inputs")
+        check(
+            rec["qualification_sha256"] == (json_sha(qualification) if qualification is not None else None),
+            p.stem + " qualification digest",
+        )
         for info in v["numerical"]["graph_checks"].values():
             check(info["finite_outputs"] and len(info["streams"]) == 8, p.stem + " finite")
             for stream in info["streams"]:
@@ -203,6 +227,11 @@ def main(allow_interim=False):
                 p.stem + " rates",
             )
             g = gain(rec)
+            for field, backend in (
+                ("fused_rows_s", "triton_8warps_out_of_place"),
+                ("split_rows_s", "triton_two_kernel_add_8192"),
+            ):
+                check(close(median(rates[backend]), row[field]), p.stem + " absolute rows/s")
             for turn, rr in round_rates.items():
                 order = orders[p.stem, turn]
                 calculated = 100 * (rr["triton_8warps_out_of_place"] / rr["triton_two_kernel_add_8192"] - 1)
@@ -323,6 +352,12 @@ def main(allow_interim=False):
         and all(close(val, exported[k]["high_minus_low_pp"]) for k, val in expected.items()),
         "matched scaling estimates",
     )
+    for (seed, width), pair in exported.items():
+        low = unit_rows[f"r512-w{width}-s{seed}"]
+        hi = unit_rows[f"r{high[width]}-w{width}-s{seed}"]
+        for field in ("split_rows_s", "fused_rows_s"):
+            change = 100 * (float(hi[field]) / float(low[field]) - 1)
+            check(close(change, pair[field + "_change_pct"]), "matched absolute throughput change")
     print(
         f"Verified {len(inventory)} hashes, {len(paths)} closed records, {phase_count} periods, "
         f"{sensor_count} sensor observations and {len(complete)} complete scaling seeds."
