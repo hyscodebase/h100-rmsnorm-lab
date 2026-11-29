@@ -12,20 +12,21 @@
   },
   "source_revision": "2a38f189c879105380182e70e6ca99023ae29713",
   "source_pin": "pass",
-  "saved_checkpoints": 7,
-  "successful_checkpoints": 7,
+  "saved_checkpoints": 8,
+  "successful_checkpoints": 8,
   "expected_checkpoints": 24,
   "final_complete": false,
   "receipt_audit": {
-    "receipt_count": 5,
-    "saved_checkpoint_receipts": 5,
-    "successful_checkpoint_receipts": 5,
+    "receipt_count": 6,
+    "saved_checkpoint_receipts": 6,
+    "successful_checkpoint_receipts": 6,
     "submitted_by_unit": {
       "s53-w4107": 1,
       "s53-w4108": 1,
       "s53-w4109": 1,
       "s53-w4111": 1,
-      "s53-w4113": 1
+      "s53-w4113": 1,
+      "s53-w4116": 1
     }
   },
   "predecessor": {
@@ -75,7 +76,8 @@
     "s53-w4108": 1,
     "s53-w4109": 1,
     "s53-w4111": 1,
-    "s53-w4113": 1
+    "s53-w4113": 1,
+    "s53-w4116": 1
   },
   "checkpoint_results": [
     {
@@ -2940,6 +2942,415 @@
       },
       "source_revision": "2a38f189c879105380182e70e6ca99023ae29713",
       "raw_path": "results/width-dispatch/raw/checkpoints/s53-w4113.json"
+    },
+    {
+      "checkpoint": "s53-w4116",
+      "seed": 53,
+      "width": 4116,
+      "status": "complete",
+      "attempt_id": "1cc33d7deee64a758464e3d4def6486b",
+      "producing_attempt_id": "1cc33d7deee64a758464e3d4def6486b",
+      "run_id": "1738ad44167841cd9baf700b13199a72",
+      "environment": {
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "compute_capability": [
+          9,
+          0
+        ],
+        "total_memory_bytes": 84929216512,
+        "sm_count": 132,
+        "driver": "550.144.03",
+        "cuda_runtime": "12.8",
+        "torch": "2.7.1+cu128",
+        "triton": "3.3.1",
+        "python": "3.12.16"
+      },
+      "latency_median_us_per_op": {
+        "triton_4w_1r": 183.28799307346344,
+        "triton_8w_1r": 180.35200238227844,
+        "triton_4w_4r": 184.08000469207764,
+        "torch_compile": 188.58399987220764
+      },
+      "phases": {
+        "triton_8w_1r": {
+          "logical_input_plus_output_GB_per_s": 3011.1962710342314,
+          "event_seconds": 33.023164672851564,
+          "total_graph_blocks": 5760,
+          "total_graph_calls": 184320,
+          "window_replay_counts": [
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192,
+            192
+          ],
+          "activity_telemetry_eligible": false,
+          "recorded_activity_telemetry_eligible": false,
+          "activity_eligibility_matches_audit": true,
+          "telemetry": {
+            "poll_rows": 117,
+            "valid_rows": 117,
+            "max_query_gap_seconds": 2.278999808,
+            "max_internal_query_gap_seconds": 2.278999808,
+            "phase_start_query_gap_seconds": 0.061015296,
+            "phase_end_query_gap_seconds": 0.106173952,
+            "time_basis": "nvidia-smi query timestamp (UTC)",
+            "query_timestamps_ordered": true,
+            "unique_reading_transitions": 115,
+            "fields": {
+              "gpu_busy_percent": {
+                "count": 117,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_busy_percent": {
+                "count": 117,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_used_mib": {
+                "count": 117,
+                "coverage_fraction": 1.0,
+                "median": 5078.0,
+                "peak": 5078.0,
+                "coverage_passed": true
+              },
+              "power_w": {
+                "count": 117,
+                "coverage_fraction": 1.0,
+                "median": 622.5,
+                "peak": 627.22,
+                "coverage_passed": true
+              },
+              "temperature_c": {
+                "count": 117,
+                "coverage_fraction": 1.0,
+                "median": 46.0,
+                "peak": 49.0,
+                "coverage_passed": true
+              }
+            },
+            "coverage_gate_passed": true,
+            "query_gate_passed": false,
+            "device_mapping_verified": true,
+            "sampler_error_free": true,
+            "eligible": false
+          }
+        },
+        "torch_compile": {
+          "logical_input_plus_output_GB_per_s": 2883.3134001969297,
+          "event_seconds": 33.05083972167969,
+          "total_graph_blocks": 5520,
+          "total_graph_calls": 176640,
+          "window_replay_counts": [
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184,
+            184
+          ],
+          "activity_telemetry_eligible": false,
+          "recorded_activity_telemetry_eligible": false,
+          "activity_eligibility_matches_audit": true,
+          "telemetry": {
+            "poll_rows": 110,
+            "valid_rows": 110,
+            "max_query_gap_seconds": 2.512,
+            "max_internal_query_gap_seconds": 2.512,
+            "phase_start_query_gap_seconds": 0.061937152,
+            "phase_end_query_gap_seconds": 0.154950912,
+            "time_basis": "nvidia-smi query timestamp (UTC)",
+            "query_timestamps_ordered": true,
+            "unique_reading_transitions": 99,
+            "fields": {
+              "gpu_busy_percent": {
+                "count": 110,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_busy_percent": {
+                "count": 110,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_used_mib": {
+                "count": 110,
+                "coverage_fraction": 1.0,
+                "median": 5078.0,
+                "peak": 5078.0,
+                "coverage_passed": true
+              },
+              "power_w": {
+                "count": 110,
+                "coverage_fraction": 1.0,
+                "median": 645.915,
+                "peak": 647.88,
+                "coverage_passed": true
+              },
+              "temperature_c": {
+                "count": 110,
+                "coverage_fraction": 1.0,
+                "median": 51.0,
+                "peak": 52.0,
+                "coverage_passed": true
+              }
+            },
+            "coverage_gate_passed": true,
+            "query_gate_passed": false,
+            "device_mapping_verified": true,
+            "sampler_error_free": true,
+            "eligible": false
+          }
+        },
+        "triton_4w_4r": {
+          "logical_input_plus_output_GB_per_s": 2951.4588072006654,
+          "event_seconds": 33.16512231445313,
+          "total_graph_blocks": 5670,
+          "total_graph_calls": 181440,
+          "window_replay_counts": [
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189
+          ],
+          "activity_telemetry_eligible": false,
+          "recorded_activity_telemetry_eligible": false,
+          "activity_eligibility_matches_audit": true,
+          "telemetry": {
+            "poll_rows": 108,
+            "valid_rows": 108,
+            "max_query_gap_seconds": 4.115000064,
+            "max_internal_query_gap_seconds": 4.115000064,
+            "phase_start_query_gap_seconds": 0.042215936,
+            "phase_end_query_gap_seconds": 0.037939968,
+            "time_basis": "nvidia-smi query timestamp (UTC)",
+            "query_timestamps_ordered": true,
+            "unique_reading_transitions": 97,
+            "fields": {
+              "gpu_busy_percent": {
+                "count": 108,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_busy_percent": {
+                "count": 108,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_used_mib": {
+                "count": 108,
+                "coverage_fraction": 1.0,
+                "median": 5078.0,
+                "peak": 5078.0,
+                "coverage_passed": true
+              },
+              "power_w": {
+                "count": 108,
+                "coverage_fraction": 1.0,
+                "median": 547.065,
+                "peak": 547.96,
+                "coverage_passed": true
+              },
+              "temperature_c": {
+                "count": 108,
+                "coverage_fraction": 1.0,
+                "median": 48.0,
+                "peak": 49.0,
+                "coverage_passed": true
+              }
+            },
+            "coverage_gate_passed": true,
+            "query_gate_passed": false,
+            "device_mapping_verified": true,
+            "sampler_error_free": true,
+            "eligible": false
+          }
+        },
+        "triton_4w_1r": {
+          "logical_input_plus_output_GB_per_s": 2964.4509099482007,
+          "event_seconds": 33.01977172851562,
+          "total_graph_blocks": 5670,
+          "total_graph_calls": 181440,
+          "window_replay_counts": [
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189,
+            189
+          ],
+          "activity_telemetry_eligible": false,
+          "recorded_activity_telemetry_eligible": false,
+          "activity_eligibility_matches_audit": true,
+          "telemetry": {
+            "poll_rows": 84,
+            "valid_rows": 84,
+            "max_query_gap_seconds": 4.869707008,
+            "max_internal_query_gap_seconds": 2.73100032,
+            "phase_start_query_gap_seconds": 4.869707008,
+            "phase_end_query_gap_seconds": 0.087133952,
+            "time_basis": "nvidia-smi query timestamp (UTC)",
+            "query_timestamps_ordered": true,
+            "unique_reading_transitions": 79,
+            "fields": {
+              "gpu_busy_percent": {
+                "count": 84,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_busy_percent": {
+                "count": 84,
+                "coverage_fraction": 1.0,
+                "median": 100.0,
+                "peak": 100.0,
+                "coverage_passed": true
+              },
+              "memory_used_mib": {
+                "count": 84,
+                "coverage_fraction": 1.0,
+                "median": 5078.0,
+                "peak": 5078.0,
+                "coverage_passed": true
+              },
+              "power_w": {
+                "count": 84,
+                "coverage_fraction": 1.0,
+                "median": 600.855,
+                "peak": 601.23,
+                "coverage_passed": true
+              },
+              "temperature_c": {
+                "count": 84,
+                "coverage_fraction": 1.0,
+                "median": 50.0,
+                "peak": 50.0,
+                "coverage_passed": true
+              }
+            },
+            "coverage_gate_passed": true,
+            "query_gate_passed": false,
+            "device_mapping_verified": true,
+            "sampler_error_free": true,
+            "eligible": false
+          }
+        }
+      },
+      "source_revision": "2a38f189c879105380182e70e6ca99023ae29713",
+      "raw_path": "results/width-dispatch/raw/checkpoints/s53-w4116.json"
     }
   ],
   "checkpoint_comparisons": [
@@ -3054,6 +3465,22 @@
         "torch_compile": 39.26530119882818
       },
       "qualifies": true
+    },
+    {
+      "seed": 53,
+      "width": 4116,
+      "rates_GB_per_s": {
+        "triton_4w_1r": 2964.4509099482007,
+        "triton_8w_1r": 3011.1962710342314,
+        "triton_4w_4r": 2951.4588072006654,
+        "torch_compile": 2883.3134001969297
+      },
+      "fastest_one_row_backend": "triton_8w_1r",
+      "gain_percent": {
+        "fastest_one_row": -1.9838449060329277,
+        "torch_compile": 2.363440859362753
+      },
+      "qualifies": false
     }
   ],
   "per_width_across_seeds": {
@@ -3147,6 +3574,19 @@
       "median_gain_percent_vs_torch_compile": 39.26530119882818,
       "qualifying_seeds": 1,
       "all_registered_seeds_qualify": false
+    },
+    "4116": {
+      "seed_count": 1,
+      "median_rate_GB_per_s": {
+        "triton_4w_1r": 2964.4509099482007,
+        "triton_8w_1r": 3011.1962710342314,
+        "triton_4w_4r": 2951.4588072006654,
+        "torch_compile": 2883.3134001969297
+      },
+      "median_gain_percent_vs_fastest_one_row": -1.9838449060329277,
+      "median_gain_percent_vs_torch_compile": 2.363440859362753,
+      "qualifying_seeds": 0,
+      "all_registered_seeds_qualify": false
     }
   },
   "execution_environment": {
@@ -3172,5 +3612,5 @@
     "rule": "all registered odd widths must be at least 5.0% faster than fastest one-row Triton and torch_compile in every seed, and no registered even width may qualify",
     "reason": "awaiting all registered checkpoints"
   },
-  "generated_utc": "2026-11-29T05:32:48.773292+00:00"
+  "generated_utc": "2026-11-29T05:35:38.251593+00:00"
 }
