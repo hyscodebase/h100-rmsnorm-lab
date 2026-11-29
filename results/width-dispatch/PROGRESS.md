@@ -22,7 +22,7 @@ Rates are logical input plus output GB/s. Gains compare the four-row candidate w
 
 ## Decision
 
-The queue is paused at a saved checkpoint. The first remaining unit is `s53-w4113` with 18 registered units left.
+The next registered unit is `s53-w4113`.
 A width qualifies after the candidate beats both references by at least 5% in all three seeds.
 
 ## Evidence
