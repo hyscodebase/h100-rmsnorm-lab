@@ -1,6 +1,6 @@
 # H100 paired projection measurements
 
-State: **collecting**. Accepted 75 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 9.
+State: **window closed to new submissions**. Accepted 75 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 9.
 Measured paired windows: 264. Coordinated CUDA events: 187.58 min. Measured wall time: 187.59 min. In-window NVML samples: 10886.
 
 ## Fresh historical controls
