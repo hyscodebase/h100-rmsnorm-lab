@@ -1,11 +1,11 @@
 # H100 width dispatch measurements
 
-10/24 registered units completed at 32,768 BF16 rows. Latest saved measurement (UTC) `2026-11-29T05:40:54.438937+00:00`.
-There were 13 submissions and 10 accepted measurements. Two early SSH submissions and the first driver check at width 4107 ended before timing.
+11/24 registered units completed at 32,768 BF16 rows. Latest saved measurement (UTC) `2026-11-29T05:43:50.468967+00:00`.
+There were 14 submissions and 11 accepted measurements. Two early SSH submissions and the first driver check at width 4107 ended before timing.
 All completed units passed the numerical, replay and memory checks.
 
-**22.04 minutes** of sustained CUDA-event measurements, 4,390 device samples, and **0/40** phases eligible for activity estimates.
-Recorded samples have median/peak GPU busy 100.0/100.0%, median/peak power 612.0/699.8 W, peak VRAM 5,078 MiB and peak temperature 54 °C. Sparse traces are retained as diagnostics. Each formal activity claim requires the phase coverage audit.
+**24.25 minutes** of sustained CUDA-event measurements, 4,864 device samples, and **0/44** phases eligible for activity estimates.
+Recorded samples have median/peak GPU busy 100.0/100.0%, median/peak power 600.5/699.8 W, peak VRAM 5,078 MiB and peak temperature 54 °C. Sparse traces are retained as diagnostics. Each formal activity claim requires the phase coverage audit.
 
 ## Paired measurements
 
@@ -23,14 +23,15 @@ Rates are logical input plus output GB/s. Gains compare the four-row candidate w
 | [53 / 4116](raw/checkpoints/s53-w4116.json) | 2,951.46 | 3,011.20 | 2,883.31 | -1.98% | +2.36% | no |
 | [54 / 4102](raw/checkpoints/s54-w4102.json) | 2,938.21 | 2,986.24 | 2,752.79 | -1.61% | +6.74% | no |
 | [54 / 4106](raw/checkpoints/s54-w4106.json) | 2,938.18 | 2,987.20 | 2,753.95 | -1.64% | +6.69% | no |
+| [54 / 4107](raw/checkpoints/s54-w4107.json) | 2,610.27 | 2,329.15 | 1,871.14 | +12.07% | +39.50% | yes |
 
 ## Decision
 
-The next registered unit is `s54-w4107`.
+The next registered unit is `s54-w4108`.
 A width qualifies after the candidate beats both references by at least 5% in all three seeds.
 
 ## Evidence
 
-Accepted units by benchmark revision: `d42481aef66b` (2), `2a38f189c879` (8).
+Accepted units by benchmark revision: `d42481aef66b` (2), `2a38f189c879` (9).
 The first width-4107 attempt stopped before any measured work. Its original archive and the resumed measurement have separate source and run identities.
 [Plan](../../experiments/width-dispatch/PLAN.md) · [Continuation and attempt rules](../../experiments/width-dispatch/RESUME.md) · [Original preflight failure](raw/archives/driver-preflight-d42481a/checkpoints/s53-w4107.json) · [Current audit](raw/partial-audit.json) · [PR #67](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/67)
