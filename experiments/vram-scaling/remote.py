@@ -1,4 +1,5 @@
 """Execute one named checkpoint under the reusable SSH GPU lock."""
+import ctypes
 import json
 import os
 from pathlib import Path
@@ -19,7 +20,19 @@ def snapshot():
         sensor = Nvml(None)
         try:
             values, errors = sensor.read()
-            return {"utc": utc(), "values": values, "errors": errors}
+            result = {"utc": utc(), "values": values, "errors": errors, "compute_processes": None}
+            for version in ("_v3", "_v2", ""):
+                try:
+                    query = sensor.function("nvmlDeviceGetComputeRunningProcesses" + version,
+                                            ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint), ctypes.c_void_p)
+                except AttributeError:
+                    continue
+                count = ctypes.c_uint()
+                status = query(sensor.handle, ctypes.byref(count), None)
+                if status in (0, 7):
+                    result["compute_processes"] = count.value
+                    break
+            return result
         finally:
             sensor.close()
     except (OSError, ValueError, RuntimeError) as exc:
@@ -56,7 +69,10 @@ def main():
         raise SystemExit(66)
     if not d.START <= time.time() < d.END - 8:
         raise SystemExit(73)
-    record = {**identity, "attempt": request["attempt"], "started_utc": utc(), "before": snapshot()}
+    before = snapshot()
+    if before.get("compute_processes"):
+        raise SystemExit(75)
+    record = {**identity, "attempt": request["attempt"], "started_utc": utc(), "before": before}
     budget = max(1, min(700, int(d.END - time.time() - 5)))
     cmd = [sys.executable, str(d.HERE / "unit.py"), "--rows", str(rows), "--width", str(width),
            "--seed", str(seed), "--assets", sys.argv[1]]

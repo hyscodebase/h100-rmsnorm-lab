@@ -37,6 +37,9 @@ def sources():
     manifest = {name: ev.sha(data) for name, data in files.items()}
     if manifest != pin["manifest"] or any((d.ROOT / n).read_bytes() != b for n, b in files.items()):
         raise ValueError("Checkout or manifest differs from benchmark source")
+    if any(ev.sha(ev.blob(sha, name)) != expected or ev.sha((d.ROOT / name).read_bytes()) != expected
+           for name, expected in pin["controller"].items()):
+        raise ValueError("Collection controller differs from its registered revision")
     return sha, manifest, files
 
 
