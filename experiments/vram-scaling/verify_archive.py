@@ -1,5 +1,6 @@
 """Verify an extracted H100 capacity extension ZIP using the Python standard library."""
 
+import argparse
 import csv
 from collections import defaultdict
 from datetime import datetime
@@ -37,7 +38,7 @@ def close(x, y):
     return math.isclose(float(x), float(y), rel_tol=2e-12, abs_tol=1e-10)
 
 
-def main():
+def main(allow_interim=False):
     inventory = {}
     for line in (ROOT / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split("  ", 1)
@@ -51,7 +52,11 @@ def main():
         check(sha((ROOT / "pinned" / n).read_bytes()) == h, n)
     design = load(R / "summary.json")
     start, end = map(datetime.fromisoformat, (design["registered_start_utc"], design["registered_end_utc"]))
-    check((end - start).total_seconds() == 7200 and design["state"] == "closed", "closed two-hour window")
+    allowed = {"closed", "collecting"} if allow_interim else {"closed"}
+    check(
+        (end - start).total_seconds() == 7200 and design["state"] in allowed,
+        "registered two-hour window and closure status",
+    )
     prior_bytes = (ROOT / "prior-session.zip").read_bytes()
     check(
         sha(prior_bytes) == "7e49373e1608ec70eda015c1931ae62aebe8a23c8af27147a0c4fb28658e4c4f",
@@ -64,8 +69,9 @@ def main():
 
     def gain(rec):
         rates = rec["result"]["timing"]["median_rows_per_second"]
-        fused = next(k for k in rates if "fused" in k)
-        split = next(k for k in rates if k != fused)
+        fused = "triton_8warps_out_of_place"
+        split = "triton_two_kernel_add_8192"
+        check(set(rates) == {fused, split}, "registered comparison backends")
         return 100 * (rates[fused] / rates[split] - 1)
 
     for seed in range(4201, 4210):
@@ -79,6 +85,7 @@ def main():
     check(close(median(old_contrasts.values()), design["old_primary_pp"]), "historical estimate")
     unit_rows = {row["key"]: row for row in table("units.csv")}
     phases = {(row["key"], int(row["round"]), int(row["position"])): row for row in table("periods.csv")}
+    orders = {(row["key"], int(row["round"])): row for row in table("orders.csv")}
     sensor_rows = {(row["key"], int(row["slot"])): row for row in table("device-samples.csv")}
     paths = list((R / "raw/records").glob("*.json")) + list((R / "continuation/raw/records").glob("*.json"))
     check({p.stem for p in paths} == set(unit_rows), "closed unit inventory")
@@ -156,6 +163,7 @@ def main():
                 p.stem + " post timing",
             )
             rates = defaultdict(list)
+            round_rates = defaultdict(dict)
             check(
                 len(t["blocks"]) == 4 and t["order"][1] == list(reversed(t["order"][0])),
                 p.stem + " backend orders",
@@ -178,6 +186,7 @@ def main():
                     p.stem + " block",
                 )
                 rates[b["backend"]].append(nrows / elapsed)
+                round_rates[b["round"]][b["backend"]] = nrows / elapsed
                 for st in b["post_graph_checks"]:
                     fields = [s for k, s in st.items() if "by_pair" in k]
                     check(
@@ -194,6 +203,13 @@ def main():
                 p.stem + " rates",
             )
             g = gain(rec)
+            for turn, rr in round_rates.items():
+                order = orders[p.stem, turn]
+                calculated = 100 * (rr["triton_8warps_out_of_place"] / rr["triton_two_kernel_add_8192"] - 1)
+                check(
+                    close(calculated, order["round_gain_pct"]) and order["first"] == t["order"][turn][0],
+                    p.stem + " order gain",
+                )
             check(close(g, row["gain_pct"]), p.stem + " gain")
             if continuation:
                 check(w not in old_seed, p.stem + " overlap")
@@ -240,7 +256,10 @@ def main():
                 if inside and val is not None:
                     sample_values[key].append(val)
             sensor_count += 1
-    check(len(phases) == phase_count and len(sensor_rows) == sensor_count, "derived table coverage")
+    check(
+        len(phases) == phase_count and len(orders) * 2 == phase_count and len(sensor_rows) == sensor_count,
+        "derived table coverage",
+    )
     intervals.sort()
     check(all(a[1] <= b[0] for a, b in zip(intervals, intervals[1:])), "overlapping processes")
     usage = design["resources"]
@@ -297,7 +316,8 @@ def main():
         for w, h in high.items()
         if (h, w) in v and (512, w) in v
     }
-    exported = {(int(c["seed"]), int(c["width"])): c for c in table("contrasts.csv")}
+    export_rows = table("contrasts.csv") if (R / "contrasts.csv").is_file() else []
+    exported = {(int(c["seed"]), int(c["width"])): c for c in export_rows}
     check(
         expected.keys() == exported.keys()
         and all(close(val, exported[k]["high_minus_low_pp"]) for k, val in expected.items()),
@@ -310,4 +330,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--allow-interim", action="store_true")
+    main(parser.parse_args().allow_interim)

@@ -90,8 +90,11 @@ def accepted():
 
 
 def resource_summary(units, periods, samples, start, stop):
-    intervals = [(max(stamp(u["started_utc"]), start), min(stamp(u["finished_utc"]), stop)) for u in units]
-    active = sum(end - begin for begin, end in intervals if end > begin)
+    lower = datetime.fromtimestamp(start,timezone.utc)
+    upper = datetime.fromtimestamp(stop,timezone.utc)
+    intervals = [(max(datetime.fromisoformat(u["started_utc"]),lower),
+                  min(datetime.fromisoformat(u["finished_utc"]),upper)) for u in units]
+    active = sum((end-begin).total_seconds() for begin,end in intervals if end>begin)
     b = [x for x in periods if start <= stamp(x["finished_utc"]) < stop]
     s = [x for x in samples if x["in_period"] and start <= stamp(x["utc"]) < stop]
 
@@ -137,6 +140,8 @@ def full_report():
             "peak_period_vram_gib": None,
             "qualification_peak_gib": None,
             "qualification_peak_pct": None,
+            "device_processes_before": record.get("before", {}).get("compute_processes"),
+            "device_processes_after": record.get("after", {}).get("compute_processes"),
         }
         units.append(unit)
         if record["status"] != "measured":
@@ -248,6 +253,7 @@ def full_report():
     completed_ten = set(ten) == set(study.WIDTHS)
     if completed_ten:
         old_contrasts[tail.SEED] = ten[4096] - ten[12288]
+    terminal_file = d.ARTIFACT / "terminal.json"
     stop = d.END + 0.001
     summary = {
         "registered_start_utc": datetime.fromtimestamp(d.START, timezone.utc).isoformat(),
@@ -257,6 +263,7 @@ def full_report():
         "width_contrasts": contrasts,
         "seed_4210_complete": completed_ten,
         "seed_4210_gains": ten,
+        "terminal": r.read(terminal_file) if terminal_file.exists() else None,
         "old_primary_pp": old["median_contrast_pp"],
         "updated_primary_pp": median(list(old_contrasts.values())),
         "updated_n": len(old_contrasts),
@@ -274,18 +281,73 @@ def fmt(x, decimals=2):
     return "—" if x is None else f"{x:,.{decimals}f}"
 
 
+def round_rates(periods):
+    by_case = defaultdict(list)
+    for period in periods:
+        by_case[period["key"], period["round"]].append(period)
+    rows = []
+    for (key, turn), pair in sorted(by_case.items()):
+        if len(pair) != 2 or sorted(p["position"] for p in pair) != [0, 1]:
+            raise ValueError("Incomplete counterbalanced pair in a closed timing case")
+        rates = {p["backend"]: p["rows_s"] for p in pair}
+        lead = min(pair, key=lambda p: p["position"])
+        rows.append(
+            {
+                "key": key,
+                "kind": lead["kind"],
+                "rows": lead["rows"],
+                "width": lead["width"],
+                "seed": lead["seed"],
+                "round": turn,
+                "first": lead["backend"],
+                "fused_rows_s": rates[d.chain.FUSED],
+                "split_rows_s": rates[d.chain.SPLIT],
+                "round_gain_pct": 100 * (rates[d.chain.FUSED] / rates[d.chain.SPLIT] - 1),
+            }
+        )
+    return rows
+
+
 def write_outputs(closed=False):
+    if closed:
+        if datetime.now(timezone.utc).timestamp() < d.END:
+            raise ValueError("The registered two-hour window is still open")
+        for guard in (r.STATE, r.STATE / "supervisor"):
+            if (guard / ".worker.lock").exists() and r.io_utils.lab.worker_active(guard):
+                raise ValueError("A collection worker is still active")
     units, windows, sensors, summary = full_report()
     if not units:
         return
     csv_file("units.csv", list(units[0]), units)
     if windows:
         csv_file("periods.csv", list(windows[0]), windows)
+        orders = round_rates(windows)
+        csv_file("orders.csv", list(orders[0]), orders)
+        by_case = defaultdict(list)
+        for row in orders:
+            if row["kind"] == "scaling":
+                by_case[row["key"]].append(row["round_gain_pct"])
+        summary["scaled_order_check"] = {
+            "cases": len(by_case),
+            "both_positive": sum(min(v) > 0 for v in by_case.values()),
+            "both_negative": sum(max(v) < 0 for v in by_case.values()),
+            "includes_zero_or_opposite_signs": sum(min(v) <= 0 <= max(v) for v in by_case.values()),
+        }
     if sensors:
         csv_file("device-samples.csv", list(sensors[0]), sensors)
     contrasts = summary["width_contrasts"]
     if contrasts:
         csv_file("contrasts.csv", list(contrasts[0]), contrasts)
+    hours = [
+        {
+            "hour": i,
+            "start_utc": datetime.fromtimestamp(d.START + 3600 * (i - 1), timezone.utc).isoformat(),
+            "end_utc": datetime.fromtimestamp(d.START + 3600 * i, timezone.utc).isoformat(),
+            **h,
+        }
+        for i, h in enumerate(summary["hours"], 1)
+    ]
+    csv_file("hours.csv", list(hours[0]), hours)
     summary["state"] = "closed" if closed else "collecting"
     r.io_utils.put(d.ARTIFACT / "summary.json", summary)
     usable = [u for u in units if u["kind"] == "scaling" and u["status"] == "measured"]
@@ -318,6 +380,33 @@ def write_outputs(closed=False):
             f"{sum(v > 0 for v in gains)} / {sum(v >= 1 for v in gains)} | {vals[0]['input_output_gib']:.2f} | "
             f"{vals[0]['correctness_reference_gib']:.2f} | {fmt(median([u['median_period_vram_pct'] for u in vals if u['median_period_vram_pct'] is not None]))}% |"
         )
+    if summary["high_shapes"]:
+        lines.extend(
+            [
+                "",
+                "### Device memory calibration",
+                "",
+                "| Output width | Rows | Observed peak GiB | Device capacity used |",
+                "|---:|---:|---:|---:|",
+            ]
+        )
+        for u in sorted(
+            (u for u in units if u["kind"] == "qualification" and u["status"] == "measured"),
+            key=lambda x: (x["width"], x["rows"]),
+        ):
+            lines.append(
+                f"| {u['width']:,} | {u['rows']:,} | {u['qualification_peak_gib']:.2f} | "
+                f"{u['qualification_peak_pct']:.2f}% |"
+            )
+        lines.extend(["", "The primary high shapes were selected by the registered 128-row grid rule."])
+        for w, h in summary["high_shapes"].items():
+            u = next(u for u in units if (u["kind"], u["width"], u["rows"]) == ("qualification", w, h))
+            pct = u["qualification_peak_pct"]
+            if not 100 * d.BAND[0] <= pct <= 100 * d.BAND[1]:
+                lines.append(
+                    f"The selected {h:,}-row qualification at width {w:,} reached {pct:.2f}% "
+                    f"of reported capacity, outside the calibration band of {100 * d.BAND[0]:.0f}–{100 * d.BAND[1]:.0f}%."
+                )
     if contrasts:
         lines.extend(
             [
@@ -349,10 +438,53 @@ def write_outputs(closed=False):
             "The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.",
             "",
             "[Protocol](../../experiments/vram-scaling/PLAN.md) · [Source pin](source-pin.json) · [Units and hashes](units.csv) · "
-            "[Backend periods](periods.csv) · [Device samples](device-samples.csv) · [Machine-readable summary](summary.json)",
+            "[Backend periods](periods.csv) · [Device samples](device-samples.csv) · [Hourly device use](hours.csv) · [Machine-readable summary](summary.json)",
             "",
         ]
     )
+    if summary.get("scaled_order_check", {}).get("cases"):
+        check = summary["scaled_order_check"]
+        lines.extend(
+            [
+                f"In the descriptive order check, {check['both_positive']}/{check['cases']} scaled cases "
+                f"favored fusion in both orders and {check['both_negative']} favored split in both. "
+                f"{check['includes_zero_or_opposite_signs']} cases changed sign or included a zero. "
+                "Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)",
+                "",
+            ]
+        )
+    monitored = [
+        u
+        for u in units
+        if u["device_processes_before"] is not None and u["device_processes_after"] is not None
+    ]
+    idle = sum(u["device_processes_before"] == 0 and u["device_processes_after"] == 0 for u in monitored)
+    if monitored:
+        lines.extend(
+            [
+                f"The before/after NVML snapshots found zero active compute processes at both boundaries of "
+                f"{idle}/{len(monitored)} checkpoints with process-count observations.",
+                "",
+            ]
+        )
+    terminal = summary["terminal"]
+    if terminal:
+        lines.extend(
+            [
+                f"The primary queue closed with {terminal['available_s']:.1f} seconds available. "
+                f"The optional final qualification needed an estimated {terminal['probe_required_s']:.1f} seconds. "
+                f"Its ledger records {terminal['submissions']} submission(s). [Closing decision](terminal.json)",
+                "",
+            ]
+        )
+    if closed:
+        lines.extend(
+            [
+                "[Download and verify the frozen evidence ZIP](session-data.zip) · "
+                "[Cumulative Korean portfolio PDF](../../output/pdf/H100_RMSNorm_연구누적기록.pdf)",
+                "",
+            ]
+        )
     r.io_utils.atomic(d.ARTIFACT / "REPORT.md", "\n".join(lines).encode())
     print(
         summary["state"],

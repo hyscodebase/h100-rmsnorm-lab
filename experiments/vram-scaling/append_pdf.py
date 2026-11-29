@@ -68,7 +68,7 @@ def capacity(pdf, n, high, groups):
                     f"{w:,}",
                     f"{h:,}",
                     len(rr),
-                    f"{median(float(v['median_period_vram_pct']) for v in rr):.1f}%",
+                    f"{median(float(v['median_period_vram_pct']) for v in rr):.2f}%",
                     f"{max(float(v['peak_period_vram_gib']) for v in rr):.2f}",
                 )
             )

@@ -6,6 +6,8 @@ How much does the thread layout of a BF16 RMSNorm kernel matter on an NVIDIA H10
 
 The November 29 H100 study repeated nine original fused/split projection comparisons and collected 57 new matched-seed width measurements. Across 9 complete seeds, the median difference in fusion gain (4,096 minus 12,288 output columns) was +0.871 percentage points. [Five-hour study](results/projection-paired/SESSION.md) · [Comparison dataset and device samples](results/projection-paired/session-data.zip) · [Cumulative Korean research PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
 
+A separate two-hour follow-up completed the tenth matched seed. The median width contrast across the ten complete seeds is +0.866 pp. The batch-size experiment compares 512 and 1,536 rows with device-calibrated large shapes at widths 4,096 and 12,288. [Batch-size study and device readings](results/vram-scaling/REPORT.md) · [Registered comparisons](experiments/vram-scaling/PLAN.md)
+
 ## Findings
 
 At hidden width 4096 and one token row, the eight-warp kernel took **1.82–1.83 µs** across two runs. Compiled PyTorch took **2.11–2.12 µs**, giving the Triton kernel about **14% lower latency**. At 1,024 rows and width 8192, compiled PyTorch led both custom kernels in both runs. The difference between four and eight warps changes sign as the number of rows grows.
