@@ -266,7 +266,8 @@ def write_report(output, units, width_revision, as_of, saved, late):
         "", "[Per-unit audit and SHA-256](session-units.csv) · [Hourly sources and metrics](session-hours.csv) · "
         "[Absolute throughput and paired gains](comparisons.csv) · [Backend periods](periods.csv) · "
         f"[Width-dispatch evidence]({REPO_URL}/blob/{width_revision}/results/width-dispatch/PROGRESS.md) · "
-        "[Cumulative Korean portfolio PDF](../../output/pdf/H100_RMSNorm_연구누적기록.pdf)",
+        "[Cumulative Korean portfolio PDF](../../output/pdf/H100_RMSNorm_연구누적기록.pdf) · "
+        "[Download both comparison datasets, sources and original device samples](session-data.zip)",
         "", "Rebuild on CPU from this checkout with the width history available locally.", "",
         "~~~sh", f"python3 experiments/projection-paired/session_report.py --width-revision {width_revision} --as-of {iso_utc(as_of)}",
         "~~~", "", "The PDF uses Matplotlib, pypdf and Noto Sans KR. Its last three pages contain this comparison and the hourly data.",
