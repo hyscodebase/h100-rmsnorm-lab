@@ -20,6 +20,7 @@ from pathlib import Path
 
 import gemm_plan
 import materialized_plan
+import observer_plan
 import residual_plan
 
 ROOT = Path(__file__).resolve().parent
@@ -83,7 +84,11 @@ def validate_plan(plan):
     for key in ("id", "hypothesis"):
         require(isinstance(plan.get(key), str) and plan[key].strip(), f"{key} must be nonempty text.")
     kind = plan.get("kind", "rmsnorm")
-    require(kind in ("rmsnorm", "prefill_gemm", "residual_rmsnorm", materialized_plan.KIND), f"Unknown experiment kind: {kind}")
+    require(kind in ("rmsnorm", "prefill_gemm", "residual_rmsnorm", materialized_plan.KIND, observer_plan.KIND),
+            f"Unknown experiment kind: {kind}")
+    if kind == observer_plan.KIND:
+        observer_plan.validate_plan(plan)
+        return
     if kind == materialized_plan.KIND:
         materialized_plan.validate_plan(plan)
         return
@@ -112,6 +117,7 @@ def manifest(plan):
         "prefill_gemm": (gemm_plan.SOURCE,),
         "residual_rmsnorm": residual_plan.SOURCES,
         materialized_plan.KIND: materialized_plan.SOURCES,
+        observer_plan.KIND: observer_plan.SOURCES,
     }.get(plan.get("kind"), SOURCES)
     hashes = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sources}
     payload = json.dumps([plan, hashes], sort_keys=True, allow_nan=False).encode()
@@ -119,6 +125,9 @@ def manifest(plan):
 
 
 def tasks(plan):
+    if plan.get("kind") == observer_plan.KIND:
+        yield from observer_plan.tasks(plan)
+        return
     if plan.get("kind") == materialized_plan.KIND:
         yield from materialized_plan.tasks(plan)
         return
@@ -164,6 +173,8 @@ def initialize(state, plan_file):
 
 def validate_result(result, shape, plan, sources=None):
     require(isinstance(result, dict), "Expected a JSON object from the runner.")
+    if plan.get("kind") == observer_plan.KIND:
+        return observer_plan.validate_result(result, shape)
     if plan.get("kind") == materialized_plan.KIND:
         source_hashes = sources if sources is not None else manifest(plan)["sources"]
         environment = materialized_plan.validate_result(result, shape, source_hashes)
@@ -270,6 +281,9 @@ def progress(state, plan, experiment_hash):
 
 
 def command(runner, shape, plan):
+    if plan.get("kind") == observer_plan.KIND:
+        cmd = [str(runner), "observer"] if runner else [sys.executable, str(ROOT / observer_plan.SOURCE)]
+        return cmd + observer_plan.arguments(shape)
     if plan.get("kind") == materialized_plan.KIND:
         cmd = [str(runner), "materialized"] if runner else [sys.executable, str(ROOT / materialized_plan.SOURCE)]
         return cmd + materialized_plan.arguments(shape)
@@ -304,11 +318,11 @@ def resolve_runner(explicit):
     return None
 
 
-def local_source_revision(root, sources):
+def local_source_revision(root, sources, ref="HEAD"):
     if not shutil.which("git"):
         return "unversioned"
     git = ["git", "--no-replace-objects", "-C", str(root)]
-    head = subprocess.run([*git, "rev-parse", "--verify", "HEAD^{commit}"], capture_output=True, text=True)
+    head = subprocess.run([*git, "rev-parse", "--verify", f"{ref}^{{commit}}"], capture_output=True, text=True)
     if head.returncode:
         return "unversioned"
     revision = head.stdout.strip()
@@ -321,8 +335,8 @@ def local_source_revision(root, sources):
     return revision
 
 
-def local_gemm_revision(root, expected_hash):
-    return local_source_revision(root, {gemm_plan.SOURCE: expected_hash})
+def local_gemm_revision(root, expected_hash, source=gemm_plan.SOURCE, ref="HEAD"):
+    return local_source_revision(root, {source: expected_hash}, ref)
 
 
 @contextmanager
@@ -364,6 +378,7 @@ def execute(state, runner, max_steps):
         sources = read_json(state / "manifest.json")["sources"]
         pending, environment = progress(state, plan, experiment_hash)
         materialized = plan.get("kind") == materialized_plan.KIND
+        observer = plan.get("kind") == observer_plan.KIND
         for task_id, shape in pending[:max_steps]:
             if (state / "paused").exists():
                 print("Paused. Resume to start the next task.")
@@ -378,6 +393,15 @@ def execute(state, runner, max_steps):
                 revision = preflight["code_revision"] if preflight else local_source_revision(ROOT, sources)
                 residual_plan.verify_revision(ROOT, revision, tuple(sorted(sources.items())))
                 eligible = ",".join(preflight["verified_backends"]) if preflight else ""
+            elif observer:
+                budget = observer_plan.launch_limit(state, task_id, plan)
+                reference_file = state / "observer-revision.json"
+                reference = read_json(reference_file) if reference_file.exists() else "HEAD"
+                revision = local_source_revision(ROOT, sources, reference)
+                require(revision != "unversioned" and not revision.endswith("-modified"),
+                        "Commit observer sources together before launch.")
+                if not reference_file.exists():
+                    save_json(reference_file, revision)
             print(f"Running {task_id} ...", flush=True)
             with record_attempt(state, task_id, experiment_hash, shape, plan):
                 env = None
@@ -392,11 +416,15 @@ def execute(state, runner, max_steps):
                         print("Local benchmark source has no matching HEAD revision. "
                               "This checkpoint cannot be exported as a verified Git run.", file=sys.stderr)
                 # Keep a surviving local runner locked even if its coordinator is killed.
-                output = subprocess.run(
-                    command(runner, shape, plan), cwd=ROOT, stdout=subprocess.PIPE,
-                    text=True, check=True, pass_fds=(lock.fileno(),), env=env,
-                )
-                result = json.loads(output.stdout)
+                cmd = command(runner, shape, plan)
+                if observer:
+                    env = {**os.environ, "BENCH_REVISION": revision}
+                    result = observer_plan.bounded_run(cmd, ROOT, env, lock.fileno(), budget)
+                    require(result.get("code_revision") == revision, "Remote observer ran a different source revision.")
+                else:
+                    output = subprocess.run(cmd, cwd=ROOT, stdout=subprocess.PIPE,
+                                            text=True, check=True, pass_fds=(lock.fileno(),), env=env)
+                    result = json.loads(output.stdout)
                 backend = validate_result(result, shape, plan, sources)
                 if materialized:
                     require(result["code_revision"] == revision, "The recorded source revision differs from the requested revision.")
@@ -425,7 +453,7 @@ def main():
             sub.add_argument("--plan", type=Path, required=True)
         if name in ("step", "run"):
             sub.add_argument("--runner", type=Path,
-                             help="Executable accepting check, bench, gemm, residual or materialized. Defaults to local Git setting rmsnorm.runner, then local Python.")
+                             help="Executable accepting check, bench, gemm, residual, materialized or observer. Defaults to local Git setting rmsnorm.runner, then local Python.")
         if name == "run":
             sub.add_argument("--max-steps", type=int, help="Stop after this many newly completed tasks.")
     args = parser.parse_args()
@@ -471,5 +499,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
         sys.exit(f"Experiment error: {error}")

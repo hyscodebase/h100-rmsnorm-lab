@@ -100,6 +100,8 @@ With eight times the fixed work per period, all three exact timing seeds complet
 
 In 20 runs of a BF16 prefill projection, the H100 completed 1.50 million matrix products over 902.18 measured seconds. The 16,384-row shape reached a median of 682.19 TFLOP/s. Gaps in device sampling limited confirmation of sustained activity to eight runs. [Full results, throughput and resource charts](experiments/prefill-gemm/REPORT.md) · [Workload and protocol](experiments/prefill-gemm/README.md) · [Tracking issue](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/3)
 
+Direct NVML met the activity-sample coverage criterion in all six seeds. The CLI met it in three. The median NVML-to-CLI throughput ratio was 0.99873 on this H100 workload. [Observation methods, raw samples and comparison](experiments/observer/REPORT.md)
+
 ## Row tiling and the continuing experiment
 
 Grouping two or four token rows per program passed all 60 numerical checks. At the 1024×8192 target, the fastest grouped variant took 8.63 and 8.59 µs across two runs. The best one-row variant took 8.46 and 8.39 µs. The default remains one row. [Row-tiling report](results/row-tiles/REPORT.md)
@@ -121,3 +123,13 @@ python3 lab.py status
 ```
 
 [PyTorch RMSNorm](https://docs.pytorch.org/docs/2.7/generated/torch.nn.RMSNorm.html) · [Triton reduction tutorial](https://triton-lang.org/main/getting-started/tutorials/05-layer-norm.html) · [FlashInfer RMSNorm](https://docs.flashinfer.ai/generated/flashinfer.norm.rmsnorm.html)
+
+## Recheck measurements with their original runner
+
+Four studies recorded the exact version of a shared kernel or experiment runner. From a full clone, run their original auditors with the following command. It compares the published datasets with the current checkout, opens a temporary local clone at the measured revisions, and prints the verified checkpoint and interval counts. It uses Git and Python on CPU.
+
+```bash
+python3 scripts/verify_frozen_results.py
+```
+
+[1,024-row width neighborhood](results/width-neighborhood/REPORT.md) · [32,768-row width neighborhood](results/throughput-neighborhood/REPORT.md) · [512-row load cache](experiments/rmsnorm-residual/vllm/input-load-cache-512-results/REPORT.md) · [24-case width dispatch](results/width-dispatch/PROGRESS.md)
