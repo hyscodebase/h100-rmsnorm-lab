@@ -1,6 +1,6 @@
 # Batch size, VRAM residency and fused RMSNorm on one H100
 
-The November 29 follow-up is collecting. 3 checkpoints have closed receipts. There are 0 valid scaled timing cases and 0 complete six-condition seeds.
+The November 29 follow-up is collecting. 9 checkpoints have closed receipts. There are 0 valid scaled timing cases and 0 complete six-condition seeds.
 
 ## Continuation of the earlier comparison
 
@@ -15,7 +15,7 @@ Rates and relative gains below are medians across the available independent timi
 
 ## Resource observations
 
-The union of remote checkpoint intervals covers 11.60 minutes. The 12 coordinated CUDA periods total 9.66 minutes. Their 560 observed sensor samples give median GPU activity 100.0%, median power 698.8 W and peak VRAM 18.16 GiB. Peak sampled power was 703.1 W and peak temperature was 58 °C.
+The union of remote checkpoint intervals covers 17.10 minutes. The 12 coordinated CUDA periods total 9.66 minutes. Their 560 observed sensor samples give median GPU activity 100.0%, median power 698.8 W and peak VRAM 18.16 GiB. Peak sampled power was 703.1 W and peak temperature was 58 °C.
 
 Setup, validation and host transfers are included in process wall time. Qualification-only samples have their own markers in the export. The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.
 
