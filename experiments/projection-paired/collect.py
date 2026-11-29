@@ -164,6 +164,8 @@ def transport(job, revision, attempt, qualification, cache_only):
         campaign_revision=revision,
         manifest=manifest,
         manifest_sha256=ev.sha(ev.canonical(manifest)),
+        controller_manifest_sha256=ev.sha(ev.canonical(ev.controller_manifest(revision))),
+        driver_sha256=ev.controller_manifest(revision)[DRIVER],
         qualification_sha256=ev.sha(qual) if qual is not None else None,
         attempt_id=attempt,
         width_argument=not (job.is_historical and job.width == 4096),

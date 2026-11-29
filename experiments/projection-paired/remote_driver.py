@@ -91,8 +91,18 @@ def main():
     cached = directory / (key + ".json")
     identity = {
         k: q[k]
-        for k in ("key", "source_revision", "campaign_revision", "qualification_sha256", "manifest_sha256")
+        for k in (
+            "key",
+            "source_revision",
+            "campaign_revision",
+            "qualification_sha256",
+            "manifest_sha256",
+            "controller_manifest_sha256",
+            "driver_sha256",
+        )
     }
+    if digest(Path(__file__).read_bytes()) != q["driver_sha256"]:
+        raise ValueError("Executing transport driver differs from the public pin")
     if cached.exists():
         record = json.loads(cached.read_bytes())
         if any(record[k] != v for k, v in identity.items()):

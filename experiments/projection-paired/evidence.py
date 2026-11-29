@@ -47,13 +47,38 @@ def fresh_manifest(revision):
     return {name: sha(blob(revision, name)) for name in study.FRESH_SOURCES}
 
 
+@lru_cache(maxsize=4)
+def controller_manifest(revision):
+    names = ("lab.py", "gemm_plan.py", "materialized_plan.py", "residual_plan.py")
+    names += tuple(
+        "experiments/projection-paired/" + s + ".py"
+        for s in ("collect", "evidence", "tables", "remote_driver")
+    )
+    names += tuple(
+        "experiments/rmsnorm-residual/vllm/" + s + ".py"
+        for s in (
+            "copy_free_report",
+            "projection_chain_report",
+            "sixteen_warp_report",
+            "split_schedule_report",
+            "split_schedule_run",
+            "sustained_report",
+            "transfer_report",
+        )
+    )
+    return {name: sha(blob(revision, name)) for name in names}
+
+
 def checked_pin():
     pin = json.loads(PIN.read_bytes())
     revision = pin["campaign_revision"]
     manifest = fresh_manifest(revision)
     if pin["study_id"] != study.ID or pin["source_sha256"] != manifest:
         raise ValueError("Public pin differs from the registered study sources")
-    if any(sha((ROOT / name).read_bytes()) != digest for name, digest in manifest.items()):
+    controls = controller_manifest(revision)
+    if pin["controller_sha256"] != controls:
+        raise ValueError("Publication, transport and audit sources differ from the public pin")
+    if any(sha((ROOT / name).read_bytes()) != digest for name, digest in (manifest | controls).items()):
         raise ValueError("Checkout benchmark bytes differ from the registered source revision")
     if pin["historical_tree"] != study.PLAN["historical_tree"]:
         raise ValueError("Historical comparison tree differs from the plan")
@@ -86,6 +111,9 @@ def verify_job(job, rec, campaign, qualified=None):
         or rec["campaign_revision"] != campaign
         or rec["source_revision"] != source
         or rec["manifest_sha256"] != sha(canonical(manifest))
+        or rec["controller_manifest_sha256"] != sha(canonical(controller_manifest(campaign)))
+        or rec["driver_sha256"]
+        != controller_manifest(campaign)["experiments/projection-paired/remote_driver.py"]
         or rec["qualification_sha256"] != (sha(canonical(qualified)) if qualified is not None else None)
         or not re.fullmatch("[a-f0-9]{32}", rec["producing_attempt_id"])
     ):
