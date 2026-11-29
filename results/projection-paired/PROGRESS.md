@@ -1,7 +1,7 @@
 # H100 paired projection measurements
 
-State: **collecting**. Accepted 47 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 4.
-Measured paired windows: 152. Coordinated CUDA events: 97.29 min. Measured wall time: 97.29 min. In-window NVML samples: 5641.
+State: **collecting**. Accepted 48 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 5.
+Measured paired windows: 156. Coordinated CUDA events: 100.51 min. Measured wall time: 100.51 min. In-window NVML samples: 5829.
 
 ## Fresh historical controls
 
@@ -25,9 +25,9 @@ Measured paired windows: 152. Coordinated CUDA events: 97.29 min. Measured wall 
 | 4202 | [+1.395%](raw/records/paired-w4096-s4202.json) | [+1.171%](raw/records/paired-w5120-s4202.json) | [+1.411%](raw/records/paired-w6144-s4202.json) | [+0.954%](raw/records/paired-w8192-s4202.json) | [+1.237%](raw/records/paired-w11008-s4202.json) | [+0.519%](raw/records/paired-w12288-s4202.json) | +0.876 |
 | 4203 | [+1.222%](raw/records/paired-w4096-s4203.json) | [+0.834%](raw/records/paired-w5120-s4203.json) | [+0.894%](raw/records/paired-w6144-s4203.json) | [+0.348%](raw/records/paired-w8192-s4203.json) | [+0.905%](raw/records/paired-w11008-s4203.json) | [+0.551%](raw/records/paired-w12288-s4203.json) | +0.671 |
 | 4204 | [+1.192%](raw/records/paired-w4096-s4204.json) | [+0.829%](raw/records/paired-w5120-s4204.json) | [+0.930%](raw/records/paired-w6144-s4204.json) | [+0.535%](raw/records/paired-w8192-s4204.json) | [+0.848%](raw/records/paired-w11008-s4204.json) | [+0.183%](raw/records/paired-w12288-s4204.json) | +1.008 |
-| 4205 | [+1.501%](raw/records/paired-w4096-s4205.json) | — | [+1.299%](raw/records/paired-w6144-s4205.json) | [+0.871%](raw/records/paired-w8192-s4205.json) | [+1.199%](raw/records/paired-w11008-s4205.json) | [+0.630%](raw/records/paired-w12288-s4205.json) | — |
+| 4205 | [+1.501%](raw/records/paired-w4096-s4205.json) | [+1.145%](raw/records/paired-w5120-s4205.json) | [+1.299%](raw/records/paired-w6144-s4205.json) | [+0.871%](raw/records/paired-w8192-s4205.json) | [+1.199%](raw/records/paired-w11008-s4205.json) | [+0.630%](raw/records/paired-w12288-s4205.json) | +0.871 |
 
-Median primary contrast across complete seeds: +0.848 percentage points.
+Median primary contrast across complete seeds: +0.871 percentage points.
 
 The original timing controls use six-second periods. Fresh paired timings use 48-second periods. Each group uses its own matched split and fused baselines. Diagnostic sample coverage and all device fields are available in each timing record.
 
