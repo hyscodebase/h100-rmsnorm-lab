@@ -150,10 +150,12 @@ def hours_page(pdf, number, hours, units):
     block_rows = []
     for h in hours:
         local = [datetime.fromisoformat(h[k]).astimezone(KST).strftime("%H:%M") for k in ("start_utc","end_utc")]
+        busy = f'{float(h["median_gpu_busy_pct"]):.0f}%' if h["median_gpu_busy_pct"] else "·"
+        power = f'{float(h["peak_power_w"]):.1f}' if h["peak_power_w"] else "·"
+        vram = f'{float(h["peak_vram_mib"])/1024:.2f}' if h["peak_vram_mib"] else "·"
         block_rows.append(("–".join(local),h["completed_units"],f'{float(h["benchmark_wall_s"])/60:.1f}',
                            f'{float(h["measured_cuda_s"])/60:.1f}',f'{int(h["in_period_samples"]):,}',
-                           f'{float(h["median_gpu_busy_pct"]):.0f}%',f'{float(h["peak_power_w"]):.1f}',
-                           f'{float(h["peak_vram_mib"])/1024:.2f}'))
+                           busy,power,vram))
     grid(f,.614,["시간 (KST)","완료","원격 분","CUDA 분","표본 수","busy 중앙","최고 W","최고 GiB"],
          [.145,.272,.359,.454,.555,.654,.76,.872],block_rows,step=.042,font=9)
     count = len(units)

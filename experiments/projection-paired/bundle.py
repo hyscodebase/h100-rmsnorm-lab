@@ -142,6 +142,7 @@ def projection_data(bundle, revision, device):
             bundle.git(revision, name)
     for name in ("plan.json", "PLAN.md", "BOOKEND.md", "session_report.py", "bundle.py"):
         bundle.git(revision, "experiments/projection-paired/"+name)
+    bundle.add("verify.py",evidence.blob(revision,"experiments/projection-paired/verify_bundle.py"),revision)
     pin = json.loads(bundle.files[PROJECTION+"/source-pin.json"])
     bundle.sources(pin["campaign_revision"], {**pin["source_sha256"], **pin["controller_sha256"]})
     tail_pin = json.loads(bundle.files[PROJECTION+"/bookend/source-pin.json"])
@@ -211,7 +212,7 @@ The paired (fused versus tuned split) and width-dispatch (four-row versus one-ro
 Width data commit: {width}
 Projection data commit: {projection}
 
-After extracting the archive, verify every listed file with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
+After extracting the archive, run `python3 verify.py` at its root to check SHA-256, reconstruct the paired and width gains from raw records, and reconcile the session device samples with the hourly and unit ledgers. Python 3.9 or later is sufficient.
 """
     bundle.add("README.md",text.encode(),"generated")
     bundle.save(args.output)
