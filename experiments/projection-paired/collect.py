@@ -248,8 +248,6 @@ def finish(job, revision, qualification, receipt, path, envelope):
 
 
 def run_one(job, revision, saved):
-    if MARKER.exists() or time.time() + job.limit + 15 >= study.END:
-        return False
     qual = saved[job.qualification]["result"] if job.is_timing else None
     inbox = STATE / (job.key + ".received.json")
     prior = sorted(
@@ -265,8 +263,6 @@ def run_one(job, revision, saved):
         finish(job, revision, qual, receipt, path, item["envelope"])
         return True
     submitted = [a for a in prior if not a["cache_only"] and a["outcome"] != "paused_before_submit"]
-    if len(submitted) >= 2 and any(a["outcome"] == "cache_absent" for a in prior):
-        raise RuntimeError(f"Two submissions already exist for {job.key}")
     cache_only = bool(
         submitted
         and not any(
@@ -274,6 +270,11 @@ def run_one(job, revision, saved):
             for a in prior
         )
     )
+    if not cache_only:
+        if MARKER.exists() or time.time() + job.limit + 15 >= study.END:
+            return False
+        if len(submitted) >= 2:
+            raise RuntimeError(f"Two submissions already exist for {job.key}")
     token = uuid.uuid4().hex
     path = ev.ATTEMPTS / f"{job.key}-{token}.json"
     receipt = dict(
@@ -380,7 +381,7 @@ def main():
         for i in range(args.max_units):
             saved = ev.load_saved(revision)
             pending = next((j for j in jobs if j not in saved), None)
-            if not pending or MARKER.exists() or time.time() + pending.limit + 15 >= study.END:
+            if not pending:
                 break
             try:
                 if not run_one(pending, revision, saved):
