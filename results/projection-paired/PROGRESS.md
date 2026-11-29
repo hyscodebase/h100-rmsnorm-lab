@@ -1,7 +1,7 @@
 # H100 paired projection measurements
 
-State: **collecting**. Accepted 23 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 0.
-Measured paired windows: 56. Coordinated CUDA events: 19.93 min. Measured wall time: 19.93 min. In-window NVML samples: 1152.
+State: **collecting**. Accepted 24 checkpoints, including 9/9 historical timing pairs. Complete six-width seeds: 1.
+Measured paired windows: 60. Coordinated CUDA events: 23.15 min. Measured wall time: 23.15 min. In-window NVML samples: 1337.
 
 ## Fresh historical controls
 
@@ -21,7 +21,9 @@ Measured paired windows: 56. Coordinated CUDA events: 19.93 min. Measured wall t
 
 | Seed | 4,096 | 5,120 | 6,144 | 8,192 | 11,008 | 12,288 | 4,096 minus 12,288 (pp) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 4201 | [+1.215%](raw/records/paired-w4096-s4201.json) | [+0.862%](raw/records/paired-w5120-s4201.json) | [+1.079%](raw/records/paired-w6144-s4201.json) | — | [+0.818%](raw/records/paired-w11008-s4201.json) | [+0.394%](raw/records/paired-w12288-s4201.json) | — |
+| 4201 | [+1.215%](raw/records/paired-w4096-s4201.json) | [+0.862%](raw/records/paired-w5120-s4201.json) | [+1.079%](raw/records/paired-w6144-s4201.json) | [+0.480%](raw/records/paired-w8192-s4201.json) | [+0.818%](raw/records/paired-w11008-s4201.json) | [+0.394%](raw/records/paired-w12288-s4201.json) | +0.821 |
+
+Median primary contrast across complete seeds: +0.821 percentage points.
 
 The original timing controls use six-second periods. Fresh paired timings use 48-second periods. Each group uses its own matched split and fused baselines. Diagnostic sample coverage and all device fields are available in each timing record.
 
