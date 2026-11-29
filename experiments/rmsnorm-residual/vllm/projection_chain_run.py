@@ -40,6 +40,7 @@ class Workload:
     numeric_seed: int
     timing_seeds: tuple[int, ...]
     sources: tuple[str, ...]
+    period_s: float = base.PERIOD_S
 
     @property
     def seeds(self):
@@ -235,7 +236,7 @@ def checkpoint(seed, asset_dir, qualification, revision, *, workload=SQUARE):
         if passed and seed in workload.timing_seeds:
             uuid = getattr(torch.cuda.get_device_properties(device), "uuid", None)
             timing = base.measure(torch, seed, runner, graphs, works, reference, uuid, backends=BACKENDS,
-                                  rows=ROWS, compare_outputs=compare_outputs)
+                                  rows=ROWS, period_s=workload.period_s, compare_outputs=compare_outputs)
             timing["inputs_unchanged_after_timing"] = fingerprints(works, norm_weight, weights) == original
             timing["outputs_match_after_timing"] = all(
                 base.outputs_match(block["post_graph_checks"], fields=OUTPUT_FIELDS) for block in timing["blocks"]

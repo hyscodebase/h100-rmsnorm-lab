@@ -3,6 +3,7 @@ import argparse
 import csv
 import ctypes
 from decimal import Decimal, InvalidOperation
+import fcntl
 import hashlib
 import io
 import json
@@ -226,17 +227,7 @@ def adjudicate_collection(seed, attempt):
     return counters, traces, pass_counts, paired_summary(seed, counters)
 
 
-def collect(seed, asset_dir, ncu, artifact_dir, qualification, revision):
-    started, clock = run.original.utc_now(), time.perf_counter()
-    sources = source_hashes()
-    profiler = profiler_identity(ncu)
-    if seed in TIMING_SEEDS and (
-        qualification is None or (qualification["seed"], qualification["gate_passed"]) != (NUMERIC_SEED, True)
-        or qualification["code_revision"] != revision or qualification["source_sha256"] != sources
-        or qualification["profiler"] != profiler
-    ):
-        raise ValueError("A qualified seed 165 with the exact source and tool is required.")
-    artifact_dir.mkdir(parents=True, exist_ok=True)
+def verified_capture(seed, asset_dir, ncu, artifact_dir, identity):
     completed = [path.parent for path in artifact_dir.glob("attempt-*/capture.ncu-rep") if path.stat().st_size]
     if len(completed) > 1:
         raise ValueError("Multiple Nsight captures require reconciliation before publication.")
@@ -254,14 +245,40 @@ def collect(seed, asset_dir, ncu, artifact_dir, qualification, revision):
             tail = (attempt / "profile.log").read_text(errors="replace").splitlines()[-16:]
             raise RuntimeError("Nsight Compute exited with status " + str(result.returncode) + "\n" + "\n".join(tail))
     report = attempt / "capture.ncu-rep"
-    if not report.is_file():
+    if not report.is_file() or not report.stat().st_size:
         raise ValueError("Nsight did not write its capture report.")
-    raw = subprocess.check_output([str(ncu), "--import", str(report), "--page", "raw", "--csv", "--print-units", "base"],
-                                  text=True, stderr=subprocess.STDOUT, env={**os.environ, "LC_ALL": "C"})
-    (attempt / "counters.csv").write_text(raw)
-    counters, traces, pass_counts, summary = adjudicate_collection(seed, attempt)
     with report.open("rb") as stream:
         profile_sha256 = hashlib.file_digest(stream, "sha256").hexdigest()
+    manifest = attempt / "capture-identity.json"
+    expected = {"collection": identity, "report_sha256": profile_sha256}
+    if completed:
+        if not manifest.is_file() or json.loads(manifest.read_bytes()) != expected:
+            raise ValueError("Capture provenance does not match. Keep this attempt and use a fresh artifact directory.")
+    else:
+        # Only a successful profiler exit can certify a capture for later reuse.
+        save_json(manifest, expected)
+    return report, profile_sha256
+
+
+def collect(seed, asset_dir, ncu, artifact_dir, qualification, revision):
+    started, clock = run.original.utc_now(), time.perf_counter()
+    sources = source_hashes()
+    profiler = profiler_identity(ncu)
+    if seed in TIMING_SEEDS and (
+        qualification is None or (qualification["seed"], qualification["gate_passed"]) != (NUMERIC_SEED, True)
+        or qualification["code_revision"] != revision or qualification["source_sha256"] != sources
+        or qualification["profiler"] != profiler
+    ):
+        raise ValueError("A qualified seed 165 with the exact source and tool is required.")
+    identity = {"seed": seed, "code_revision": revision, "source_sha256": sources, "profiler": profiler}
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    with (artifact_dir / ".capture.lock").open("a+b") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        report, profile_sha256 = verified_capture(seed, asset_dir, ncu, artifact_dir, identity)
+        raw = subprocess.check_output([str(ncu), "--import", str(report), "--page", "raw", "--csv", "--print-units", "base"],
+                                      text=True, stderr=subprocess.STDOUT, env={**os.environ, "LC_ALL": "C"})
+        (report.parent / "counters.csv").write_text(raw)
+        counters, traces, pass_counts, summary = adjudicate_collection(seed, report.parent)
     return {"seed": seed, "rows": ROWS, "width": WIDTH, "code_revision": revision, "source_sha256": sources,
             "profiler": profiler, "profile_sha256": profile_sha256,
             "ranges": counters, "executions": traces, "reported_pass_counts": pass_counts, "summary": summary,

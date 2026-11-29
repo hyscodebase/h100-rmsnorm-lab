@@ -1,0 +1,5 @@
+# Optional final memory qualification
+
+The primary six-shape queue retains priority until its next timing cell cannot fit. If at least three primary seeds are complete and the remaining budget can fit a fresh large-shape numerical qualification, use that interval to measure the headroom at output width 12288. This width reached 84.95% in the initial high-shape qualification. This diagnostic tests four-output bit equality and peak memory at a larger row count. It contributes no timing or replicate to the primary comparison.
+
+Use the two width-12288 calibration peaks at 1536 and the chosen high row count to predict a 95% device-memory shape. Round to the nearest 128 rows, increase by at most 256 rows and keep an explicit gap to total device capacity. Extrapolate the latest successful high qualification's wall duration by the row-count ratio and add 12 seconds for transport. Only submit if it fits at the end of the original two-hour window. Keep the original source, seed, output checks, OOM records and deadline. Record a zero-submission boundary if the available interval is too short.
