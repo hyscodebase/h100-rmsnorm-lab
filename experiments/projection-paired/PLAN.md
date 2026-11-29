@@ -1,0 +1,23 @@
+# Paired projection throughput on H100
+
+The earlier H100 runs used a different set of timing seeds at each downstream projection width. This collection tests whether the larger fusion benefit at 4,096 columns than at 12,288 columns persists on matched seeds. Six widths describe the intervening curve. The unit of replication is a seed. [Historical comparison](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/47) · [Tracking issue](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/68)
+
+## Historical controls
+
+Collect a new numerical qualification and repeat all three original timing seeds at each historical width. Send the exact original benchmark files from their recorded Git revisions and verify every source byte against the old manifest. Rebuild the CUDA graphs in a fresh process with the same H100 stack, released vLLM extension, predetermined seed, six-second periods and backend order. Match the input and weight hashes and captured residual kernel binaries to the original case. Both days must also have zero differences against the vLLM reference on all four checked outputs. Store a new execution receipt and cache entry in this study. Report each absolute throughput and the difference in fused gain between the two dates in percentage points. Nine pairs provide nine paired observations.
+
+## Common-seed measurements
+
+The input has 512 rows and 4,096 BF16 features. Each graph runs an upstream 4,096-column projection, residual addition and RMS normalization, then a downstream projection. The fused implementation competes with the two-kernel path using the 8,192-element addition tile. Both write the same four outputs. Both require the same immutable input buffers, eight CUDA streams, 32 disjoint pairs per stream, graph replay and cuBLAS settings. Verify the original seed-173 residual kernel binaries on every capture. Qualify each width and check the four graph outputs against the vLLM chain on every seed. Every pair receives both implementations.
+
+The frozen grid has widths 4,096, 5,120, 6,144, 8,192, 11,008 and 12,288. Each new seed runs all six widths in a rotating, balanced order. The two backend orders are also balanced within each checkpoint. Each of four periods measures at least 48 seconds after warm-up. Across widths of one seed, verify identical per-stream inputs, norm weight and upstream matrix. The downstream matrix changes shape. Retain all hashes, period and burst wall times, coordinated CUDA events, graph counts, output checks, device samples and coverage. The fixed-workload and warm-up clocks remain separate.
+
+For each seed and width compute the percentage gain as 100 × (fused throughput / split throughput − 1), using the median wall throughput of the two periods per backend. The primary contrast subtracts the 12,288-column gain from the 4,096-column gain within each complete six-width seed. Report every contrast and its median. At least three complete seeds are required for a directional result; call it consistent only if every complete seed has a positive contrast. Tabulate the 1% practical threshold for every width and seed. Individual results remain available when a seed is incomplete. These are synthetic projection chains on the recorded H100.
+
+## Session boundary
+
+The November 29 session ends at 19:29:27 KST, shared with the separate width-dispatch queue. Complete the historical controls first, then the fresh width qualifications, then as many ordered complete measurements as the wall clock permits. The plan contains at most twelve fresh timing seeds. Never choose the next measurement using its observed gain. Check the wall-clock budget before submission on both machines. One process at a time holds the same per-user remote GPU lock as the other kernel experiments. Preserve failed attempts and stop on failed correctness or audit checks. [Frozen order and durations](plan.json)
+
+## Reconstruct the data
+
+From the repository root, `python3 experiments/projection-paired/collect.py --report` validates the raw records and receipts against their Git sources and rebuilds the reports on CPU. The comparisons CSV gives one row per new timing case with both absolute throughputs. For historical controls it also gives both original throughputs and the day-to-day gain change in percentage points. The periods CSV retains backend order, timestamps, exact graph and row counts, wall and CUDA-event time, and in-window NVML sample counts. Its `collection` column distinguishes the archived original, fresh repeat and 48-second paired campaign. Raw JSON stores the individual CUDA bursts and original NVML slots. [Results and data tables](../../results/projection-paired/PROGRESS.md)
