@@ -6,7 +6,7 @@ How much does the thread layout of a BF16 RMSNorm kernel matter on an NVIDIA H10
 
 The November 29 H100 study repeated nine original fused/split projection comparisons and collected 57 new matched-seed width measurements. Across 9 complete seeds, the median difference in fusion gain (4,096 minus 12,288 output columns) was +0.871 percentage points. [Five-hour study](results/projection-paired/SESSION.md) · [Comparison dataset and device samples](results/projection-paired/session-data.zip) · [Cumulative Korean research PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
 
-A separate two-hour follow-up completed the tenth matched seed. The median width contrast across the ten complete seeds is +0.866 pp. The batch-size experiment compares 512 and 1,536 rows with device-calibrated large shapes at widths 4,096 and 12,288. [Batch-size study and device readings](results/vram-scaling/REPORT.md) · [Registered comparisons](experiments/vram-scaling/PLAN.md)
+A separate two-hour follow-up completed the tenth matched seed. Its updated median width contrast is +0.866 pp. A new batch-size study recorded 32 timing cases across 5 complete six-shape seeds and 2 additional cells. Increasing the input from 512 rows to 3,328 at width 4,096 or 2,048 at width 12,288 changed fused throughput by +11.24% and +9.90% respectively (median within-seed changes). Peak in-period device memory was 71.48 GiB. [Batch-size study](results/vram-scaling/REPORT.md) · [Raw data and offline verification](results/vram-scaling/session-data.zip) · [Cumulative Korean portfolio PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
 
 ## Findings
 

@@ -1,6 +1,6 @@
 # Batch size, VRAM residency and fused RMSNorm on one H100
 
-The November 29 follow-up is collecting. 41 checkpoints have closed receipts. There are 32 valid scaled timing cases and 5 complete six-condition seeds.
+The November 29 follow-up is closed. 41 checkpoints have closed receipts. There are 32 valid scaled timing cases and 5 complete six-condition seeds.
 
 ## Continuation of the earlier comparison
 
@@ -55,6 +55,12 @@ In the descriptive order check, 25/32 scaled cases favored fusion in both orders
 The before/after NVML snapshots found zero active compute processes at both boundaries of 38/38 checkpoints with process-count observations.
 
 The primary queue closed with 47.1 seconds available. The optional final qualification needed an estimated 93.0 seconds. Its ledger records 0 submission(s). [Closing decision](terminal.json)
+
+At 2026-11-29T12:38:00Z the shared per-user GPU lock was free. The post-window device query reported 3% GPU activity and 1 MiB in use. [Closing device observation](closure.json)
+
+[Download and verify the frozen evidence ZIP](session-data.zip) · [Cumulative Korean portfolio PDF](../../output/pdf/H100_RMSNorm_연구누적기록.pdf)
+
+The next unmeasured primary cell in the recorded rotation is seed 6106, 512 rows and output width 4,096.
 
 ## Reproduce or resume
 
