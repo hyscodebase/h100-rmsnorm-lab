@@ -2,6 +2,21 @@
 
 How much does the thread layout of a BF16 RMSNorm kernel matter on an NVIDIA H100? This inference microbenchmark varies the number of token rows while keeping the math and inputs fixed. The initial experiment compares a single-row Triton kernel with four or eight warps against eager PyTorch and shape-specialized TorchInductor.
 
+## H100 projection benchmarks
+
+On one H100 80GB HBM3, we compared fused and separate implementations of residual addition and RMSNorm between two BF16 matrix multiplications using synthetic inputs. At 512 input rows, fusion improved throughput more at output width 4,096 than at 12,288 in all 10 matched seeds. The median difference in the fusion gain was **0.866 percentage points**. [Five-hour width study](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/69) · [Tenth seed and batch-size measurements](https://github.com/hyscodebase/h100-rmsnorm-lab/blob/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/REPORT.md)
+
+Five seeds covered all six batch-size and width combinations. The throughput change below is the median change in fused rows per second from each seed's own 512-row baseline. The last column compares fused and separate implementations at the same large batch.
+
+| Output width | Input rows | Peak device memory at large batch | Fused throughput change | Seeds faster with fusion at large batch |
+| ---: | ---: | ---: | ---: | ---: |
+| 4,096 | 512 → 3,328 | 71.48 GiB (89.74%) | +11.24% | 5 of 5 |
+| 12,288 | 512 → 2,048 | 67.66 GiB (84.95%) | +9.90% | 3 of 5 |
+
+Larger batches change both matrix dimensions and device memory use. Memory figures include the reference outputs kept on the GPU for correctness checks.
+
+[26-page research report (한국어 PDF)](https://github.com/hyscodebase/h100-rmsnorm-lab/blob/aaffbb6b293428971856e3cf327930b6205b340a/output/pdf/H100_RMSNorm_연구누적기록.pdf) · [Download raw data and offline verifier (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip) · [Experiment PR and GPT-6 Luna data review](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/70#pullrequestreview-6102928749)
+
 ![Speed relative to compiled PyTorch at four row counts and two hidden widths](results/warp-comparison.png)
 
 ## Findings
