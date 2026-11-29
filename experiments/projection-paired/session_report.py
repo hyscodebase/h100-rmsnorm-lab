@@ -257,6 +257,12 @@ def write_report(output, units, width_revision, as_of, saved, late):
             text.append(f"| {job.width:,} | {job.seed} | {a:+.3f}% | {b:+.3f}% | {b-a:+.3f} pp |")
         text.extend(["", "Each late process reused the earlier same-day control's source, input, backend order and numerical qualification. "
                      "These repeats contribute no additional independent seeds. [Absolute early and late rates](bookend/comparisons.csv)"])
+    elif (bookend.OUT / "closure.json").exists():
+        closure = json.loads((bookend.OUT / "closure.json").read_bytes())
+        if timestamp(closure["primary_worker_exit_utc"]) <= as_of:
+            text.extend(["", f"The primary worker exited with {closure['seconds_remaining']:.1f} seconds remaining. "
+                         f"A new terminal control required {closure['minimum_seconds_for_new_control']} seconds, "
+                         f"so the queue closed with {closure['submissions']} submissions. [Closure record](bookend/closure.json)"])
     text.extend(["", "## Observed device usage", "",
         "| Time (KST) | Completed units | Benchmark wall min | Timed CUDA min | In-period samples | Median GPU busy | Median / peak power W | Peak VRAM MiB | Peak °C |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
