@@ -105,7 +105,9 @@ def P(value, style):
     return Paragraph(str(value), style)
 
 
-def band_table(rows, widths, tiny=False):
+def band_table(rows, widths, tiny=False, row_padding=None):
+    if row_padding is None:
+        row_padding = 4 if tiny else 5
     table = Table(rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), NAVY),
@@ -114,8 +116,8 @@ def band_table(rows, widths, tiny=False):
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 4 if tiny else 6),
         ("RIGHTPADDING", (0, 0), (-1, -1), 4 if tiny else 6),
-        ("TOPPADDING", (0, 0), (-1, -1), 4 if tiny else 5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4 if tiny else 5),
+        ("TOPPADDING", (0, 0), (-1, -1), row_padding),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), row_padding),
     ]))
     return table
 
@@ -363,7 +365,8 @@ def build_appendix(path, audit, pin, plan, raw_records, paused):
             P("n/a" if gain is None else f"{gain:+.2f}%", s["table_tiny"]),
             P("yes" if comp.get("qualifies") else "no", s["table_tiny"]),
         ])
-    story += [band_table(result_rows, [23 * mm, 55 * mm, 55 * mm, 19 * mm, 16 * mm], tiny=True), Spacer(1, 6)]
+    story += [band_table(result_rows, [23 * mm, 55 * mm, 55 * mm, 19 * mm, 16 * mm],
+                         tiny=True, row_padding=2.5), Spacer(1, 6)]
     story += [P("한 폭을 채택하려면 세 시드 모두에서 가장 빠른 1행 Triton과 torch.compile 각각에 대해 지속 처리량이 5% 이상 높아야 합니다.", s["small"])]
     measured_widths = audit["per_width_across_seeds"]
     if measured_widths:
