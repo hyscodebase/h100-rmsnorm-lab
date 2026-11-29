@@ -127,10 +127,12 @@ def seeds_page(pdf, number, summary, orders):
            fontsize=9,color=MUTED,linespacing=1.6)
     complete = len(contrasts)
     positive = sum(v>0 for v in contrasts.values())
+    passes = sum(by_seed[seed][4096] >= 1 for seed in contrasts)
     paired = [o for o in orders if o["collection"]=="paired"]
     cases = {o["case"] for o in paired}
     negative = {o["case"] for o in paired if float(o["round_gain_percent"]) <= 0}
-    f.text(.077,.137,f"폭 간 차이가 양수인 완결 시드는 {positive}/{complete}개입니다. 방향 판정에는 완결 시드 3개 이상이 필요합니다.\n"
+    f.text(.077,.128,f"폭 간 차이가 양수인 완결 시드는 {positive}/{complete}개입니다. 방향 판정에는 완결 시드 3개 이상이 필요합니다.\n"
+                     f"폭 4,096에서 이득이 1% 이상인 완결 시드는 {passes}/{complete}개였습니다.\n"
                      f"보조 분석에서 두 실행 순서 모두 융합이 빨랐던 조합은 {len(cases-negative)}/{len(cases)}개였습니다.",
            fontsize=9,color=INK,linespacing=1.6)
     link(f,.077,.090,"구간별 처리량 CSV", "periods.csv")

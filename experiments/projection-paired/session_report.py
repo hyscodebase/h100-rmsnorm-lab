@@ -227,6 +227,19 @@ def write_report(output, units, width_revision, as_of, saved, late):
                      f"Median gain at 4,096 minus gain at 12,288 is {median(contrasts.values()):+.3f} pp. "
                      f"{sum(v > 0 for v in contrasts.values())}/{len(contrasts)} contrasts are positive. "
                      "The registered directional decision requires at least three complete seeds."])
+    first_cycle = study.SEEDS[:len(study.WIDTHS)]
+    if set(first_cycle).issubset(contrasts):
+        positions, adjacent = Counter(), Counter()
+        for seed in first_cycle:
+            observed = sorted((timestamp(rec["result"]["started_utc"]), job.width)
+                              for job, rec in saved.items() if job.kind == "paired" and job.seed == seed)
+            order = [width for _, width in observed]
+            positions.update(enumerate(order, start=1))
+            adjacent.update(zip(order, order[1:]))
+        text.extend(["", f"By actual benchmark start time, {sum(positions.values())} measurements in the first "
+                     f"{len(first_cycle)} complete seeds covered {len(positions)}/{len(study.WIDTHS)**2} distinct "
+                     f"width/position combinations. Their {sum(adjacent.values())} within-seed transitions "
+                     f"covered {len(adjacent)}/{len(study.WIDTHS)*(len(study.WIDTHS)-1)} possible ordered pairs of consecutive widths."])
     paired = [r for r in rounds if r["collection"] == "paired"]
     if paired:
         keys = {r["case"] for r in paired}
