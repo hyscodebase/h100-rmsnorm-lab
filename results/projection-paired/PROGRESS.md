@@ -1,6 +1,6 @@
 # H100 paired projection measurements
 
-State: **idle**. Accepted 0 checkpoints, including 0/9 historical timing pairs. Complete six-width seeds: 0.
+State: **collecting**. Accepted 1 checkpoints, including 0/9 historical timing pairs. Complete six-width seeds: 0.
 Measured paired windows: 0. Coordinated CUDA events: 0.00 min. Measured wall time: 0.00 min. In-window NVML samples: 0.
 
 ## Fresh historical controls
