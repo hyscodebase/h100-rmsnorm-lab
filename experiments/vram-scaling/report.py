@@ -292,6 +292,11 @@ def full_report():
         "updated_n": len(old_contrasts),
         "updated_positive": sum(i > 0 for i in old_contrasts.values()),
         "resources": resource_summary(units, periods, samples, d.START, stop),
+        "qualification_peak_gib": max(
+            (u["qualification_peak_gib"] for u in units if u["qualification_peak_gib"] is not None),
+            default=None,
+        ),
+        "all_exported_sensor_samples": len(samples),
         "hours": [
             resource_summary(units, periods, samples, d.START, d.START + 3600),
             resource_summary(units, periods, samples, d.START + 3600, stop),
@@ -511,7 +516,35 @@ def write_outputs(closed=False):
                 "",
             ]
         )
+        extra = next(
+            (
+                u
+                for u in units
+                if u["key"] == terminal.get("key") and u["qualification_peak_gib"] is not None
+            ),
+            None,
+        )
+        if extra:
+            lines.extend(
+                [
+                    f"The separate {extra['rows']:,}-row closing qualification at width {extra['width']:,} "
+                    f"passed the four-output reference check and peaked at {extra['qualification_peak_gib']:.2f} GiB "
+                    f"({extra['qualification_peak_pct']:.2f}%). This unit contributes one memory observation and zero throughput periods.",
+                    "",
+                ]
+            )
     if closed:
+        closure_file = d.ARTIFACT / "closure.json"
+        if closure_file.is_file():
+            observed = r.read(closure_file)
+            lines.extend(
+                [
+                    f"At {observed['observed_utc']} the shared per-user GPU lock was {observed['remote_lock']}. "
+                    f"The post-window device query reported {observed['values']['gpu_busy_pct']:.0f}% GPU activity and "
+                    f"{observed['values']['used_mib']:,.0f} MiB in use. [Closing device observation](closure.json)",
+                    "",
+                ]
+            )
         lines.extend(
             [
                 "[Download and verify the frozen evidence ZIP](session-data.zip) · "
