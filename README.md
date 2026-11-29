@@ -2,7 +2,13 @@
 
 How much does the thread layout of a BF16 RMSNorm kernel matter on an NVIDIA H100? This inference microbenchmark varies the number of token rows while keeping the math and inputs fixed. The initial experiment compares a single-row Triton kernel with four or eight warps against eager PyTorch and shape-specialized TorchInductor.
 
+The [cumulative research report (PDF, Korean)](output/pdf/H100_RMSNorm_연구누적기록.pdf) covers the experiments, decisions, and H100 usage. At 32,768 rows, the four-row kernel improved sustained throughput over the fastest one-row kernel by 11.84–13.14% at widths 4,103 and 4,105 across three seeds. The eight-width follow-up completed all 24 registered cases. The candidate cleared both references by at least 5% in every seed at these widths (4,107, 4,109, 4,111, 4,113). [Original twelve measurements](results/sustained-throughput/PROGRESS.md) · [Completed eight-width screen](results/width-dispatch/PROGRESS.md)
+
 ![Speed relative to compiled PyTorch at four row counts and two hidden widths](results/warp-comparison.png)
+
+The November 29 H100 study repeated nine original fused/split projection comparisons and collected 57 new matched-seed width measurements. Across 9 complete seeds, the median difference in fusion gain (4,096 minus 12,288 output columns) was +0.871 percentage points. [Five-hour study](results/projection-paired/SESSION.md) · [Comparison dataset and device samples](results/projection-paired/session-data.zip) · [Cumulative Korean research PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
+
+A separate two-hour follow-up completed the tenth matched seed. Its updated median width contrast is +0.866 pp. A new batch-size study recorded 32 timing cases across 5 complete six-shape seeds and 2 additional cells. Increasing the input from 512 rows to 3,328 at width 4,096 or 2,048 at width 12,288 changed fused throughput by +11.24% and +9.90% respectively (median within-seed changes). Peak in-period device memory was 71.48 GiB. [Batch-size study](results/vram-scaling/REPORT.md) · [Raw data and offline verification](results/vram-scaling/session-data.zip) · [Cumulative Korean portfolio PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
 
 ## Findings
 
@@ -44,15 +50,71 @@ For a single shape, add `--rows 1 --widths 4096`. To regenerate the figure, inst
 - All implementations use the same seeded synthetic inputs and return a new output. Validation, JIT compilation and graph capture finish before timing. Each round shuffles backend order. CUDA events bracket the replay, and the raw JSON records the median, quartiles and per-round averages. [Benchmark harness](benchmark.py)
 - Inputs reuse the same addresses without an explicit cache flush. GPU clocks were unmanaged. These measurements cover this operator and graph-replay workload. Model serving latency, cold-cache performance and FlashInfer performance remain open questions.
 
+## Fused residual addition and RMSNorm
+
+The next experiment fused two operations at width 4,096. At 1,024 rows, three H100 seeds measured 10.068–10.113 µs for Triton and 115.666–115.844 µs for eager PyTorch. A regression discovered in review showed that intermediate BF16 rounding matters. All four compiled comparators missed that strict numerical contract in every checkpoint. [Kernel report](experiments/rmsnorm-residual/REPORT.md) · [Code review](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/8)
+
+The in-place follow-up matched the released vLLM 0.10.0 CUDA operator at width 4,096. At 1,024 rows, the ordered warp-shuffle implementation lowered latency by 7.43–7.58% over three independent seeds with matching output bits. [Operator comparison, raw evidence and chart](experiments/rmsnorm-residual/vllm/SHUFFLE_REPORT.md)
+
+The same kernel matched output bits at 256, 512 and 2,048 rows. Latency fell by 12.02–12.18% at 256 rows, 10.38–10.51% at 512 rows and 4.892–4.997% at 2,048 rows. The 128-row capture checks found differences in all three timing seeds and excluded those seeds before timing. [Row-count results, GPU samples and follow-up](experiments/rmsnorm-residual/vllm/TRANSFER_REPORT.md)
+
+At 128 rows, reducing the two groups per lane independently resolved all 238 recorded bit differences. The new kernel matched the vLLM outputs in all seven checkpoints. Its latency improvement of 1.044–1.147% fell below the 5% threshold. [128-row report and replay evidence](experiments/rmsnorm-residual/vllm/SMALL_ROWS_REPORT.md)
+
+A 16-warp implementation then kept the same ordered FP32 sum and matched vLLM bitwise in every checked case. At 128 rows, the three median latencies were 3.364–3.370 µs, about 15.8–16.0% lower than vLLM and 15.0–15.2% lower than the eight-warp kernel. [Three-way results, compiler evidence and chart](experiments/rmsnorm-residual/vllm/SMALL_ROWS_16W_REPORT.md)
+
+In a sustained 8-stream workload with input restoration, the 16-warp kernel processed 41.254–41.526 million normalized rows per second. It led vLLM by 6.718–7.405% across three seeds and stayed within 0.6% of the 8-warp kernel. The in-window GPU activity medians were 100% in all nine backend-seed groups, with seven groups meeting the sample coverage requirement. [Sustained throughput and NVML record](experiments/rmsnorm-residual/vllm/SUSTAINED_128_REPORT.md)
+
+The staged follow-up measured restoration and the operator separately with coordinated events on eight streams. The 16-warp operator stage was 14.975–15.107% faster than vLLM and within 0.11% of 8 warps in every seed. Restoration took about 52% of the Triton CUDA interval. [Stage timings and follow-up](experiments/rmsnorm-residual/vllm/COPY_SPLIT_REPORT.md)
+
+For the immutable-input workload, a direct-output kernel matched both outputs bitwise while preserving the original activation and residual. It processed 85.572–86.463 million normalized rows per second over three seeds, 2.059–2.080 times the fastest input-preserving in-place baseline. [Throughput, power and raw evidence](experiments/rmsnorm-residual/vllm/SUSTAINED_OUT_OF_PLACE_REPORT.md)
+
+With restoration copies absent from both graphs, the fused direct-output kernel delivered 15.12–21.43% more throughput than a vectorized BF16 addition followed by the matched 16-warp RMSNorm. Both paths preserved their input buffers and passed the bitwise output checks in all four seeds. [Comparison, H100 use and raw records](experiments/rmsnorm-residual/vllm/COPY_FREE_FUSION_REPORT.md)
+
+At 255 rows, the same binaries passed every bitwise check and the fused kernel gave 12.77–14.03% more throughput than the copy-free two-kernel baseline across three independent timing seeds. [255-row results, chart and raw records](experiments/rmsnorm-residual/vllm/COPY_FREE_ROWS_255_REPORT.md)
+
+At 256 rows, the prior 16-warp kernel disagreed with vLLM on 1,161 captured activations. An eight-warp implementation matched the new FP32 reduction order and both output bits. Fusion gave 12.38–12.48% more throughput than the matched copy-free two-kernel graph over three timing seeds. [Dispatch-boundary results, chart and diagnostic](experiments/rmsnorm-residual/vllm/COPY_FREE_ROWS_256_REPORT.md)
+
+At 512 rows, the same three Triton binaries matched both BF16 outputs. Fusion processed 91.534–91.550 million rows per second and led the copy-free two-kernel graph by 19.74–19.76% across three independent timing seeds. [512-row throughput, power and raw records](experiments/rmsnorm-residual/vllm/COPY_FREE_ROWS_512_REPORT.md)
+
+At 512 rows, the adjacent split schedule led the all-adds-first schedule by 3.18–3.26% with identical binaries and exact outputs. The registered effect required 5%. The Nsight qualification also recorded the server's hardware-counter permission result. [Scheduling and throughput](experiments/rmsnorm-residual/vllm/SPLIT_SCHEDULE_512_REPORT.md) · [Counter qualification](experiments/rmsnorm-residual/vllm/COPY_FREE_MEMORY_512_QUALIFICATION.md)
+
+At 512 rows, a separate tuning seed selected an 8,192-element addition tile. It led the original split path by 0.438–0.453% over three independent seeds, below the 5% threshold. Fusion led the tuned split by 19.206–19.230% with both BF16 outputs matching exactly. [Tile selection, independent results and H100 observations](experiments/rmsnorm-residual/vllm/SPLIT_ADD_TILES_512_REPORT.md)
+
+Between two BF16 projections at 512 × 4,096, fusion led the tuned split by 1.256–1.359% in all three independent seeds. Both projection results and both residual/RMSNorm outputs matched bitwise. [Full-chain results, chart and resource observations](experiments/rmsnorm-residual/vllm/PROJECTION_CHAIN_512_REPORT.md)
+
+At 12,288 downstream columns, the same residual kernels matched all four outputs and fusion improved chain throughput by 0.362–0.536% across three independent seeds, below the 1% threshold. [Wide-projection results and H100 observations](experiments/rmsnorm-residual/vllm/PROJECTION_TAIL_12288_REPORT.md)
+
+At the intermediate 6,144-column width, fusion led by 0.911–1.034%. One of three exact independent seeds cleared 1%. [Three-width comparison and raw results](experiments/rmsnorm-residual/vllm/PROJECTION_TAIL_6144_REPORT.md)
+
+Mapping eight logical warp groups onto four physical warps preserved both BF16 outputs at 512 × 4,096. Throughput was 0.032–0.090% lower and observed power medians were 10.07–11.56 W lower across three independent seeds. [Kernel, compiler evidence and H100 results](experiments/rmsnorm-residual/vllm/FOUR_PHYSICAL_WARPS_512_REPORT.md)
+
+With equal work per period, the same four-warp binary used 0.844–2.183% less energy per row in the gross NVML windows. Two of three independent seeds reached 1.5%, and query padding reached 2.274 seconds. [Energy results, boundary sensitivity and raw data](experiments/rmsnorm-residual/vllm/FOUR_WARP_ENERGY_512_REPORT.md)
+
+With a 50 ms combined counter boundary limit, two complete independent seeds showed 2.237–2.244% less energy per row. A third seed yielded only one eligible pair after the registered repeat. [Short-boundary results and NVML delay evidence](experiments/rmsnorm-residual/vllm/ENERGY_COUNTER_BOUNDARIES_512_REPORT.md)
+
+Using the timestamps attached to NVML field readings recovered three periods with slow opening calls. Two complete seeds showed 1.360–1.779% less energy per row, and one reached the 1.5% threshold. The third seed supplied one eligible pair after two slow closing calls. [Field timestamps, raw results and resource observations](experiments/rmsnorm-residual/vllm/TIMESTAMPED_NVML_ENERGY_512_REPORT.md)
+
+With eight times the fixed work per period, all three exact timing seeds completed both backend orders. Gross energy savings were 1.180–1.599%, with throughput 0.045–0.057% lower. The sensitivity lower bound at 1,000 W cleared 1.5% in one seed. [Long-window evidence, chart and recovery record](experiments/rmsnorm-residual/vllm/LONG_WINDOW_ENERGY_512_REPORT.md)
+
 ## Sustained H100 compute
 
 In 20 runs of a BF16 prefill projection, the H100 completed 1.50 million matrix products over 902.18 measured seconds. The 16,384-row shape reached a median of 682.19 TFLOP/s. Gaps in device sampling limited confirmation of sustained activity to eight runs. [Full results, throughput and resource charts](experiments/prefill-gemm/REPORT.md) · [Workload and protocol](experiments/prefill-gemm/README.md) · [Tracking issue](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/3)
+
+Direct NVML met the activity-sample coverage criterion in all six seeds. The CLI met it in three. The median NVML-to-CLI throughput ratio was 0.99873 on this H100 workload. [Observation methods, raw samples and comparison](experiments/observer/REPORT.md)
 
 ## Row tiling and the continuing experiment
 
 Grouping two or four token rows per program passed all 60 numerical checks. At the 1024×8192 target, the fastest grouped variant took 8.63 and 8.59 µs across two runs. The best one-row variant took 8.46 and 8.39 µs. The default remains one row. [Row-tiling report](results/row-tiles/REPORT.md)
 
 The five-width follow-up found one qualifying shape. At 1024×4104 the two-row, four-warp kernel reduced latency by 5.42–5.77% against the best one-row configuration in two independent processes. [Width-sweep results and reproduction](results/width-sweep/REPORT.md) · [Experiment PR](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/2)
+
+The fresh three-seed neighborhood check retained the 4104 recommendation: its two-row, four-warp candidate beat the fastest one-row Triton variant by 5.33–5.56% and compiled PyTorch by 10.46–10.72%. Widths 4103 and 4105 also passed in all three seeds, while 4112 missed the one-row threshold in two seeds. [Report and evidence](results/width-neighborhood/REPORT.md) · [PR #61](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/61).
+
+At 32,768 rows, the two-row/four-warp candidate did not reach the preregistered 5% gain over the fastest one-row Triton kernel in any of four widths across three seeds. Widths 4103 and 4105 gained about 3.0% and 1.9%, while 4104 and 4112 were about 1.2% slower. All 12 checkpoints passed both numerical gates and memory guards. The runner recorded 76,992 kernel invocations and 16.67 seconds of CUDA event intervals. Sparse one-second telemetry observed peaks of 99% GPU busy, 100% memory busy, 4,800 MiB VRAM and 583.19 W, but median GPU and memory busy were both 0%, so it does not establish sustained saturation. [Throughput-scale report and raw H100 records](results/throughput-neighborhood/REPORT.md) · [PR #63](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/63).
+
+At 32,768 rows, the four-row/four-warp candidate cleared the 5% margin over both the fastest one-row Triton kernel and compiled PyTorch at widths 4,103 and 4,105 in all three seeds. It missed at 4,104 and 4,112, averaging about 1.1% below the fastest one-row kernel. The preregistered rule rejects broad adoption; the result supports a width-specific follow-up only. [Full checkpoint and telemetry audit](results/sustained-throughput/PROGRESS.md) · [PR #65](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/65).
+
+The next screen tests eight unseen nearby widths at 32,768 rows, with seeds 53–55, to see whether the registered odd/even split repeats within those shapes. It will not claim a general width-parity rule. [Issue #66](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/66) records the fixed matrix, accuracy and memory gates, 52.8 minutes of target CUDA-event work, telemetry criteria, checkpoint recovery limits and PR-review overlap.
 
 ```bash
 python3 lab.py init --plan plans/width-sweep.json
@@ -61,3 +123,13 @@ python3 lab.py status
 ```
 
 [PyTorch RMSNorm](https://docs.pytorch.org/docs/2.7/generated/torch.nn.RMSNorm.html) · [Triton reduction tutorial](https://triton-lang.org/main/getting-started/tutorials/05-layer-norm.html) · [FlashInfer RMSNorm](https://docs.flashinfer.ai/generated/flashinfer.norm.rmsnorm.html)
+
+## Recheck measurements with their original runner
+
+Four studies recorded the exact version of a shared kernel or experiment runner. From a full clone, run their original auditors with the following command. It compares the published datasets with the current checkout, opens a temporary local clone at the measured revisions, and prints the verified checkpoint and interval counts. It uses Git and Python on CPU.
+
+```bash
+python3 scripts/verify_frozen_results.py
+```
+
+[1,024-row width neighborhood](results/width-neighborhood/REPORT.md) · [32,768-row width neighborhood](results/throughput-neighborhood/REPORT.md) · [512-row load cache](experiments/rmsnorm-residual/vllm/input-load-cache-512-results/REPORT.md) · [24-case width dispatch](results/width-dispatch/PROGRESS.md)

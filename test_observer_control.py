@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 import lab
 import observer_plan
@@ -48,6 +49,28 @@ class ObserverControl(unittest.TestCase):
             self.attempt(str(i),"checkpoint_saved",duration=89)
         with self.assertRaisesRegex(ValueError,"allocation"):
             observer_plan.launch_limit(self.state,"s56-B",self.plan)
+
+    def test_resume_uses_the_pinned_observer_revision_and_watchdog(self):
+        lab.initialize(self.state, lab.ROOT / "plans/observer-coverage.json")
+        archive = lab.ROOT / "experiments/observer/results"
+
+        def replay(command, root, env, lock_fd, max_seconds):
+            self.assertEqual(command[1], "observer")
+            self.assertEqual(root, lab.ROOT)
+            self.assertEqual(max_seconds, self.plan["attempt_seconds"])
+            os.fstat(lock_fd)
+            revision = lab.read_json(self.state / "observer-revision.json")
+            self.assertEqual(env["BENCH_REVISION"], revision)
+            record = "preflight.json" if "--preflight" in command else "s51-A.json"
+            return {**lab.read_json(archive / record), "code_revision": revision}
+
+        with patch.object(observer_plan, "bounded_run", side_effect=replay) as runner:
+            lab.execute(self.state, Path("fake-runner"), 1)
+            lab.execute(self.state, Path("fake-runner"), 1)
+        self.assertEqual(runner.call_count, 2)
+        plan, digest = lab.load_state(self.state)
+        pending, _ = lab.progress(self.state, plan, digest)
+        self.assertEqual((len(pending), pending[0][0]), (17, "s51-B"))
 
     def test_child_timeout(self):
         with (self.state/".lock").open("w") as lock:
