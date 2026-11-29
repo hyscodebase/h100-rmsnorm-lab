@@ -1,6 +1,6 @@
 # Batch size, VRAM residency and fused RMSNorm on one H100
 
-The November 29 follow-up is collecting. 33 checkpoints have closed receipts. There are 24 valid scaled timing cases and 4 complete six-condition seeds.
+The November 29 follow-up is collecting. 39 checkpoints have closed receipts. There are 30 valid scaled timing cases and 5 complete six-condition seeds.
 
 ## Continuation of the earlier comparison
 
@@ -12,12 +12,12 @@ Rates and relative gains below are medians across the available independent timi
 
 | Rows | Output width | Seeds | Split, M rows/s | Fused, M rows/s | Gain | Positive / ≥1% | Active tensors GiB | Reference GiB | NVML residency |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 512 | 4,096 | 4 | 7.906 | 8.004 | +1.232% | 4 / 4 | 6.06 | 4.00 | 15.50% |
-| 1,536 | 4,096 | 4 | 8.487 | 8.805 | +5.396% | 3 / 3 | 18.06 | 12.00 | 42.50% |
-| 3,328 | 4,096 | 4 | 8.750 | 8.903 | +1.741% | 4 / 4 | 39.06 | 26.00 | 89.74% |
-| 512 | 12,288 | 4 | 4.413 | 4.431 | +0.424% | 4 / 0 | 8.13 | 6.00 | 22.80% |
-| 1,536 | 12,288 | 4 | 4.633 | 4.653 | -0.368% | 2 / 2 | 24.13 | 18.00 | 64.24% |
-| 2,048 | 12,288 | 4 | 4.720 | 4.870 | +3.366% | 3 / 3 | 32.13 | 24.00 | 84.95% |
+| 512 | 4,096 | 5 | 7.906 | 8.004 | +1.237% | 5 / 5 | 6.06 | 4.00 | 15.50% |
+| 1,536 | 4,096 | 5 | 8.432 | 8.828 | +5.739% | 4 / 4 | 18.06 | 12.00 | 42.50% |
+| 3,328 | 4,096 | 5 | 8.749 | 8.904 | +1.780% | 5 / 5 | 39.06 | 26.00 | 89.74% |
+| 512 | 12,288 | 5 | 4.411 | 4.434 | +0.428% | 5 / 0 | 8.13 | 6.00 | 22.80% |
+| 1,536 | 12,288 | 5 | 4.657 | 4.713 | +1.210% | 3 / 3 | 24.13 | 18.00 | 64.24% |
+| 2,048 | 12,288 | 5 | 4.799 | 4.865 | +1.322% | 3 / 3 | 32.13 | 24.00 | 84.95% |
 
 ### Device memory calibration
 
@@ -37,22 +37,22 @@ The selected 2,048-row qualification at width 12,288 reached 84.95% of reported 
 
 | Width | Low/high pairs | Median fusion gain change (pp) | Range (pp) | Fused rows/s change | Split rows/s change |
 |---:|---:|---:|---:|---:|---:|
-| 4,096 | 4 | +0.536 | +0.388 to +0.604 | +11.20% | +10.66% |
-| 12,288 | 4 | +2.902 | -1.269 to +6.673 | +9.94% | +6.98% |
+| 4,096 | 5 | +0.597 | +0.388 to +0.786 | +11.24% | +10.60% |
+| 12,288 | 5 | +0.894 | -1.708 to +6.673 | +9.90% | +8.90% |
 
 The final two columns give descriptive, within-seed changes in absolute rows/s. Increasing rows changes the matrix dimensions, graph work and memory residency together.
 
 ## Resource observations
 
-The union of remote checkpoint intervals covers 87.02 minutes. The 108 coordinated CUDA periods total 48.80 minutes. Their 2,864 observed sensor samples give median GPU activity 100.0%, median power 698.5 W and peak VRAM 71.48 GiB. Peak sampled power was 709.0 W and peak temperature was 58 °C.
+The union of remote checkpoint intervals covers 104.95 minutes. The 132 coordinated CUDA periods total 58.60 minutes. Their 3,441 observed sensor samples give median GPU activity 100.0%, median power 698.5 W and peak VRAM 71.48 GiB. Peak sampled power was 709.0 W and peak temperature was 58 °C.
 
 Setup, validation and host transfers are included in process wall time. Qualification-only samples have their own markers in the export. The hourly table splits process intervals at the boundary, assigns a whole CUDA period to its finish hour, and bins each sensor sample by its timestamp. The 24-second scaling protocol and the matched 48-second continuation are recorded separately in the unit table.
 
 [Protocol](../../experiments/vram-scaling/PLAN.md) · [Source pin](source-pin.json) · [Units and hashes](units.csv) · [Backend periods](periods.csv) · [Device samples](device-samples.csv) · [Hourly device use](hours.csv) · [Machine-readable summary](summary.json)
 
-In the descriptive order check, 20/24 scaled cases favored fusion in both orders and 2 favored split in both. 2 cases changed sign or included a zero. Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)
+In the descriptive order check, 25/30 scaled cases favored fusion in both orders and 2 favored split in both. 3 cases changed sign or included a zero. Each case still contributes one preregistered gain. [Per-order throughput](orders.csv)
 
-The before/after NVML snapshots found zero active compute processes at both boundaries of 30/30 checkpoints with process-count observations.
+The before/after NVML snapshots found zero active compute processes at both boundaries of 36/36 checkpoints with process-count observations.
 
 ## Reproduce or resume
 
