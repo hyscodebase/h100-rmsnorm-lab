@@ -1,18 +1,25 @@
 # H100 RMSNorm Lab
 
-How much does the thread layout of a BF16 RMSNorm kernel matter on an NVIDIA H100? This inference microbenchmark varies the number of token rows while keeping the math and inputs fixed. The initial experiment compares a single-row Triton kernel with four or eight warps against eager PyTorch and shape-specialized TorchInductor.
+**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [H100 measurements and offline verifier (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
-The [cumulative research report (PDF, Korean)](output/pdf/H100_RMSNorm_연구누적기록.pdf) covers the experiments, decisions, and H100 usage. At 32,768 rows, the four-row kernel improved sustained throughput over the fastest one-row kernel by 11.84–13.14% at widths 4,103 and 4,105 across three seeds. The eight-width follow-up completed all 24 registered cases. The candidate cleared both references by at least 5% in every seed at these widths (4,107, 4,109, 4,111, 4,113). [Original twelve measurements](results/sustained-throughput/PROGRESS.md) · [Completed eight-width screen](results/width-dispatch/PROGRESS.md)
+We benchmarked fused and separate residual addition and RMSNorm between two BF16 matrix multiplications on one NVIDIA H100 80GB HBM3 using synthetic inputs. At 512 input rows, fusion improved throughput more at output width 4,096 than at 12,288 in **all 10 matched seeds**. The median difference in fusion gain was **0.866 percentage points**. [Matched-width results](results/vram-scaling/REPORT.md#continuation-of-the-earlier-comparison)
 
-![Speed relative to compiled PyTorch at four row counts and two hidden widths](results/warp-comparison.png)
+Five seeds completed all six batch-size and width combinations. The table gives the median change in fused throughput from each seed’s own 512-row baseline.
 
-The November 29 H100 study repeated nine original fused/split projection comparisons and collected 57 new matched-seed width measurements. Across 9 complete seeds, the median difference in fusion gain (4,096 minus 12,288 output columns) was +0.871 percentage points. [Five-hour study](results/projection-paired/SESSION.md) · [Comparison dataset and device samples](results/projection-paired/session-data.zip) · [Cumulative Korean research PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
+| Output width | Fused rows/s vs. 512 rows | Peak device memory |
+| ---: | ---: | ---: |
+| 4,096 | **+11.24%** at 3,328 rows | 71.48 GiB (89.74%) |
+| 12,288 | **+9.90%** at 2,048 rows | 67.66 GiB (84.95%) |
 
-A separate two-hour follow-up completed the tenth matched seed. Its updated median width contrast is +0.866 pp. A new batch-size study recorded 32 timing cases across 5 complete six-shape seeds and 2 additional cells. Increasing the input from 512 rows to 3,328 at width 4,096 or 2,048 at width 12,288 changed fused throughput by +11.24% and +9.90% respectively (median within-seed changes). Peak in-period device memory was 71.48 GiB. [Batch-size study](results/vram-scaling/REPORT.md) · [Raw data and offline verification](results/vram-scaling/session-data.zip) · [Cumulative Korean portfolio PDF](output/pdf/H100_RMSNorm_연구누적기록.pdf)
+At the larger batch, fusion beat the separate implementation in 5/5 matched seeds at width 4,096 and 3/5 at width 12,288. Larger batches also change matrix dimensions. Device memory includes four reference outputs retained for correctness checks. [Batch-size measurements](results/vram-scaling/REPORT.md#matched-change-at-high-versus-baseline-rows) · [Data review](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/70#pullrequestreview-6102928749)
 
 ## Findings
 
+The initial experiment compared a single-row Triton RMSNorm kernel using four or eight warps with eager PyTorch and shape-specialized TorchInductor on the same inputs.
+
 At hidden width 4096 and one token row, the eight-warp kernel took **1.82–1.83 µs** across two runs. Compiled PyTorch took **2.11–2.12 µs**, giving the Triton kernel about **14% lower latency**. At 1,024 rows and width 8192, compiled PyTorch led both custom kernels in both runs. The difference between four and eight warps changes sign as the number of rows grows.
+
+![Speed relative to compiled PyTorch at four row counts and two hidden widths](results/warp-comparison.png)
 
 Each cell below contains the first run's median GPU time in microseconds. Each timing sample averages 32 consecutive invocations in a CUDA graph. The raw files retain all 21 samples per implementation and shape.
 
@@ -86,6 +93,8 @@ At 12,288 downstream columns, the same residual kernels matched all four outputs
 
 At the intermediate 6,144-column width, fusion led by 0.911–1.034%. One of three exact independent seeds cleared 1%. [Three-width comparison and raw results](experiments/rmsnorm-residual/vllm/PROJECTION_TAIL_6144_REPORT.md)
 
+The five-hour study repeated nine original projection comparisons and added 57 matched-seed width measurements. Its first nine complete seeds gave a median width contrast of +0.871 percentage points. The two-hour follow-up completed the tenth seed and recorded 32 batch-size timing cases, including two cells beyond the five complete seeds. [Five-hour study](results/projection-paired/SESSION.md) · [Comparison dataset and device samples](results/projection-paired/session-data.zip) · [Two-hour study](results/vram-scaling/REPORT.md)
+
 Mapping eight logical warp groups onto four physical warps preserved both BF16 outputs at 512 × 4,096. Throughput was 0.032–0.090% lower and observed power medians were 10.07–11.56 W lower across three independent seeds. [Kernel, compiler evidence and H100 results](experiments/rmsnorm-residual/vllm/FOUR_PHYSICAL_WARPS_512_REPORT.md)
 
 With equal work per period, the same four-warp binary used 0.844–2.183% less energy per row in the gross NVML windows. Two of three independent seeds reached 1.5%, and query padding reached 2.274 seconds. [Energy results, boundary sensitivity and raw data](experiments/rmsnorm-residual/vllm/FOUR_WARP_ENERGY_512_REPORT.md)
@@ -112,9 +121,9 @@ The fresh three-seed neighborhood check retained the 4104 recommendation: its tw
 
 At 32,768 rows, the two-row/four-warp candidate did not reach the preregistered 5% gain over the fastest one-row Triton kernel in any of four widths across three seeds. Widths 4103 and 4105 gained about 3.0% and 1.9%, while 4104 and 4112 were about 1.2% slower. All 12 checkpoints passed both numerical gates and memory guards. The runner recorded 76,992 kernel invocations and 16.67 seconds of CUDA event intervals. Sparse one-second telemetry observed peaks of 99% GPU busy, 100% memory busy, 4,800 MiB VRAM and 583.19 W, but median GPU and memory busy were both 0%, so it does not establish sustained saturation. [Throughput-scale report and raw H100 records](results/throughput-neighborhood/REPORT.md) · [PR #63](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/63).
 
-At 32,768 rows, the four-row/four-warp candidate cleared the 5% margin over both the fastest one-row Triton kernel and compiled PyTorch at widths 4,103 and 4,105 in all three seeds. It missed at 4,104 and 4,112, averaging about 1.1% below the fastest one-row kernel. The preregistered rule rejects broad adoption; the result supports a width-specific follow-up only. [Full checkpoint and telemetry audit](results/sustained-throughput/PROGRESS.md) · [PR #65](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/65).
+At 32,768 rows, the four-row/four-warp candidate beat the fastest one-row Triton kernel by 11.84–13.14% at widths 4,103 and 4,105 and cleared the 5% margin over compiled PyTorch in all three seeds. At widths 4,104 and 4,112 it averaged about 1.1% below the fastest one-row kernel. [Full checkpoint and telemetry audit](results/sustained-throughput/PROGRESS.md) · [PR #65](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/65).
 
-The next screen tests eight unseen nearby widths at 32,768 rows, with seeds 53–55, to see whether the registered odd/even split repeats within those shapes. It will not claim a general width-parity rule. [Issue #66](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/66) records the fixed matrix, accuracy and memory gates, 52.8 minutes of target CUDA-event work, telemetry criteria, checkpoint recovery limits and PR-review overlap.
+The follow-up completed all 24 registered cases across eight nearby widths and seeds 53–55. At 32,768 rows, the four-row kernel beat both references by at least 5% in every seed at widths 4,107, 4,109, 4,111 and 4,113. [Registered scope and criteria](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/66) · [Eight-width measurements](results/width-dispatch/PROGRESS.md)
 
 ```bash
 python3 lab.py init --plan plans/width-sweep.json
