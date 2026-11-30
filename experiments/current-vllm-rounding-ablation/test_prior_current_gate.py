@@ -1,6 +1,7 @@
 """Synthetic CPU-only validation for the prerequisite negative-closure gate."""
 
 import copy
+import json
 import unittest
 
 import contract as k
@@ -91,6 +92,20 @@ class PriorNegativeClosureGateTests(unittest.TestCase):
             mutate(summary)
             with self.subTest(mutation=mutate), self.assertRaises(ValueError):
                 k.validate_prior_current_closure(summary, self.registration)
+
+
+class ActualPublishedClosure(unittest.TestCase):
+    def test_actual_published_predecessor_schema_and_literal_bytes(self):
+        plan = k.load_plan()
+        registration = plan["registration"]
+        name = registration["prior_current_summary_path"]
+        data = (k.ROOT / name).read_bytes()
+        self.assertEqual(k.sha(data), registration["prior_current_summary_sha256"])
+        literal = k.git(k.ROOT, "cat-file", "blob",
+                        registration["prior_current_publication_revision"] + ":" + name)
+        self.assertEqual(data, literal)
+        summary = json.loads(data)
+        self.assertIs(k.validate_prior_current_closure(summary, registration), summary)
 
 
 if __name__ == "__main__":
