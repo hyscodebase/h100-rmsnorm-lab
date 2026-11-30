@@ -15,7 +15,7 @@ At the larger batch, fusion beat the separate implementation in 5/5 matched seed
 
 On November 30, an exact next-day repeat completed all 30 original shape/seed pairs. Several larger shapes showed substantial changes in wall-throughput gain across dates and backend orders. The follow-up retains every pair and includes a post-hoc comparison of wall and coordinated CUDA-event timing. [Next-day results, raw records and offline verification](results/cross-day-repeat/REPORT.md)
 
-Prospective host-stage instrumentation then recorded 172 measured burst calls across five timing runs. Two seeds at 1,536 × 4,096 completed both modes. Large wall/event differences occurred inside synchronization calls in those observations. Three planned timing runs remain unmeasured, and the underlying cause is unresolved. [Timing diagnostic, coverage and raw traces](results/timing-diagnostic/REPORT.md)
+The first host-stage collection completed five timing runs, including three instrumented runs with 172 measured burst calls. Its continuation completed the remaining three runs, so all eight registered conditions are available. The wider shape's mode comparison spans the two sessions and retains the time gap. Large wall/event differences occurred inside synchronization calls in the 1,536 × 4,096 observations, while their cause remains unresolved. [First collection](results/timing-diagnostic/REPORT.md) · [Continuation and all eight conditions](results/timing-continuation/REPORT.md)
 
 ## Findings
 
