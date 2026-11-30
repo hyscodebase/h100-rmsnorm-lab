@@ -188,6 +188,10 @@ def primary_outcomes(backend_rows):
                         for name in ("thread_cpu_seconds_per_row", "thread_cpu_seconds", "normalized_rows",
                                      "cuda_rows_s", "wall_rows_s"):
                             item[policy + "_" + name] = values[name]
+                        item.update({
+                            policy + "_" + name: values[name]
+                            for name in ("started_utc", "finished_utc", "campaign_revision") if name in values
+                        })
                 if item["complete_policy_pair"]:
                     reference_cpu = spin["thread_cpu_seconds_per_row"]
                     ratio = blocking["thread_cpu_seconds_per_row"] / reference_cpu if reference_cpu else None
@@ -195,6 +199,9 @@ def primary_outcomes(backend_rows):
                     item.update(
                         cpu_per_row_ratio=ratio, cuda_rate_ratio=event_ratio,
                         wall_rate_ratio=blocking["wall_rows_s"] / spin["wall_rows_s"],
+                        policy_start_gap_seconds=abs((datetime.fromisoformat(blocking["started_utc"])
+                                                      - datetime.fromisoformat(spin["started_utc"])).total_seconds())
+                        if spin.get("started_utc") and blocking.get("started_utc") else None,
                         evaluable=ratio is not None,
                         cpu_criterion_passed=ratio <= c.PLAN["cpu_per_row_ratio_ceiling"] if ratio is not None else None,
                         cuda_criterion_passed=event_ratio >= c.PLAN["cuda_rate_ratio_floor"],
@@ -286,6 +293,11 @@ def audit():
         timing = result["timing"]
         if timing:
             backend = backend_rates(path.stem, policy, rows, width, seed, timing, traces)
+            for values in backend:
+                values.update(
+                    started_utc=record["started_utc"], finished_utc=record["finished_utc"],
+                    campaign_revision=record["campaign_revision"],
+                )
             tables["backend-rates.csv"].extend(backend)
             values = {v["backend_label"]: v for v in backend}
             tables["cases.csv"].append(dict(
@@ -435,6 +447,7 @@ def report_text(summary):
         f'The campaign is {summary["state"]}. {summary["timing_units"]}/{summary["registered_timing_units"]} timing units and {summary["qualification_units"]}/{summary["registered_qualification_units"]} fresh qualifications have closed receipts. {summary["complete_policy_pairs"]}/10 shape/seed cases have both policies.', "",
         "The spin arm requests an end event with timing enabled and blocking disabled. The blocking arm requests blocking enabled. Constructor requests are retained for every Replay instance. Both arms use the same host-stage instrumentation, streams, graph work, immutable inputs, captured residual binaries and four 24-second measured periods. Every accepted unit passed the recorded four-output and immutable-input checks.", "",
         "Each unit retains the controller revision that produced its measurement and its closing origin. The summary records every observed controller lineage and verifies the four measurement files against the current controller. Local validation recoveries bind the accepted canonical record to its preserved rejected source, original receipt and corrected validator source.", "",
+        "Policy contrasts include temporal variation. The per-seed table records both remote checkpoint start timestamps, their absolute gap in seconds and each measurement's controller revision. Checkpoint starts precede that process's setup and numerical checks.", "",
         "## Registered operational screen", "",
         "For each backend and shape, every one of five matched seeds must use at most 50% of the spin arm's measured-burst main-thread CPU seconds per normalized row while retaining at least 99% of its median CUDA-event throughput. These are chosen operational criteria for this synthetic workload and recorded stack. A shape decision remains pending until all five pairs cover both backends.", "",
         "CPU per row is total measured-burst thread CPU time divided by total normalized rows in that backend's two measured periods. CUDA-event throughput is the median of the two period rates. Warm-up traces are exported with their own markers. Process CPU time is retained separately.", "",
@@ -449,6 +462,11 @@ def report_text(summary):
                 f'{number(backend["median_cpu_per_row_ratio"])} | {number(backend["median_cuda_rate_ratio"])} | '
                 f'{backend["joint_passes"]}/{backend["complete_seed_pairs"]} | {backend["outcome"]} |'
             )
+    if summary["local_validation_recoveries"]:
+        lines.extend([
+            "",
+            "Collection paused after the first spin timing while the local qualification-decoding validator was corrected. Its completed GPU record was recovered from the preserved rejected evidence. The first pair's checkpoint-start gap includes that repair pause, and the pair contributes to the registered outcomes.",
+        ])
     lines.extend([
         "", "[Every seed/backend ratio and criterion](primary.csv) · [Absolute backend rates and CPU accounting](backend-rates.csv) · [Policy fusion rates](cases.csv) · [Both backend orders](orders.csv)", "",
         "Missing policies remain blank in the per-seed table. Every completed pair remains in the calculation regardless of its result. The seed pairs and counterbalanced policy order give a bounded comparison with temporal variation. The constructor requests and pinned PyTorch binding document the intervention, and the measurements describe its observed behavior.", "",
@@ -483,11 +501,13 @@ COMMON = ["key", "policy", "rows", "width", "seed"]
 TABLE_FIELDS = {
     "units.csv": [*COMMON, "status", "started_utc", "finished_utc", "sha256", "compute_processes_before", "compute_processes_after", "campaign_revision", "controller_manifest_sha256", "closing_origin", "local_validator_revision"],
     "cases.csv": [*COMMON, "split_rows_s", "fused_rows_s", "wall_gain_pct", "split_cuda_rows_s", "fused_cuda_rows_s", "cuda_gain_pct"],
-    "backend-rates.csv": [*COMMON, "backend", "backend_label", "normalized_rows", "measured_calls", "thread_cpu_seconds", "process_cpu_seconds", "thread_cpu_seconds_per_row", "process_cpu_seconds_per_row", "wall_rows_s", "cuda_rows_s", "wall_seconds", "cuda_seconds"],
+    "backend-rates.csv": [*COMMON, "backend", "backend_label", "normalized_rows", "measured_calls", "thread_cpu_seconds", "process_cpu_seconds", "thread_cpu_seconds_per_row", "process_cpu_seconds_per_row", "wall_rows_s", "cuda_rows_s", "wall_seconds", "cuda_seconds", "started_utc", "finished_utc", "campaign_revision"],
     "primary.csv": [
         "rows", "width", "seed", "backend", "backend_label", "complete_policy_pair",
         "spin_thread_cpu_seconds_per_row", "spin_thread_cpu_seconds", "spin_normalized_rows", "spin_cuda_rows_s", "spin_wall_rows_s",
         "blocking_thread_cpu_seconds_per_row", "blocking_thread_cpu_seconds", "blocking_normalized_rows", "blocking_cuda_rows_s", "blocking_wall_rows_s",
+        "spin_started_utc", "spin_finished_utc", "spin_campaign_revision",
+        "blocking_started_utc", "blocking_finished_utc", "blocking_campaign_revision", "policy_start_gap_seconds",
         "cpu_per_row_ratio", "cuda_rate_ratio", "wall_rate_ratio", "evaluable", "cpu_criterion_passed", "cuda_criterion_passed", "operational_screen_passed",
     ],
     "orders.csv": [*COMMON, "round", "first", "second", "split_rows_s", "split_cuda_rows_s", "split_thread_cpu_seconds_per_row", "fused_rows_s", "fused_cuda_rows_s", "fused_thread_cpu_seconds_per_row", "wall_gain_pct", "cuda_gain_pct"],
