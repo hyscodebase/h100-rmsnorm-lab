@@ -115,11 +115,41 @@ def order_rows(key, rows, width, seed, old_timing, new_timing):
     return output
 
 
+def wall_event_case(key, rows, width, seed, old_timing, new_timing):
+    result = dict(key=key, rows=rows, width=width, seed=seed)
+    for label, timing in (("original", old_timing), ("repeat", new_timing)):
+        event_rates = {}
+        for backend_label, backend in (("split", SPLIT), ("fused", FUSED)):
+            blocks = [b for b in timing["blocks"] if b["backend"] == backend]
+            if len(blocks) != 2:
+                raise ValueError("Wall/event diagnostic requires both measured periods")
+            event_rates[backend] = median([
+                block["normalized_rows"] / (block["cuda_ms"] / 1000) for block in blocks
+            ])
+            prefix = label + "_" + backend_label
+            result[prefix + "_cuda_rows_s"] = event_rates[backend]
+            result[prefix + "_wall_minus_cuda_s"] = sum(
+                block["wall_seconds"] - block["cuda_ms"] / 1000 for block in blocks
+            )
+            bursts = [burst for block in blocks for burst in block["bursts"]]
+            result[prefix + "_bursts"] = len(bursts)
+            result[prefix + "_maximum_burst_wall_minus_cuda_s"] = max(
+                burst["end_s"] - burst["start_s"] - burst["cuda_ms"] / 1000
+                for burst in bursts
+            )
+        rates = timing["median_rows_per_second"]
+        result[label + "_wall_gain_pct"] = 100 * (rates[FUSED] / rates[SPLIT] - 1)
+        result[label + "_cuda_gain_pct"] = 100 * (event_rates[FUSED] / event_rates[SPLIT] - 1)
+    result["cuda_gain_change_pp"] = result["repeat_cuda_gain_pct"] - result["original_cuda_gain_pct"]
+    result["wall_gain_change_pp"] = result["repeat_wall_gain_pct"] - result["original_wall_gain_pct"]
+    return result
+
+
 def audit():
     campaign_revision, controller, historical_revision, manifest, _ = c.campaign_sources()
     expected = list(c.jobs())
     expected_keys = [r.d.key(*job) for job in expected]
-    units, matched, periods, orders, samples = [], [], [], [], []
+    units, matched, periods, orders, samples, wall_event = [], [], [], [], [], []
     inventory = {c.PIN, *VALIDATOR_FILES}
     baseline_files = {}
     sensor_slots = {"scheduled": 0, "sampled": 0, "missed": 0}
@@ -165,6 +195,7 @@ def audit():
             ))
             periods.extend(period_rows(path.stem, rows, width, seed, timing))
             orders.extend(order_rows(path.stem, rows, width, seed, old["timing"], timing))
+            wall_event.append(wall_event_case(path.stem, rows, width, seed, old["timing"], timing))
             telemetry = timing["telemetry"]
         for slot in telemetry["slots"]:
             if slot["status"] not in ("sampled", "missed"):
@@ -206,6 +237,7 @@ def audit():
     def vals(field):
         return [s[field] for s in in_period if s.get(field) is not None]
     shape_summaries = []
+    wall_event_shapes = []
     for rows, width in c.PLAN["qualification_shapes"]:
         group = [m for m in matched if (m["rows"], m["width"]) == (rows, width)]
         deltas = [m["change_pp"] for m in group]
@@ -219,6 +251,20 @@ def audit():
             positive_repeat=sum(m["repeat_gain_pct"] > 0 for m in group),
             signs_agree=sum(m["gain_sign_agrees"] for m in group),
         ))
+        diagnostics = [v for v in wall_event if (v["rows"], v["width"]) == (rows, width)]
+        diagnostic_summary = dict(rows=rows, width=width, cases=len(diagnostics))
+        for field in (
+            "original_wall_gain_pct", "repeat_wall_gain_pct",
+            "original_cuda_gain_pct", "repeat_cuda_gain_pct",
+            "cuda_gain_change_pp", "wall_gain_change_pp",
+            "original_split_wall_minus_cuda_s", "original_fused_wall_minus_cuda_s",
+            "repeat_split_wall_minus_cuda_s", "repeat_fused_wall_minus_cuda_s",
+        ):
+            values = [v[field] for v in diagnostics]
+            diagnostic_summary[field] = dict(
+                median=median(values), minimum=min(values, default=None), maximum=max(values, default=None)
+            )
+        wall_event_shapes.append(diagnostic_summary)
     measured_keys = {m["key"] for m in matched}
     summary = dict(
         campaign_revision=campaign_revision, controller_sha256=controller,
@@ -231,6 +277,7 @@ def audit():
         failed_units=[u["key"] for u in units if u["status"] != "measured"],
         missing_timing=[r.d.key(*job) for job in expected if job[2] != c.PLAN["qualification_seed"] and r.d.key(*job) not in measured_keys],
         shapes=shape_summaries,
+        posthoc_wall_event=dict(cases=len(wall_event), shapes=wall_event_shapes),
         sensor_slots=sensor_slots,
         resources=dict(
             checkpoint_wall_minutes=sum(stamp(u["finished_utc"]) - stamp(u["started_utc"]) for u in units) / 60,
@@ -247,7 +294,7 @@ def audit():
         order_sign_agreement=sum(o["sign_agrees"] for o in orders), matched_orders=len(orders),
         historical_file_sha256=baseline_files,
     )
-    return units, matched, periods, orders, samples, contrasts, summary, inventory
+    return units, matched, periods, orders, samples, contrasts, wall_event, summary, inventory
 
 
 def csv_bytes(rows, fields):
@@ -302,6 +349,33 @@ def report_text(summary):
         ])
     if summary["failed_units"]:
         lines.extend(["Failed closed units are " + ", ".join(summary["failed_units"]) + ".", ""])
+    lines.extend([
+        "## Exploratory wall and CUDA-event timing", "",
+        "This post-hoc CPU analysis compares two recorded clocks for every accepted case. "
+        "For each backend, the event rate is the median of the two measured-period values "
+        "normalized rows divided by coordinated CUDA-event seconds. "
+        "Event gain is 100 × (fused event rate / split event rate − 1). "
+        "The registered results above use the recorded period wall rates.", "",
+        "| Rows | Output width | Pairs | Original wall gain | Repeat wall gain | Original event gain | Repeat event gain |",
+        "|---:|---:|---:|---:|---:|---:|---:|",
+    ])
+    for shape in summary["posthoc_wall_event"]["shapes"]:
+        lines.append(
+            f"| {shape['rows']:,} | {shape['width']:,} | {shape['cases']} | "
+            f"{fmt(shape['original_wall_gain_pct']['median'], signed=True)}% | "
+            f"{fmt(shape['repeat_wall_gain_pct']['median'], signed=True)}% | "
+            f"{fmt(shape['original_cuda_gain_pct']['median'], signed=True)}% | "
+            f"{fmt(shape['repeat_cuda_gain_pct']['median'], signed=True)}% |"
+        )
+    lines.extend([
+        "",
+        "The diagnostic CSV also sums wall seconds minus event seconds across the two measured "
+        "periods per backend and records the largest individual burst difference. Warm-up periods "
+        "are excluded. A coordinated event interval spans all eight streams once. "
+        "The shape summary preserves each diagnostic's median and range. "
+        "Attribution of elapsed differences requires additional instrumentation. "
+        "[Per-case wall/event diagnostics](wall-event.csv)", "",
+    ])
     res = summary["resources"]
     lines.extend([
         f"The new checkpoint intervals cover {res['checkpoint_wall_minutes']:.2f} minutes. "
@@ -346,16 +420,23 @@ TABLE_FIELDS = {
     "orders.csv": ["key", "rows", "width", "seed", "round", "first", "original_split_rows_s", "original_fused_rows_s", "repeat_split_rows_s", "repeat_fused_rows_s", "original_gain_pct", "repeat_gain_pct", "change_pp", "sign_agrees"],
     "device-samples.csv": ["key", "rows", "width", "seed", "collection", "utc", "slot", "block", "in_period", "query_start_s", "query_end_s", "gpu_busy_pct", "memory_busy_pct", "vram_used_mib", "vram_total_mib", "power_w", "power_limit_w", "temperature_c", "sm_clock_mhz", "memory_clock_mhz"],
     "contrasts.csv": ["seed", "width", "low_rows", "high_rows", "original_high_minus_low_pp", "repeat_high_minus_low_pp", "change_pp"],
+    "wall-event.csv": ["key", "rows", "width", "seed",
+        "original_split_cuda_rows_s", "original_split_wall_minus_cuda_s", "original_split_bursts", "original_split_maximum_burst_wall_minus_cuda_s",
+        "original_fused_cuda_rows_s", "original_fused_wall_minus_cuda_s", "original_fused_bursts", "original_fused_maximum_burst_wall_minus_cuda_s",
+        "original_wall_gain_pct", "original_cuda_gain_pct",
+        "repeat_split_cuda_rows_s", "repeat_split_wall_minus_cuda_s", "repeat_split_bursts", "repeat_split_maximum_burst_wall_minus_cuda_s",
+        "repeat_fused_cuda_rows_s", "repeat_fused_wall_minus_cuda_s", "repeat_fused_bursts", "repeat_fused_maximum_burst_wall_minus_cuda_s",
+        "repeat_wall_gain_pct", "repeat_cuda_gain_pct", "cuda_gain_change_pp", "wall_gain_change_pp"],
 }
 
 
 def build(closed=False, verify=False):
-    units, matched, periods, orders, samples, contrasts, summary, inventory = audit()
+    units, matched, periods, orders, samples, contrasts, wall_event, summary, inventory = audit()
     if verify:
         previous = r.read(c.OUT / "summary.json")
         closed = previous["state"] in ("closed", "complete")
     summary["state"] = "complete" if len(matched) == 30 else "closed" if closed else "collecting"
-    tables = (units, matched, periods, orders, samples, contrasts)
+    tables = (units, matched, periods, orders, samples, contrasts, wall_event)
     outputs = {name: csv_bytes(rows, TABLE_FIELDS[name]) for name, rows in zip(TABLE_FIELDS, tables)}
     outputs["summary.json"] = (json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
     outputs["REPORT.md"] = report_text(summary)
