@@ -113,7 +113,7 @@ class CoordinatorCPU(unittest.TestCase):
         with mock.patch.object(c.subprocess, "run", side_effect=AssertionError("No subprocess")), redirect_stdout(io.StringIO()) as out:
             self.assertEqual(c.main(["--dry-run"]), 0)
         result = json.loads(out.getvalue())
-        self.assertFalse(result["registered"])
+        self.assertEqual(result["registered"], c.k.load_plan()["registered"])
         self.assertEqual(len(result["pilot_jobs"]), 1)
         self.assertEqual(len(result["heldout_jobs"]), 18)
         plan = c.k.load_plan()

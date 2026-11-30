@@ -23,8 +23,12 @@ def base_record(mode, pool, seed):
 
 
 class ProtocolTests(unittest.TestCase):
-    def test_plan_is_fixed_and_disabled(self):
+    def test_plan_is_fixed_and_false_registration_is_disabled(self):
         plan = k.load_plan()
+        self.assertTrue(plan["registered"])
+        k.require_registered(plan)
+        plan = copy.deepcopy(plan)
+        plan["registered"] = False
         self.assertFalse(plan["registered"])
         self.assertNotIn("pipeline_source_pin_sha256", plan["registration"])
         with self.assertRaisesRegex(ValueError, "registered=false"):

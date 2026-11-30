@@ -1,6 +1,6 @@
-# Current vLLM C Reset-plus-Normalization Pipeline (Draft)
+# Current vLLM C Reset-plus-Normalization Pipeline
 
-This draft studies composite graph throughput for resetting BF16 input/residual buffers and running the current `_C::fused_add_rms_norm` operator. It remains `registered=false`. Its registration metadata now binds the published positive rounding-ablation summary, matched-reference audit, build/source identity, and reviewed H100 identity; a separate pipeline issue and source pin are still required before runtime admission.
+This registered study measures composite graph throughput for resetting BF16 input/residual buffers and running the current `_C::fused_add_rms_norm` operator. Issue #88 and the registration metadata bind the published positive rounding-ablation summary, matched-reference audit, build/source identity, and reviewed H100 identity. Runtime admission additionally requires the external literal nine-file PIPELINE_PIN and actual CPU preparation on the H100. Registration alone is not a GPU result.
 
 ## Fixed workload and memory
 
@@ -31,4 +31,4 @@ This is 18 seed/pool units, four periods per unit, 72 periods total. Each period
 
 Primary summaries are the six paired throughput ratios per pool and the largest-pool versus one-slot contrast. Any engineering recommendation requires exactness at every stage, complete telemetry/headroom and at least 5% gain in both wall and CUDA-event composite throughput for all six seeds at that pool. This is not an isolated normalization-latency or default-engine study. Modeled X/R traffic is 16 bytes per element and excludes weights and extra implementation rereads; it is not measured DRAM bandwidth. No hardware-counter causal L2/HBM claim is in scope.
 
-The runtime gate also requires the reviewed all-16-unit positive rounding-ablation publication, its matched predecessor audit with `all_matched=true`, the exact ablation controller/build/source pins and matching H100 UUID/driver. Those predecessor values are now recorded as draft eligibility metadata; `registered=false` continues to disable runtime until separate pipeline registration and a frozen pipeline source pin exist.
+The runtime gate requires the reviewed all-16-unit positive rounding-ablation publication, its matched predecessor audit with `all_matched=true`, the exact ablation controller/build/source pins and matching H100 UUID/driver. The immutable pipeline source pin is external to the plan to avoid self-reference. Held-out timing remains disabled until a positively closed pilot is published and its external TIMING_PIN is validated.

@@ -1,4 +1,4 @@
-"""CPU-only pipeline planning and a disabled-by-default supervised GPU entry."""
+"""CPU-only pipeline planning and a source-pinned supervised GPU entry."""
 import argparse
 from contextlib import contextmanager
 from datetime import datetime, timezone

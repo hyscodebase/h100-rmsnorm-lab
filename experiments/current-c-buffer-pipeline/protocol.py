@@ -1,7 +1,7 @@
 """CPU-only registration, eligibility and prepared-capability gates.
 
-No Torch, CUDA, SSH, driver, or GPU imports occur here. The draft remains
-registered=false and therefore cannot mint a runtime capability.
+No Torch, CUDA, SSH, driver, or GPU imports occur here. A runtime capability
+requires the registered plan and all literal source/build/predecessor pins.
 """
 
 from dataclasses import dataclass, field
