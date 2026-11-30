@@ -1,6 +1,6 @@
 # Wait policy × replay grouping with whole-window CPU accounting
 
-The campaign is collecting. 6/16 timing units and 4/4 arm-specific qualifications have closed receipts. 1/4 shape/seed sets cover all four arms.
+The campaign is collecting. 7/16 timing units and 4/4 arm-specific qualifications have closed receipts. 1/4 shape/seed sets cover all four arms.
 
 A uses R32 with a spin end-event request. B uses R32 with a blocking request. C uses the selected replay count with a spin request. D uses the selected count with a blocking request. The audit reconstructs the largest passing R8-before-R1 selection from the completed prior replay study's primary data and summary, checks its reviewed Git publication revision and file hashes, and retains all three selection input files in the inventory. Candidate selection and publication provenance are retained in the registered plan and summary. The four Williams rows balance arm positions and first-order predecessor assignments across the fresh seeds.
 
@@ -37,13 +37,13 @@ Each arm has a fresh qualification with its actual R. The graph-check probe reco
 
 This is a controlled synthetic workload on one H100 and one software stack. Seeds provide fresh inputs within the same device/session context. No statistical confidence interval or independent-device sample claim is made. Wall and CUDA-event durations have distinct recorded scopes.
 
-24 measured periods cover 24.44 wall minutes and 24.43 coordinated CUDA-event minutes. Remote checkpoint intervals cover 45.47 minutes.
+28 measured periods cover 28.57 wall minutes and 28.57 coordinated CUDA-event minutes. Remote checkpoint intervals cover 51.83 minutes.
 
-Whole-inner-window thread/process CPU totals are 1106.301/1107.884 seconds. Wrapper thread/process totals are 1106.318/1107.902 seconds.
+Whole-inner-window thread/process CPU totals are 1354.131/1355.969 seconds. Wrapper thread/process totals are 1354.150/1355.988 seconds.
 
-1399 in-period NVML observations have median GPU activity 100.000%, median power 698.336 W and peak VRAM 73191.250 MiB. Per-field counts and boundary-inclusive query gaps remain in the summary and period table.
+1641 in-period NVML observations have median GPU activity 100.000%, median power 698.345 W and peak VRAM 73191.250 MiB. Per-field counts and boundary-inclusive query gaps remain in the summary and period table.
 
-1867/1944 scheduled NVML slots were sampled and 77 were missed. Original errors and absent values remain in raw JSON. 10 registered units are uncompleted or unsuccessful.
+2119/2205 scheduled NVML slots were sampled and 86 were missed. Original errors and absent values remain in raw JSON. 9 registered units are uncompleted or unsuccessful.
 
 [Registered protocol](../../experiments/wait-replay-factorial/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and source identities](units.csv) · [Device samples](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
