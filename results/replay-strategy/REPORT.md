@@ -1,6 +1,6 @@
 # Replay grouping with blocking CUDA-event waits
 
-The campaign is collecting. 0/18 timing units and 0/6 selected-R qualifications have closed receipts. 0/6 shape/seed sets cover R1, R8 and R32.
+The campaign is collecting. 0/18 timing units and 3/6 selected-R qualifications have closed receipts. 0/6 shape/seed sets cover R1, R8 and R32.
 
 All arms request a blocking timed end event and use the same five-stage host instrumentation. R selects graph replays per stream within a burst. The captured graphs contain 32 independent pairs and use eight streams. One burst launches 8 × R graphs and processes 8 × R × 32 × input rows normalized rows. A period with B bursts therefore launches B × 8 × R graphs. The graph-launch count per normalized row is constant across arms.
 
@@ -53,9 +53,9 @@ Host-stage intervals overlap GPU execution. Synchronization duration can include
 
 [Per-call traces](traces.csv) · [Windows and cgroup observations](windows.csv) · [Period work and NVML coverage](periods.csv)
 
-0/0 scheduled NVML slots were sampled and 0 were missed. Original query errors and absent metric values remain in raw JSON.
+137/143 scheduled NVML slots were sampled and 6 were missed. Original query errors and absent metric values remain in raw JSON.
 
-24 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
+21 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
 
 [Protocol](../../experiments/replay-strategy/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and hashes](units.csv) · [NVML observations](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
