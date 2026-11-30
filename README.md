@@ -2,6 +2,8 @@
 
 **[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [H100 measurements and offline verifier (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
+The single-final-round candidate passed **all16 current-C exactness units**, including two fresh seed values. Both normalized output and updated residual matched bit-for-bit. All64 repeated-input hashes and128 C-reference output hash pairs matched the preceding negative study, supporting the paired comparison. This remains an operator compatibility result with no current-version timing. [Matched and fresh results](results/current-vllm-rounding-ablation/REPORT.md) · [Before/after exactness figure](results/current-vllm-rounding-ablation/figures/rounding-ablation.png)
+
 We benchmarked fused and separate residual addition and RMSNorm between two BF16 matrix multiplications on one NVIDIA H100 80GB HBM3 using synthetic inputs. At 512 input rows, fusion improved throughput more at output width 4,096 than at 12,288 in **all 10 matched seeds**. The median difference in fusion gain was **0.866 percentage points**. [Matched-width results](results/vram-scaling/REPORT.md#continuation-of-the-earlier-comparison)
 
 On November 29, five seeds completed all six batch-size and width combinations. The table gives the median change in fused throughput from each seed’s own 512-row baseline.
