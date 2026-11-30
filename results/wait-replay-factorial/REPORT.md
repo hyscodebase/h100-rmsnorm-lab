@@ -1,6 +1,6 @@
 # Wait policy × replay grouping with whole-window CPU accounting
 
-The campaign is collecting. 0/16 timing units and 2/4 arm-specific qualifications have closed receipts. 0/4 shape/seed sets cover all four arms.
+The campaign is collecting. 0/16 timing units and 4/4 arm-specific qualifications have closed receipts. 0/4 shape/seed sets cover all four arms.
 
 A uses R32 with a spin end-event request. B uses R32 with a blocking request. C uses the selected replay count with a spin request. D uses the selected count with a blocking request. The audit reconstructs the largest passing R8-before-R1 selection from the completed prior replay study's primary data and summary, checks its reviewed Git publication revision and file hashes, and retains all three selection input files in the inventory. Candidate selection and publication provenance are retained in the registered plan and summary. The four Williams rows balance arm positions and first-order predecessor assignments across the fresh seeds.
 
@@ -37,13 +37,13 @@ Each arm has a fresh qualification with its actual R. The graph-check probe reco
 
 This is a controlled synthetic workload on one H100 and one software stack. Seeds provide fresh inputs within the same device/session context. No statistical confidence interval or independent-device sample claim is made. Wall and CUDA-event durations have distinct recorded scopes.
 
-0 measured periods cover 0.00 wall minutes and 0.00 coordinated CUDA-event minutes. Remote checkpoint intervals cover 3.85 minutes.
+0 measured periods cover 0.00 wall minutes and 0.00 coordinated CUDA-event minutes. Remote checkpoint intervals cover 7.59 minutes.
 
 Whole-inner-window thread/process CPU totals are 0.000/0.000 seconds. Wrapper thread/process totals are 0.000/0.000 seconds.
 
 0 in-period NVML observations have median GPU activity —%, median power — W and peak VRAM — MiB. Per-field counts and boundary-inclusive query gaps remain in the summary and period table.
 
-204/207 scheduled NVML slots were sampled and 3 were missed. Original errors and absent values remain in raw JSON. 18 registered units are uncompleted or unsuccessful.
+404/417 scheduled NVML slots were sampled and 13 were missed. Original errors and absent values remain in raw JSON. 16 registered units are uncompleted or unsuccessful.
 
 [Registered protocol](../../experiments/wait-replay-factorial/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and source identities](units.csv) · [Device samples](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
