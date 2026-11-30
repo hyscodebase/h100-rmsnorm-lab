@@ -1,6 +1,6 @@
 # H100 timing diagnostic continuation
 
-The continuation is complete. 3/3 new timing units have closed receipts. Three published mode-specific qualification objects are reused with source and payload hashes. 1 cases have both modes within this continuation.
+The continuation is complete. 3/3 new timing units have closed receipts. Three published mode-specific qualification objects are reused with source and payload hashes. The number of complete mode comparisons within this continuation is 1.
 
 The original mode retains the prior Replay.burst body and collection window. The instrumented mode records its host stages, thread/process CPU time and resource-counter changes, with cgroup snapshots outside its windows. These cgroup boundaries are instrumented-mode observations. Both modes retain the same inputs, residual kernel binaries, backend order and four 24-second measured periods. Every accepted measured unit passed the four-output and immutable-input checks. The reused mode-specific qualifications and frozen measurement-wrapper identities are retained.
 

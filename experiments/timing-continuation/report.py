@@ -502,7 +502,10 @@ def fmt(value):
 def report_text(summary, pairs):
     lines=[
         "# H100 timing diagnostic continuation","",
-        f'The continuation is {summary["state"]}. {summary["timing_units"]}/{summary["registered_timing_units"]} new timing units have closed receipts. Three published mode-specific qualification objects are reused with source and payload hashes. {summary["complete_mode_pairs"]} cases have both modes within this continuation.',"",
+        f'The continuation is {summary["state"]}. '
+        f'{summary["timing_units"]}/{summary["registered_timing_units"]} new timing units have closed receipts. '
+        'Three published mode-specific qualification objects are reused with source and payload hashes. '
+        f'The number of complete mode comparisons within this continuation is {summary["complete_mode_pairs"]}.',"",
         "The original mode retains the prior Replay.burst body and collection window. The instrumented mode records its host stages, thread/process CPU time and resource-counter changes, with cgroup snapshots outside its windows. These cgroup boundaries are instrumented-mode observations. Both modes retain the same inputs, residual kernel binaries, backend order and four 24-second measured periods. Every accepted measured unit passed the four-output and immutable-input checks. The reused mode-specific qualifications and frozen measurement-wrapper identities are retained.","",
         "| Registered rows | Output width | Completed timing units | Complete mode pairs |",
         "|---:|---:|---:|---:|",
