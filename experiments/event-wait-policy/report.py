@@ -522,8 +522,19 @@ TABLE_FIELDS = {
 def build(closed=False, verify=False):
     tables, summary, inventory = audit()
     if verify:
-        closed = r.read(c.OUT / "summary.json")["state"] in ("closed", "complete")
-    summary["state"] = "complete" if not summary["missing_units"] else "closed" if closed else "collecting"
+        saved_state = r.read(c.OUT / "summary.json")["state"]
+        closed = saved_state in ("closed", "complete")
+        paused = saved_state == "paused"
+    else:
+        paused = r.MARKER.exists()
+    if not summary["missing_units"]:
+        summary["state"] = "complete"
+    elif closed:
+        summary["state"] = "closed"
+    elif paused:
+        summary["state"] = "paused"
+    else:
+        summary["state"] = "collecting"
     outputs = {name: csv_bytes(tables[name], fields) for name, fields in TABLE_FIELDS.items()}
     outputs["summary.json"] = (json.dumps(summary, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
     outputs["REPORT.md"] = report_text(summary)
