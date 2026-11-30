@@ -1,6 +1,6 @@
 # CUDA end-event wait policy on one H100
 
-The campaign is collecting. 11/20 timing units and 4/4 fresh qualifications have closed receipts. 5/10 shape/seed cases have both policies.
+The campaign is collecting. 12/20 timing units and 4/4 fresh qualifications have closed receipts. 6/10 shape/seed cases have both policies.
 
 The spin arm requests an end event with timing enabled and blocking disabled. The blocking arm requests blocking enabled. Constructor requests are retained for every Replay instance. Both arms use the same host-stage instrumentation, streams, graph work, immutable inputs, captured residual binaries and four 24-second measured periods. Every accepted unit passed the recorded four-output and immutable-input checks.
 
@@ -18,8 +18,8 @@ CPU per row is total measured-burst thread CPU time divided by total normalized 
 |---:|---:|---|---:|---:|---:|---:|---|
 | 1,536 | 4,096 | split | 3/5 | 0.005 | 1.001 | 3/3 | pending |
 | 1,536 | 4,096 | fused | 3/5 | 0.006 | 1.001 | 3/3 | pending |
-| 3,328 | 4,096 | split | 2/5 | 0.751 | 1.000 | 0/2 | pending |
-| 3,328 | 4,096 | fused | 2/5 | 0.751 | 1.000 | 0/2 | pending |
+| 3,328 | 4,096 | split | 3/5 | 0.751 | 1.000 | 0/3 | pending |
+| 3,328 | 4,096 | fused | 3/5 | 0.752 | 0.999 | 0/3 | pending |
 
 Collection paused after the first spin timing while the local qualification-decoding validator was corrected. Its completed GPU record was recovered from the preserved rejected evidence. The first pair's checkpoint-start gap includes that repair pause, and the pair contributes to the registered outcomes.
 
@@ -29,33 +29,33 @@ Missing policies remain blank in the per-seed table. Every completed pair remain
 
 ## Host stages and resources
 
-571 instrumented calls belong to measured periods.
+603 instrumented calls belong to measured periods.
 
 | Stage or counter | Total seconds | Median call seconds | Maximum call seconds |
 |---|---:|---:|---:|
 | prefix_seconds | 0.005 | 0.000 | 0.000 |
-| begin_record_seconds | 0.010 | 0.000 | 0.000 |
-| enqueue_seconds | 374.118 | 0.007 | 2.364 |
+| begin_record_seconds | 0.011 | 0.000 | 0.000 |
+| enqueue_seconds | 448.430 | 0.007 | 2.364 |
 | end_record_seconds | 0.003 | 0.000 | 0.000 |
-| synchronize_seconds | 710.837 | 1.378 | 3.501 |
+| synchronize_seconds | 735.490 | 1.377 | 3.501 |
 | elapsed_query_seconds | 0.017 | 0.000 | 0.000 |
 | suffix_seconds | 0.023 | 0.000 | 0.000 |
-| call_wall_seconds | 1085.013 | 1.413 | 3.506 |
-| thread_cpu_seconds | 693.938 | 1.385 | 3.145 |
-| process_cpu_seconds | 695.251 | 1.386 | 3.148 |
-| unclassified_wall_minus_thread_cpu_seconds | 391.075 | 0.764 | 2.501 |
+| call_wall_seconds | 1183.979 | 1.415 | 3.506 |
+| thread_cpu_seconds | 792.898 | 1.393 | 3.145 |
+| process_cpu_seconds | 794.317 | 1.395 | 3.148 |
+| unclassified_wall_minus_thread_cpu_seconds | 391.081 | 0.763 | 2.501 |
 
 Host-stage wall intervals overlap GPU execution. Synchronization duration can include GPU work and other delays. Wall minus thread CPU time is unclassified blocking or off-CPU time. These counters retain their recorded scopes and do not identify the underlying scheduler, driver or device cause.
 
 [Requested end-event flags](event-requests.csv) · [Per-call traces](traces.csv) · [Windows and cgroup observations](windows.csv) · [Periods and sample coverage](periods.csv)
 
-The checkpoint intervals cover 42.40 minutes. 44 measured periods contain 17.82 CUDA-event minutes and 18.08 wall minutes.
+The checkpoint intervals cover 46.30 minutes. 48 measured periods contain 19.47 CUDA-event minutes and 19.73 wall minutes.
 
-1038 in-period NVML observations have median GPU activity 100.0%, median power 698.529 W and peak residency 71.48 GiB. Sample counts, boundary-inclusive query gaps and per-field observation counts remain available.
+1129 in-period NVML observations have median GPU activity 100%, median power 698.536 W and peak residency 71.48 GiB. Sample counts, boundary-inclusive query gaps and per-field observation counts remain available.
 
-1409/1467 scheduled NVML slots were sampled and 58 were missed. Original query errors and absent metric values remain in the raw JSON.
+1514/1579 scheduled NVML slots were sampled and 65 were missed. Original query errors and absent metric values remain in the raw JSON.
 
-9 registered units are uncompleted or unsuccessful. Their keys and failed units are listed in the summary.
+8 registered units are uncompleted or unsuccessful. Their keys and failed units are listed in the summary.
 
 [Registered protocol](../../experiments/event-wait-policy/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and hashes](units.csv) · [NVML observations](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
