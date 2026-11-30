@@ -1,6 +1,6 @@
 # Replay grouping with blocking CUDA-event waits
 
-The campaign is collecting. 13/18 timing units and 6/6 selected-R qualifications have closed receipts. 4/6 shape/seed sets cover R1, R8 and R32.
+The campaign is complete. 18/18 timing units and 6/6 selected-R qualifications have closed receipts. 6/6 shape/seed sets cover R1, R8 and R32.
 
 All arms request a blocking timed end event and use the same five-stage host instrumentation. R selects graph replays per stream within a burst. The captured graphs contain 32 independent pairs and use eight streams. One burst launches 8 × R graphs and processes 8 × R × 32 × input rows normalized rows. A period with B bursts therefore launches B × 8 × R graphs. The graph-launch count per normalized row is constant across arms.
 
@@ -20,14 +20,14 @@ Thread and process CPU values are sampled per instrumented Replay.burst. The CPU
 
 | Rows | Width | Candidate | Backend | Complete seeds | CPU ratio median | Wall ratio median | Event ratio median | Joint passes | Outcome |
 |---:|---:|---|---|---:|---:|---:|---:|---:|---|
-| 1,536 | 4,096 | r1 | split | 2/3 | 3.795 | 0.993 | 1.008 | 0/2 | pending |
-| 1,536 | 4,096 | r1 | fused | 2/3 | 4.038 | 0.986 | 1.001 | 0/2 | pending |
-| 1,536 | 4,096 | r8 | split | 2/3 | 1.673 | 0.999 | 1.000 | 0/2 | pending |
-| 1,536 | 4,096 | r8 | fused | 2/3 | 1.779 | 0.997 | 0.999 | 0/2 | pending |
-| 3,328 | 4,096 | r1 | split | 2/3 | 0.041 | 0.994 | 1.001 | 2/2 | pending |
-| 3,328 | 4,096 | r1 | fused | 2/3 | 0.041 | 0.996 | 1.003 | 2/2 | pending |
-| 3,328 | 4,096 | r8 | split | 2/3 | 0.021 | 0.999 | 1.000 | 2/2 | pending |
-| 3,328 | 4,096 | r8 | fused | 2/3 | 0.021 | 1.000 | 1.000 | 2/2 | pending |
+| 1,536 | 4,096 | r1 | split | 3/3 | 3.910 | 0.994 | 1.008 | 0/3 | does not pass |
+| 1,536 | 4,096 | r1 | fused | 3/3 | 3.980 | 0.986 | 1.001 | 0/3 | does not pass |
+| 1,536 | 4,096 | r8 | split | 3/3 | 1.674 | 1.001 | 1.003 | 0/3 | does not pass |
+| 1,536 | 4,096 | r8 | fused | 3/3 | 1.755 | 0.999 | 1.001 | 0/3 | does not pass |
+| 3,328 | 4,096 | r1 | split | 3/3 | 0.040 | 0.994 | 1.001 | 3/3 | passes |
+| 3,328 | 4,096 | r1 | fused | 3/3 | 0.042 | 0.996 | 1.002 | 3/3 | passes |
+| 3,328 | 4,096 | r8 | split | 3/3 | 0.022 | 0.999 | 0.999 | 3/3 | passes |
+| 3,328 | 4,096 | r8 | fused | 3/3 | 0.021 | 1.000 | 1.000 | 3/3 | passes |
 
 [Every candidate/seed/backend ratio and criterion](primary.csv) · [Absolute backend rates and CPU/work accounting](backend-rates.csv) · [Per-strategy fusion rates](cases.csv) · [Both backend orders](orders.csv)
 
@@ -35,33 +35,33 @@ The per-seed table records each strategy's remote checkpoint start, finish, meas
 
 ## Recorded host stages and device observations
 
-7424 instrumented calls belong to measured periods. Warm-up calls retain their own markers.
+11032 instrumented calls belong to measured periods. Warm-up calls retain their own markers.
 
 | Stage or counter | Total seconds | Median call seconds | Maximum call seconds |
 |---|---:|---:|---:|
-| prefix_seconds | 0.101 | 0.000 | 0.000 |
-| begin_record_seconds | 0.202 | 0.000 | 0.000 |
-| enqueue_seconds | 163.904 | 0.001 | 2.355 |
-| end_record_seconds | 0.089 | 0.000 | 0.000 |
-| synchronize_seconds | 1103.087 | 0.044 | 1.414 |
-| elapsed_query_seconds | 0.329 | 0.000 | 0.000 |
-| suffix_seconds | 0.421 | 0.000 | 0.000 |
-| call_wall_seconds | 1268.134 | 0.045 | 3.138 |
-| thread_cpu_seconds | 165.336 | 0.001 | 2.355 |
-| process_cpu_seconds | 168.047 | 0.001 | 2.357 |
-| unclassified_wall_minus_thread_cpu_seconds | 1102.799 | 0.044 | 1.414 |
+| prefix_seconds | 0.149 | 0.000 | 0.000 |
+| begin_record_seconds | 0.297 | 0.000 | 0.000 |
+| enqueue_seconds | 245.252 | 0.001 | 2.355 |
+| end_record_seconds | 0.131 | 0.000 | 0.000 |
+| synchronize_seconds | 1506.778 | 0.044 | 1.414 |
+| elapsed_query_seconds | 0.485 | 0.000 | 0.000 |
+| suffix_seconds | 0.618 | 0.000 | 0.000 |
+| call_wall_seconds | 1753.711 | 0.045 | 3.138 |
+| thread_cpu_seconds | 247.363 | 0.001 | 2.355 |
+| process_cpu_seconds | 251.233 | 0.001 | 2.359 |
+| unclassified_wall_minus_thread_cpu_seconds | 1506.349 | 0.044 | 1.414 |
 
 Host-stage intervals overlap GPU execution. Synchronization duration can include device work and other delays. Wall minus thread CPU time is unclassified blocking or off-CPU time. These observations preserve their recorded scopes. The grouping comparison does not isolate queue depth from synchronization frequency or establish an internal driver/scheduler cause.
 
 [Per-call traces](traces.csv) · [Windows and cgroup observations](windows.csv) · [Period work and NVML coverage](periods.csv)
 
-The checkpoint intervals cover 51.20 minutes. 52 measured periods contain 21.05 CUDA-event minutes and 21.14 wall minutes.
+The checkpoint intervals cover 68.45 minutes. 72 measured periods contain 29.11 CUDA-event minutes and 29.23 wall minutes.
 
-1211 in-period NVML observations have median GPU activity 100%, median power 698.260 W and peak residency 71.48 GiB. Per-field counts and boundary-inclusive query gaps remain available.
+1663 in-period NVML observations have median GPU activity 100%, median power 698.291 W and peak residency 71.48 GiB. Per-field counts and boundary-inclusive query gaps remain available.
 
-1729/1798 scheduled NVML slots were sampled and 69 were missed. Original query errors and absent metric values remain in raw JSON.
+2221/2320 scheduled NVML slots were sampled and 99 were missed. Original query errors and absent metric values remain in raw JSON.
 
-5 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
+0 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
 
 [Protocol](../../experiments/replay-strategy/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and hashes](units.csv) · [NVML observations](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
