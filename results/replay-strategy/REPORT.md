@@ -16,6 +16,8 @@ R1 and R8 are each compared with the matched R32 blocking reference. For both ba
 
 CPU per row is total measured-burst thread CPU time divided by normalized rows in that backend's two measured periods. The measured CPU interval includes instrumentation work, and the number of instrumented calls per normalized row changes with R. Wall and event throughput each use the median of two period rates. Warm-up traces and process CPU time retain separate fields.
 
+Thread and process CPU values are sampled per instrumented Replay.burst. The CPU-per-row criterion therefore excludes loop/control bookkeeping between bursts and CPU use outside measured burst calls. Since R changes the number of burst calls per normalized row, that excluded overhead may also vary with R. The separate wall-throughput criterion retains elapsed time across the whole measured loop.
+
 | Rows | Width | Candidate | Backend | Complete seeds | CPU ratio median | Wall ratio median | Event ratio median | Joint passes | Outcome |
 |---:|---:|---|---|---:|---:|---:|---:|---:|---|
 | 1,536 | 4,096 | r1 | split | 0/3 | — | — | — | 0/0 | pending |
