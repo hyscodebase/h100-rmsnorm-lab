@@ -1,6 +1,6 @@
 # vLLM v0.34.0 source-baseline build qualification
 
-Status: design only. This is not a registered experiment, completed build, compatibility result, or performance claim. Do not begin any build, package installation, device query, or GPU work until the active native finite study has completed and its artifacts/status have been reviewed.
+Historical staged design, written before environment setup. The native study has since closed and been reviewed in PR #83. Actual setup/build evidence is in the [preparation status](../results/current-vllm-qualification/STATUS.md); the plan remains unregistered and runtime/performance unqualified. The original CUDA 12.6 build failed in another operator and the [pre-GPU amendment](../experiments/current-vllm-qualification/AMENDMENT_20261201_CUDA129.md) selects CUDA 12.9 compiler/CCCL while retaining Torch 2.14.0+cu126. Original design steps below are retained as chronology, not a claim that no setup occurred.
 
 ## Objective and fixed source identity
 
@@ -8,7 +8,7 @@ The intended evidence is operator-level compatibility with the current C++ imple
 
 Qualify a reproducible operator-level baseline from the unmodified vLLM v0.34.0 source, then qualify the existing Triton candidate in the same software environment. Keep this separate from the archived vLLM 0.10.0/Torch 2.7.1/cu128 comparison. The target is source commit [`62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`](https://github.com/vllm-project/vllm/releases/tag/v0.34.0); the kernel source is [`csrc/layernorm_kernels.cu`](https://github.com/vllm-project/vllm/blob/v0.34.0/csrc/layernorm_kernels.cu), fetched blob SHA `8d6741ddac48371391826b20c88465f307fb7fa3` in the source audit. Preserve that file byte-for-byte. It implements the current CUB `BlockReduce` fused add+RMSNorm path, not the candidate's hand-written shuffle implementation.
 
-## Intended software lane
+## Initial software lane, superseded before GPU data
 
 Use an isolated environment and exact pins:
 

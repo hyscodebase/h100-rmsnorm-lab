@@ -1,0 +1,4931 @@
+{
+  "schema": "current-vllm-direct-build-phase-v1",
+  "phase": "build",
+  "status": "success",
+  "started_utc": "2026-11-30T21:20:12.528588+00:00",
+  "finished_utc": "2026-11-30T21:34:53.081716+00:00",
+  "timeout_seconds": 3600,
+  "cleanup_grace_seconds": 30,
+  "command": [
+    "/root/Data/h100-vllm034-cu126/env/bin/cmake",
+    "--build",
+    "/tmp/h100-vllm034-cu126/build-attempt6",
+    "--target",
+    "_C_stable_libtorch",
+    "--parallel",
+    "8"
+  ],
+  "return_code": 0,
+  "timed_out": false,
+  "resource_aborted": null,
+  "interrupted_signal": null,
+  "source_path": "/tmp/h100-vllm034-cu126/src/vllm",
+  "build_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+  "prior_receipt": {
+    "phase": "configure",
+    "path": "/root/Data/h100-vllm034-cu126/build-proof/attempt6/configure.json",
+    "sha256": "7e2ecf11a0130ee6bae582c1a0b5e5a7931fece4f4dac39e74f6fde9d8169b05",
+    "bytes": 42344
+  },
+  "source": {
+    "revision": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "status_porcelain": "",
+    "clean": true,
+    "status_scope": "Git porcelain including untracked files"
+  },
+  "environment_allowlist": {
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8"
+  },
+  "effective_build_environment": {
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/root/Data/h100-vllm034-cu126/env/bin:/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin",
+    "CC": "/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-gcc",
+    "CXX": "/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++",
+    "CUDACXX": "/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc",
+    "CUDAHOSTCXX": "/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++",
+    "CUDA_HOME": "/root/Data/h100-vllm034-cu126/cuda129-official-payload",
+    "TORCH_CUDA_ARCH_LIST": "9.0",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "safe.directory",
+    "GIT_CONFIG_VALUE_0": "/tmp/h100-vllm034-cu126/src/vllm"
+  },
+  "tool_paths": {
+    "gcc": "/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++",
+    "cc": "/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-gcc",
+    "nvcc": "/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc",
+    "python": "/root/Data/h100-vllm034-cu126/env/bin/python3.12",
+    "cmake": "/root/Data/h100-vllm034-cu126/env/bin/cmake",
+    "ninja": "/root/Data/h100-vllm034-cu126/env/bin/ninja"
+  },
+  "tool_versions": {
+    "gcc": {
+      "command": [
+        "/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++",
+        "--version"
+      ],
+      "return_code": 0,
+      "stdout": "x86_64-conda-linux-gnu-g++ (conda-forge gcc 13.4.0-20) 13.4.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    "nvcc": {
+      "command": [
+        "/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc",
+        "--version"
+      ],
+      "return_code": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:21:03_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0\n",
+      "stderr": ""
+    },
+    "python": {
+      "command": [
+        "/root/Data/h100-vllm034-cu126/env/bin/python3.12",
+        "--version"
+      ],
+      "return_code": 0,
+      "stdout": "Python 3.12.16\n",
+      "stderr": ""
+    },
+    "cmake": {
+      "command": [
+        "/root/Data/h100-vllm034-cu126/env/bin/cmake",
+        "--version"
+      ],
+      "return_code": 0,
+      "stdout": "cmake version 4.4.5\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+      "stderr": ""
+    },
+    "ninja": {
+      "command": [
+        "/root/Data/h100-vllm034-cu126/env/bin/ninja",
+        "--version"
+      ],
+      "return_code": 0,
+      "stdout": "1.13.2.git.kitware.jobserver-pipe-1\n",
+      "stderr": ""
+    }
+  },
+  "cuda_layout": {
+    "prefix": "/root/Data/h100-vllm034-cu126/cuda129-official-payload",
+    "nvcc": "/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc",
+    "legacy_findcuda_root": "/root/Data/h100-vllm034-cu126/cuda129-official-payload",
+    "header_dirs": [
+      "/root/Data/h100-vllm034-cu126/cuda129-official-payload/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cublas/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cuda_cupti/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cuda_nvrtc/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cuda_runtime/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cudnn/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cufft/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cufile/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/curand/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cusolver/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cusparse/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cusparselt/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nccl/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nvjitlink/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nvshmem/include",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nvtx/include"
+    ],
+    "library_dirs": [
+      "/root/Data/h100-vllm034-cu126/cuda129-official-payload/lib",
+      "/root/Data/h100-vllm034-cu126/cuda129-official-payload/lib/stubs",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cublas/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cuda_cupti/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cuda_nvrtc/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cuda_runtime/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cudnn/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cufft/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cufile/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/curand/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cusolver/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cusparse/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/cusparselt/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nccl/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nvjitlink/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nvshmem/lib",
+      "/root/Data/h100-vllm034-cu126/env/lib/python3.12/site-packages/nvidia/nvtx/lib"
+    ],
+    "torch_cudatoolkit_include_override": "/root/Data/h100-vllm034-cu126/cuda129-official-payload/include",
+    "layout": "flat"
+  },
+  "resource_samples": [
+    {
+      "elapsed_seconds": 0.013,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492438880256,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 3598684160
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 100974522368
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 101023703040
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 101186580480
+          }
+        ],
+        "guard_bytes": 101186580480,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 5.024,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492313436160,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5137481728
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102509731840
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102559043584
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 102721536000
+          }
+        ],
+        "guard_bytes": 102721536000,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 10.037,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492277030912,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6467629056
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103839731712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103889043456
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104051404800
+          }
+        ],
+        "guard_bytes": 104051404800,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 15.05,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492234387456,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5572276224
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102944436224
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102994010112
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103156371456
+          }
+        ],
+        "guard_bytes": 103156371456,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 20.062,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492198273024,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5856686080
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103228887040
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103278198784
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103440691200
+          }
+        ],
+        "guard_bytes": 103440691200,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 25.074,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492182720512,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5526499328
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102898417664
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102947598336
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103110090752
+          }
+        ],
+        "guard_bytes": 103110090752,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 30.085,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492097757184,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5642498048
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103014735872
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103064047616
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103227191296
+          }
+        ],
+        "guard_bytes": 103227191296,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 35.098,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492138713088,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5849935872
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103222960128
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103272665088
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103435943936
+          }
+        ],
+        "guard_bytes": 103435943936,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 40.11,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492109512704,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5502984192
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102875615232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102925189120
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103088336896
+          }
+        ],
+        "guard_bytes": 103088336896,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 45.123,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492155322368,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5579239424
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102951329792
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103000641536
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103163527168
+          }
+        ],
+        "guard_bytes": 103163527168,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 50.136,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492102946816,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5225771008
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102597910528
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102647222272
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 102809976832
+          }
+        ],
+        "guard_bytes": 102809976832,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 55.148,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492126101504,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5355167744
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102727602176
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102776782848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 102939926528
+          }
+        ],
+        "guard_bytes": 102939926528,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 60.161,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 492103086080,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5719900160
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103093063680
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103142637568
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103305920512
+          }
+        ],
+        "guard_bytes": 103305920512,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 65.175,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491917557760,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7419441152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104792088576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104841924608
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 105004814336
+          }
+        ],
+        "guard_bytes": 105004814336,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 70.187,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491787726848,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7826747392
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 105198964736
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 105248407552
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 105411166208
+          }
+        ],
+        "guard_bytes": 105411166208,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 75.001,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491777937408,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 12719468544
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 110091378688
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 110140690432
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 110303444992
+          }
+        ],
+        "guard_bytes": 110303444992,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 80.014,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491778879488,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 15493926912
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 112863719424
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 112908984320
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 113067429888
+          }
+        ],
+        "guard_bytes": 113067429888,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 85.027,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491758911488,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 21773312000
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 119145476096
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 119194656768
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 119357415424
+          }
+        ],
+        "guard_bytes": 119357415424,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 90.04,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491712708608,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 25317912576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 122690035712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 122739478528
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 122902106112
+          }
+        ],
+        "guard_bytes": 122902106112,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 95.053,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491660804096,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 29511565312
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 126883328000
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 126932639744
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 127095005184
+          }
+        ],
+        "guard_bytes": 127095005184,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 100.067,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491711787008,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 32555995136
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 129928151040
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 129977462784
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 130139828224
+          }
+        ],
+        "guard_bytes": 130139828224,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 105.079,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491721179136,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 36764708864
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 134136602624
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 134185783296
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 134348021760
+          }
+        ],
+        "guard_bytes": 134348021760,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 110.094,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491668246528,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 39844515840
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 137216462848
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 137265905664
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 137428537344
+          }
+        ],
+        "guard_bytes": 137428537344,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 115.107,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491728789504,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 42880499712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 140252315648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 140301627392
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 140463996928
+          }
+        ],
+        "guard_bytes": 140463996928,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 120.122,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491689025536,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 46952562688
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 144324763648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 144373944320
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 144536702976
+          }
+        ],
+        "guard_bytes": 144536702976,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 125.137,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491669143552,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 49907617792
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 147279482880
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 147328794624
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 147491422208
+          }
+        ],
+        "guard_bytes": 147491422208,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 130.151,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491669143552,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 53368147968
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 150740172800
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 150789353472
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 150952108032
+          }
+        ],
+        "guard_bytes": 150952108032,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 135.164,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491669143552,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 56339337216
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 153711235072
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 153760415744
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 153922908160
+          }
+        ],
+        "guard_bytes": 153922908160,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 140.178,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491669143552,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 59051163648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 156422926336
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 156472238080
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 156634861568
+          }
+        ],
+        "guard_bytes": 156634861568,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 145.191,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491669143552,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 61972492288
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 159344259072
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 159393439744
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 159556059136
+          }
+        ],
+        "guard_bytes": 159556059136,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 150.003,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491401011200,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 64635170816
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 162006949888
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 162056130560
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 162218618880
+          }
+        ],
+        "guard_bytes": 162218618880,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 155.014,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491128836096,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 62418591744
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 159790227456
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 159839539200
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 160001777664
+          }
+        ],
+        "guard_bytes": 160001777664,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 160.026,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489791094784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 66451234816
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 163822858240
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 163872038912
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 164035698688
+          }
+        ],
+        "guard_bytes": 164035698688,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 165.039,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488449384448,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 46747471872
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 144119304192
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 144168484864
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 144331894784
+          }
+        ],
+        "guard_bytes": 144331894784,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 170.053,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488449314816,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 30248677376
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 127620587520
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 127669899264
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 127832772608
+          }
+        ],
+        "guard_bytes": 127832772608,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 175.066,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488449314816,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 28000206848
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 125371867136
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 125421178880
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 125584179200
+          }
+        ],
+        "guard_bytes": 125584179200,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 180.079,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488449314816,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 28931284992
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 126302937088
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 126352117760
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 126514991104
+          }
+        ],
+        "guard_bytes": 126514991104,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 185.092,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488126648320,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 28924387328
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 126296064000
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 126345375744
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 126508118016
+          }
+        ],
+        "guard_bytes": 126508118016,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 190.105,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488555741184,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 22005481472
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 119377653760
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 119427096576
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 119590903808
+          }
+        ],
+        "guard_bytes": 119590903808,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 195.119,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488769798144,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 22501892096
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 119873859584
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 119923302400
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 120086585344
+          }
+        ],
+        "guard_bytes": 120086585344,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 200.133,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489155059712,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 23184982016
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 120556707840
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 120606019584
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 120769302528
+          }
+        ],
+        "guard_bytes": 120769302528,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 205.149,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488548294656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 29711929344
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 127084019712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 127133593600
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 127296741376
+          }
+        ],
+        "guard_bytes": 127296741376,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 210.165,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488502042624,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 18595573760
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 115967266816
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 116016578560
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 116179468288
+          }
+        ],
+        "guard_bytes": 116179468288,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 215.18,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488448630784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 17438126080
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 114809880576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 114859323392
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 115021832192
+          }
+        ],
+        "guard_bytes": 115021832192,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 220.194,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489026383872,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 14216978432
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 111588974592
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 111638286336
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 111800795136
+          }
+        ],
+        "guard_bytes": 111800795136,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 225.01,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488891187200,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 14632861696
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 112004960256
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 112054272000
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 112216780800
+          }
+        ],
+        "guard_bytes": 112216780800,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 230.026,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490193670144,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 14754353152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 112126615552
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 112175927296
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 112338698240
+          }
+        ],
+        "guard_bytes": 112338698240,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 235.041,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490407948288,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 10217164800
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 107589156864
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 107638599680
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 107801235456
+          }
+        ],
+        "guard_bytes": 107801235456,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 240.056,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491023482880,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 9788981248
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 107161333760
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 107211431936
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 107374465024
+          }
+        ],
+        "guard_bytes": 107374465024,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 245.073,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491047407616,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 10498240512
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 107869831168
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 107919011840
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108081651712
+          }
+        ],
+        "guard_bytes": 108081651712,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 250.088,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491087548416,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11094257664
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108466003968
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108515184640
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108677562368
+          }
+        ],
+        "guard_bytes": 108677562368,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 255.104,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491506171904,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6914113536
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104285700096
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104335142912
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104497520640
+          }
+        ],
+        "guard_bytes": 104497520640,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 260.119,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491496566784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7968026624
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 105339662336
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 105388843008
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 105551351808
+          }
+        ],
+        "guard_bytes": 105551351808,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 265.134,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491439960064,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 8074289152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 105446031360
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 105495212032
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 105657589760
+          }
+        ],
+        "guard_bytes": 105657589760,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 270.15,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491367329792,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6934949888
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104306556928
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104355790848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104518168576
+          }
+        ],
+        "guard_bytes": 104518168576,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 275.165,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491831840768,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6788055040
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104159666176
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104208846848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104371224576
+          }
+        ],
+        "guard_bytes": 104371224576,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 280.181,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491771658240,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6829604864
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104201453568
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104250634240
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104413782016
+          }
+        ],
+        "guard_bytes": 104413782016,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 285.198,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491865612288,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5971566592
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103343513600
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103392694272
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103554936832
+          }
+        ],
+        "guard_bytes": 103554936832,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 290.012,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491867013120,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6563344384
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103935090688
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103984402432
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104146644992
+          }
+        ],
+        "guard_bytes": 104146644992,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 295.028,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491866701824,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6164115456
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103535591424
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103584772096
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103747141632
+          }
+        ],
+        "guard_bytes": 103747141632,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 300.042,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491768115200,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 9482018816
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 106853949440
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 106903392256
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 107066155008
+          }
+        ],
+        "guard_bytes": 107066155008,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 305.058,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491733803008,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 10198282240
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 107570503680
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 107620208640
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 107783090176
+          }
+        ],
+        "guard_bytes": 107783090176,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 310.074,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491701202944,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 14680600576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 112052527104
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 112101838848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 112265093120
+          }
+        ],
+        "guard_bytes": 112265093120,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 315.091,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491644874752,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 17522331648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 114893996032
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 114943307776
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 115105914880
+          }
+        ],
+        "guard_bytes": 115105914880,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 320.106,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491687194624,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 20614787072
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 117986443264
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 118035623936
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 118198231040
+          }
+        ],
+        "guard_bytes": 118198231040,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 325.123,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491653533696,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 24890404864
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 122262482944
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 122311663616
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 122474401792
+          }
+        ],
+        "guard_bytes": 122474401792,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 330.139,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491635421184,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 28067557376
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 125439574016
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 125489147904
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 125651628032
+          }
+        ],
+        "guard_bytes": 125651628032,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 335.155,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491635421184,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 32025849856
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 129397710848
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 129447022592
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 129609379840
+          }
+        ],
+        "guard_bytes": 129609379840,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 340.172,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491098963968,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 31541211136
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 128913186816
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 128962629632
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 129125117952
+          }
+        ],
+        "guard_bytes": 129125117952,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 345.187,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490830327808,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 29929172992
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 127301050368
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 127350362112
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 127512719360
+          }
+        ],
+        "guard_bytes": 127512719360,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 350.003,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490558746624,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 30831718400
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 128203689984
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 128253001728
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 128415363072
+          }
+        ],
+        "guard_bytes": 128415363072,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 355.018,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489469816832,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 33150865408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 130520649728
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 130563006464
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 130725363712
+          }
+        ],
+        "guard_bytes": 130725363712,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 360.034,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489469816832,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 26319224832
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123691347968
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123740528640
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123903270912
+          }
+        ],
+        "guard_bytes": 123903270912,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 365.05,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489469816832,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 25665310720
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123036905472
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123084509184
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123247517696
+          }
+        ],
+        "guard_bytes": 123247517696,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 370.066,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488996646912,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 26496360448
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123868090368
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123917402112
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 124080148480
+          }
+        ],
+        "guard_bytes": 124080148480,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 375.085,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488996646912,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 21043904512
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 118415515648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 118464696320
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 118627438592
+          }
+        ],
+        "guard_bytes": 118627438592,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 380.102,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489245495296,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 19525771264
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 116897636352
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 116946817024
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 117109821440
+          }
+        ],
+        "guard_bytes": 117109821440,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 385.121,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 488663572480,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 21475352576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 118847082496
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 118896263168
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 119059136512
+          }
+        ],
+        "guard_bytes": 119059136512,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 390.139,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489234878464,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 17594257408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 114964058112
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 115013763072
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 115176636416
+          }
+        ],
+        "guard_bytes": 115176636416,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 395.156,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489516118016,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 15921549312
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 113291345920
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 113340526592
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 113503264768
+          }
+        ],
+        "guard_bytes": 113503264768,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 400.174,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489484255232,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 17147068416
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 114516729856
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 114566172672
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 114728779776
+          }
+        ],
+        "guard_bytes": 114728779776,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 405.191,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489468526592,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 19551813632
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 116921741312
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 116970921984
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 117133402112
+          }
+        ],
+        "guard_bytes": 117133402112,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 410.007,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 489838256128,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 18655080448
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 116025102336
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 116074283008
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 116238327808
+          }
+        ],
+        "guard_bytes": 116238327808,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 415.023,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490062209024,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 19931631616
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 117301526528
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 117350707200
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 117514371072
+          }
+        ],
+        "guard_bytes": 117514371072,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 420.041,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490051629056,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 21543579648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 118913245184
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 118962425856
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 119125835776
+          }
+        ],
+        "guard_bytes": 119125835776,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 425.059,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490043641856,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 22997319680
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 120367255552
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 120416436224
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 120579588096
+          }
+        ],
+        "guard_bytes": 120579588096,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 430.075,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490163974144,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 22877302784
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 120246984704
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 120296165376
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 120459808768
+          }
+        ],
+        "guard_bytes": 120459808768,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 435.092,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490473889792,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 23756410880
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 121119936512
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 121164939264
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 121326108672
+          }
+        ],
+        "guard_bytes": 121326108672,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 440.11,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490573529088,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 24821149696
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 122190737408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 122239918080
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 122403053568
+          }
+        ],
+        "guard_bytes": 122403053568,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 445.128,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490587832320,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 25514233856
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 122883690496
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 122932871168
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123095613440
+          }
+        ],
+        "guard_bytes": 123095613440,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 450.144,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491061886976,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 23928537088
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 121297981440
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 121347162112
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 121509646336
+          }
+        ],
+        "guard_bytes": 121509646336,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 455.162,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491061886976,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 24855371776
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 122224820224
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 122274000896
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 122436354048
+          }
+        ],
+        "guard_bytes": 122436354048,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 460.179,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491061886976,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 25704779776
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123074334720
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123123646464
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123285999616
+          }
+        ],
+        "guard_bytes": 123285999616,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 465.195,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490952572928,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 25521651712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 122891231232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 122940542976
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123103027200
+          }
+        ],
+        "guard_bytes": 123103027200,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 470.013,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490952572928,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 26111193088
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123480645632
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123529957376
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123692306432
+          }
+        ],
+        "guard_bytes": 123692306432,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 475.031,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490932781056,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 26150248448
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123519840256
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123569152000
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123731501056
+          }
+        ],
+        "guard_bytes": 123731501056,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 480.049,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491210256384,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 26382827520
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 123752415232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 123801595904
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 123964334080
+          }
+        ],
+        "guard_bytes": 123964334080,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 485.067,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491210256384,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 26968854528
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 124338421760
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 124387602432
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 124550082560
+          }
+        ],
+        "guard_bytes": 124550082560,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 490.084,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491210256384,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 27375144960
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 124744720384
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 124793901056
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 124956270592
+          }
+        ],
+        "guard_bytes": 124956270592,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 495.102,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491210256384,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 28802727936
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 126172303360
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 126221484032
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 126383853568
+          }
+        ],
+        "guard_bytes": 126383853568,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 500.119,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490671648768,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 30465802240
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 127835496448
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 127884677120
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 128047177728
+          }
+        ],
+        "guard_bytes": 128047177728,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 505.136,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490401968128,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 22934081536
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 120304136192
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 120353972224
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 120516734976
+          }
+        ],
+        "guard_bytes": 120516734976,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 510.156,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 22455709696
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 119825661952
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 119875497984
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 120038129664
+          }
+        ],
+        "guard_bytes": 120038129664,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 515.172,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 13288468480
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 110657904640
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 110707085312
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 110869319680
+          }
+        ],
+        "guard_bytes": 110869319680,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 520.19,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11196944384
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108566495232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108615675904
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108778041344
+          }
+        ],
+        "guard_bytes": 108778041344,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 525.006,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11414867968
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108784529408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108833710080
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108995948544
+          }
+        ],
+        "guard_bytes": 108995948544,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 530.023,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11474501632
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108844187648
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108893368320
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 109055602688
+          }
+        ],
+        "guard_bytes": 109055602688,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 535.04,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11471089664
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108840525824
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108889706496
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 109051940864
+          }
+        ],
+        "guard_bytes": 109051940864,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 540.057,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11375595520
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108745035776
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108794216448
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108958117888
+          }
+        ],
+        "guard_bytes": 108958117888,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 545.075,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490134183936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11202334720
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108571901952
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108621082624
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108784340992
+          }
+        ],
+        "guard_bytes": 108784340992,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 550.093,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490277515264,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 8582033408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 105951641600
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 106000822272
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 106164727808
+          }
+        ],
+        "guard_bytes": 106164727808,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 555.111,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490272866304,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 9783357440
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 107152932864
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 107202113536
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 107366146048
+          }
+        ],
+        "guard_bytes": 107366146048,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 560.127,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490272866304,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11000594432
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108370538496
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108419850240
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108582854656
+          }
+        ],
+        "guard_bytes": 108582854656,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 565.144,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490272866304,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 11684327424
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 109053820928
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 109103001600
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 109266128896
+          }
+        ],
+        "guard_bytes": 109266128896,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 570.162,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490241933312,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 12339486720
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 109709074432
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 109758255104
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 109921255424
+          }
+        ],
+        "guard_bytes": 109921255424,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 575.18,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490056351744,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 10814009344
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 108183564288
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 108232744960
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 108395614208
+          }
+        ],
+        "guard_bytes": 108395614208,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 580.199,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491306102784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7065362432
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104434733056
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104483913728
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104646656000
+          }
+        ],
+        "guard_bytes": 104646656000,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 585.018,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491306102784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7011295232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104380878848
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104430059520
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104592670720
+          }
+        ],
+        "guard_bytes": 104592670720,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 590.036,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491306102784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7019118592
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104388493312
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104437673984
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104600285184
+          }
+        ],
+        "guard_bytes": 104600285184,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 595.053,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491306102784,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6981545984
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104350924800
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104400105472
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104562847744
+          }
+        ],
+        "guard_bytes": 104562847744,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 600.071,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5455093760
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102824435712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102873616384
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103036219392
+          }
+        ],
+        "guard_bytes": 103036219392,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 605.089,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5474869248
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102844313600
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102893494272
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103056097280
+          }
+        ],
+        "guard_bytes": 103056097280,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 610.107,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5471846400
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102841229312
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102890409984
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103053012992
+          }
+        ],
+        "guard_bytes": 103053012992,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 615.123,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5470199808
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102839689216
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102888869888
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103051472896
+          }
+        ],
+        "guard_bytes": 103051472896,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 620.139,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5508354048
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102877802496
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102926983168
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103089586176
+          }
+        ],
+        "guard_bytes": 103089586176,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 625.158,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5529145344
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102898610176
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102947790848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103110393856
+          }
+        ],
+        "guard_bytes": 103110393856,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 630.175,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5550485504
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102919852032
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102969032704
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103131746304
+          }
+        ],
+        "guard_bytes": 103131746304,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 635.192,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5551460352
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102921052160
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102970232832
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103132807168
+          }
+        ],
+        "guard_bytes": 103132807168,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 640.01,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5570289664
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102939873280
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102989053952
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103151628288
+          }
+        ],
+        "guard_bytes": 103151628288,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 645.027,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5575188480
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102944661504
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102993842176
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103156416512
+          }
+        ],
+        "guard_bytes": 103156416512,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 650.046,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5575102464
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102944497664
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102993678336
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103156252672
+          }
+        ],
+        "guard_bytes": 103156252672,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 655.063,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5605240832
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102974599168
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103023779840
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103186354176
+          }
+        ],
+        "guard_bytes": 103186354176,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 660.082,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5605765120
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102975320064
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103024500736
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103187206144
+          }
+        ],
+        "guard_bytes": 103187206144,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 665.099,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5660844032
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103030444032
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103079624704
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103242711040
+          }
+        ],
+        "guard_bytes": 103242711040,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 670.117,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5661220864
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103030784000
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103079964672
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103243579392
+          }
+        ],
+        "guard_bytes": 103243579392,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 675.135,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5674168320
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103043874816
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103093055488
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103256666112
+          }
+        ],
+        "guard_bytes": 103256666112,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 680.153,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5674110976
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103043633152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103092813824
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103255777280
+          }
+        ],
+        "guard_bytes": 103255777280,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 685.171,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5674143744
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103043551232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103092731904
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103255568384
+          }
+        ],
+        "guard_bytes": 103255568384,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 690.19,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5709438976
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103079071744
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103128252416
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103290974208
+          }
+        ],
+        "guard_bytes": 103290974208,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 695.007,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5710090240
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103079858176
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103129038848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103291502592
+          }
+        ],
+        "guard_bytes": 103291502592,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 700.026,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5720895488
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103090479104
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103139659776
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103302123520
+          }
+        ],
+        "guard_bytes": 103302123520,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 705.044,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5721030656
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103090712576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103139893248
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103302225920
+          }
+        ],
+        "guard_bytes": 103302225920,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 710.064,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5721034752
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103090704384
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103139885056
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103302217728
+          }
+        ],
+        "guard_bytes": 103302217728,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 715.082,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5746577408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103116148736
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103165329408
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103327662080
+          }
+        ],
+        "guard_bytes": 103327662080,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 720.102,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5755686912
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103125164032
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103174344704
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103336935424
+          }
+        ],
+        "guard_bytes": 103336935424,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 725.122,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491268567040,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5756510208
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103126179840
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103175360512
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103337947136
+          }
+        ],
+        "guard_bytes": 103337947136,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 730.141,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5756268544
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103126085632
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103175266304
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103337734144
+          }
+        ],
+        "guard_bytes": 103337734144,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 735.161,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5793779712
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103163572224
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103212752896
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103375351808
+          }
+        ],
+        "guard_bytes": 103375351808,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 740.179,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5794443264
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103164235776
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103213416448
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103375753216
+          }
+        ],
+        "guard_bytes": 103375753216,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 745.198,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5794488320
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103163957248
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103213137920
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103375347712
+          }
+        ],
+        "guard_bytes": 103375347712,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 750.017,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5794353152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103163715584
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103212896256
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103375106048
+          }
+        ],
+        "guard_bytes": 103375106048,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 755.037,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5798088704
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103167438848
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103216619520
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103378829312
+          }
+        ],
+        "guard_bytes": 103378829312,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 760.057,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5810536448
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103179890688
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103229071360
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103391281152
+          }
+        ],
+        "guard_bytes": 103391281152,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 765.075,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5811015680
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103180357632
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103229538304
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103391748096
+          }
+        ],
+        "guard_bytes": 103391748096,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 770.094,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5824049152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103193407488
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103242588160
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103404797952
+          }
+        ],
+        "guard_bytes": 103404797952,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 775.114,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5824032768
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103193419776
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103242600448
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103404810240
+          }
+        ],
+        "guard_bytes": 103404810240,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 780.133,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5863505920
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103232864256
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103282044928
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103444254720
+          }
+        ],
+        "guard_bytes": 103444254720,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 785.154,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5871222784
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103240613888
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103289794560
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103452135424
+          }
+        ],
+        "guard_bytes": 103452135424,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 790.17,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5889138688
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103258546176
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103307726848
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103471095808
+          }
+        ],
+        "guard_bytes": 103471095808,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 795.189,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5896392704
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103265816576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103314997248
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103478235136
+          }
+        ],
+        "guard_bytes": 103478235136,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 800.009,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5906051072
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103275421696
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103324602368
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103487836160
+          }
+        ],
+        "guard_bytes": 103487836160,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 805.029,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5912104960
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103281590272
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103330770944
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103493619712
+          }
+        ],
+        "guard_bytes": 103493619712,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 810.049,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5912121344
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103281508352
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103330689024
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103493279744
+          }
+        ],
+        "guard_bytes": 103493279744,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 815.07,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5941321728
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103310897152
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103360077824
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103522541568
+          }
+        ],
+        "guard_bytes": 103522541568,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 820.09,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5941874688
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103311351808
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103360532480
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103522996224
+          }
+        ],
+        "guard_bytes": 103522996224,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 825.109,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491269062656,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5966995456
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103336513536
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103385694208
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103548026880
+          }
+        ],
+        "guard_bytes": 103548026880,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 830.129,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491203534848,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 4986990592
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 102356746240
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 102406189056
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 102568783872
+          }
+        ],
+        "guard_bytes": 102568783872,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 835.147,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491158474752,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5849112576
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103218593792
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103267774464
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103430238208
+          }
+        ],
+        "guard_bytes": 103430238208,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 840.165,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491158474752,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6293868544
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103663226880
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103712407552
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103875129344
+          }
+        ],
+        "guard_bytes": 103875129344,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 845.184,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491103948800,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6533521408
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103902978048
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103952158720
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104114618368
+          }
+        ],
+        "guard_bytes": 104114618368,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 850.002,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491103948800,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6627467264
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103996821504
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104046002176
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104208461824
+          }
+        ],
+        "guard_bytes": 104208461824,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 855.021,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491036839936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6643421184
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104012767232
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104061947904
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104224407552
+          }
+        ],
+        "guard_bytes": 104224407552,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 860.038,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491036839936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6727208960
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104096673792
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104145854464
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104308187136
+          }
+        ],
+        "guard_bytes": 104308187136,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 865.057,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491036839936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 6897565696
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104267014144
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104316194816
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104478527488
+          }
+        ],
+        "guard_bytes": 104478527488,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 870.077,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 491036839936,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 7079956480
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 104449429504
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 104498610176
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 104660815872
+          }
+        ],
+        "guard_bytes": 104660815872,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    },
+    {
+      "elapsed_seconds": 875.096,
+      "disk_path": "/tmp/h100-vllm034-cu126/build-attempt6",
+      "disk_free_bytes": 490905300992,
+      "cgroup_memory": {
+        "observations": [
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/session-81023.scope/memory.current",
+            "bytes": 5703999488
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/user-0.slice/memory.current",
+            "bytes": 103073443840
+          },
+          {
+            "path": "/sys/fs/cgroup/user.slice/memory.current",
+            "bytes": 103122755584
+          },
+          {
+            "path": "/sys/fs/cgroup/memory.current",
+            "bytes": 103285092352
+          }
+        ],
+        "guard_bytes": 103285092352,
+        "guard_rule": "maximum visible memory.current across current cgroup and ancestors"
+      }
+    }
+  ],
+  "stdout_log": "/root/Data/h100-vllm034-cu126/build-proof/attempt6/build.stdout.log",
+  "stderr_log": "/root/Data/h100-vllm034-cu126/build-proof/attempt6/build.stderr.log",
+  "torch_imported_by_wrapper": false,
+  "gpu_inspected_by_wrapper": false,
+  "packages_installed_by_wrapper": false,
+  "performance_data_collected": false,
+  "scope": "CMake config itself imports Torch; this is build engineering evidence only",
+  "built_extension": {
+    "path": "/tmp/h100-vllm034-cu126/build-attempt6/_C_stable_libtorch.abi3.so",
+    "size_bytes": 437395744,
+    "sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a"
+  },
+  "elapsed_seconds": 880.553,
+  "stdout": {
+    "path": "/root/Data/h100-vllm034-cu126/build-proof/attempt6/build.stdout.log",
+    "bytes": 61288,
+    "sha256": "24cc58a03c7dcd636c1d8406ced2abfeb634a71d6ab27edec1b1b26169652ec3"
+  },
+  "stderr": {
+    "path": "/root/Data/h100-vllm034-cu126/build-proof/attempt6/build.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

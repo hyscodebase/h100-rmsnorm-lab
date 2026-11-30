@@ -1,0 +1,3 @@
+# First CMake configure attempt
+
+The unmodified vLLM source configuration failed after 5.828 seconds. CMake detected GCC 13.4 and Python 3.12.16, but the legacy CUDA search could not find `CUDA_INCLUDE_DIRS`: NVIDIA component headers live in `targets/x86_64-linux/include`, whereas the first command supplied the top-level prefix. No extension was built or loaded and no numerical qualification ran. The two version checks do not establish CUDA host-compiler build compatibility. The original driver, receipt, command and logs are preserved; a corrected layout search requires a separate fresh attempt.

@@ -1,0 +1,182 @@
+[
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/cp_async_bulk.h",
+    "matching_signatures": []
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/mbarrier_arrive.h",
+    "matching_signatures": []
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/generated/cp_async_bulk.h",
+    "matching_signatures": [
+      {
+        "line": 50,
+        "context": "// .src       = { .global }\ntemplate <typename = void>\n__device__ static inline void cp_async_bulk(\n  cuda::ptx::space_shared_t,\n  cuda::ptx::space_global_t,\n  void* dstMem,\n  const void* srcMem,\n  const uint32_t& size,\n  uint64_t* smem_bar);\n*/"
+      },
+      {
+        "line": 61,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_cp_async_bulk_is_not_supported_before_SM_90__();\ntemplate <typename = void>\n_CCCL_DEVICE static inline void cp_async_bulk(\n  space_shared_t,\n  space_global_t,\n  void* __dstMem,\n  const void* __srcMem,\n  const _CUDA_VSTD::uint32_t& __size,\n  _CUDA_VSTD::uint64_t* __smem_bar)\n{"
+      },
+      {
+        "line": 89,
+        "context": "template <typename = void>\n__device__ static inline void cp_async_bulk(\n  cuda::ptx::space_cluster_t,\n  cuda::ptx::space_shared_t,\n  void* dstMem,\n  const void* srcMem,\n  const uint32_t& size,\n  uint64_t* rdsmem_bar);\n*/\n#if __cccl_ptx_isa >= 800"
+      },
+      {
+        "line": 100,
+        "context": "template <typename = void>\n_CCCL_DEVICE static inline void cp_async_bulk(\n  space_cluster_t,\n  space_shared_t,\n  void* __dstMem,\n  const void* __srcMem,\n  const _CUDA_VSTD::uint32_t& __size,\n  _CUDA_VSTD::uint64_t* __rdsmem_bar)\n{\n// __space == space_cluster (due to parameter type constraint)"
+      },
+      {
+        "line": 130,
+        "context": "template <typename = void>\n__device__ static inline void cp_async_bulk(\n  cuda::ptx::space_global_t,\n  cuda::ptx::space_shared_t,\n  void* dstMem,\n  const void* srcMem,\n  const uint32_t& size);\n*/\n#if __cccl_ptx_isa >= 800\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_cp_async_bulk_is_not_supported_before_SM_90__();"
+      },
+      {
+        "line": 139,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_cp_async_bulk_is_not_supported_before_SM_90__();\ntemplate <typename = void>\n_CCCL_DEVICE static inline void\ncp_async_bulk(space_global_t, space_shared_t, void* __dstMem, const void* __srcMem, const _CUDA_VSTD::uint32_t& __size)\n{\n// __space == space_global (due to parameter type constraint)\n// __space == space_shared (due to parameter type constraint)\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  asm(\"cp.async.bulk.global.shared::cta.bulk_group [%0], [%1], %2;\"\n      :"
+      },
+      {
+        "line": 162,
+        "context": "template <typename = void>\n__device__ static inline void cp_async_bulk_cp_mask(\n  cuda::ptx::space_global_t,\n  cuda::ptx::space_shared_t,\n  void* dstMem,\n  const void* srcMem,\n  const uint32_t& size,\n  const uint16_t& byteMask);\n*/\n#if __cccl_ptx_isa >= 860"
+      },
+      {
+        "line": 173,
+        "context": "template <typename = void>\n_CCCL_DEVICE static inline void cp_async_bulk_cp_mask(\n  space_global_t,\n  space_shared_t,\n  void* __dstMem,\n  const void* __srcMem,\n  const _CUDA_VSTD::uint32_t& __size,\n  const _CUDA_VSTD::uint16_t& __byteMask)\n{\n// __space == space_global (due to parameter type constraint)"
+      }
+    ]
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/generated/mbarrier_arrive.h",
+    "matching_signatures": [
+      {
+        "line": 69,
+        "context": "__device__ static inline uint64_t mbarrier_arrive(\n  cuda::ptx::sem_release_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr);\n*/\n#if __cccl_ptx_isa >= 800\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t"
+      },
+      {
+        "line": 76,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t\nmbarrier_arrive(sem_release_t, scope_t<_Scope> __scope, space_shared_t, _CUDA_VSTD::uint64_t* __addr)\n{\n  // __sem == sem_release (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n// __space == space_shared (due to parameter type constraint)\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  _CUDA_VSTD::uint64_t __state;"
+      },
+      {
+        "line": 115,
+        "context": "__device__ static inline uint64_t mbarrier_arrive(\n  cuda::ptx::sem_release_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr,\n  const uint32_t& count);\n*/\n#if __cccl_ptx_isa >= 800\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>"
+      },
+      {
+        "line": 125,
+        "context": "_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t mbarrier_arrive(\n  sem_release_t,\n  scope_t<_Scope> __scope,\n  space_shared_t,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint32_t& __count)\n{\n  // __sem == sem_release (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n// __space == space_shared (due to parameter type constraint)"
+      },
+      {
+        "line": 231,
+        "context": "// .space     = { .shared::cta }\ntemplate <cuda::ptx::dot_scope Scope>\n__device__ static inline uint64_t mbarrier_arrive(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr,\n  const uint32_t& count);\n*/\n#if __cccl_ptx_isa >= 860"
+      },
+      {
+        "line": 233,
+        "context": "__device__ static inline uint64_t mbarrier_arrive(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr,\n  const uint32_t& count);\n*/\n#if __cccl_ptx_isa >= 860\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>"
+      },
+      {
+        "line": 241,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t mbarrier_arrive(\n  sem_relaxed_t,\n  scope_t<_Scope> __scope,\n  space_shared_t,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint32_t& __count)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)"
+      },
+      {
+        "line": 243,
+        "context": "_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t mbarrier_arrive(\n  sem_relaxed_t,\n  scope_t<_Scope> __scope,\n  space_shared_t,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint32_t& __count)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n// __space == space_shared (due to parameter type constraint)"
+      },
+      {
+        "line": 282,
+        "context": "// .space     = { .shared::cta }\ntemplate <cuda::ptx::dot_scope Scope>\n__device__ static inline uint64_t mbarrier_arrive(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr);\n*/\n#if __cccl_ptx_isa >= 860\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();"
+      },
+      {
+        "line": 284,
+        "context": "__device__ static inline uint64_t mbarrier_arrive(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr);\n*/\n#if __cccl_ptx_isa >= 860\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t"
+      },
+      {
+        "line": 291,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t\nmbarrier_arrive(sem_relaxed_t, scope_t<_Scope> __scope, space_shared_t, _CUDA_VSTD::uint64_t* __addr)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n// __space == space_shared (due to parameter type constraint)\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  _CUDA_VSTD::uint64_t __state;"
+      },
+      {
+        "line": 328,
+        "context": "// .space     = { .shared::cluster }\ntemplate <typename = void>\n__device__ static inline void mbarrier_arrive(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_cluster_t,\n  cuda::ptx::space_cluster_t,\n  uint64_t* addr,\n  const uint32_t& count);\n*/\n#if __cccl_ptx_isa >= 860"
+      },
+      {
+        "line": 338,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <typename = void>\n_CCCL_DEVICE static inline void mbarrier_arrive(\n  sem_relaxed_t, scope_cluster_t, space_cluster_t, _CUDA_VSTD::uint64_t* __addr, const _CUDA_VSTD::uint32_t& __count)\n{\n// __sem == sem_relaxed (due to parameter type constraint)\n// __scope == scope_cluster (due to parameter type constraint)\n// __space == space_cluster (due to parameter type constraint)\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  asm(\"mbarrier.arrive.relaxed.cluster.shared::cluster.b64 _, [%0], %1;\""
+      },
+      {
+        "line": 362,
+        "context": "// .space     = { .shared::cluster }\ntemplate <typename = void>\n__device__ static inline void mbarrier_arrive(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_cluster_t,\n  cuda::ptx::space_cluster_t,\n  uint64_t* addr);\n*/\n#if __cccl_ptx_isa >= 860\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();"
+      },
+      {
+        "line": 371,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_is_not_supported_before_SM_90__();\ntemplate <typename = void>\n_CCCL_DEVICE static inline void\nmbarrier_arrive(sem_relaxed_t, scope_cluster_t, space_cluster_t, _CUDA_VSTD::uint64_t* __addr)\n{\n// __sem == sem_relaxed (due to parameter type constraint)\n// __scope == scope_cluster (due to parameter type constraint)\n// __space == space_cluster (due to parameter type constraint)\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  asm(\"mbarrier.arrive.relaxed.cluster.shared::cluster.b64 _, [%0];\" : : \"r\"(__as_ptr_smem(__addr)) : \"memory\");"
+      }
+    ]
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/generated/mbarrier_try_wait.h",
+    "matching_signatures": [
+      {
+        "line": 181,
+        "context": "// .scope     = { .cta, .cluster }\ntemplate <cuda::ptx::dot_scope Scope>\n__device__ static inline bool mbarrier_try_wait(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  uint64_t* addr,\n  const uint64_t& state,\n  const uint32_t& suspendTimeHint);\n*/\n#if __cccl_ptx_isa >= 860"
+      },
+      {
+        "line": 191,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_try_wait_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline bool mbarrier_try_wait(\n  sem_relaxed_t,\n  scope_t<_Scope> __scope,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint64_t& __state,\n  const _CUDA_VSTD::uint32_t& __suspendTimeHint)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)"
+      },
+      {
+        "line": 236,
+        "context": "// .scope     = { .cta, .cluster }\ntemplate <cuda::ptx::dot_scope Scope>\n__device__ static inline bool mbarrier_try_wait(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  uint64_t* addr,\n  const uint64_t& state);\n*/\n#if __cccl_ptx_isa >= 860\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_try_wait_is_not_supported_before_SM_90__();"
+      },
+      {
+        "line": 245,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_try_wait_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline bool mbarrier_try_wait(\n  sem_relaxed_t, scope_t<_Scope> __scope, _CUDA_VSTD::uint64_t* __addr, const _CUDA_VSTD::uint64_t& __state)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  _CUDA_VSTD::uint32_t __waitComplete;\n  _CCCL_IF_CONSTEXPR (__scope == scope_cta)"
+      }
+    ]
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/generated/mbarrier_arrive_expect_tx.h",
+    "matching_signatures": [
+      {
+        "line": 15,
+        "context": "__device__ static inline uint64_t mbarrier_arrive_expect_tx(\n  cuda::ptx::sem_release_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr,\n  const uint32_t& tx_count);\n*/\n#if __cccl_ptx_isa >= 800\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_expect_tx_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>"
+      },
+      {
+        "line": 25,
+        "context": "_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t mbarrier_arrive_expect_tx(\n  sem_release_t,\n  scope_t<_Scope> __scope,\n  space_shared_t,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint32_t& __tx_count)\n{\n  // __sem == sem_release (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n// __space == space_shared (due to parameter type constraint)"
+      },
+      {
+        "line": 98,
+        "context": "// .space     = { .shared::cta }\ntemplate <cuda::ptx::dot_scope Scope>\n__device__ static inline uint64_t mbarrier_arrive_expect_tx(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr,\n  const uint32_t& txCount);\n*/\n#if __cccl_ptx_isa >= 860"
+      },
+      {
+        "line": 100,
+        "context": "__device__ static inline uint64_t mbarrier_arrive_expect_tx(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_t<Scope> scope,\n  cuda::ptx::space_shared_t,\n  uint64_t* addr,\n  const uint32_t& txCount);\n*/\n#if __cccl_ptx_isa >= 860\nextern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_expect_tx_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>"
+      },
+      {
+        "line": 108,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_expect_tx_is_not_supported_before_SM_90__();\ntemplate <dot_scope _Scope>\n_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t mbarrier_arrive_expect_tx(\n  sem_relaxed_t,\n  scope_t<_Scope> __scope,\n  space_shared_t,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint32_t& __txCount)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)"
+      },
+      {
+        "line": 110,
+        "context": "_CCCL_DEVICE static inline _CUDA_VSTD::uint64_t mbarrier_arrive_expect_tx(\n  sem_relaxed_t,\n  scope_t<_Scope> __scope,\n  space_shared_t,\n  _CUDA_VSTD::uint64_t* __addr,\n  const _CUDA_VSTD::uint32_t& __txCount)\n{\n  // __sem == sem_relaxed (due to parameter type constraint)\n  static_assert(__scope == scope_cta || __scope == scope_cluster, \"\");\n// __space == space_shared (due to parameter type constraint)"
+      },
+      {
+        "line": 149,
+        "context": "// .space     = { .shared::cluster }\ntemplate <typename = void>\n__device__ static inline void mbarrier_arrive_expect_tx(\n  cuda::ptx::sem_relaxed_t,\n  cuda::ptx::scope_cluster_t,\n  cuda::ptx::space_cluster_t,\n  uint64_t* addr,\n  const uint32_t& txCount);\n*/\n#if __cccl_ptx_isa >= 860"
+      },
+      {
+        "line": 159,
+        "context": "extern \"C\" _CCCL_DEVICE void __cuda_ptx_mbarrier_arrive_expect_tx_is_not_supported_before_SM_90__();\ntemplate <typename = void>\n_CCCL_DEVICE static inline void mbarrier_arrive_expect_tx(\n  sem_relaxed_t, scope_cluster_t, space_cluster_t, _CUDA_VSTD::uint64_t* __addr, const _CUDA_VSTD::uint32_t& __txCount)\n{\n// __sem == sem_relaxed (due to parameter type constraint)\n// __scope == scope_cluster (due to parameter type constraint)\n// __space == space_cluster (due to parameter type constraint)\n#  if _CCCL_CUDA_COMPILER(NVHPC) || __CUDA_ARCH__ >= 900\n  asm(\"mbarrier.arrive.expect_tx.relaxed.cluster.shared::cluster.b64 _, [%0], %1;\""
+      }
+    ]
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/generated/cp_async_mbarrier_arrive.h",
+    "matching_signatures": []
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/mbarrier_wait.h",
+    "matching_signatures": []
+  },
+  {
+    "path": "cuda_cccl-linux-x86_64-12.9.27-archive/include/cuda/__ptx/instructions/cp_async_mbarrier_arrive.h",
+    "matching_signatures": []
+  }
+]

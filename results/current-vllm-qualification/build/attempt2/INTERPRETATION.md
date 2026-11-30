@@ -1,0 +1,3 @@
+# Second CMake configure attempt
+
+The unchanged source configuration failed after 18.255 seconds. Legacy CUDA header discovery succeeded; NVCC 12.6.85 identified its host compiler as GNU 13.4.0 and the CUDA compiler ABI check passed. The later PyTorch-vendored FindCUDAToolkit module still searched the top-level NVCC prefix for cuda_runtime.h and refused a missing CUDAToolkit_INCLUDE_DIR. Those compiler probes do not constitute a completed extension build, loading, numerical GPU qualification or performance result. A separately recorded attempt must address this actual CMake search behavior; the official operator sources remain unchanged.

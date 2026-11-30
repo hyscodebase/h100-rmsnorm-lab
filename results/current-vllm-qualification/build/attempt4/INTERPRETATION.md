@@ -1,0 +1,7 @@
+# Unmodified release build with complete CUDA 12.6 payload
+
+Configuration succeeded in 154.667 seconds; target compilation failed after 425.022 seconds (return code 2), without a resource abort. Ninja reported task56/87 after the failed cooperative TopK object and the completion of remaining in-flight commands. No extension was linked/loaded, and no numerical qualification or performance result was collected. The failure is in cooperative_topk.cuh, not evidence of an RMSNorm numerical mismatch.
+
+The release's CUDA>=12.0 architecture guard enables calls requiring newer cuda::ptx overloads absent from these official CCCL2.5 headers. Tagged CCCL2.7(CUDA12.8) also lacks those overloads; CCCL2.8(CUDA12.9) supplies them with PTX>=8.6 guards. Before any GPU result, the disabled plan is amended to compiler/CCCL12.9.1 while retaining Torch2.14.0+cu126, original vLLM/candidate sources, grid and bit criteria. This is a custom mixed-minor source build, not the official release wheel or qualified current-engine performance.
+
+The exact driver, phase chain, original stdout/stderr, configured cache and complete compile database are retained. Raw-log whitespace is preserved. Ignored generated source files were not separately snapshotted between this configure and the next configure; the older attempt3 snapshot is not relabeled as attempt4. The unchanged tracked TopK source, actual headers and compile command remain reproducible from the pinned release and payload provenance.

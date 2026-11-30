@@ -1,0 +1,152 @@
+{
+  "argv_marker_is_probe_only": true,
+  "build_qualified": false,
+  "cases": [
+    {
+      "case": "parent_death",
+      "cleanup": {
+        "complete": true,
+        "remaining_pids": [],
+        "wait_statuses": []
+      },
+      "explicit_worker_signal_before_observed_wait": false,
+      "messages": [
+        {
+          "cpu_probe_not_live_qualification": true,
+          "kind": "launched",
+          "supervisor_pid": 3051161,
+          "worker_pid": 3051162
+        },
+        {
+          "actual_parent_pid": 3051161,
+          "cpu_probe_not_live_qualification": true,
+          "expected_parent_pid": 3051161,
+          "kind": "guard_armed",
+          "no_gpu_imports": true,
+          "worker_pid": 3051162
+        }
+      ],
+      "private_lock_path": "/tmp/linux-lifecycle-CPU-private-ftc9nogp/rmsnorm-vllm-0.lock",
+      "private_lock_released": true,
+      "status": "passed",
+      "supervisor_pid": 3051161,
+      "supervisor_wait": {
+        "exit_code": null,
+        "exited": false,
+        "pid": 3051161,
+        "raw_wait_status": 9,
+        "signal": 9,
+        "signaled": true
+      },
+      "worker_pid": 3051162,
+      "worker_wait": {
+        "exit_code": null,
+        "exited": false,
+        "pid": 3051162,
+        "raw_wait_status": 9,
+        "signal": 9,
+        "signaled": true
+      }
+    },
+    {
+      "case": "before_arm_parent_exit",
+      "cleanup": {
+        "complete": true,
+        "remaining_pids": [],
+        "wait_statuses": []
+      },
+      "explicit_worker_signal_before_observed_wait": false,
+      "messages": [
+        {
+          "cpu_probe_not_live_qualification": true,
+          "kind": "launched",
+          "supervisor_pid": 3051163,
+          "worker_pid": 3051164
+        },
+        {
+          "actual_parent_pid": 3051163,
+          "expected_parent_pid": 3051163,
+          "kind": "before_arm_barrier",
+          "no_gpu_imports": true,
+          "worker_pid": 3051164
+        },
+        {
+          "actual_parent_pid": 3051160,
+          "expected_parent_pid": 3051163,
+          "guard_armed": false,
+          "kind": "parent_mismatch_refused",
+          "no_gpu_imports": true,
+          "reason": "Worker parent differs from its declared live supervisor",
+          "worker_pid": 3051164
+        }
+      ],
+      "private_lock_path": "/tmp/linux-lifecycle-CPU-private-ftc9nogp/rmsnorm-vllm-0.lock",
+      "private_lock_released": true,
+      "refusal": {
+        "actual_parent_pid": 3051160,
+        "expected_parent_pid": 3051163,
+        "guard_armed": false,
+        "kind": "parent_mismatch_refused",
+        "no_gpu_imports": true,
+        "reason": "Worker parent differs from its declared live supervisor",
+        "worker_pid": 3051164
+      },
+      "status": "passed",
+      "supervisor_pid": 3051163,
+      "supervisor_wait": {
+        "exit_code": null,
+        "exited": false,
+        "pid": 3051163,
+        "raw_wait_status": 9,
+        "signal": 9,
+        "signaled": true
+      },
+      "worker_pid": 3051164,
+      "worker_wait": {
+        "exit_code": 23,
+        "exited": true,
+        "pid": 3051164,
+        "raw_wait_status": 5888,
+        "signal": null,
+        "signaled": false
+      }
+    }
+  ],
+  "child_subreaper_enabled": true,
+  "cpu_only": true,
+  "final_cleanup": {
+    "complete": true,
+    "remaining_pids": [],
+    "wait_statuses": []
+  },
+  "finished_utc": "2026-11-30T19:47:57.633434+00:00",
+  "gpu_queries": 0,
+  "kernel": "5.15.0-1072-nvidia",
+  "live_qualification": false,
+  "native_summary_sha256": "70b50bf241d92a132b0d752e22c320d1acfae4be575154324c5e1a9968be52ae",
+  "no_torch_or_triton_imports": true,
+  "operator_calls": 0,
+  "operator_qualified": false,
+  "platform": "linux",
+  "previous_subreaper_state_restored": true,
+  "python": "3.12.16",
+  "qualification_registered": false,
+  "source_sha256": {
+    "experiments/current-vllm-qualification/PLAN.md": "0c22177cac5e2a5ea23b5176a8ef544bdbc12637ebe3295e8da51d4a452f73f6",
+    "experiments/current-vllm-qualification/cli.py": "f3bf7f560a9334504da8e3fe1d6d8ad452aa62e18f63c6c2e0855b8a29fa4edd",
+    "experiments/current-vllm-qualification/contract.py": "942668d84a9ea7f1a3056855f0b6c2dfd81cf41fad2a22a92e51d046988a4cb7",
+    "experiments/current-vllm-qualification/fixtures.py": "76a18e8716078f07e432a9cc13c7abf2f99f5664053a049df9428b50d3e8a8d5",
+    "experiments/current-vllm-qualification/gpu_lock.py": "11f845c73c46bbad9c181ce719cd61d7bdd03ccf30698ba312c0bdd6ec0df23d",
+    "experiments/current-vllm-qualification/linux_lifecycle_smoke.py": "d2aeb428f7182750bc5a3c1055aa933ca7fc3419e6dde7c5dae57afa52128370",
+    "experiments/current-vllm-qualification/plan.json": "92d5e0de8aaf8a6b453dfb9349bcfc26ca7350295acce6cc0b57e50a5d4a7112",
+    "experiments/current-vllm-qualification/qualification.py": "bea363b0237269614c500e5836f22ca8a0136c0ce84282381c1415958e32d015"
+  },
+  "started_utc": "2026-11-30T19:47:57.180081+00:00",
+  "status": "passed",
+  "supervisor_argv_marker": [
+    "/tmp/tmp.WAzLXg55lW/experiments/current-vllm-qualification/cli.py",
+    "qualify"
+  ],
+  "top_probe_pid": 3051160,
+  "wait_timeout_seconds": 8
+}

@@ -1,0 +1,5 @@
+# Third configure and first compilation attempt
+
+Configuration succeeded in147.791seconds with CUDA target9.0. Its CPU compiler probes detected NVCC12.6.85 with GNU13.4.0. The later strict phase-chain gate accepted this exact source/build/command/tool/environment and bound the configure receipt hash. Actual target compilation then failed after10.440seconds on missing cublas_v2.h included from csrc/torch_utils.h; two object compilations completed, but no extension was linked or loaded and no numerical GPU qualification/performance ran.
+
+The failed driver, configured dependency revisions, official-generator ignored outputs and raw logs are preserved. These configured flags and partial objects are not a completed baseline binary. The compilation driver sampled visible leaf/user cgroup ancestors but omitted the mounted root; the subsequent helper corrects that boundary before a heavy build. All operator source files stayed unchanged. A later fresh build uses a task-local assembly of unchanged official CUDA development payloads to supply the full header/library layout.

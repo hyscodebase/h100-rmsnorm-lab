@@ -1,0 +1,192 @@
+{
+  "schema": "current-vllm-host-inventory-v1",
+  "status": "inventory_only",
+  "started_utc": "2026-11-30T19:47:57.853640+00:00",
+  "finished_utc": "2026-11-30T19:48:04.754755+00:00",
+  "native_completion": {
+    "publication_commit": "f8b9d586509e809d1b8edb82cfdf5ed903b8c481",
+    "summary_sha256": "70b50bf241d92a132b0d752e22c320d1acfae4be575154324c5e1a9968be52ae",
+    "campaign_revision": "67a4f8a0fa05a1b6f03451c67e30b89bc9267831",
+    "publication_git_verified": false,
+    "proof_scope": "Caller must run the native raw-data reporter --verify and compare these summary bytes with the actual published Git blob"
+  },
+  "script_sha256": "3b33a9e546b95c6eb62f360643c0ad5135f5828af1f92f424c46c96559a7caa5",
+  "platform": "Linux-5.15.0-1072-nvidia-x86_64-with-glibc2.35",
+  "libc": [
+    "glibc",
+    "2.35"
+  ],
+  "python": {
+    "executable": "/root/Data/hex_setup_20261119_n0Z6ST/python312/bin/python3",
+    "version": "3.12.16 (main, Oct 26 2026, 11:37:43) [GCC 15.3.0]"
+  },
+  "cpu": {
+    "logical_count": 224,
+    "allowed": 224
+  },
+  "memory": {
+    "MemTotal": "2113472272 kB",
+    "MemAvailable": "2085468444 kB",
+    "SwapTotal": "0 kB",
+    "SwapFree": "0 kB"
+  },
+  "scratch": {
+    "path": "/root/Data",
+    "total_bytes": 1073741824000,
+    "used_bytes": 35049701376,
+    "free_bytes": 1038692122624
+  },
+  "cgroup_root_observations": {
+    "cpu.max": "3200000 100000",
+    "cpuset.cpus.effective": "0-223",
+    "memory.max": "274877906944",
+    "memory.high": "max",
+    "memory.current": "50038603776",
+    "memory.peak": null,
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0",
+    "pids.max": "max"
+  },
+  "cgroup_scope": "Files at /sys/fs/cgroup in this shell namespace; verify mapping before interpreting effective task limits",
+  "current_environment_packages": {
+    "torch": "2.7.1+cu128",
+    "triton": "3.3.1",
+    "nvidia-cuda-runtime-cu12": "12.8.57",
+    "nvidia-cuda-nvcc-cu12": null,
+    "nvidia-cublas-cu12": "12.8.3.14",
+    "nvidia-cudnn-cu12": "9.7.1.26"
+  },
+  "tools": {
+    "python3": {
+      "arguments": [
+        "python3",
+        "--version"
+      ],
+      "executable": "/root/Data/hex_setup_20261119_n0Z6ST/python312/bin/python3",
+      "available": true,
+      "exit_code": 0,
+      "stdout": {
+        "bytes": 15,
+        "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf",
+        "truncated": false,
+        "text": "Python 3.12.16\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "truncated": false,
+        "text": ""
+      }
+    },
+    "uv": {
+      "arguments": [
+        "uv",
+        "--version"
+      ],
+      "available": false
+    },
+    "cmake": {
+      "arguments": [
+        "cmake",
+        "--version"
+      ],
+      "available": false
+    },
+    "ninja": {
+      "arguments": [
+        "ninja",
+        "--version"
+      ],
+      "available": false
+    },
+    "gcc": {
+      "arguments": [
+        "gcc",
+        "--version"
+      ],
+      "available": false
+    },
+    "g++": {
+      "arguments": [
+        "g++",
+        "--version"
+      ],
+      "available": false
+    },
+    "nvcc": {
+      "arguments": [
+        "nvcc",
+        "--version"
+      ],
+      "available": false
+    }
+  },
+  "toolkits": [],
+  "environment_controls_at_inventory": {
+    "CC": "/root/Data/h100-rmsnorm-lab-local/tools/cc",
+    "CXX": "/root/Data/h100-rmsnorm-lab-local/tools/cxx",
+    "CUDA_HOME": null,
+    "TORCH_CUDA_ARCH_LIST": null,
+    "CUDA_VISIBLE_DEVICES": null,
+    "CUDA_MODULE_LOADING": null,
+    "CUDA_DEVICE_MAX_CONNECTIONS": null,
+    "CUDA_SCALE_LAUNCH_QUEUES": null,
+    "CUDA_CACHE_DISABLE": null,
+    "CUBLAS_WORKSPACE_CONFIG": null,
+    "NVIDIA_TF32_OVERRIDE": null,
+    "PYTORCH_CUDA_ALLOC_CONF": null,
+    "PYTORCH_ALLOC_CONF": null,
+    "VLLM_BATCH_INVARIANT": null
+  },
+  "environment_observation_scope": "This inventory shell at its timestamp; not evidence of earlier campaign environment variables",
+  "gpu_query": {
+    "arguments": [
+      "nvidia-smi",
+      "--query-gpu=name,uuid,driver_version,memory.total,memory.used",
+      "--format=csv,noheader,nounits"
+    ],
+    "executable": "/usr/bin/nvidia-smi",
+    "available": true,
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 86,
+      "sha256": "96c873f39e7e48ece95018d7a78c80da1677553ebb25aa44c410504cc330b46f",
+      "truncated": false,
+      "text": "NVIDIA H100 80GB HBM3, GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c, 550.144.03, 81559, 1\n"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false,
+      "text": ""
+    }
+  },
+  "compute_application_query": {
+    "arguments": [
+      "nvidia-smi",
+      "--query-compute-apps=pid,process_name,used_gpu_memory",
+      "--format=csv,noheader,nounits"
+    ],
+    "executable": "/usr/bin/nvidia-smi",
+    "available": true,
+    "exit_code": 0,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false,
+      "text": ""
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false,
+      "text": ""
+    }
+  },
+  "assigned_device_verified": false,
+  "capture_limit_scope": "Command timeout is enforced; output text is truncated only after capture",
+  "torch_imported": false,
+  "installed_packages": false,
+  "compiled": false,
+  "launched_gpu_work": false,
+  "next_environment_qualified": false
+}
