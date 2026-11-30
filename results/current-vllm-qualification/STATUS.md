@@ -1,4 +1,20 @@
-# Current-vLLM qualification preparation status
+# Current-source C-operator qualification: completed negative result
+
+The registered finite grid closed all8 units with ordinary numerical rejection. The original current-source extension loaded and passed its actual host-driver checks; each unit completed16 baseline and16 candidate calls. Across64 first-pass fixture comparisons, normalized-output element mismatches total40,228,532 and updated-residual mismatches total0. Every matched recheck reproduced both output hashes and mismatch counts. This is256 explicit norm implementation/operator invocations, not a profiler count of all CUDA launches. No current-version performance was collected. [Report and offline audit](REPORT.md) · [Source pin](SOURCE_PIN.json) · [Build manifest](BUILD_MANIFEST.json).
+
+The [successful full-target build/install](../../experiments/current-vllm-qualification/BUILD_SUCCESS.md) is engineering evidence: configure174.109s, formerly failing TopK object62.160s, remaining full target880.553s, install5.430s. All9,108 upstream tracked files passed the strict check at the actual build source. Original build ELF437,395,744bytes has SHA-256 `86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a`. The final manifest hash is `b4410fc6934ad9f08e7b98137ecf39d2825fb358c66f7a6a09f022b3a6ed144b`.
+
+Root ran72 CPU tests after registration/driver-guard changes: all passed. Independent automated GPT-6 Luna reviews are recorded separately from any human review. The [public delivery inventory](build/attempt6-evidence/PUBLIC_DELIVERY.json) binds58 verified files, including losslessly compressed text. Full ELF binaries and the broad module hex dump remain on H100 with published byte identities; a failed initial transport was not accepted. [Delivery scope](build/attempt6-evidence/DELIVERY_SCOPE.md).
+
+This custom lane uses Torch2.14.0+cu126 with NVCC12.9.86/CUB200802/GCC13.4, unmodified vLLM0.34.0 source and the unchanged historical shuffle candidate. It establishes neither default Inductor nor model-engine equivalence. Other native-map backing files may be unavailable through container overlay paths; that metadata limitation remains recorded. The mandatory actual host-driver path/hash/maps identity checks passed before every fixture grid.
+
+The current source and old candidate differ at an intermediate normalization BF16 cast. A separate candidate ablation is being prepared; this is a source-supported hypothesis and does not yet establish that it explains every mismatch. The eight frozen controllers and native factorial data remain unchanged.
+
+## Historical engineering snapshots
+
+The following dated preparation notes are retained as chronology. Their in-progress/false-registration statements describe those earlier checkpoints, not the completed result above.
+
+### Preparation snapshot
 
 Snapshot: 2026-11-30T20:50:38.213343+00:00. **No current-baseline numerical GPU qualification or performance collection has run.** The plan remains `registered=false`; [Issue84](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/84) and [draftPR85](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/85) track preparation.
 

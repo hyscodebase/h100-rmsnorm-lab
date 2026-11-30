@@ -1,0 +1,13 @@
+Root static source/build dispatch review, not a dynamic kernel trace or human review.
+Untouched upstream vLLM v0.34.0 revision 62d4bc3c7e33b1b6c906e233e6af2d3506c482ca.
+Kernel blob 8d6741ddac48371391826b20c88465f307fb7fa3, csrc/layernorm_kernels.cu lines314-371.
+csrc/core/utils.hpp lines34-39 parses VLLM_BATCH_INVARIANT with atoi; explicit 0 is false.
+Rows256/512/1024/2048, width4096, contiguous BF16 x/residual/weight and 16-byte aligned disjoint pointers satisfy vector8 weighted branch.
+With batch-invariant false and num_tokens>=256, max_block_size=256 and block=min(4096,256)=256; grid=num_tokens.
+Expected template is fused_add_rms_norm_kernel<c10::BFloat16,8,true>, not an observed CUDA launch trace.
+Exact BF16 vector8 weighted mangled symbol is present in actual successful ELF-symbol extraction. SASS/resource outputs and compiler command are retained separately.
+Full official _C_stable_libtorch target built, no source-extracted shim, no kernel/build-source patch and no global driver/toolkit modification.
+Source is the actual root-owned /tmp build checkout; all9108 tracked files and clean helper diff passed strict final source gate after33 generated ignored outputs were hash-archived and moved to reversible quarantine.
+Custom mixed-minor lane: Torch2.14.0+cu126, Torch built CUDA12.6; compiler NVCC12.9.86 with CUB200802/GCC13.4.0, SM90. This is not an official cu129 binary or a default Inductor/model-engine result.
+ldd is a CPU prediction at the canonical copy with its recorded evidence environment. The runtime worker separately records actual mapped library paths and backing-file identity after Torch/device query and extension loading.
+No current-version numerical operator qualification or performance conclusion is certified by this review.
