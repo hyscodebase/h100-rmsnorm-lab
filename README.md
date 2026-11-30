@@ -2,6 +2,8 @@
 
 **[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [H100 measurements and offline verifier (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
+The single-final-round candidate passed **all16 current-C exactness units**, including two fresh seed values. Both normalized output and updated residual matched bit-for-bit. All64 repeated-input hashes and128 C-reference output hash pairs matched the preceding negative study, supporting the paired comparison. This remains an operator compatibility result with no current-version timing. [Matched and fresh results](results/current-vllm-rounding-ablation/REPORT.md) · [Before/after exactness figure](results/current-vllm-rounding-ablation/figures/rounding-ablation.png)
+
 We benchmarked fused and separate residual addition and RMSNorm between two BF16 matrix multiplications on one NVIDIA H100 80GB HBM3 using synthetic inputs. At 512 input rows, fusion improved throughput more at output width 4,096 than at 12,288 in **all 10 matched seeds**. The median difference in fusion gain was **0.866 percentage points**. [Matched-width results](results/vram-scaling/REPORT.md#continuation-of-the-earlier-comparison)
 
 On November 29, five seeds completed all six batch-size and width combinations. The table gives the median change in fused throughput from each seed’s own 512-row baseline.
@@ -28,8 +30,6 @@ Four fresh matched seeds confirmed R8/blocking against R32/spin at 3,328 × 4,09
 [Version-matched timing-method sources](docs/host-timing-method-sources.md) and a [reproducible post-hoc stage analysis](docs/replay-stage-context.md) document the API, clock and CPU-scope limits separately from the prospective outcomes.
 
 The archived **7.43–7.58% operator latency reduction** compares against vLLM **0.10.0** at 1,024 × 4,096. A separately source-built vLLM **0.34.0** C-operator comparison completed all eight exact-output units in the custom Torch2.14.0+cu126 / CUDA12.9 compiler lane. The unchanged candidate failed all eight units: first-pass normalized outputs contained **40,228,532 bitwise element mismatches**, while updated residuals matched exactly. Both passes reproduced identical output hashes. No current-version performance comparison was collected. The source shows a different intermediate BF16 rounding boundary, which is a follow-up hypothesis rather than an established sole cause. [Complete negative result and reproducible audit](results/current-vllm-qualification/REPORT.md) · [Every fixture and both outputs](results/current-vllm-qualification/figures/current-c-exactness.png) · [Build, source and preserved failures](results/current-vllm-qualification/STATUS.md) · [C-operator versus compiled-engine scope](docs/current-vllm-dispatch-scope.md)
-
-The single-final-round candidate then passed **all16 current-C exactness units**, including two fresh seed values. Both normalized output and updated residual matched bit-for-bit. All64 repeated-input hashes and128 C-reference output hash pairs matched the preceding negative study, supporting the paired comparison. This remains an operator compatibility result with no current-version timing. [Matched and fresh results](results/current-vllm-rounding-ablation/REPORT.md) · [Before/after exactness figure](results/current-vllm-rounding-ablation/figures/rounding-ablation.png)
 
 ## Findings
 
