@@ -1,0 +1,705 @@
+[1/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/cuda_utils_kernels.cu.o
+[2/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/ngram_embedding_kernels.cu.o
+[3/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/muse_spark_mul_tanh_soft_cap_kernel.cu.o
+[4/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/cuda_view.cu.o
+[5/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/vocab_parallel_embedding_kernels.cu.o
+[6/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/activation_kernels.cu.o
+[7/86] Building CXX object CMakeFiles/_C_stable_libtorch.dir/csrc/torch_bindings.cpp.o
+[8/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/activation_kernels.cu.o
+[9/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/pos_encoding_kernels.cu.o
+[10/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_muse_spark_qknorm_rope_kv_insert_api.cu.o
+[11/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/int8/scaled_quant.cu.o
+[12/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/fp8/common.cu.o
+/tmp/h100-vllm034-cu126/src/vllm/csrc/quantization/utils.cuh:42:1: warning: 'host' attribute directive ignored [-Wattributes]
+   42 | MAYBE_HOST_DEVICE static constexpr T quant_type_max_v =
+      | ^~~~~~~~~~~~~~~~
+[13/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/gptq/q_gemm.cu.o
+[14/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/fp8/per_token_group_quant.cu.o
+[15/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/layernorm_quant_kernels.cu.o
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_quant_kernels.cu(98): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<float, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_static_fp8_quant_kernel<scalar_t,width,fp8_type>(fp8_type *, scalar_t *, int, scalar_t *, const scalar_t *, const float *, float, int, int) [with scalar_t=float, width=8, fp8_type=c10::Float8_e4m3fn]" at line 305
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_quant_kernels.cu(98): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<c10::Half, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_static_fp8_quant_kernel<scalar_t,width,fp8_type>(fp8_type *, scalar_t *, int, scalar_t *, const scalar_t *, const float *, float, int, int) [with scalar_t=c10::Half, width=8, fp8_type=c10::Float8_e4m3fn]" at line 305
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_quant_kernels.cu(98): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<c10::BFloat16, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_static_fp8_quant_kernel<scalar_t,width,fp8_type>(fp8_type *, scalar_t *, int, scalar_t *, const scalar_t *, const float *, float, int, int) [with scalar_t=c10::BFloat16, width=8, fp8_type=c10::Float8_e4m3fn]" at line 305
+
+[16/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_qknorm_rope_kernel.cu.o
+[17/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/fused_kernels/fused_silu_mul_block_quant.cu.o
+[18/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_muse_spark_qknorm_rope_kv_insert_hd64.cu.o
+[19/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/layernorm_kernels.cu.o
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_kernels.cu(116): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<float, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_kernel<scalar_t,width,HasWeight>(scalar_t *, int64_t, scalar_t *, const scalar_t *, float, int, int, int64_t) [with scalar_t=float, width=8, HasWeight=true]" at line 359
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_kernels.cu(116): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<float, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_kernel<scalar_t,width,HasWeight>(scalar_t *, int64_t, scalar_t *, const scalar_t *, float, int, int, int64_t) [with scalar_t=float, width=8, HasWeight=false]" at line 359
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_kernels.cu(116): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<c10::Half, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_kernel<scalar_t,width,HasWeight>(scalar_t *, int64_t, scalar_t *, const scalar_t *, float, int, int, int64_t) [with scalar_t=c10::Half, width=8, HasWeight=true]" at line 359
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_kernels.cu(116): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<c10::Half, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_kernel<scalar_t,width,HasWeight>(scalar_t *, int64_t, scalar_t *, const scalar_t *, float, int, int, int64_t) [with scalar_t=c10::Half, width=8, HasWeight=false]" at line 359
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_kernels.cu(116): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<c10::BFloat16, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_kernel<scalar_t,width,HasWeight>(scalar_t *, int64_t, scalar_t *, const scalar_t *, float, int, int, int64_t) [with scalar_t=c10::BFloat16, width=8, HasWeight=true]" at line 359
+
+/tmp/h100-vllm034-cu126/src/vllm/csrc/layernorm_kernels.cu(116): warning #1444-D: variable "std::is_pod_v [with _Tp=vllm::_f16Vec<c10::BFloat16, 8>]" was declared deprecated ("use 'is_standard_layout_v && is_trivial_v' instead")
+    static_assert(std::is_pod_v<_f16Vec<scalar_t, width>>);
+                       ^
+/root/Data/h100-vllm034-cu126/env/lib/gcc/x86_64-conda-linux-gnu/13.4.0/include/c++/type_traits(3233): note #3287-D: because of a "deprecated" attribute
+    __attribute__ ((__deprecated__ ("use '" "is_standard_layout_v && is_trivial_v" "' instead")))
+                    ^
+          detected during instantiation of "std::enable_if_t<<expression>, void> vllm::fused_add_rms_norm_kernel<scalar_t,width,HasWeight>(scalar_t *, int64_t, scalar_t *, const scalar_t *, float, int, int, int64_t) [with scalar_t=c10::BFloat16, width=8, HasWeight=false]" at line 359
+
+[20/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/attention/merge_attn_states.cu.o
+[21/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_muse_spark_qknorm_rope_kv_insert_hd128.cu.o
+[22/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_muse_spark_qknorm_rope_kv_insert_hd256.cu.o
+[23/86] Building CXX object CMakeFiles/_C_stable_libtorch.dir/csrc/custom_all_gather_reduce_scatter_ops.cpp.o
+[24/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/fused_kernels/fused_layernorm_dynamic_per_token_quant.cu.o
+[25/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/sampler.cu.o
+[26/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/custom_all_gather_reduce_scatter.cu.o
+[27/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/custom_all_reduce.cu.o
+[28/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/cache_kernels_fused.cu.o
+[29/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/cache_kernels.cu.o
+[30/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/hisparse_kernels.cu.o
+[31/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_kimi_k3_mla_key_concat_kv_cache_kernel.cu.o
+[32/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/attention/dcp_utils/dcp_direct_a2a_lse_reduce.cu.o
+[33/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/attention/dcp_utils/dcp_direct_kv_gather.cu.o
+[34/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/scaled_mm_entry.cu.o
+[35/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_deepseek_v4_qnorm_rope_kv_insert_kernel.cu.o
+[36/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/attention/dcp_utils/dcp_direct_q_gather.cu.o
+[37/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/fp4/nvfp4_quant_entry.cu.o
+[38/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/fp4/nvfp4_scaled_mm_entry.cu.o
+[39/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/awq/gemm_kernels.cu.o
+[40/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/minimax_reduce_rms_kernel.cu.o
+[41/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_qknorm_rope_cache_kernel.cu.o
+[42/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_dispatch.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[43/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/mamba/selective_scan_fwd.cu.o
+[44/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/topk.cu.o
+[45/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part1.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[46/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part2.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[47/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part3.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[48/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part4.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[49/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part6.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[50/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part5.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[51/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/machete_pytorch.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[52/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_float16_fe2m1f_float16.cu.o
+[53/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_prepack.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[54/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part7.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[55/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_float16_fe4m3fn_float16.cu.o
+[56/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_bfloat16_fe2m1f_bfloat16.cu.o
+[57/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/machete/generated/machete_mm_impl_part8.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[58/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_float16_u4_float16.cu.o
+[59/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_float16_u4b8_float16.cu.o
+[60/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_float16_u8b128_float16.cu.o
+[61/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/gptq_marlin_repack.cu.o
+[62/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_bfloat16_fe4m3fn_bfloat16.cu.o
+[63/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/awq_marlin_repack.cu.o
+[64/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/marlin.cu.o
+[65/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/dsv3_fused_a_gemm.cu.o
+[66/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/scaled_mm_c3x_sm90.cu.o
+[67/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fp32_router_gemm_entry.cu.o
+[68/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_bfloat16_u4_bfloat16.cu.o
+[69/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_bfloat16_u4b8_bfloat16.cu.o
+[70/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/marlin/sm80_kernel_bfloat16_u8b128_bfloat16.cu.o
+[71/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/c3x/scaled_mm_blockwise_sm90_fp8.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[72/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/moe/moe_data.cu.o
+[73/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/c3x/scaled_mm_sm90_int8.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[74/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/c3x/scaled_mm_azp_sm90_int8.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[75/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/cutlass_w4a8/w4a8_utils.cu.o
+[76/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/moe/grouped_mm_c3x_sm90.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[77/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/gdn/fused_gdn_decode_kernel.cu.o
+[78/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fp32_router_gemm.cu.o
+[79/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/beam/allreduce_norm.cu.o
+[80/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/hadamard/hadacore/hadamard_transform_cuda.cu.o
+[81/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/c3x/scaled_mm_sm90_fp8.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[82/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/fused_minimax_m3_qknorm_rope_kv_insert_kernel.cu.o
+[83/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/cutlass_w4a8/w4a8_mm_entry.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[84/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/cutlass_w4a8/w4a8_grouped_mm_entry.cu.o
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized_rcggemm.hpp(697): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_sparse_mma_warpspecialized.hpp(905): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_warpspecialized.hpp(721): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_array_warpspecialized.hpp(730): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm100_blockscaled_mma_mixed_tma_cpasync_warpspecialized.hpp(562): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB_));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_warpspecialized.hpp(685): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(params.layout_SFB));
+                            ^
+
+/tmp/h100-vllm034-cu126/build-attempt6/_deps/cutlass-src/include/cutlass/gemm/collective/sm103_blockscaled_mma_array_warpspecialized.hpp(813): warning #2908-D: the implicit by-copy capture of "this" is deprecated
+          Tensor mSFB_tmp = observed_tma_load_sfb_->get_tma_tensor(shape(layout_SFB));
+                            ^
+
+[85/86] Building CUDA object CMakeFiles/_C_stable_libtorch.dir/csrc/quantization/w8a8/cutlass/scaled_mm_c2x.cu.o
+[86/86] Linking CXX shared module _C_stable_libtorch.abi3.so

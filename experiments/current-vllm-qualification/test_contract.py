@@ -25,14 +25,16 @@ class SourceAndRegistration(unittest.TestCase):
     def setUp(self):
         self.plan = k.load_plan()
 
-    def test_actual_draft_is_disabled_before_any_runtime_path(self):
-        self.assertIs(self.plan["registered"], False)
+    def test_false_registration_fixture_is_disabled_before_any_runtime_path(self):
+        # Deliberately disabled CPU fixture, independent of live registration.
+        plan = copy.deepcopy(self.plan)
+        plan["registered"] = False
         with self.assertRaisesRegex(ValueError, "registered=false"):
-            cli.qualify(self.plan, argparse.Namespace())
+            cli.qualify(plan, argparse.Namespace())
         with self.assertRaisesRegex(ValueError, "registered=false"):
-            qualification._run_prepared(self.plan, {}, {}, 256, 6500, {}, {}, checkpoint=lambda: None)
+            qualification._run_prepared(plan, {}, {}, 256, 6500, {}, {}, checkpoint=lambda: None)
         with self.assertRaisesRegex(ValueError, "registered=false"):
-            k.frozen_gate(self.plan, Path("/missing/pin"), {}, {})
+            k.frozen_gate(plan, Path("/missing/pin"), {}, {})
         self.assertNotIn("torch", sys.modules)
         self.assertNotIn("triton", sys.modules)
 
@@ -46,6 +48,9 @@ class SourceAndRegistration(unittest.TestCase):
     def test_registration_alone_does_not_supply_review_or_pin(self):
         plan = copy.deepcopy(self.plan)
         plan["registered"] = True
+        # Missing review is a fixture condition, never inferred from the live plan.
+        plan["registration"] = dict(issue_url=None, prior_native_publication_revision=None,
+                                    prior_native_summary_sha256=None, prior_native_review_url=None)
         with self.assertRaisesRegex(ValueError, "issue"):
             k.require_registered(plan)
         plan["registration"] = dict(issue_url="https://github.com/hyscodebase/h100-rmsnorm-lab/issues/999999",

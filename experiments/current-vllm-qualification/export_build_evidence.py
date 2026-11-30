@@ -104,15 +104,13 @@ def load_phase_chain(proof, source, build):
                     or prior_ref.get("bytes") != file_record(proof / f"{prior['phase']}.json")["size_bytes"]):
                 raise ValueError(f"{phase} receipt is not bound to the preceding phase")
             for key in ("source", "tool_paths", "tool_versions", "effective_build_environment", "cuda_layout"):
-                if data.get(key) != prior.get(key):
+                if data.get(key) != prior["receipt"].get(key):
                     raise ValueError(f"{phase} receipt {key} differs from prior phase")
         receipts[phase] = {"phase": phase, "receipt_sha256": file_record(path)["sha256"],
                            "receipt": data}
-    configure_cmd = receipts["configure"]["receipt"].get("command", [])
-    if ("-S" not in configure_cmd or "-B" not in configure_cmd
-            or configure_cmd[configure_cmd.index("-S") + 1] != str(source)
-            or configure_cmd[configure_cmd.index("-B") + 1] != str(build)):
-        raise ValueError("Configure receipt command does not target the selected build directory")
+    validate_configure_invocation(
+        receipts["configure"]["receipt"].get("command", []),
+        receipts["configure"]["receipt"].get("tool_paths", {}).get("cmake"), source, build)
     expected_commands = {
         "build": [receipts["build"]["receipt"].get("tool_paths", {}).get("cmake"),
                   "--build", str(build), "--target", TARGET, "--parallel", "8"],
@@ -123,6 +121,16 @@ def load_phase_chain(proof, source, build):
         if receipts[phase]["receipt"].get("command") != expected:
             raise ValueError(f"{phase} command differs from the reviewed direct-CMake phase")
     return receipts
+
+
+def validate_configure_invocation(command, recorded_cmake, source, build):
+    if (not command or command[0] != recorded_cmake
+            or "-S" not in command or "-B" not in command
+            or command.index("-S") + 1 >= len(command)
+            or command.index("-B") + 1 >= len(command)
+            or command[command.index("-S") + 1] != str(source)
+            or command[command.index("-B") + 1] != str(build)):
+        raise ValueError("Configure command/tool path does not match the selected source/build and recorded CMake")
 
 
 def locate_extension(build, primary):
@@ -140,6 +148,13 @@ def locate_extension(build, primary):
     if Path(installed_files[0]).read_bytes()[:4] != b"\x7fELF":
         raise ValueError("Installed target is not an ELF")
     return build_files[0], installed_files[0], {"build_tree": built, "installed": installed}
+
+
+def select_artifact_identity(identities, choice):
+    key = {"build": "build_tree", "installed": "installed"}.get(choice)
+    if key is None or key not in identities:
+        raise ValueError(f"Unknown or missing extension artifact choice: {choice}")
+    return identities[key]
 
 
 def git_capture(path, args):
@@ -296,6 +311,54 @@ def resolve_cub_header(candidates, rmsnorm_commands, build):
                 "Compile database did not identify one unique CUB version.cuh through the RMSNorm NVCC include order"}
 
 
+def matching_ptx_entries(ptx_text, symbols):
+    """Return exact `.entry` declarations for derived ELF symbols only."""
+    wanted = set(symbols)
+    matches = []
+    for line in ptx_text.splitlines():
+        match = re.match(r"^\s*(?:(?:\.visible)\s+)?\.entry\s+([^\s(]+)", line)
+        if match and match.group(1).strip('"') in wanted:
+            matches.append(line.strip())
+    return matches
+
+
+def extract_target_ptx_blocks(raw_ptx_path, symbols, output_path):
+    """Stream one full PTX dump and retain only exact matching kernel blocks."""
+    wanted = set(symbols)
+    matches = []
+    header_lines = []
+    capturing = False
+    body_started = False
+    brace_depth = 0
+    with Path(raw_ptx_path).open("r", errors="replace") as source, Path(output_path).open("x") as output:
+        output.write("# Extracted from one unfiltered cuobjdump PTX dump; full raw dump is separately hashed.\n")
+        for line in source:
+            entry = re.match(r"^\s*(?:(?:\.visible)\s+)?\.entry\s+([^\s(]+)", line)
+            if re.match(r"^\s*\.(?:version|target|address_size)\b", line):
+                header_lines.append(line.strip())
+            if not capturing and entry and entry.group(1).strip('"') in wanted:
+                name = entry.group(1).strip('"')
+                matches.append(line.strip())
+                output.write(f"\n// Exact ELF symbol match: {name}\n")
+                capturing = True
+                body_started = False
+                brace_depth = 0
+            if capturing:
+                output.write(line)
+                opens, closes = line.count("{"), line.count("}")
+                if opens:
+                    body_started = True
+                brace_depth += opens - closes
+                if body_started and brace_depth <= 0:
+                    capturing = False
+    parsed = [m.group(1).strip('"') for line in matches
+              if (m := re.match(r"^\s*(?:(?:\.visible)\s+)?\.entry\s+([^\s(]+)", line))]
+    return {"ptx_header_lines": header_lines, "ptx_entry_lines": matches, "matched_symbols": parsed,
+            "ptx_available": bool(matches), "target_block_file": str(output_path),
+            "target_block_sha256": digest_bytes(Path(output_path).read_bytes()),
+            "target_block_bytes": Path(output_path).stat().st_size}
+
+
 def tool_artifacts(artifact, out, cuda, primary, env):
     tools = {}
     cuobjdump = shutil.which("cuobjdump", path=env.get("PATH"))
@@ -335,8 +398,25 @@ def tool_artifacts(artifact, out, cuda, primary, env):
                                   out / "cuobjdump-elf.stdout.log", out / "cuobjdump-elf.stderr.log")
         outputs["elf"] = elf_status
         if symbols:
+            # Per-function PTX filtering can repeat the full fatbin PTX once per
+            # symbol. Capture one full stream, then retain exact target blocks.
+            raw_ptx = out / "cuobjdump-ptx-full.stdout.log"
+            ptx_stderr = out / "cuobjdump-ptx-full.stderr.log"
+            ptx_status = run_to_files([cuobjdump, "--dump-ptx", str(artifact)],
+                                      raw_ptx, ptx_stderr)
+            ptx_status["raw_dump"] = file_record(raw_ptx)
+            ptx_status["filter_scope"] = "single unfiltered module dump; function filter intentionally omitted"
+            ptx_blocks = extract_target_ptx_blocks(
+                raw_ptx, symbols, out / "rmsnorm-ptx-target-blocks.txt")
+            ptx_status.update(ptx_blocks)
+            if ptx_status["return_code"] != 0 or ptx_status["timed_out"]:
+                ptx_status["ptx_available"] = False
+                ptx_status["unavailable_reason"] = "single full-module PTX extraction failed; see raw stderr"
+            elif not ptx_blocks["ptx_available"]:
+                ptx_status["unavailable_reason"] = "single full-module PTX contains no exact .entry for a derived kernel symbol"
+            outputs["rmsnorm-ptx"] = ptx_status
             for label, flag in (("rmsnorm-resource", "--dump-resource-usage"),
-                                ("rmsnorm-ptx", "--dump-ptx"), ("rmsnorm-sass", "--dump-sass")):
+                                ("rmsnorm-sass", "--dump-sass")):
                 chunks = []
                 statuses = []
                 for index, symbol in enumerate(symbols):
@@ -363,19 +443,6 @@ def tool_artifacts(artifact, out, cuda, primary, env):
                 status = {"commands": statuses, "derived_symbols": symbols,
                           "return_code": 0 if statuses and all(s.get("return_code") == 0 for s in statuses) else 1,
                           "timed_out": any(s.get("timed_out") for s in statuses)}
-                if label == "rmsnorm-ptx":
-                    ptx_text = final_out.read_text(errors="replace")
-                    entries = [line.strip() for line in ptx_text.splitlines()
-                               if re.match(r"\s*\.entry\s+", line)]
-                    matching = [line for line in entries if any(symbol in line for symbol in symbols)]
-                    status["ptx_entry_lines"] = matching
-                    commands_ok = bool(statuses) and all(
-                        s.get("return_code") == 0 and not s.get("timed_out") for s in statuses)
-                    status["ptx_available"] = bool(matching) and commands_ok
-                    if not matching:
-                        status["unavailable_reason"] = "No .entry line names a derived fused_add_rms_norm_kernel symbol"
-                    elif not commands_ok:
-                        status["unavailable_reason"] = "One or more exact-symbol PTX extraction commands failed"
                 outputs[label] = status
         else:
             for label in ("rmsnorm-resource", "rmsnorm-ptx", "rmsnorm-sass"):
@@ -497,10 +564,15 @@ def main():
             shutil.copyfile(path, dest)
             artifact_records[dest.name] = file_record(dest)
         selected_so = build_so if args.load_artifact == "build" else installed_so
-        selected_identity = extension_ids[args.load_artifact]
+        selected_identity = select_artifact_identity(extension_ids, args.load_artifact)
         selected_copy = out / f"{args.load_artifact}-{selected_so.name}"
         if file_record(selected_copy)["sha256"] != selected_identity["sha256"]:
             raise ValueError("Selected copied extension bytes differ from the chosen artifact identity")
+        canonical_copy = out / selected_so.name
+        os.link(selected_copy, canonical_copy)
+        artifact_records[canonical_copy.name] = file_record(canonical_copy)
+        if not canonical_copy.name.startswith(TARGET):
+            raise ValueError("Canonical runtime ELF name differs from the qualification contract")
         env = dict(receipts["install"]["receipt"].get("effective_build_environment", {}))
         rmsnorm_commands = compile_flag_evidence(
             build, out, env, Path(receipts["install"]["receipt"]["tool_paths"]["ninja"]))
@@ -510,7 +582,7 @@ def main():
         write_json(out / "cub-header-resolution.json", cub_resolution)
         input_snapshots = capture_input_snapshots(source, lab_root, out)
         package_proofs = capture_explicit_package_proofs(args, out)
-        tool_records = tool_artifacts(selected_so, out, cuda, primary, env)
+        tool_records = tool_artifacts(canonical_copy, out, cuda, primary, env)
         tool_records["rpath_review"] = capture_rpath_evidence(build_so, installed_so, out, env)
         device_meta = lab_root / "build-proof/device-metadata.json"
         device = None
@@ -534,6 +606,7 @@ def main():
                                    for k in ("tool_paths", "tool_versions", "cuda_layout")},
             "extension": {"load_artifact_choice": args.load_artifact,
                           "selected_for_inspection": selected_identity,
+                          "canonical_for_loading": file_record(canonical_copy),
                           "build_tree": extension_ids["build_tree"],
                           "installed": extension_ids["installed"],
                           "byte_difference": extension_ids["build_tree"]["sha256"] != extension_ids["installed"]["sha256"],

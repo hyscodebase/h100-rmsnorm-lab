@@ -109,20 +109,27 @@ def unit_files(plan, config, binding, evidence, rows, seed, code=0):
 
 class CampaignTests(unittest.TestCase):
     def test_false_guard_precedes_config_and_runner(self):
-        plan = c.k.load_plan()
+        plan = copy.deepcopy(c.k.load_plan())
+        plan["registered"] = False  # Explicit negative fixture, not live-state evidence.
         prepare, runner = unittest.mock.Mock(), unittest.mock.Mock()
         with self.assertRaisesRegex(ValueError, "registered=false"):
             c.run_campaign(plan, Path("does-not-exist"), prepare=prepare, runner=runner)
         prepare.assert_not_called()
         runner.assert_not_called()
 
-    def test_dryrun_actual_draft_does_not_contact_subprocess(self):
-        with patch.object(c.subprocess, "run", side_effect=AssertionError("No subprocess in dryrun")), redirect_stdout(io.StringIO()) as out:
-            self.assertEqual(c.main(["--dry-run"]), 0)
-        result = json.loads(out.getvalue())
-        self.assertFalse(result["registered"])
-        self.assertEqual(result["planned_calls_per_implementation"], 128)
-        self.assertEqual(len(result["units"]), 8)
+    def test_dryrun_plan_fixtures_never_contact_subprocess(self):
+        actual = c.k.load_plan()
+        for registered in (False, True):
+            plan = copy.deepcopy(actual)
+            plan["registered"] = registered
+            with self.subTest(registered=registered), patch.object(c.k, "load_plan", return_value=plan), \
+                    patch.object(c.subprocess, "run", side_effect=AssertionError("No subprocess in dryrun")), \
+                    redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(c.main(["--dry-run"]), 0)
+            result = json.loads(out.getvalue())
+            self.assertIs(result["registered"], registered)
+            self.assertEqual(result["planned_calls_per_implementation"], 128)
+            self.assertEqual(len(result["units"]), 8)
 
     def test_local_config_paths_and_missing_pin_refuse_before_git(self):
         with tempfile.TemporaryDirectory(prefix="qualification-campaign-CPU-") as temp:

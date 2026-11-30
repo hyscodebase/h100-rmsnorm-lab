@@ -17,7 +17,7 @@ UPSTREAM = "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
 KERNEL_BLOB = "8d6741ddac48371391826b20c88465f307fb7fa3"
 CONTROL_NAMES = tuple("experiments/current-vllm-qualification/" + name for name in
                       ("PLAN.md", "plan.json", "contract.py", "cli.py", "fixtures.py", "qualification.py", "gpu_lock.py", "campaign.py"))
-SEMANTICS = {'study_id': 'current-vllm-qualification-draft-20261201',
+SEMANTICS = {'study_id': 'current-vllm-qualification-20261201',
  'upstream': {'release': 'v0.34.0',
               'revision': '62d4bc3c7e33b1b6c906e233e6af2d3506c482ca',
               'target': '_C_stable_libtorch',

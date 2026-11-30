@@ -17,6 +17,54 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 
+def native_library_maps():
+    """Record actual mapped native paths; declarations alone do not identify a loader result."""
+    paths = {}
+    try:
+        lines = Path("/proc/self/maps").read_text().splitlines()
+    except OSError as exc:
+        return dict(status="unavailable", reason=type(exc).__name__ + ": " + str(exc))
+    for line in lines:
+        fields = line.split(maxsplit=5)
+        if len(fields) == 6 and fields[5].startswith("/") and ".so" in fields[5]:
+            paths.setdefault(fields[5], set()).add((fields[3], fields[4]))
+    records = []
+    for name in sorted(paths):
+        path = Path(name)
+        mapped = sorted(paths[name])
+        item = dict(mapped_path=name, maps_file_identities=[dict(device=dev, inode=inode) for dev, inode in mapped])
+        try:
+            info = path.stat()
+            item.update(resolved_path=str(path.resolve()), size_bytes=info.st_size,
+                        device=info.st_dev, inode=info.st_ino)
+            item["pathname_matches_maps_identity"] = all(
+                int(inode) == info.st_ino
+                and tuple(int(part, 16) for part in dev.split(":")) == (os.major(info.st_dev), os.minor(info.st_dev))
+                for dev, inode in mapped)
+            if path.name.startswith(("libcudart.so", "libcuda.so", "libstdc++.so")):
+                item["pathname_file_sha256"] = k.sha(path.read_bytes())
+        except OSError as exc:
+            item["metadata_unavailable"] = type(exc).__name__ + ": " + str(exc)
+        records.append(item)
+    return dict(status="recorded", scope="Mapped paths and backing-file metadata, not mapped memory bytes", libraries=records)
+
+
+def verify_runtime_driver(observation, manifest):
+    """Require the reviewed host driver backing file, never a toolkit stub."""
+    if observation.get("status") != "recorded":
+        raise ValueError("Actual native maps are required for the custom-lane driver check")
+    libraries = observation["libraries"]
+    if any("/stubs/" in item.get(key, "") for item in libraries for key in ("mapped_path", "resolved_path")):
+        raise ValueError("A CUDA stub path is actually mapped in the qualification worker")
+    drivers = [item for item in libraries if Path(item["mapped_path"]).name.startswith("libcuda.so")]
+    expected = manifest["runtime_driver_file"]
+    if (len(drivers) != 1 or drivers[0].get("pathname_matches_maps_identity") is not True
+            or drivers[0].get("resolved_path") != expected["resolved_path"]
+            or drivers[0].get("pathname_file_sha256") != expected["sha256"]
+            or drivers[0].get("size_bytes") != expected["size_bytes"]):
+        raise ValueError("Actual mapped CUDA driver differs from the reviewed host driver file")
+
+
 def tensor_sha(torch, tensor):
     cpu = tensor.detach().contiguous().cpu()
     return k.sha(ctypes.string_at(cpu.data_ptr(), cpu.numel() * cpu.element_size()))
@@ -167,11 +215,15 @@ def _run_prepared(plan, build, proof, rows, seed, record, compiled_artifacts, *,
     import triton
 
     record["environment"] = environment(torch, triton, plan, build["manifest"])
+    record["runtime_library_maps"] = {"after_environment_query": native_library_maps()}
+    verify_runtime_driver(record["runtime_library_maps"]["after_environment_query"], build["manifest"])
     record["runtime_stage"] = "environment_verified"
     checkpoint()
     torch.cuda.set_device(0)
     operator, schema = load_baseline(torch, Path(build["extension"]["path"]))
     candidate = load_candidate(root)
+    record["runtime_library_maps"]["after_extension_load"] = native_library_maps()
+    verify_runtime_driver(record["runtime_library_maps"]["after_extension_load"], build["manifest"])
     record["loaded_schema"] = schema
     record["runtime_stage"] = "reviewed_extension_loaded_and_cuda_schema_verified"
     checkpoint()
@@ -215,4 +267,5 @@ def _run_prepared(plan, build, proof, rows, seed, record, compiled_artifacts, *,
     if record["candidate_call_count"] != expected or record["baseline_call_count"] != expected or expected <= 0:
         raise ValueError("Qualification did not execute every registered baseline/candidate call")
     record["gate_passed"] = all(case["passed"] for case in record["fixtures"])
+    record["runtime_library_maps"]["after_all_fixture_passes"] = native_library_maps()
     record["runtime_stage"] = "all_fixture_passes_completed"
