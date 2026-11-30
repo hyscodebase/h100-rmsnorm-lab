@@ -1,6 +1,6 @@
 # Wait policy × replay grouping with whole-window CPU accounting
 
-The campaign is collecting. 7/16 timing units and 4/4 arm-specific qualifications have closed receipts. 1/4 shape/seed sets cover all four arms.
+The campaign is collecting. 8/16 timing units and 4/4 arm-specific qualifications have closed receipts. 2/4 shape/seed sets cover all four arms.
 
 A uses R32 with a spin end-event request. B uses R32 with a blocking request. C uses the selected replay count with a spin request. D uses the selected count with a blocking request. The audit reconstructs the largest passing R8-before-R1 selection from the completed prior replay study's primary data and summary, checks its reviewed Git publication revision and file hashes, and retains all three selection input files in the inventory. Candidate selection and publication provenance are retained in the registered plan and summary. The four Williams rows balance arm positions and first-order predecessor assignments across the fresh seeds.
 
@@ -16,8 +16,8 @@ Each of four measured periods has a minimum of 60 seconds and follows a 1-second
 
 | Shape | Backend | Complete seed sets | Median D/A CPU/row | Median wall ratio | Median CUDA ratio | Joint passes | Outcome |
 |---|---|---:|---:|---:|---:|---:|---|
-| 3328×4096, selected R8 | split | 1/4 | 0.018 | 0.995 | 0.995 | 1/1 | pending |
-| 3328×4096, selected R8 | fused | 1/4 | 0.018 | 0.996 | 0.997 | 1/1 | pending |
+| 3328×4096, selected R8 | split | 2/4 | 0.017 | 0.997 | 0.998 | 2/2 | pending |
+| 3328×4096, selected R8 | fused | 2/4 | 0.017 | 0.997 | 0.998 | 2/2 | pending |
 
 [Every seed/backend ratio and criterion](primary.csv) · [Absolute four-arm rates and CPU accounting](arm-rates.csv) · [Both backend orders](orders.csv)
 
@@ -37,13 +37,13 @@ Each arm has a fresh qualification with its actual R. The graph-check probe reco
 
 This is a controlled synthetic workload on one H100 and one software stack. Seeds provide fresh inputs within the same device/session context. No statistical confidence interval or independent-device sample claim is made. Wall and CUDA-event durations have distinct recorded scopes.
 
-28 measured periods cover 28.57 wall minutes and 28.57 coordinated CUDA-event minutes. Remote checkpoint intervals cover 51.83 minutes.
+32 measured periods cover 32.58 wall minutes and 32.57 coordinated CUDA-event minutes. Remote checkpoint intervals cover 57.98 minutes.
 
-Whole-inner-window thread/process CPU totals are 1354.131/1355.969 seconds. Wrapper thread/process totals are 1354.150/1355.988 seconds.
+Whole-inner-window thread/process CPU totals are 1357.890/1360.033 seconds. Wrapper thread/process totals are 1357.912/1360.056 seconds.
 
-1641 in-period NVML observations have median GPU activity 100.000%, median power 698.345 W and peak VRAM 73191.250 MiB. Per-field counts and boundary-inclusive query gaps remain in the summary and period table.
+1876 in-period NVML observations have median GPU activity 100.000%, median power 698.377 W and peak VRAM 73191.250 MiB. Per-field counts and boundary-inclusive query gaps remain in the summary and period table.
 
-2119/2205 scheduled NVML slots were sampled and 86 were missed. Original errors and absent values remain in raw JSON. 9 registered units are uncompleted or unsuccessful.
+2361/2453 scheduled NVML slots were sampled and 92 were missed. Original errors and absent values remain in raw JSON. 8 registered units are uncompleted or unsuccessful.
 
 [Registered protocol](../../experiments/wait-replay-factorial/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and source identities](units.csv) · [Device samples](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
