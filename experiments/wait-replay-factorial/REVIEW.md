@@ -1,9 +1,11 @@
 # Pre-registration engineering review
 
-This is an unregistered conditional draft. The provisional 3,328-row R8 choice
-is a placeholder. `registered=false`, the selection state is provisional, and
-the three review identifiers are null. No GPU qualification, timing record or
-scientific export exists for this study.
+This records the historical pre-registration review at commit
+`998e2f96d4c19100855756af55868f66e41f1af3`. At that revision the conditional
+draft was unregistered, its provisional 3,328-row R8 choice was a placeholder,
+and its three review identifiers were null. No GPU qualification, timing record
+or scientific export existed for this study at that point. Later activation
+must be assessed from the subsequent plan, source pin and result receipts.
 
 Separate automated model reviews checked the measurement hooks and activation
 path. These are model reviews, not human reviews. The coordinating agent also
@@ -69,3 +71,25 @@ checks. Only then collect fresh GPU qualifications and timing records.
 The proposed D/A screen and interaction describe this synthetic workload on
 the recorded H100 stack. The plan does not identify a scheduler or driver
 mechanism or promise that a candidate will pass.
+
+
+## Portable selection finalizer
+
+After publishing and independently verifying the complete prior replay results,
+run this with the immutable results commit available in this clone:
+
+```sh
+python3 experiments/wait-replay-factorial/finalize_selection.py --reviewed-commit <40-hex-results-commit>
+```
+
+The default is a dry run that prints the validated candidate plan. The tool first
+runs the prior reporter with `--verify` in a fresh CPU subprocess, compares all
+three local prior exports to the reviewed Git blobs, then validates the complete
+matrix, selected map and Williams queue. It imports no prior campaign in its own
+interpreter. Incomplete data or mismatched provenance are refused. If no candidate
+passes, it leaves the plan unchanged and prints no activation.
+
+After reviewing that output, the same command with `--apply` atomically replaces
+only `plan.json`. It starts no GPU work and performs no network, Git commit or
+publication actions. The resulting six controller files still need their normal
+review, publication and source pin before collection.
