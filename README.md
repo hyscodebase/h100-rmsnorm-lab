@@ -17,6 +17,8 @@ On November 30, an exact next-day repeat completed all 30 original shape/seed pa
 
 The first host-stage collection completed five timing runs, including three instrumented runs with 172 measured burst calls. Its continuation completed the remaining three runs, so all eight registered conditions are available. The wider shape's mode comparison spans the two sessions and retains the time gap. Large wall/event differences occurred inside synchronization calls in the 1,536 × 4,096 observations, while their cause remains unresolved. [First collection](results/timing-diagnostic/REPORT.md) · [Continuation and all eight conditions](results/timing-continuation/REPORT.md)
 
+Five fresh matched seeds then compared default spin and blocking end-event waits at feature/output width 4,096. Blocking reduced instrumented-burst main-thread CPU seconds per normalized row by **99.45–99.46% at 1,536 rows** and **24.84% at 3,328 rows**, using each backend's median across seeds. Every seed/backend comparison retained at least 99% of the spin arm's coordinated CUDA-event throughput. Only the smaller shape passed the chosen 50% CPU-reduction screen. All 20 timing units and four fresh qualifications passed their numerical gates. [Paired results, both backend orders and source/recovery lineage](results/event-wait-policy/REPORT.md) · [All five seeds in a figure](results/event-wait-policy/figures/event-wait-policy-ratios.png) · [Figure caption and source hashes](results/event-wait-policy/figures/event-wait-policy-ratios.json)
+
 ## Findings
 
 The initial experiment compared a single-row Triton RMSNorm kernel using four or eight warps with eager PyTorch and shape-specialized TorchInductor on the same inputs.
