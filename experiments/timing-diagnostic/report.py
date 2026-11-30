@@ -61,6 +61,31 @@ def rates(timing):
     )
 
 
+def order_rates(mode, rows, width, seed, timing):
+    output = []
+    for turn, sequence in enumerate(timing["order"]):
+        blocks = {
+            block["backend"]: block
+            for block in timing["blocks"] if block["round"] == turn
+        }
+        if set(blocks) != {SPLIT, FUSED}:
+            raise ValueError("A backend order is incomplete")
+        split, fused = blocks[SPLIT], blocks[FUSED]
+        split_wall = split["normalized_rows"] / split["wall_seconds"]
+        fused_wall = fused["normalized_rows"] / fused["wall_seconds"]
+        split_event = split["normalized_rows"] / (split["cuda_ms"] / 1000)
+        fused_event = fused["normalized_rows"] / (fused["cuda_ms"] / 1000)
+        output.append(dict(
+            mode=mode, rows=rows, width=width, seed=seed, round=turn,
+            first=sequence[0], second=sequence[1],
+            split_rows_s=split_wall, fused_rows_s=fused_wall,
+            wall_gain_pct=100 * (fused_wall / split_wall - 1),
+            split_cuda_rows_s=split_event, fused_cuda_rows_s=fused_event,
+            cuda_gain_pct=100 * (fused_event / split_event - 1),
+        ))
+    return output
+
+
 def trace_rows(key, mode, rows, width, seed, result):
     diagnostic = result["diagnostics"]
     if diagnostic["mode"] != mode:
@@ -139,6 +164,7 @@ def audit():
     expected = list(c.jobs())
     keys = [c.key(*job) for job in expected]
     units, cases, periods, samples, traces, windows = [], [], [], [], [], []
+    mode_orders = []
     scheduled = sampled = missed = 0
     baseline_files = {}
     for path in sorted((r.RAW / "records").glob("*.json")):
@@ -170,6 +196,7 @@ def audit():
         timing = result["timing"]
         if timing:
             cases.append(dict(key=path.stem, mode=mode, rows=rows, width=width, seed=seed, **rates(timing)))
+            mode_orders.extend(order_rates(mode, rows, width, seed, timing))
             for block in timing["blocks"]:
                 slots = [
                     s for s in timing["telemetry"]["slots"]
@@ -206,6 +233,39 @@ def audit():
         raise ValueError("Accepted checkpoints differ from prescribed queue")
     if any(stamp(a["finished_utc"]) > stamp(b["started_utc"]) for a,b in zip(units,units[1:])):
         raise ValueError("Checkpoint intervals overlap")
+    orders = []
+    order_keys = sorted({
+        (row["rows"], row["width"], row["seed"], row["round"]) for row in mode_orders
+    })
+    rate_fields = (
+        "split_rows_s", "fused_rows_s", "wall_gain_pct",
+        "split_cuda_rows_s", "fused_cuda_rows_s", "cuda_gain_pct",
+    )
+    for rows, width, seed, turn in order_keys:
+        group = {
+            row["mode"]: row for row in mode_orders
+            if (row["rows"], row["width"], row["seed"], row["round"])
+            == (rows, width, seed, turn)
+        }
+        first = next(iter(group.values()))
+        if any((row["first"], row["second"]) != (first["first"], first["second"])
+               for row in group.values()):
+            raise ValueError("Matched modes changed backend order")
+        item = dict(
+            rows=rows, width=width, seed=seed, round=turn,
+            first=first["first"], second=first["second"],
+            complete_mode_pair=set(group) == {"original", "instrumented"},
+        )
+        for mode, row in group.items():
+            item.update({mode + "_" + name: row[name] for name in rate_fields})
+        if item["complete_mode_pair"]:
+            item["wall_gain_change_pp"] = (
+                group["instrumented"]["wall_gain_pct"] - group["original"]["wall_gain_pct"]
+            )
+            item["cuda_gain_change_pp"] = (
+                group["instrumented"]["cuda_gain_pct"] - group["original"]["cuda_gain_pct"]
+            )
+        orders.append(item)
     pairs = []
     for rows, width, seed in sorted({(v["rows"],v["width"],v["seed"]) for v in cases}):
         group = {v["mode"]:v for v in cases if (v["rows"],v["width"],v["seed"])==(rows,width,seed)}
@@ -253,6 +313,17 @@ def audit():
         ),
         timing_units=len(cases),registered_timing_units=sum(job[-1]!=6100 for job in expected),
         complete_mode_pairs=len(pairs),failed_units=[u["key"] for u in units if u["status"]!="measured"],
+        matched_backend_orders=sum(row["complete_mode_pair"] for row in orders),
+        timing_coverage=[
+            dict(
+                rows=rows, width=width,
+                timing_units=sum((v["rows"], v["width"]) == (rows, width) for v in cases),
+                complete_mode_pairs=sum(
+                    (v["rows"], v["width"]) == (rows, width) for v in pairs
+                ),
+            )
+            for rows, width in c.PLAN["shapes"]
+        ],
         missing_units=[key for key in keys if key not in {u["key"] for u in units}],
         stage_summary=stage_summary,measured_trace_calls=len(measured_traces),
         sensor_slots=dict(scheduled=scheduled,sampled=sampled,missed=missed),
@@ -268,7 +339,7 @@ def audit():
             observed_field_counts={name:len(values(name)) for name in SENSOR_FIELDS},
         ),
     )
-    return units,cases,pairs,periods,samples,traces,windows,summary,inventory
+    return units,cases,pairs,periods,samples,traces,windows,orders,summary,inventory
 
 
 def csv_bytes(rows, fields):
@@ -287,16 +358,27 @@ def report_text(summary, pairs):
     lines=[
         "# H100 host-call and CUDA-event timing diagnostic","",
         f'The campaign is {summary["state"]}. {summary["timing_units"]}/{summary["registered_timing_units"]} registered timing units and {summary["qualification_units"]}/6 fresh mode-specific qualifications have closed receipts. {summary["complete_mode_pairs"]} shape/seed cases have both modes.',"",
-        "The original mode retains the prior Replay.burst body and collection window. The instrumented mode records its host stages, thread/process CPU time and resource-counter changes, with cgroup snapshots outside its windows. These cgroup boundaries are instrumented-mode observations. Both modes retain the same inputs, residual kernel binaries, backend order and four 24-second measured periods. Every accepted unit passed the four-output and immutable-input checks. Mode-specific qualifications and wrapper source identities are retained.","",
+        "The original mode retains the prior Replay.burst body and collection window. The instrumented mode records its host stages, thread/process CPU time and resource-counter changes, with cgroup snapshots outside its windows. These cgroup boundaries are instrumented-mode observations. Both modes retain the same inputs, residual kernel binaries, backend order and four 24-second measured periods. Every accepted measured unit passed the four-output and immutable-input checks. Mode-specific qualifications and wrapper source identities are retained.","",
+        "| Registered rows | Output width | Completed timing units | Complete mode pairs |",
+        "|---:|---:|---:|---:|",
+    ]
+    for coverage in summary["timing_coverage"]:
+        lines.append(
+            f'| {coverage["rows"]:,} | {coverage["width"]:,} | '
+            f'{coverage["timing_units"]} | {coverage["complete_mode_pairs"]} |'
+        )
+    lines.extend([
+        "",
         "| Rows | Output width | Seed | Original wall gain | Instrumented wall gain | Change, pp | Original event gain | Instrumented event gain |",
         "|---:|---:|---:|---:|---:|---:|---:|---:|",
-    ]
+    ])
     for pair in pairs:
         lines.append(
             f'| {pair["rows"]:,} | {pair["width"]:,} | {pair["seed"]} | {fmt(pair["original_wall_gain_pct"])}% | {fmt(pair["instrumented_wall_gain_pct"])}% | {fmt(pair["wall_gain_change_pp"])} | {fmt(pair["original_cuda_gain_pct"])}% | {fmt(pair["instrumented_cuda_gain_pct"])}% |'
         )
     lines.extend([
-        "","[Every mode rate](cases.csv) · [Matched mode perturbation](pairs.csv) · [Measured periods](periods.csv) · [Host-call traces](traces.csv) · [Window and cgroup boundaries](windows.csv)","",
+        "","[Every mode rate](cases.csv) · [Matched mode perturbation](pairs.csv) · [Both backend orders](orders.csv) · [Measured periods](periods.csv) · [Host-call traces](traces.csv) · [Window and cgroup boundaries](windows.csv)","",
+        "The backend-order table gives both absolute rates and gains for every completed mode/order. A missing partner is left blank until its complete measurement is available. Per-order gain changes use matched rounds and the same first/second backend sequence.","",
         "The event-rate diagnostic uses each backend's median of two period values, normalized rows divided by coordinated CUDA-event seconds. Mode comparisons are paired, descriptive measurements at the registered seeds. The added counters can perturb host execution.","",
         "## Recorded host stages","",
         f'{summary["measured_trace_calls"]} instrumented calls belong to measured periods. Warm-up traces remain in the export with their own kind.',"",
@@ -333,16 +415,24 @@ TABLE_FIELDS={
     "device-samples.csv":["key","mode","rows","width","seed","utc","slot","block","in_period",*SENSOR_FIELDS],
     "traces.csv":["key","mode","rows","width","seed","window","kind","backend","call","call_start_ns","call_end_ns","cuda_seconds","call_wall_seconds","prefix_seconds","begin_record_seconds","enqueue_seconds","end_record_seconds","synchronize_seconds","elapsed_query_seconds","suffix_seconds","thread_cpu_seconds","process_cpu_seconds","unclassified_wall_minus_thread_cpu_seconds","voluntary_switches","involuntary_switches","minor_faults","major_faults"],
     "windows.csv":["key","mode","rows","width","seed","sequence","kind","backend","wall_seconds","cuda_seconds","normalized_rows","trace_calls","cgroup_before","cgroup_after"],
+    "orders.csv":[
+        "rows","width","seed","round","first","second","complete_mode_pair",
+        "original_split_rows_s","original_fused_rows_s","original_wall_gain_pct",
+        "original_split_cuda_rows_s","original_fused_cuda_rows_s","original_cuda_gain_pct",
+        "instrumented_split_rows_s","instrumented_fused_rows_s","instrumented_wall_gain_pct",
+        "instrumented_split_cuda_rows_s","instrumented_fused_cuda_rows_s","instrumented_cuda_gain_pct",
+        "wall_gain_change_pp","cuda_gain_change_pp",
+    ],
 }
 
 
 def build(closed=False, verify=False):
-    units,cases,pairs,periods,samples,traces,windows,summary,inventory=audit()
+    units,cases,pairs,periods,samples,traces,windows,orders,summary,inventory=audit()
     if verify:
         closed=r.read(c.OUT/"summary.json")["state"] in ("closed","complete")
     all_succeeded = not summary["missing_units"] and not summary["failed_units"]
     summary["state"]="complete" if all_succeeded else "closed" if closed else "collecting"
-    tables=(units,cases,pairs,periods,samples,traces,windows)
+    tables=(units,cases,pairs,periods,samples,traces,windows,orders)
     outputs={name:csv_bytes(rows,TABLE_FIELDS[name]) for name,rows in zip(TABLE_FIELDS,tables,strict=True)}
     outputs["summary.json"]=(json.dumps(summary,sort_keys=True,separators=(",",":"),allow_nan=False)+"\n").encode()
     outputs["REPORT.md"]=report_text(summary,pairs)
