@@ -6,6 +6,7 @@
 
 | 실험 | 상태 | 근거와 결정 |
 | --- | --- | --- |
+| 같은 입력·바이너리의 다음날 재현성 | 추가 수집 종료 · 30/30 | 11월 30일 두 시간 한도 안에 여섯 입력의 정확도 검증과 기존 다섯 시드의 비교 30건을 마쳤다. 측정 구간은 120개, CUDA 이벤트 시간은 48.36분, 관측 최대 VRAM은 71.48 GiB였다. 일부 큰 입력의 호스트 시간 기준 이득은 날짜·실행 순서에 따라 크게 달랐다. CUDA 이벤트 시간과의 차이를 사후 분석으로 함께 기록했다. 다음 가설은 같은 입력에서 호스트·드라이버 대기 구간을 직접 계측하면 이 시간 차이를 설명할 수 있는지이다. [결과·원자료·검증 명령](results/cross-day-repeat/REPORT.md) · [실험 등록](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/72) · [검토 PR](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/73) |
 | RMSNorm 워프 수 | 완료 | 1×4096에서 8워프가 컴파일된 PyTorch보다 약 14% 빨랐다. 1024×8192에서의 비교를 후속 실험으로 선택했다. [첫 측정](results/h100.json) · [재측정](results/h100-repeat.json) |
 | 프로그램당 1·2·4행 처리 | 완료 | 정확도 60건을 통과했다. 1024×8192에서는 새 설정이 두 기준을 모두 5% 앞서지 못해 기존 1행 구현을 유지했다. [실험 보고서](results/row-tiles/REPORT.md) |
 | 은닉 차원에 따른 2행 타일의 손익 | 완료 | 1024×4104에서만 2행·4워프가 두 시드에서 두 기준을 5% 이상 앞섰다. 이 입력에 해당 설정을 권장한다. [결과와 원시 기록](results/width-sweep/REPORT.md) · [리뷰 PR](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/2) |
