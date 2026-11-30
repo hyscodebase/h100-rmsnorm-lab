@@ -1,6 +1,6 @@
 # Replay grouping with blocking CUDA-event waits
 
-The campaign is collecting. 14/18 timing units and 6/6 selected-R qualifications have closed receipts. 4/6 shape/seed sets cover R1, R8 and R32.
+The campaign is collecting. 15/18 timing units and 6/6 selected-R qualifications have closed receipts. 4/6 shape/seed sets cover R1, R8 and R32.
 
 All arms request a blocking timed end event and use the same five-stage host instrumentation. R selects graph replays per stream within a burst. The captured graphs contain 32 independent pairs and use eight streams. One burst launches 8 × R graphs and processes 8 × R × 32 × input rows normalized rows. A period with B bursts therefore launches B × 8 × R graphs. The graph-launch count per normalized row is constant across arms.
 
@@ -35,33 +35,33 @@ The per-seed table records each strategy's remote checkpoint start, finish, meas
 
 ## Recorded host stages and device observations
 
-8413 instrumented calls belong to measured periods. Warm-up calls retain their own markers.
+8539 instrumented calls belong to measured periods. Warm-up calls retain their own markers.
 
 | Stage or counter | Total seconds | Median call seconds | Maximum call seconds |
 |---|---:|---:|---:|
-| prefix_seconds | 0.113 | 0.000 | 0.000 |
-| begin_record_seconds | 0.227 | 0.000 | 0.000 |
-| enqueue_seconds | 166.708 | 0.001 | 2.355 |
-| end_record_seconds | 0.099 | 0.000 | 0.000 |
-| synchronize_seconds | 1196.305 | 0.044 | 1.414 |
-| elapsed_query_seconds | 0.369 | 0.000 | 0.000 |
-| suffix_seconds | 0.471 | 0.000 | 0.000 |
-| call_wall_seconds | 1364.291 | 0.045 | 3.138 |
-| thread_cpu_seconds | 168.309 | 0.001 | 2.355 |
-| process_cpu_seconds | 171.285 | 0.001 | 2.357 |
-| unclassified_wall_minus_thread_cpu_seconds | 1195.982 | 0.044 | 1.414 |
+| prefix_seconds | 0.114 | 0.000 | 0.000 |
+| begin_record_seconds | 0.230 | 0.000 | 0.000 |
+| enqueue_seconds | 168.427 | 0.001 | 2.355 |
+| end_record_seconds | 0.100 | 0.000 | 0.000 |
+| synchronize_seconds | 1292.169 | 0.045 | 1.414 |
+| elapsed_query_seconds | 0.374 | 0.000 | 0.000 |
+| suffix_seconds | 0.477 | 0.000 | 0.000 |
+| call_wall_seconds | 1461.890 | 0.045 | 3.138 |
+| thread_cpu_seconds | 170.047 | 0.001 | 2.355 |
+| process_cpu_seconds | 173.152 | 0.002 | 2.357 |
+| unclassified_wall_minus_thread_cpu_seconds | 1291.844 | 0.045 | 1.414 |
 
 Host-stage intervals overlap GPU execution. Synchronization duration can include device work and other delays. Wall minus thread CPU time is unclassified blocking or off-CPU time. These observations preserve their recorded scopes. The grouping comparison does not isolate queue depth from synchronization frequency or establish an internal driver/scheduler cause.
 
 [Per-call traces](traces.csv) · [Windows and cgroup observations](windows.csv) · [Period work and NVML coverage](periods.csv)
 
-The checkpoint intervals cover 55.21 minutes. 56 measured periods contain 22.65 CUDA-event minutes and 22.74 wall minutes.
+The checkpoint intervals cover 58.99 minutes. 60 measured periods contain 24.27 CUDA-event minutes and 24.37 wall minutes.
 
-1302 in-period NVML observations have median GPU activity 100.0%, median power 698.258 W and peak residency 71.48 GiB. Per-field counts and boundary-inclusive query gaps remain available.
+1393 in-period NVML observations have median GPU activity 100%, median power 698.273 W and peak residency 71.48 GiB. Per-field counts and boundary-inclusive query gaps remain available.
 
-1825/1899 scheduled NVML slots were sampled and 74 were missed. Original query errors and absent metric values remain in raw JSON.
+1925/2005 scheduled NVML slots were sampled and 80 were missed. Original query errors and absent metric values remain in raw JSON.
 
-4 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
+3 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
 
 [Protocol](../../experiments/replay-strategy/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and hashes](units.csv) · [NVML observations](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
