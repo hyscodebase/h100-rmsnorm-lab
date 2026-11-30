@@ -1,0 +1,114 @@
+{
+  "study_id": "current-vllm-qualification-draft-20261201",
+  "registered": false,
+  "registration": {
+    "issue_url": null,
+    "prior_native_publication_revision": null,
+    "prior_native_summary_sha256": null,
+    "prior_native_review_url": null
+  },
+  "purpose": "Exact-output operator qualification only; no performance collection or model/engine integration",
+  "upstream": {
+    "release": "v0.34.0",
+    "revision": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "target": "_C_stable_libtorch",
+    "kernel_path": "csrc/layernorm_kernels.cu",
+    "kernel_git_blob": "8d6741ddac48371391826b20c88465f307fb7fa3",
+    "operator": "_C::fused_add_rms_norm",
+    "schema_arguments": [
+      "input",
+      "residual",
+      "weight",
+      "epsilon"
+    ],
+    "source_kind": "unmodified_release_extension",
+    "helper_git_blob": "ad9878035d5291509dfe5ea1db9e7f18890c67c5",
+    "helper_sha256": "884796f39373847ce44b90fe27492eaad99d0f38e4c01c0d9b01a8ca25db0de7"
+  },
+  "candidate": {
+    "revision": "86988d5a23eba930d29f92610b1b46c10fff9508",
+    "entrypoint": "shuffle_kernel.fused_shuffle",
+    "sources": {
+      "experiments/rmsnorm-residual/vllm/shuffle_kernel.py": {
+        "git_blob": "41bb405359479ef601a11636b829235e29fa8dc2",
+        "sha256": "d6bcff1669b46fea47cee1736012fbb6c62570874ff7e93ff4585bc34159ba71"
+      },
+      "experiments/rmsnorm-residual/vllm/grouped_kernel.py": {
+        "git_blob": "6f28eb9b3f2dbf22fa9e3a716e3f842a156bb541",
+        "sha256": "aac1b46f1e644bf454c05ac47e95cd9118b221085aed9dedae1f40f5aa785c27"
+      }
+    }
+  },
+  "fixture_origins": {
+    "revision": "86988d5a23eba930d29f92610b1b46c10fff9508",
+    "sources": {
+      "experiments/rmsnorm-residual/check.py": {
+        "git_blob": "405f4318326d60daa2a20814721ccd7086fa96a9",
+        "sha256": "06fc94defcc7b4223a1675db0f5eadff52215236681922c9890a1b5112d5a7df"
+      },
+      "experiments/rmsnorm-residual/vllm/run.py": {
+        "git_blob": "74c2e94215d14b3633f2bb97e3d6e321a82053d6",
+        "sha256": "8495521eb03e0a2da6a8321ce74c99dc97e441b38e8553fc2e7320f2b90a7f5f"
+      }
+    }
+  },
+  "rows": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "width": 4096,
+  "dtype": "bfloat16",
+  "epsilon": 1e-06,
+  "seeds": [
+    6500,
+    6501
+  ],
+  "fixtures": [
+    "random",
+    "zero_rows",
+    "cancellation",
+    "tiny",
+    "bf16_ties",
+    "bf16_denominator_tie",
+    "weight_rounding",
+    "signed_zero"
+  ],
+  "passes_per_fixture": 2,
+  "stop_on_first_mismatch": false,
+  "maximum_unit_seconds": 300,
+  "performance_collection": false,
+  "environment": {
+    "torch": "2.14.0+cu126",
+    "torch_cuda": "12.6",
+    "cuda_toolkit_release": "12.6",
+    "gcc_minimum_major": 13,
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "device_count": 1,
+    "compute_capability": [
+      9,
+      0
+    ],
+    "driver": "550.144.03",
+    "cuda_archs": [
+      "9.0"
+    ],
+    "batch_invariant": false
+  },
+  "dispatch_expectation": {
+    "vector_width": 8,
+    "block_size": 256,
+    "aligned_bf16": true,
+    "proof_required_before_gpu": true
+  },
+  "output_gate": {
+    "updated_residual_bit_mismatches": 0,
+    "normalized_output_bit_mismatches": 0,
+    "weight_bit_mismatches": 0,
+    "retain_input_residual_pointers": true,
+    "disjoint_input_residual_weight_buffers": true
+  },
+  "runtime_api_status": "Source-derived implementation only; extension loading, dispatch registration and exactness remain unqualified",
+  "cleanup_grace_seconds": 30
+}
