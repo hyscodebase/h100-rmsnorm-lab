@@ -11,6 +11,7 @@ import statistics
 import sys
 
 import campaign as c
+import recover as local_recovery
 from sustained_sensors import FIELDS as SENSOR_FIELDS
 
 r = c.original
@@ -46,7 +47,9 @@ def closing_receipt(path, record):
     ]
     if len(closed) != 1 or len(producers) != 1:
         raise ValueError("Missing unique producing/closing receipt for " + path.stem)
-    return digest
+    if closed[0].get("origin") == "local_validation_recovery":
+        local_recovery.validate_recovery_receipt(closed[0], record, path.read_bytes())
+    return digest, closed[0]
 
 
 def trace_rows(key, policy, rows, width, seed, result):
@@ -253,12 +256,16 @@ def audit():
         c.select_mode(policy)
         record = r.read(path)
         c.validate(rows, width, seed, record, r.qualification_bytes(rows, width, seed))
-        digest = closing_receipt(path, record)
+        digest, close = closing_receipt(path, record)
         tables["units.csv"].append(dict(
             key=path.stem, policy=policy, rows=rows, width=width, seed=seed,
             status=record["status"], started_utc=record["started_utc"], finished_utc=record["finished_utc"],
             sha256=digest, compute_processes_before=record.get("before", {}).get("compute_processes"),
             compute_processes_after=record.get("after", {}).get("compute_processes"),
+            campaign_revision=record["campaign_revision"],
+            controller_manifest_sha256=record["controller_manifest_sha256"],
+            closing_origin=close.get("origin"),
+            local_validator_revision=close.get("local_recovery", {}).get("validator_campaign_revision"),
         ))
         if record["status"] != "measured":
             continue
@@ -360,8 +367,24 @@ def audit():
     inventory.update(path for path in r.RAW.rglob("*") if path.is_file())
     periods = tables["periods.csv"]
     successful_keys = {v["key"] for v in units if v["status"] == "measured"}
+    observed_controllers = {}
+    for unit in units:
+        observed_controllers[unit["campaign_revision"]] = observed_controllers.get(unit["campaign_revision"], 0) + 1
+    controller_lineage = {}
+    measurement_names = [name for name in c.CONTROL_NAMES if not name.endswith("/campaign.py")]
+    for source_revision, count in sorted(observed_controllers.items()):
+        source_controls = c.controller_for_revision(source_revision)
+        controller_lineage[source_revision] = dict(
+            record_count=count, controller_sha256=source_controls,
+            measurement_files_equal_to_current=all(source_controls[name] == controller[name] for name in measurement_names),
+        )
     summary = dict(
         campaign_revision=revision, controller_sha256=controller,
+        observed_controller_counts=observed_controllers, controller_lineage=controller_lineage,
+        local_validation_recoveries=[
+            dict(key=v["key"], validator_campaign_revision=v["local_validator_revision"])
+            for v in units if v["closing_origin"] == "local_validation_recovery"
+        ],
         historical_revision=historical_revision, historical_source_sha256=manifest,
         instrumentation_revision=c.PLAN["instrumentation_revision"],
         instrumentation_path=c.PLAN["instrumentation_path"],
@@ -411,6 +434,7 @@ def report_text(summary):
         "# CUDA end-event wait policy on one H100", "",
         f'The campaign is {summary["state"]}. {summary["timing_units"]}/{summary["registered_timing_units"]} timing units and {summary["qualification_units"]}/{summary["registered_qualification_units"]} fresh qualifications have closed receipts. {summary["complete_policy_pairs"]}/10 shape/seed cases have both policies.', "",
         "The spin arm requests an end event with timing enabled and blocking disabled. The blocking arm requests blocking enabled. Constructor requests are retained for every Replay instance. Both arms use the same host-stage instrumentation, streams, graph work, immutable inputs, captured residual binaries and four 24-second measured periods. Every accepted unit passed the recorded four-output and immutable-input checks.", "",
+        "Each unit retains the controller revision that produced its measurement and its closing origin. The summary records every observed controller lineage and verifies the four measurement files against the current controller. Local validation recoveries bind the accepted canonical record to its preserved rejected source, original receipt and corrected validator source.", "",
         "## Registered operational screen", "",
         "For each backend and shape, every one of five matched seeds must use at most 50% of the spin arm's measured-burst main-thread CPU seconds per normalized row while retaining at least 99% of its median CUDA-event throughput. These are chosen operational criteria for this synthetic workload and recorded stack. A shape decision remains pending until all five pairs cover both backends.", "",
         "CPU per row is total measured-burst thread CPU time divided by total normalized rows in that backend's two measured periods. CUDA-event throughput is the median of the two period rates. Warm-up traces are exported with their own markers. Process CPU time is retained separately.", "",
@@ -457,7 +481,7 @@ def report_text(summary):
 
 COMMON = ["key", "policy", "rows", "width", "seed"]
 TABLE_FIELDS = {
-    "units.csv": [*COMMON, "status", "started_utc", "finished_utc", "sha256", "compute_processes_before", "compute_processes_after"],
+    "units.csv": [*COMMON, "status", "started_utc", "finished_utc", "sha256", "compute_processes_before", "compute_processes_after", "campaign_revision", "controller_manifest_sha256", "closing_origin", "local_validator_revision"],
     "cases.csv": [*COMMON, "split_rows_s", "fused_rows_s", "wall_gain_pct", "split_cuda_rows_s", "fused_cuda_rows_s", "cuda_gain_pct"],
     "backend-rates.csv": [*COMMON, "backend", "backend_label", "normalized_rows", "measured_calls", "thread_cpu_seconds", "process_cpu_seconds", "thread_cpu_seconds_per_row", "process_cpu_seconds_per_row", "wall_rows_s", "cuda_rows_s", "wall_seconds", "cuda_seconds"],
     "primary.csv": [

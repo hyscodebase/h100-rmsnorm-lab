@@ -47,6 +47,9 @@ original.RAW = OUT / "raw"
 original.MARKER = STATE / "paused"
 CONTROL_NAMES = tuple("experiments/event-wait-policy/" + n for n in
                       ("PLAN.md", "plan.json", "campaign.py", "remote.py", "unit.py"))
+LEGACY_CONTROLLER = "65b4652f829844b9f40c12d1c9aaaba06f7455d1"
+UNCHANGED_NAMES = tuple("experiments/event-wait-policy/" + name for name in
+                        ("PLAN.md", "plan.json", "remote.py", "unit.py"))
 
 
 @lru_cache
@@ -86,6 +89,19 @@ def campaign_sources():
     return rev, controls, benchmark, manifest, {**files, template: instrumented, **additions}
 
 
+@lru_cache
+def controller_for_revision(revision):
+    current, controls, _, _, _ = campaign_sources()
+    if revision == current:
+        return controls
+    if revision != LEGACY_CONTROLLER:
+        raise ValueError("Unregistered legacy controller")
+    legacy = {name: original.ev.blob(LEGACY_CONTROLLER, name) for name in CONTROL_NAMES}
+    if any(legacy[name] != original.ev.blob(current, name) for name in UNCHANGED_NAMES):
+        raise ValueError("Legacy measurement or protocol sources differ")
+    return {name: original.ev.sha(data) for name, data in legacy.items()}
+
+
 def transfer(rows, width, seed, attempt, qualification, cache_only):
     campaign, controller, revision, manifest, files = campaign_sources()
     request = dict(rows=rows, width=width, seed=seed, attempt=attempt, revision=revision,
@@ -123,9 +139,9 @@ python3 experiments/event-wait-policy/remote.py "$2"
 
 
 def validate(rows, width, seed, record, qualification):
-    campaign, controls, _, _, _ = campaign_sources()
+    controls = controller_for_revision(record.get("campaign_revision"))
     template = {PLAN["instrumentation_path"]: PLAN["instrumentation_sha256"]}
-    if (record.get("mode") != MODE or record.get("campaign_revision") != campaign
+    if (record.get("mode") != MODE
             or record.get("controller_manifest_sha256") != original.ev.sha(original.ev.canonical(controls))
             or record.get("instrumentation_manifest_sha256") != original.ev.sha(original.ev.canonical(template))):
         raise ValueError("Event-wait transport identity differs")
@@ -134,8 +150,10 @@ def validate(rows, width, seed, record, qualification):
         return
     result = record["result"]
     verify_diagnostics(result, MODE)
-    if qualification is not None and qualification["event_wait"]["policy"] != MODE:
-        raise ValueError("Qualification belongs to another event policy")
+    if qualification is not None:
+        qualified = json.loads(qualification)
+        if qualified["event_wait"]["policy"] != MODE:
+            raise ValueError("Qualification belongs to another event policy")
     other = "blocking" if MODE == "spin" else "spin"
     partner = original.RAW / "records" / (key(other, rows, width, seed) + ".json")
     if partner.is_file():
