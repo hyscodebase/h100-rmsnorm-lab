@@ -28,6 +28,7 @@ def main():
                                  / (record['rows'] * record['width']) for f in plan['fixtures']])
     with tempfile.TemporaryDirectory(prefix='current-qualification-plot-') as cache:
         os.environ['MPLCONFIGDIR'] = cache
+        os.environ['XDG_CACHE_HOME'] = cache
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
