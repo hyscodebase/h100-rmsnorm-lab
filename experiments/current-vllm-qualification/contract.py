@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 UPSTREAM = "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
 KERNEL_BLOB = "8d6741ddac48371391826b20c88465f307fb7fa3"
 CONTROL_NAMES = tuple("experiments/current-vllm-qualification/" + name for name in
-                      ("PLAN.md", "plan.json", "contract.py", "cli.py", "fixtures.py", "qualification.py", "gpu_lock.py"))
+                      ("PLAN.md", "plan.json", "contract.py", "cli.py", "fixtures.py", "qualification.py", "gpu_lock.py", "campaign.py"))
 SEMANTICS = {'study_id': 'current-vllm-qualification-draft-20261201',
  'upstream': {'release': 'v0.34.0',
               'revision': '62d4bc3c7e33b1b6c906e233e6af2d3506c482ca',
@@ -59,7 +59,7 @@ SEMANTICS = {'study_id': 'current-vllm-qualification-draft-20261201',
  'performance_collection': False,
  'environment': {'torch': '2.14.0+cu126',
                  'torch_cuda': '12.6',
-                 'cuda_toolkit_release': '12.6',
+                 'cuda_toolkit_release': '12.9',
                  'gcc_minimum_major': 13,
                  'gpu_name': 'NVIDIA H100 80GB HBM3',
                  'device_count': 1,

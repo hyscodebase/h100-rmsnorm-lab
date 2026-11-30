@@ -27,7 +27,7 @@ Four fresh matched seeds confirmed R8/blocking against R32/spin at 3,328 × 4,09
 
 [Version-matched timing-method sources](docs/host-timing-method-sources.md) and a [reproducible post-hoc stage analysis](docs/replay-stage-context.md) document the API, clock and CPU-scope limits separately from the prospective outcomes.
 
-The archived **7.43–7.58% operator latency reduction** compares against vLLM **0.10.0** at 1,024 × 4,096. A proposed current-source comparison uses vLLM v0.34.0 with PyTorch 2.14.0+cu126/CUDA 12.6; its build, runtime, numerical equivalence and performance remain unqualified. [Why a current baseline is needed](docs/current-vllm-baseline-gap.md) · [Staged source-build qualification design](docs/current-vllm-build-qualification.md) · [Current build preparation and preserved failures](results/current-vllm-qualification/STATUS.md)
+The archived **7.43–7.58% operator latency reduction** compares against vLLM **0.10.0** at 1,024 × 4,096. Current-source qualification uses unchanged vLLM v0.34.0 with Torch 2.14.0+cu126 and an explicitly recorded CUDA 12.9 compiler/CCCL lane. The original CUDA 12.6 build failed in an unrelated TopK API; the new full build is in progress. Runtime, numerical equivalence and performance remain unqualified. [Why a current baseline is needed](docs/current-vllm-baseline-gap.md) · [Staged source-build qualification design](docs/current-vllm-build-qualification.md) · [Current build preparation and preserved failures](results/current-vllm-qualification/STATUS.md)
 
 ## Findings
 

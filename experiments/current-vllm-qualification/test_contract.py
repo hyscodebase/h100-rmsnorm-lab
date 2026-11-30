@@ -138,7 +138,7 @@ class SyntheticBuildConsistency(unittest.TestCase):
             upstream=dict(revision=k.UPSTREAM, target="_C_stable_libtorch"), source_identity_sha256=k.sha(k.canonical(self.sources)),
             extension=dict(path=self.extension.name, sha256=k.sha(self.extension.read_bytes())),
             software=dict(torch="2.14.0+cu126", torch_cuda="12.6", python=platform.python_version(), triton="SYNTHETIC"),
-            toolchain=dict(nvcc_release="12.6", gcc_major=13, cuda_archs=["9.0"], batch_invariant=False,
+            toolchain=dict(nvcc_release="12.9", gcc_major=13, cuda_archs=["9.0"], batch_invariant=False,
                            nvcc_version="SYNTHETIC", cxx_version="SYNTHETIC", cmake_version="SYNTHETIC",
                            ninja_version="SYNTHETIC", cub_version="SYNTHETIC"),
             gpu=dict(name="NVIDIA H100 80GB HBM3", uuid="GPU-00000000-0000-0000-0000-000000000000",
@@ -173,6 +173,8 @@ class SyntheticBuildConsistency(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.check(manifest)
         for category, field, value in (("software", "torch", "2.7.1+cu128"),
+                                        ("software", "torch_cuda", "12.9"),
+                                        ("toolchain", "nvcc_release", "12.6"),
                                         ("toolchain", "cuda_archs", ["8.0"]),
                                         ("toolchain", "gcc_major", 12),
                                         ("toolchain", "batch_invariant", True),

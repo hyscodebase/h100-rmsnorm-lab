@@ -19,3 +19,11 @@ Three failed package solves and both successful separate-prefix plans are retain
 All9,108 tracked files of pinned vLLMv0.34.0 and the historical candidate/fixture sources passed CPU source consistency checks. A byte-identical local-disk source copy avoids NFS ownership limitations; the operator sources have not been patched. The second attempt confirms a compiler ABI probe, not a completed extension. Actual build, extension loading, registered exact-output grid and any later timing remain separate gates. Scope is current C-operator compatibility/eager behavior; default compiled/nativeIR and serving behavior are not qualified.
 
 Every capture has its own SHA256SUMS. Public replay code marked unexecuted is separate from the private driver that produced the Linux capture. The frozen native factorial dataset remains at f8b9d586509e809d1b8edb82cfdf5ed903b8c481; these engineering records do not alter it.
+
+## CUDA 12.9 amendment and latest build checkpoint
+
+The [complete CUDA12.6 attempt](build/attempt4/INTERPRETATION.md) failed after425.022seconds at unsupported TopK cuda::ptx overloads; its154.667-second configuration and complete failed compiler logs are preserved. The [first CUDA12.9 compiler-ID check](build/attempt5/INTERPRETATION.md) exposed lib-vs-lib64 layout and failed before any vLLM object or GPU result. [Official redistribution identities and separate alias receipt](cuda129-bootstrap/SCOPE.md) preserve both the new payload and the internal lib64-to-lib layout correction.
+
+The next fresh configuration succeeded in174.109seconds; the previously failing exact TopK object compiled successfully in62.160seconds. The remaining full-target build is in progress (last observed84/86 tasks at2026-11-30 21:30UTC); no linked extension or current-baseline GPU result is yet claimed by this snapshot.
+
+The current plan remains false, binds8 controller files including the coordinator, and keeps all numeric inputs/criteria unchanged. CPU tests cover the exact local-disk upstream exception, process-only Git safe.directory and resume/tamper refusal. The [actual supervisor environment smoke](preflight/runtime-environment-smoke/response.json) confirmed Git access to the NFS lab and root-owned source, GCC13.4 and primary-prefix libstdc++ without importing Torch or invoking GPU operations.

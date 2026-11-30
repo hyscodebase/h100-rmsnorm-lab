@@ -1,6 +1,6 @@
 # vLLM v0.34.0 targeted source-build route
 
-Status: design and source-derived commands only. No build, install, host query, device query, or experiment registration has been performed. Wait until the active native finite campaign is closed and reviewed before using these steps. The target is source commit `62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`; this is a source build, not the v0.34.0 CUDA 13.0 release wheel.
+Historical CUDA 12.6 design reference. Actual execution is recorded in the [preparation status](../results/current-vllm-qualification/STATUS.md). The untouched release target failed in a separate TopK operator with the complete CUDA 12.6 headers; the [pre-GPU amendment](../experiments/current-vllm-qualification/AMENDMENT_20261201_CUDA129.md) now selects CUDA 12.9 compiler/CCCL with the same Torch 2.14.0+cu126 wheel. The original commands below are retained as the reproducible earlier proposal. They are not a completed runtime or performance result.
 
 ## Cheapest unmodified vLLM operator route
 

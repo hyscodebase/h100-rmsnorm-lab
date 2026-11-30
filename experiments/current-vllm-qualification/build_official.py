@@ -248,8 +248,8 @@ def probe_tool_versions(compilers, env):
             result["python"]["stdout"] + result["python"]["stderr"]):
         raise ValueError("Primary Python executable is not Python 3.12")
     nvcc_text = result["nvcc"]["stdout"] + result["nvcc"]["stderr"]
-    if result["nvcc"]["return_code"] != 0 or "release 12.6" not in nvcc_text:
-        raise ValueError("Secondary CUDA compiler does not identify as CUDA 12.6")
+    if result["nvcc"]["return_code"] != 0 or "release 12.9," not in nvcc_text:
+        raise ValueError("Secondary CUDA compiler does not identify as CUDA 12.9")
     return result
 
 
