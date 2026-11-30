@@ -1,16 +1,17 @@
 # H100 timing diagnostic continuation
 
-The continuation is collecting. 2/3 new timing units have closed receipts. Three published mode-specific qualification objects are reused with source and payload hashes. 0 cases have both modes within this continuation.
+The continuation is complete. 3/3 new timing units have closed receipts. Three published mode-specific qualification objects are reused with source and payload hashes. 1 cases have both modes within this continuation.
 
 The original mode retains the prior Replay.burst body and collection window. The instrumented mode records its host stages, thread/process CPU time and resource-counter changes, with cgroup snapshots outside its windows. These cgroup boundaries are instrumented-mode observations. Both modes retain the same inputs, residual kernel binaries, backend order and four 24-second measured periods. Every accepted measured unit passed the four-output and immutable-input checks. The reused mode-specific qualifications and frozen measurement-wrapper identities are retained.
 
 | Registered rows | Output width | Completed timing units | Complete mode pairs |
 |---:|---:|---:|---:|
 | 1,536 | 12,288 | 1 | 0 |
-| 3,328 | 4,096 | 1 | 0 |
+| 3,328 | 4,096 | 2 | 1 |
 
 | Rows | Output width | Seed | Original wall gain | Instrumented wall gain | Change, pp | Original event gain | Instrumented event gain |
 |---:|---:|---:|---:|---:|---:|---:|---:|
+| 3,328 | 4,096 | 6101 | +1.489% | +1.614% | +0.125 | +1.488% | +1.614% |
 
 [Every mode rate](cases.csv) · [Matched mode perturbation](pairs.csv) · [Both backend orders](orders.csv) · [Measured periods](periods.csv) · [Host-call traces](traces.csv) · [Window and cgroup boundaries](windows.csv)
 
@@ -20,31 +21,31 @@ The event-rate diagnostic uses each backend's median of two period values, norma
 
 ## Recorded host stages
 
-0 instrumented calls belong to measured periods. Warm-up traces remain in the export with their own kind.
+32 instrumented calls belong to measured periods. Warm-up traces remain in the export with their own kind.
 
 | Stage or counter | Total seconds | Median call seconds | Maximum call seconds |
 |---|---:|---:|---:|
-| prefix_seconds | +0.000 | — | — |
-| begin_record_seconds | +0.000 | — | — |
-| enqueue_seconds | +0.000 | — | — |
-| end_record_seconds | +0.000 | — | — |
-| synchronize_seconds | +0.000 | — | — |
-| elapsed_query_seconds | +0.000 | — | — |
-| suffix_seconds | +0.000 | — | — |
-| call_wall_seconds | +0.000 | — | — |
-| thread_cpu_seconds | +0.000 | — | — |
-| process_cpu_seconds | +0.000 | — | — |
-| unclassified_wall_minus_thread_cpu_seconds | +0.000 | — | — |
+| prefix_seconds | +0.000 | +0.000 | +0.000 |
+| begin_record_seconds | +0.000 | +0.000 | +0.000 |
+| enqueue_seconds | +74.357 | +2.316 | +2.352 |
+| end_record_seconds | +0.000 | +0.000 | +0.000 |
+| synchronize_seconds | +24.698 | +0.771 | +0.783 |
+| elapsed_query_seconds | +0.000 | +0.000 | +0.000 |
+| suffix_seconds | +0.001 | +0.000 | +0.000 |
+| call_wall_seconds | +99.057 | +3.087 | +3.135 |
+| thread_cpu_seconds | +99.047 | +3.086 | +3.135 |
+| process_cpu_seconds | +99.153 | +3.090 | +3.138 |
+| unclassified_wall_minus_thread_cpu_seconds | +0.009 | +0.000 | +0.001 |
 
 Host stage wall spans overlap CUDA execution. A synchronization wall span can include GPU work and other delays. Wall time minus calling-thread CPU time is unclassified blocking or off-CPU time. These observations alone do not identify a scheduler, driver or device cause. Thread CPU, process CPU, context-switch/fault counters and cgroup snapshots retain their recorded scopes.
 
-The closed checkpoint intervals cover 7.10 minutes. 8 measured periods contain 3.27 CUDA-event minutes and 3.36 wall minutes.
+The closed checkpoint intervals cover 11.02 minutes. 12 measured periods contain 4.92 CUDA-event minutes and 5.01 wall minutes.
 
-190 in-period NVML samples have median GPU activity 100.0%, median power 698.3875 W and peak residency 71.48 GiB. Per-period sample counts and boundary-inclusive gaps are retained. Aggregate samples describe the observations.
+284 in-period NVML samples have median GPU activity 100.0%, median power 698.4490000000001 W and peak residency 71.48 GiB. Per-period sample counts and boundary-inclusive gaps are retained. Aggregate samples describe the observations.
 
-Across this continuation, 217/226 scheduled NVML slots were sampled and 9 were missed. Original slot errors and missing fields remain in the raw JSON.
+Across this continuation, 325/338 scheduled NVML slots were sampled and 13 were missed. Original slot errors and missing fields remain in the raw JSON.
 
-1 registered units remain uncompleted. Failed units and missing keys are listed in the summary. Complete measured cases alone enter mode comparisons.
+0 registered units remain uncompleted. Failed units and missing keys are listed in the summary. Complete measured cases alone enter mode comparisons.
 
 [Protocol](../../experiments/timing-continuation/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units](units.csv) · [Device observations](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
@@ -59,6 +60,6 @@ The earlier study retains its original five-of-eight result. The continuation ad
 | 1,536 | 4,096 | 6101 | True | closed-22-window | closed-22-window | False | +184.817 |
 | 1,536 | 4,096 | 6102 | True | closed-22-window | closed-22-window | False | +181.490 |
 | 1,536 | 12,288 | 6101 | True | continuation | closed-22-window | True | +7156.498 |
-| 3,328 | 4,096 | 6101 | False | continuation | pending | pending | — |
+| 3,328 | 4,096 | 6101 | True | continuation | continuation | False | +251.824 |
 
 [All timing cases with origin and source hashes](cumulative-cases.csv) · [Cross-session mode comparisons](cumulative-pairs.csv) · [All backend orders](cumulative-orders.csv) · [All host traces](cumulative-traces.csv)
