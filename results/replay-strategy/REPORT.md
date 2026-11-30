@@ -1,6 +1,6 @@
 # Replay grouping with blocking CUDA-event waits
 
-The campaign is collecting. 4/18 timing units and 6/6 selected-R qualifications have closed receipts. 0/6 shape/seed sets cover R1, R8 and R32.
+The campaign is collecting. 5/18 timing units and 6/6 selected-R qualifications have closed receipts. 1/6 shape/seed sets cover R1, R8 and R32.
 
 All arms request a blocking timed end event and use the same five-stage host instrumentation. R selects graph replays per stream within a burst. The captured graphs contain 32 independent pairs and use eight streams. One burst launches 8 × R graphs and processes 8 × R × 32 × input rows normalized rows. A period with B bursts therefore launches B × 8 × R graphs. The graph-launch count per normalized row is constant across arms.
 
@@ -20,10 +20,10 @@ Thread and process CPU values are sampled per instrumented Replay.burst. The CPU
 
 | Rows | Width | Candidate | Backend | Complete seeds | CPU ratio median | Wall ratio median | Event ratio median | Joint passes | Outcome |
 |---:|---:|---|---|---:|---:|---:|---:|---:|---|
-| 1,536 | 4,096 | r1 | split | 0/3 | — | — | — | 0/0 | pending |
-| 1,536 | 4,096 | r1 | fused | 0/3 | — | — | — | 0/0 | pending |
-| 1,536 | 4,096 | r8 | split | 0/3 | — | — | — | 0/0 | pending |
-| 1,536 | 4,096 | r8 | fused | 0/3 | — | — | — | 0/0 | pending |
+| 1,536 | 4,096 | r1 | split | 1/3 | 3.910 | 0.992 | 1.007 | 0/1 | pending |
+| 1,536 | 4,096 | r1 | fused | 1/3 | 3.980 | 0.984 | 0.999 | 0/1 | pending |
+| 1,536 | 4,096 | r8 | split | 1/3 | 1.674 | 0.996 | 0.998 | 0/1 | pending |
+| 1,536 | 4,096 | r8 | fused | 1/3 | 1.755 | 0.993 | 0.995 | 0/1 | pending |
 | 3,328 | 4,096 | r1 | split | 0/3 | — | — | — | 0/0 | pending |
 | 3,328 | 4,096 | r1 | fused | 0/3 | — | — | — | 0/0 | pending |
 | 3,328 | 4,096 | r8 | split | 1/3 | 0.020 | 0.999 | 0.999 | 1/1 | pending |
@@ -35,33 +35,33 @@ The per-seed table records each strategy's remote checkpoint start, finish, meas
 
 ## Recorded host stages and device observations
 
-2617 instrumented calls belong to measured periods. Warm-up calls retain their own markers.
+2688 instrumented calls belong to measured periods. Warm-up calls retain their own markers.
 
 | Stage or counter | Total seconds | Median call seconds | Maximum call seconds |
 |---|---:|---:|---:|
-| prefix_seconds | 0.037 | 0.000 | 0.000 |
-| begin_record_seconds | 0.074 | 0.000 | 0.000 |
-| enqueue_seconds | 78.361 | 0.001 | 2.352 |
+| prefix_seconds | 0.038 | 0.000 | 0.000 |
+| begin_record_seconds | 0.076 | 0.000 | 0.000 |
+| enqueue_seconds | 78.895 | 0.001 | 2.352 |
 | end_record_seconds | 0.035 | 0.000 | 0.000 |
-| synchronize_seconds | 310.458 | 0.043 | 0.783 |
-| elapsed_query_seconds | 0.123 | 0.000 | 0.000 |
-| suffix_seconds | 0.157 | 0.000 | 0.000 |
-| call_wall_seconds | 389.245 | 0.044 | 3.133 |
-| thread_cpu_seconds | 78.898 | 0.001 | 2.352 |
-| process_cpu_seconds | 79.811 | 0.001 | 2.355 |
-| unclassified_wall_minus_thread_cpu_seconds | 310.347 | 0.043 | 0.783 |
+| synchronize_seconds | 408.648 | 0.043 | 1.414 |
+| elapsed_query_seconds | 0.126 | 0.000 | 0.000 |
+| suffix_seconds | 0.162 | 0.000 | 0.000 |
+| call_wall_seconds | 487.980 | 0.044 | 3.133 |
+| thread_cpu_seconds | 79.445 | 0.001 | 2.352 |
+| process_cpu_seconds | 80.492 | 0.001 | 2.355 |
+| unclassified_wall_minus_thread_cpu_seconds | 408.535 | 0.043 | 1.414 |
 
 Host-stage intervals overlap GPU execution. Synchronization duration can include device work and other delays. Wall minus thread CPU time is unclassified blocking or off-CPU time. These observations preserve their recorded scopes. The grouping comparison does not isolate queue depth from synchronization frequency or establish an internal driver/scheduler cause.
 
 [Per-call traces](traces.csv) · [Windows and cgroup observations](windows.csv) · [Period work and NVML coverage](periods.csv)
 
-The checkpoint intervals cover 21.54 minutes. 16 measured periods contain 6.46 CUDA-event minutes and 6.49 wall minutes.
+The checkpoint intervals cover 24.40 minutes. 20 measured periods contain 8.10 CUDA-event minutes and 8.13 wall minutes.
 
-371 in-period NVML observations have median GPU activity 100%, median power 698.243 W and peak residency 71.48 GiB. Per-field counts and boundary-inclusive query gaps remain available.
+462 in-period NVML observations have median GPU activity 100.0%, median power 698.239 W and peak residency 71.48 GiB. Per-field counts and boundary-inclusive query gaps remain available.
 
-823/858 scheduled NVML slots were sampled and 35 were missed. Original query errors and absent metric values remain in raw JSON.
+922/963 scheduled NVML slots were sampled and 41 were missed. Original query errors and absent metric values remain in raw JSON.
 
-14 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
+13 registered units are uncompleted or unsuccessful. Missing keys and failed units are listed in the summary.
 
 [Protocol](../../experiments/replay-strategy/PLAN.md) · [Source pin](source-pin.json) · [Summary](summary.json) · [Closed units and hashes](units.csv) · [NVML observations](device-samples.csv) · [SHA-256 inventory](SHA256SUMS)
 
