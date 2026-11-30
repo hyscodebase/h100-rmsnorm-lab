@@ -1,13 +1,16 @@
-# Conditional wait-policy × replay-grouping study (draft)
+# Wait-policy × replay-grouping confirmation
 
-This protocol is **not registered and cannot execute**. `plan.json` has
-`registered=false` and provisional candidate 3,328 × 4,096, R8. It does not
-assert that the active replay study has passed. The candidate and source review
-identities must be finalized after all 18 replay timings have been audited.
-The current null review fields are intentional and block activation.
-For each shape, choose the largest candidate passing every previously registered
-criterion (R8 before R1); omit shapes with no passing candidate. Any resulting
-multi-shape queue must be recorded and reviewed before registration.
+Registered in [issue #82](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/82)
+before this study collects GPU data. The completed source study contains all
+eighteen timings and six qualifications at immutable results commit
+`e42a215c1ef13e92616a94ae8d30d68ac6d2784f`.
+The declared selection rule chooses the largest candidate passing every prior
+criterion, R8 before R1, and omits shapes without a passing candidate. It selects
+only 3,328 × 4,096 with R8. Both R1 and R8 passed at that shape; neither passed
+at 1,536 rows. The exact prior summary and primary hashes are in `plan.json`,
+and local activation recomputes this selection against the reviewed Git blobs.
+The prior measurement controller is `9a50b122c4c4103add0bb058f26e3814b30c383f`,
+which is distinct from its results-publication commit.
 
 ## Selection receipt before activation
 
@@ -54,7 +57,7 @@ requested PyTorch end-event policy; it is not an independent driver-flag probe.
 No scheduler or driver mechanism is inferred from the request alone.
 
 Use fresh qualification seed 6400 for each arm and fresh timing seeds
-6401–6404. The current one-shape placeholder has four qualification units and
+6401–6404. The selected one-shape protocol has four qualification units and
 16 timing units. The Williams rows are A B D C / B C A D / C D B A /
 D A C B. Every arm occupies each position once and each ordered adjacent pair
 occurs once over the four seeds. The historical balanced backend schedule is
