@@ -1,0 +1,455 @@
+{
+  "caption": "Native-window wait-policy/replay factorial on one H100 with four matched input seeds. A is R32 spin, B is R32 blocking, C is selected-R spin and D is selected-R blocking. CPU is calling-thread time across the historical collect_window invocation, including native burst execution and between-burst collector bookkeeping, divided by actual normalized rows across each backend's two measured periods. It excludes setup, cgroup reads and outer diagnostic metadata. Per-burst CPU was not collected. Every split/fused arm/seed point is shown. Primary D/A CPU uses the chosen 0.50 ceiling. Wall and coordinated CUDA-event median-period rate ratios use the chosen 0.99 floor. The interaction I=(Y_D-Y_C)-(Y_B-Y_A) is descriptive CPU ns/row with a zero reference and no acceptance threshold. Horizontal offsets separate conditions within seeds. All four arms use the native burst implementation. Seeds share a single device/session context. There are no confidence intervals or independent-device sample claims.",
+  "synthetic_fixture": false,
+  "generated_utc": "2026-11-30T19:44:20.851402+00:00",
+  "input_sha256": {
+    "experiments/wait-replay-factorial/plan.json": "6e772ebcb328c27240de11645c480eed751412855c3c99c0263897354d594919",
+    "experiments/wait-replay-factorial/plot.py": "2ebe62e2492f2814e4cd8c793313c0b335c09a8cfc43ad8a19f1451e39090e60",
+    "results/wait-replay-factorial/arm-rates.csv": "55224273f3df2912ef5ccd81371f96ccc8c52e5239a80ea56745a083e5d76762",
+    "results/wait-replay-factorial/factorial.csv": "0974240dfb28c191d823d82dd9cd242a17f93a6db2cc03faf62a41bc0735cdf2",
+    "results/wait-replay-factorial/primary.csv": "2a9a376c94be200106a33ce04465ba1248fbcce65e620ef1e1426bb235f8fd16",
+    "results/wait-replay-factorial/source-pin.json": "ddf1ff2a9e2366c5776f849cd534d00fb0d737852898378d7f6a7f2829ec0e8c",
+    "results/wait-replay-factorial/summary.json": "70b50bf241d92a132b0d752e22c320d1acfae4be575154324c5e1a9968be52ae",
+    "results/wait-replay-factorial/units.csv": "c75970adc57945aaa39356ef0a342e74143df098cc8f3d573f5b622f5f7c9b35"
+  },
+  "output_sha256": {
+    "wait-replay-factorial.png": "9a464841969989387bc34e43b2a845b4172b12b90bf43452bef3ed22eed0a804",
+    "wait-replay-factorial.svg": "57c28b77d463d19f6a63268518d43b7ab5026e3c66936184f7a5b4c03f704498"
+  },
+  "campaign_revision": "67a4f8a0fa05a1b6f03451c67e30b89bc9267831",
+  "selected_replays": 8,
+  "python_version": "3.13.7",
+  "matplotlib_version": "3.10.8",
+  "png_dpi": 220,
+  "cpu_scope": "historical_collect_window invocation, including native loop bookkeeping",
+  "excluded_from_primary_cpu": [
+    "setup",
+    "cgroup reads",
+    "outer diagnostic metadata"
+  ],
+  "per_burst_cpu_collected": false,
+  "confidence_intervals": false,
+  "devices_observed": 1,
+  "matched_input_seeds": 4,
+  "independent_device_sample_claim": false,
+  "cpu_axis_scale": "log",
+  "cpu_ratio_axis_scale": "log",
+  "log_scale_reason": {
+    "absolute_cpu": "Positive values span at least an order of magnitude",
+    "primary_cpu_ratio": "A ratio is below 0.1 or positive ratios span at least an order of magnitude"
+  },
+  "point_counts": {
+    "absolute_cpu": 32,
+    "primary_cpu": 8,
+    "primary_rates": 16,
+    "interaction": 8
+  },
+  "chosen_cpu_ratio_ceiling": 0.5,
+  "chosen_wall_rate_ratio_floor": 0.99,
+  "chosen_cuda_rate_ratio_floor": 0.99,
+  "interaction_zero_is_acceptance_threshold": false,
+  "arm_points": [
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "fused",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.12734725658711
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "fused",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 84.42396670213112
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "fused",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.72042306809375
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "fused",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 2.0438059816636156
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "split",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 114.24006274388387
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "split",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 85.9727834059642
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "split",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 114.45680674702004
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "split",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 2.005964289654742
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "fused",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.65720785947947
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "fused",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 84.68646856179605
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "fused",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.29832590357586
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "fused",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 1.7604047607858269
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "split",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 114.60137861691987
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "split",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 86.0551653265953
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "split",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 114.21774281390547
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "split",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 1.7978534546050873
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "fused",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.42264010631122
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "fused",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 84.52745452110584
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "fused",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.21697790597175
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "fused",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 2.5107012734233254
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "split",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 114.7078888966487
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "split",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 86.18262838400327
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "split",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 113.97613729668792
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "split",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 2.474700527591305
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "fused",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.1433166054579
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "fused",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 84.36037775002993
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "fused",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 112.44438581457388
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "fused",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 1.9725501293564958
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "split",
+      "arm": "A",
+      "replays": 32,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 113.92857908010483
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "split",
+      "arm": "B",
+      "replays": 32,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 86.15543349064312
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "split",
+      "arm": "C",
+      "replays": 8,
+      "requested_wait_policy": "spin",
+      "cpu_ns_per_row": 114.5667656708907
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "split",
+      "arm": "D",
+      "replays": 8,
+      "requested_wait_policy": "blocking",
+      "cpu_ns_per_row": 1.9121097488971266
+    }
+  ],
+  "matched_points": [
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "fused",
+      "interaction_ns_per_row": -82.97323653197415,
+      "cpu_per_row_ratio": 0.018227542447665893,
+      "wall_rate_ratio": 0.9959686152253533,
+      "cuda_rate_ratio": 0.9967172695696762
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6401,
+      "backend": "split",
+      "interaction_ns_per_row": -84.18356311944562,
+      "cpu_per_row_ratio": 0.01755920157494956,
+      "wall_rate_ratio": 0.9945619391237502,
+      "cuda_rate_ratio": 0.9952995094062619
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "fused",
+      "interaction_ns_per_row": -82.5671818451066,
+      "cpu_per_row_ratio": 0.015626206207610165,
+      "wall_rate_ratio": 0.9977411398825833,
+      "cuda_rate_ratio": 0.998466987252989
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6402,
+      "backend": "split",
+      "interaction_ns_per_row": -83.87367606897581,
+      "cpu_per_row_ratio": 0.015687886797721734,
+      "wall_rate_ratio": 0.9996136101332488,
+      "cuda_rate_ratio": 1.0003405777165777
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "fused",
+      "interaction_ns_per_row": -81.81109104734304,
+      "cpu_per_row_ratio": 0.02233270158972524,
+      "wall_rate_ratio": 0.9973551512784136,
+      "cuda_rate_ratio": 0.998079728650043
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6403,
+      "backend": "split",
+      "interaction_ns_per_row": -82.97617625645118,
+      "cpu_per_row_ratio": 0.02157393490016192,
+      "wall_rate_ratio": 0.9972568274575488,
+      "cuda_rate_ratio": 0.9979533450637622
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "fused",
+      "interaction_ns_per_row": -82.68889682978941,
+      "cpu_per_row_ratio": 0.017589546921430124,
+      "wall_rate_ratio": 0.9986021311391525,
+      "cuda_rate_ratio": 0.9992362971720735
+    },
+    {
+      "rows": 3328,
+      "width": 4096,
+      "seed": 6404,
+      "backend": "split",
+      "interaction_ns_per_row": -84.88151033253187,
+      "cpu_per_row_ratio": 0.016783407327082476,
+      "wall_rate_ratio": 0.9947979157176171,
+      "cuda_rate_ratio": 0.9954324557076607
+    }
+  ]
+}

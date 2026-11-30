@@ -1,0 +1,190 @@
+{
+  "study_id": "wait-replay-factorial-20261201",
+  "registered": true,
+  "start_utc": "2026-11-30T17:46:43.044516+00:00",
+  "end_utc": null,
+  "historical_revision": "86988d5a23eba930d29f92610b1b46c10fff9508",
+  "selection": {
+    "state": "final",
+    "source_study": "replay-strategy-20261201",
+    "reviewed_source_revision": "e42a215c1ef13e92616a94ae8d30d68ac6d2784f",
+    "reviewed_summary_sha256": "f907b59d9c2f02c6c0b82a9e786a438afca8a42301032a975dd3655f79d2de86",
+    "rule": "largest passing replay count, R8 before R1, for each passing shape after complete-data review",
+    "selected_replays": {
+      "r3328-w4096": 8
+    },
+    "reviewed_primary_sha256": "9e412df8f489602bcb26a3ed5e278a132a58e3820709d56c58b852d35f7d12bf"
+  },
+  "qualification_seed": 6400,
+  "timing_seeds": [
+    6401,
+    6402,
+    6403,
+    6404
+  ],
+  "shapes": [
+    [
+      3328,
+      4096
+    ]
+  ],
+  "modes": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "arms": {
+    "A": {
+      "replays": 32,
+      "wait_policy": "spin"
+    },
+    "B": {
+      "replays": 32,
+      "wait_policy": "blocking"
+    },
+    "C": {
+      "replays": "selected",
+      "wait_policy": "spin"
+    },
+    "D": {
+      "replays": "selected",
+      "wait_policy": "blocking"
+    }
+  },
+  "williams_rows": [
+    [
+      "A",
+      "B",
+      "D",
+      "C"
+    ],
+    [
+      "B",
+      "C",
+      "A",
+      "D"
+    ],
+    [
+      "C",
+      "D",
+      "B",
+      "A"
+    ],
+    [
+      "D",
+      "A",
+      "C",
+      "B"
+    ]
+  ],
+  "primary": [
+    [
+      "A",
+      3328,
+      4096,
+      6401
+    ],
+    [
+      "B",
+      3328,
+      4096,
+      6401
+    ],
+    [
+      "D",
+      3328,
+      4096,
+      6401
+    ],
+    [
+      "C",
+      3328,
+      4096,
+      6401
+    ],
+    [
+      "B",
+      3328,
+      4096,
+      6402
+    ],
+    [
+      "C",
+      3328,
+      4096,
+      6402
+    ],
+    [
+      "A",
+      3328,
+      4096,
+      6402
+    ],
+    [
+      "D",
+      3328,
+      4096,
+      6402
+    ],
+    [
+      "C",
+      3328,
+      4096,
+      6403
+    ],
+    [
+      "D",
+      3328,
+      4096,
+      6403
+    ],
+    [
+      "B",
+      3328,
+      4096,
+      6403
+    ],
+    [
+      "A",
+      3328,
+      4096,
+      6403
+    ],
+    [
+      "D",
+      3328,
+      4096,
+      6404
+    ],
+    [
+      "A",
+      3328,
+      4096,
+      6404
+    ],
+    [
+      "C",
+      3328,
+      4096,
+      6404
+    ],
+    [
+      "B",
+      3328,
+      4096,
+      6404
+    ]
+  ],
+  "optional": [],
+  "period_seconds": 60,
+  "warmup_seconds": 1,
+  "streams": 8,
+  "pairs_per_graph": 32,
+  "child_timeout_seconds": 1000,
+  "transport_timeout_seconds": 1060,
+  "cpu_per_row_ratio_ceiling": 0.5,
+  "wall_rate_ratio_floor": 0.99,
+  "cuda_rate_ratio_floor": 0.99,
+  "observation_profile": "window_only"
+}
