@@ -23,6 +23,8 @@ With blocking waits held fixed, three fresh seeds compared replay groups of 1, 8
 
 [Host-timing evidence map](docs/host-timing-evidence-map.md) separates new GPU executions, reused qualifications, overlapping inputs and registered versus post-hoc comparisons across the follow-up studies. The registered [whole-window CPU confirmation](experiments/wait-replay-factorial/PLAN.md) uses the native burst path and fresh matched controls. [Collection audit and raw evidence](results/wait-replay-factorial/REPORT.md) · [Review PR](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/83)
 
+[Version-matched timing-method sources](docs/host-timing-method-sources.md) and a [reproducible post-hoc stage analysis](docs/replay-stage-context.md) document the API, clock and CPU-scope limits separately from the prospective outcomes.
+
 The archived **7.43–7.58% operator latency reduction** compares against vLLM **0.10.0** at 1,024 × 4,096. A proposed current-source comparison uses vLLM v0.34.0 with PyTorch 2.14.0+cu126/CUDA 12.6; its build, runtime, numerical equivalence and performance remain unqualified. [Why a current baseline is needed](docs/current-vllm-baseline-gap.md) · [Staged source-build qualification design](docs/current-vllm-build-qualification.md)
 
 ## Findings

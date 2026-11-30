@@ -4,6 +4,8 @@ Status: design only. This is not a registered experiment, completed build, compa
 
 ## Objective and fixed source identity
 
+The intended evidence is operator-level compatibility with the current C++ implementation. The [source routing audit](current-vllm-dispatch-scope.md) shows that active Inductor and no-codegen defaults can choose different IR implementations and numerical contracts. A successful C-operator build or bitwise gate would not establish current compiled-engine performance or end-to-end model compatibility.
+
 Qualify a reproducible operator-level baseline from the unmodified vLLM v0.34.0 source, then qualify the existing Triton candidate in the same software environment. Keep this separate from the archived vLLM 0.10.0/Torch 2.7.1/cu128 comparison. The target is source commit [`62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`](https://github.com/vllm-project/vllm/releases/tag/v0.34.0); the kernel source is [`csrc/layernorm_kernels.cu`](https://github.com/vllm-project/vllm/blob/v0.34.0/csrc/layernorm_kernels.cu), fetched blob SHA `8d6741ddac48371391826b20c88465f307fb7fa3` in the source audit. Preserve that file byte-for-byte. It implements the current CUB `BlockReduce` fused add+RMSNorm path, not the candidate's hand-written shuffle implementation.
 
 ## Intended software lane
