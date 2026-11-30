@@ -15,6 +15,8 @@ At the larger batch, fusion beat the separate implementation in 5/5 matched seed
 
 On November 30, an exact next-day repeat completed all 30 original shape/seed pairs. Several larger shapes showed substantial changes in wall-throughput gain across dates and backend orders. The follow-up retains every pair and includes a post-hoc comparison of wall and coordinated CUDA-event timing. [Next-day results, raw records and offline verification](results/cross-day-repeat/REPORT.md)
 
+The prospective host-stage campaign completed five timing runs, including three instrumented runs with 172 measured burst calls. Two seeds at 1,536 × 4,096 completed both modes. Large wall/event differences occurred inside synchronization calls in those observations. Three planned timing runs remain unmeasured, and the underlying cause is unresolved. [Timing diagnostic, coverage and raw traces](results/timing-diagnostic/REPORT.md)
+
 ## Findings
 
 The initial experiment compared a single-row Triton RMSNorm kernel using four or eight warps with eager PyTorch and shape-specialized TorchInductor on the same inputs.
