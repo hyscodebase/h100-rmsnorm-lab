@@ -1,0 +1,325 @@
+"""CPU-only synthetic transport/queue tests. No SSH, GPU or scientific exports.
+
+The protocol's scientific record validator is explicitly mocked here: these
+fixtures test coordinator transport and identity rules, not GPU integration.
+"""
+import ast
+import copy
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+from unittest import mock
+
+import campaign as c
+
+
+def fixture(temporary, stage="timing"):
+    root = Path(temporary).resolve()
+    plan = copy.deepcopy(c.k.load_plan())
+    plan["registered"] = True  # Fabricated CPU fixture; require_registered is mocked.
+    plan.update(maximum_unit_seconds=900, cleanup_grace_seconds=30)
+    local = {name: str(root / (name + ".json")) for name in (*c.EVIDENCE_NAMES, "source_identity")}
+    local.update(timing_pin=None, pilot_record=None, state_dir=str(root / "state"), results_dir=str(root / "results"))
+    remote = dict(lab=c.LAB, primary_prefix=c.PRIMARY, cuda_prefix=str(c.DATA / "cuda129-official-payload"),
+                  upstream_source=c.UPSTREAM_LOCAL_DISK, extension=str(c.DATA / "proof/_C_stable_libtorch.abi3.so"),
+                  **{name: str(c.DATA / "CPU-only-evidence" / (name + ".json")) for name in c.EVIDENCE_NAMES},
+                  timing_pin=None, output_dir=str(c.DATA / "qualification/CPU-ONLY-NOT-EXECUTED"))
+    config = dict(schema_version=1, reviewed=True, host=c.HOST,
+                  review_url="https://github.com/hyscodebase/h100-rmsnorm-lab/issues/999999",
+                  local=local, remote=remote, runtime_environment=c.expected_environment(remote))
+    path = root / "config.json"
+    path.write_bytes(c.k.canonical(config))
+    binding = dict(schema_version=1, stage=stage, binding_sha256="a" * 64, plan_sha256="b" * 64,
+                   controller={}, dependency_controller={}, source_files={},
+                   input_sha256={name: "c" * 64 for name in (*c.EVIDENCE_NAMES, "source_identity", "timing_pin")},
+                   public_proof={"CPU_ONLY_SYNTHETIC": True},
+                   timing=None if stage == "pilot" else dict(replay_bursts_per_period=20, sha256="d" * 64))
+    if stage == "timing":
+        # Runner-only fixture; missing-pin tests retain the actual missing config.
+        remote["timing_pin"] = str(c.DATA / "CPU-only-evidence/timing.json")
+    return plan, config, binding, {}, path
+
+
+def archive(files):
+    stream = io.BytesIO()
+    with tarfile.open(fileobj=stream, mode="w:gz") as tar:
+        for name, data in files.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tar.addfile(info, io.BytesIO(data))
+    return stream.getvalue()
+
+
+def unit_files(plan, config, binding, job, code=0):
+    mode, pool, seed = job
+    request = c.request_for(plan, config, binding, *job)
+    transport = dict(schema_version=1, mode=mode, pool=pool, seed=seed, timed_out=False,
+                     binding_sha256=binding["binding_sha256"], input_files=request["input_files"],
+                     controller=binding["controller"], remote_record_path=request["unit_dir"] + "/record.json",
+                     public_supervisor_environment=config["runtime_environment"], cli_returncode=code)
+    record = dict(study_id=plan["study_id"], mode=mode, pool=pool, seed=seed,
+                  status="numerical_rejection" if code == 2 else "qualified" if mode == "pilot" else "measured",
+                  gate_passed=code == 0, supervisor_closed=True, supervisor_returncode=code,
+                  plan_sha256=binding["plan_sha256"], public_proof=binding["public_proof"],
+                  started_utc="2026-01-01T00:00:00+00:00", finished_utc="2026-01-01T00:00:01+00:00",
+                  supervisor_closed_utc="2026-01-01T00:00:02+00:00", compiled_artifacts={},
+                  CPU_ONLY_SYNTHETIC=True, performance_collection=mode == "timing",
+                  validation={name: True for name in ("reference_outputs_bit_exact", "active_pool_outputs_bit_exact",
+                                                       "source_hashes_stable", "source_pointers_stable", "graph_topology_valid")},
+                  telemetry=dict(status="recorded", interval_seconds=1, sample_count=1, coverage_complete=True,
+                                 samples=[dict(status="valid", monotonic_seconds=1.0, utilization_percent=0,
+                                               power_watts=0, memory_used_bytes=0, temperature_c=0)]), periods=[])
+    if code == 2:
+        record["rejection_stage"] = "CPU-only fabricated exactness rejection"
+    elif mode == "pilot":
+        record["pilot_conditions"] = [dict(backend=backend, pool=size,
+                                           samples=[dict(replay_count=8, wall_seconds=0.01, cuda_event_seconds=0.009) for _ in range(5)])
+                                       for backend in ("A", "B") for size in plan["tensor"]["pool_sizes"]]
+    else:
+        bursts = binding["timing"]["replay_bursts_per_period"]
+        order = plan["timing"]["order_balance"][str(seed)]["backend_order"]
+        record["periods"] = [dict(index=index, backend=backend, replay_bursts=bursts, graph_replays=bursts * 8,
+                                   reset_calls=bursts * 8 * 1152, norm_calls=bursts * 8 * 1152,
+                                   wall_seconds=30.0, cuda_event_seconds=29.0,
+                                   validation=dict(active_pool_outputs_bit_exact=True)) for index, backend in enumerate(order)]
+    binary = b"CPU-ONLY-NOT-A-CUDA-BINARY"
+    record["compiled_artifacts"]["fixture.cubin"] = dict(path=request["unit_dir"] + "/record-artifacts/fixture.cubin", sha256=c.k.sha(binary))
+    return {"transport.json": c.k.canonical(transport), "record.json": c.k.canonical(record),
+            "cli.stdout": b"CPU-only fabricated public stdout\n", "cli.stderr": b"",
+            "record-artifacts/fixture.cubin": binary}
+
+
+def synthetic_scientific_validator(plan, record, **kwargs):
+    if record.get("CPU_ONLY_SYNTHETIC") is not True:
+        raise ValueError("This mock admits only explicitly fabricated CPU transport fixtures")
+
+
+class CoordinatorCPU(unittest.TestCase):
+    def test_false_guard_precedes_config_state_and_runner(self):
+        plan = copy.deepcopy(c.k.load_plan())
+        plan["registered"] = False
+        prepare, runner = mock.Mock(), mock.Mock()
+        for stage in ("pilot", "timing"):
+            with self.subTest(stage=stage), self.assertRaisesRegex(ValueError, "registered=false"):
+                c.run_campaign(plan, Path("missing"), stage, prepare=prepare, runner=runner)
+        prepare.assert_not_called()
+        runner.assert_not_called()
+
+    def test_actual_dryrun_has_no_subprocess_and_balanced_18_jobs(self):
+        with mock.patch.object(c.subprocess, "run", side_effect=AssertionError("No subprocess")), redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(c.main(["--dry-run"]), 0)
+        result = json.loads(out.getvalue())
+        self.assertFalse(result["registered"])
+        self.assertEqual(len(result["pilot_jobs"]), 1)
+        self.assertEqual(len(result["heldout_jobs"]), 18)
+        plan = c.k.load_plan()
+        self.assertEqual(len({tuple(x["pool_order"]) for x in plan["timing"]["order_balance"].values()}), 6)
+
+    def test_missing_timing_pin_refused_before_git_and_state(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-missing-pin-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary)
+            with mock.patch.object(c.k, "require_registered"), mock.patch.object(c, "git") as git:
+                with self.assertRaisesRegex(ValueError, "TIMING_PIN"):
+                    c.prepare_binding(plan, path, "timing", root=Path(temporary))
+                git.assert_not_called()
+            self.assertFalse(Path(config["local"]["state_dir"]).exists())
+
+    def test_cpu_binding_preserves_pin_bytes_without_minting_runtime_capability(self):
+        """Mock reviewed Git/closure identity only; actual coordinator byte binding."""
+        with tempfile.TemporaryDirectory(prefix="pipeline-input-binding-CPU-") as temporary:
+            root = Path(temporary).resolve()
+            plan, config, _, _, path = fixture(root, "pilot")
+            old_plan_name = "experiments/current-vllm-rounding-ablation/plan.json"
+            old_plan = dict(registration=dict(prior_native_summary_sha256="1" * 64, prior_current_summary_sha256="2" * 64))
+            target = root / old_plan_name
+            target.parent.mkdir(parents=True)
+            target.write_bytes(c.k.canonical(old_plan))
+            source = {}
+            for category in ("candidate", "fixture_origins"):
+                name = "CPU-" + category + ".py"
+                (root / name).write_bytes(b"CPU-only source fixture")
+                source[category] = dict(sources={name: dict(sha256=c.k.sha((root / name).read_bytes()))})
+            ablation_pin = dict(qualification_revision="3" * 40, source_identity_sha256=c.k.sha(c.k.canonical(source)),
+                                extension_sha256=plan["operator"]["extension_sha256"],
+                                controller={old_plan_name: c.k.sha(target.read_bytes())})
+            manifest = dict(source_identity_sha256=ablation_pin["source_identity_sha256"],
+                            extension=dict(path=config["remote"]["extension"], sha256=ablation_pin["extension_sha256"]))
+            matched = dict(all_matched=True, CPU_ONLY_SYNTHETIC=True)
+            summary = dict(matched_predecessor=matched, CPU_ONLY_SYNTHETIC=True)
+            payloads = dict(source_pin=ablation_pin, pipeline_pin={"CPU_ONLY_SYNTHETIC": True},
+                            build_manifest=manifest, ablation_summary=summary, matched_audit=matched, source_identity=source)
+            for name, value in payloads.items():
+                Path(config["local"][name]).write_bytes(c.k.canonical(value))
+            reg = plan["registration"]
+            reg.update(prior_ablation_source_pin_sha256=c.k.sha(c.k.canonical(ablation_pin)),
+                       prior_ablation_manifest_sha256=c.k.sha(c.k.canonical(manifest)),
+                       prior_ablation_summary_sha256=c.k.sha(c.k.canonical(summary)),
+                       matched_predecessor_sha256=c.k.sha(c.k.canonical(matched)),
+                       prior_ablation_qualification_revision=ablation_pin["qualification_revision"],
+                       prior_ablation_controller_sha256=c.k.sha(c.k.canonical(ablation_pin["controller"])),
+                       prior_ablation_publication_revision="4" * 40, prior_ablation_summary_path="results/CPU-summary.json")
+            own_identity = dict(qualification_revision="5" * 40, controller={}, plan_sha256=c.k.sha(c.k.canonical(plan)))
+            def fake_git(_root, *args):
+                if args == ("config", "--get", "rmsnorm.host"):
+                    return b"traithon-h100\n"
+                if args == ("cat-file", "blob", "4" * 40 + ":results/CPU-summary.json"):
+                    return c.k.canonical(summary)
+                raise AssertionError("Unexpected CPU fixture Git call")
+            with mock.patch.object(c.k, "require_registered"), \
+                 mock.patch.object(c.k, "pipeline_pin_identity", return_value=own_identity), \
+                 mock.patch.object(c.k, "validate_positive_ablation_summary"), \
+                 mock.patch.object(c.k, "prepare", side_effect=AssertionError("Mac cannot mint a runtime capability")), \
+                 mock.patch.object(c, "git", side_effect=fake_git):
+                _, bound, _ = c.prepare_binding(plan, path, "pilot", root=root)
+                self.assertIs(bound["public_proof"]["timing_pin_sha256"], None)
+                self.assertEqual(bound["input_sha256"]["source_pin"], reg["prior_ablation_source_pin_sha256"])
+                Path(config["local"]["source_pin"]).write_bytes(b"CPU-only tamper")
+                with self.assertRaises((ValueError, json.JSONDecodeError)):
+                    c.prepare_binding(plan, path, "pilot", root=root)
+            self.assertFalse(Path(config["local"]["state_dir"]).exists())
+
+    def test_all_18_synthetic_units_and_same_binding_resume(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-queue-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary)
+            seen = []
+            def runner(request, _config, **kwargs):
+                job = request["mode"], request["pool"], request["seed"]
+                seen.append(job)
+                return dict(returncode=0, timed_out=False, stderr=b"", stdout=archive(unit_files(plan, config, binding, job)))
+            prepare = lambda *_: (config, binding, evidence)
+            with mock.patch.object(c.k, "require_registered"), mock.patch.object(c.k, "validate_completed_record", side_effect=synthetic_scientific_validator, create=True):
+                result, code = c.run_campaign(plan, path, prepare=prepare, runner=runner)
+                self.assertEqual((result["completed_units"], code), (18, 0))
+                never = mock.Mock(side_effect=AssertionError("No duplicate launch"))
+                c.run_campaign(plan, path, prepare=prepare, runner=never)
+                never.assert_not_called()
+                changed = dict(binding, input_sha256={**binding["input_sha256"], "pipeline_pin": "9" * 64})
+                with self.assertRaisesRegex(ValueError, "Resume refused"):
+                    c.run_campaign(plan, path, prepare=lambda *_: (config, changed, evidence), runner=never)
+            self.assertEqual(seen, c.jobs(plan))
+
+    def test_pilot_is_one_unit_and_numerical_failure_stops_resume(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-negative-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary, "pilot")
+            seen = []
+            def runner(request, _config, **kwargs):
+                job = request["mode"], request["pool"], request["seed"]
+                seen.append(job)
+                return dict(returncode=0, timed_out=False, stderr=b"", stdout=archive(unit_files(plan, config, binding, job, 2)))
+            with mock.patch.object(c.k, "require_registered"), mock.patch.object(c.k, "validate_completed_record", side_effect=synthetic_scientific_validator, create=True):
+                prepare = lambda *_: (config, binding, evidence)
+                result, code = c.run_campaign(plan, path, "pilot", prepare=prepare, runner=runner)
+                self.assertEqual((result["state"], code, len(seen)), ("numerical_rejection", 2, 1))
+                c.run_campaign(plan, path, "pilot", prepare=prepare, runner=runner)
+            self.assertEqual(len(seen), 1)
+
+    def test_heldout_numerical_failure_stops_following_units(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-timing-negative-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary)
+            seen = []
+            def runner(request, _config, **kwargs):
+                job = request["mode"], request["pool"], request["seed"]
+                seen.append(job)
+                return dict(returncode=0, timed_out=False, stderr=b"", stdout=archive(unit_files(plan, config, binding, job, 2)))
+            with mock.patch.object(c.k, "require_registered"), mock.patch.object(c.k, "validate_completed_record", side_effect=synthetic_scientific_validator, create=True):
+                result, code = c.run_campaign(plan, path, prepare=lambda *_: (config, binding, evidence), runner=runner)
+            self.assertEqual((result["state"], code, len(seen)), ("numerical_rejection", 2, 1))
+
+    def test_pause_after_atomic_unit_and_ambiguous_state_refusal(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-pause-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary)
+            seen = []
+            def runner(request, _config, **kwargs):
+                job = request["mode"], request["pool"], request["seed"]
+                seen.append(job)
+                c.write_json(Path(config["local"]["state_dir"]) / "PAUSED", {"CPU_ONLY": True})
+                return dict(returncode=0, timed_out=False, stderr=b"", stdout=archive(unit_files(plan, config, binding, job)))
+            with mock.patch.object(c.k, "require_registered"), mock.patch.object(c.k, "validate_completed_record", side_effect=synthetic_scientific_validator, create=True):
+                result, code = c.run_campaign(plan, path, prepare=lambda *_: (config, binding, evidence), runner=runner)
+            self.assertEqual((result["state"], result["completed_units"], len(seen)), ("paused", 1, 1))
+            state, _ = c.stage_paths(config, "timing")
+            (state / "attempts" / "incomplete").mkdir()
+            with self.assertRaisesRegex(ValueError, "Ambiguous"):
+                c.resume_records(plan, config, binding, evidence, "timing")
+
+    def test_interrupted_transport_preserves_partial_bytes_and_refuses_retry(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-partial-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary)
+            def interrupted(request, _config, *, capture_dir):
+                (capture_dir / "ssh.stdout.partial").write_bytes(b"opaque incomplete gzip bytes")
+                (capture_dir / "ssh.stderr.partial").write_bytes(b"CPU-only interruption")
+                raise InterruptedError("CPU-only transport interruption")
+            prepare = lambda *_: (config, binding, evidence)
+            with mock.patch.object(c.k, "require_registered"):
+                with self.assertRaises(InterruptedError):
+                    c.run_campaign(plan, path, prepare=prepare, runner=interrupted)
+                never = mock.Mock()
+                with self.assertRaisesRegex(ValueError, "no automatic retry"):
+                    c.run_campaign(plan, path, prepare=prepare, runner=never)
+                never.assert_not_called()
+            partial = list(Path(config["local"]["state_dir"]).glob("timing/attempts/*/ssh.stdout.partial"))
+            self.assertEqual(partial[0].read_bytes(), b"opaque incomplete gzip bytes")
+
+    def test_proof_supervisor_and_artifact_tamper_refused(self):
+        with tempfile.TemporaryDirectory(prefix="pipeline-tamper-CPU-") as temporary:
+            plan, config, binding, evidence, path = fixture(temporary)
+            job = c.jobs(plan)[0]
+            with mock.patch.object(c.k, "validate_completed_record", side_effect=synthetic_scientific_validator, create=True):
+                for field, value in (("supervisor_closed", False), ("public_proof", {"CPU_ONLY_TAMPER": True})):
+                    files = unit_files(plan, config, binding, job)
+                    record = json.loads(files["record.json"])
+                    record[field] = value
+                    files["record.json"] = c.k.canonical(record)
+                    with self.assertRaisesRegex(ValueError, "source proof"):
+                        c.accept_transport(plan, config, binding, evidence, *job, files)
+                files = unit_files(plan, config, binding, job)
+                files["record-artifacts/fixture.cubin"] = b"CPU tamper"
+                with self.assertRaisesRegex(ValueError, "artifact"):
+                    c.accept_transport(plan, config, binding, evidence, *job, files)
+                files = unit_files(plan, config, binding, job)
+                record = json.loads(files["record.json"])
+                record["compiled_artifacts"] = {}
+                files["record.json"] = c.k.canonical(record)
+                files.pop("record-artifacts/fixture.cubin")
+                with self.assertRaisesRegex(ValueError, "lacks actual compiled"):
+                    c.accept_transport(plan, config, binding, evidence, *job, files)
+
+    def test_tar_security_and_only_public_remote_entry(self):
+        for name in ("../escape", "/absolute", "a\\b"):
+            with self.assertRaises(ValueError):
+                c.unpack(archive({name: b"CPU"}))
+        ast.parse(c.REMOTE_CODE)
+        self.assertNotIn("_worker", c.REMOTE_CODE)
+        self.assertNotIn("flock", c.REMOTE_CODE)
+        self.assertIn("'qualify'", c.REMOTE_CODE)
+
+    def test_real_pure_record_validator_rejects_wrong_work_or_missing_period(self):
+        """Actual stdlib schema gate with fabricated metadata; no measured evidence."""
+        with tempfile.TemporaryDirectory(prefix="pipeline-schema-CPU-") as temporary:
+            plan, config, binding, evidence, _ = fixture(temporary)
+            job = c.jobs(plan)[0]
+            files = unit_files(plan, config, binding, job)
+            self.assertEqual(c.accept_transport(plan, config, binding, evidence, *job, files)[0], 0)
+            for field in ("norm_calls", "graph_replays"):
+                changed = dict(files)
+                record = json.loads(files["record.json"])
+                record["periods"][0][field] += 1
+                changed["record.json"] = c.k.canonical(record)
+                with self.assertRaisesRegex(ValueError, "Timing period"):
+                    c.accept_transport(plan, config, binding, evidence, *job, changed)
+            record = json.loads(files["record.json"])
+            record["periods"].pop()
+            files["record.json"] = c.k.canonical(record)
+            with self.assertRaisesRegex(ValueError, "four frozen"):
+                c.accept_transport(plan, config, binding, evidence, *job, files)
+            plan, config, binding, evidence, _ = fixture(temporary, "pilot")
+            job = c.jobs(plan, "pilot")[0]
+            self.assertEqual(c.accept_transport(plan, config, binding, evidence, *job, unit_files(plan, config, binding, job))[0], 0)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
