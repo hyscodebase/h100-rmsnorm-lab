@@ -4,7 +4,7 @@
 
 We benchmarked fused and separate residual addition and RMSNorm between two BF16 matrix multiplications on one NVIDIA H100 80GB HBM3 using synthetic inputs. At 512 input rows, fusion improved throughput more at output width 4,096 than at 12,288 in **all 10 matched seeds**. The median difference in fusion gain was **0.866 percentage points**. [Matched-width results](results/vram-scaling/REPORT.md#continuation-of-the-earlier-comparison)
 
-Five seeds completed all six batch-size and width combinations. The table gives the median change in fused throughput from each seed’s own 512-row baseline.
+On November 29, five seeds completed all six batch-size and width combinations. The table gives the median change in fused throughput from each seed’s own 512-row baseline.
 
 | Output width | Fused rows/s vs. 512 rows | Peak device memory |
 | ---: | ---: | ---: |
@@ -12,6 +12,8 @@ Five seeds completed all six batch-size and width combinations. The table gives 
 | 12,288 | **+9.90%** at 2,048 rows | 67.66 GiB (84.95%) |
 
 At the larger batch, fusion beat the separate implementation in 5/5 matched seeds at width 4,096 and 3/5 at width 12,288. Larger batches also change matrix dimensions. Device memory includes four reference outputs retained for correctness checks. [Batch-size measurements](results/vram-scaling/REPORT.md#matched-change-at-high-versus-baseline-rows) · [Data review](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/70#pullrequestreview-6102928749)
+
+On November 30, an exact next-day repeat completed all 30 original shape/seed pairs. Several larger shapes showed substantial changes in wall-throughput gain across dates and backend orders. The follow-up retains every pair and includes a post-hoc comparison of wall and coordinated CUDA-event timing. [Next-day results, raw records and offline verification](results/cross-day-repeat/REPORT.md)
 
 ## Findings
 
