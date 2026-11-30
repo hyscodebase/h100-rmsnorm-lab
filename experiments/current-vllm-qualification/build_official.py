@@ -73,23 +73,41 @@ def find_existing_parent(path):
 
 
 def read_cgroup_memory():
-    # Discover the current cgroup v2 path without invoking a shell.
+    observations = []
     try:
+        relative = None
         for line in Path("/proc/self/cgroup").read_text().splitlines():
-            hierarchy, controllers, relative = line.split(":", 2)
+            hierarchy, controllers, candidate = line.split(":", 2)
             if hierarchy == "0" and not controllers:
-                root = Path("/sys/fs/cgroup") / relative.lstrip("/")
-                path = root / "memory.current"
-                return {"path": str(path), "bytes": int(path.read_text().strip())}
+                relative = candidate.lstrip("/")
+                break
+        if relative is not None:
+            leaf = Path("/sys/fs/cgroup") / relative
+            current = leaf
+            while current == Path("/sys/fs/cgroup") or current == leaf or Path("/sys/fs/cgroup") in current.parents:
+                path = current / "memory.current"
+                try:
+                    observations.append({"path": str(path),
+                                        "bytes": int(path.read_text().strip())})
+                except (OSError, ValueError):
+                    observations.append({"path": str(path), "bytes": None})
+                if current == Path("/sys/fs/cgroup"):
+                    break
+                current = current.parent
     except (OSError, ValueError):
         pass
-    for path in (Path("/sys/fs/cgroup/memory.current"),
-                 Path("/sys/fs/cgroup/memory/memory.usage_in_bytes")):
-        try:
-            return {"path": str(path), "bytes": int(path.read_text().strip())}
-        except (OSError, ValueError):
-            continue
-    return {"path": None, "bytes": None}
+    if not observations:
+        for path in (Path("/sys/fs/cgroup/memory.current"),
+                     Path("/sys/fs/cgroup/memory/memory.usage_in_bytes")):
+            try:
+                observations.append({"path": str(path),
+                                    "bytes": int(path.read_text().strip())})
+                break
+            except (OSError, ValueError):
+                continue
+    observed = [item["bytes"] for item in observations if item["bytes"] is not None]
+    return {"observations": observations, "guard_bytes": max(observed) if observed else None,
+            "guard_rule": "maximum visible memory.current across current cgroup and ancestors"}
 
 
 def compiler_paths(primary, cuda):
@@ -138,7 +156,34 @@ def safe_environment(primary, cuda, source, compilers):
     return snapshot, env
 
 
-def phase_command(phase, source, build, primary, cuda, compilers):
+def cuda_layout(cuda, primary):
+    """Resolve split host/target tree used by vLLM and Torch's CUDA finders."""
+    target = cuda / "targets/x86_64-linux"
+    if (cuda / "include/cuda_runtime.h").is_file():
+        legacy_root = cuda
+    elif (target / "include/cuda_runtime.h").is_file():
+        legacy_root = target
+    else:
+        raise ValueError("CUDA prefix contains no cuda_runtime.h under include/ or targets/x86_64-linux/include/")
+    nvcc = cuda / "bin/nvcc"
+    if not nvcc.is_file():
+        raise ValueError(f"CUDA prefix is missing NVCC: {nvcc}")
+    primary_site = primary / "lib/python3.12/site-packages"
+    pip_nvidia = primary_site / "nvidia"
+    pip_include = sorted(str(p.resolve()) for p in pip_nvidia.glob("*/include") if p.is_dir())
+    pip_libraries = sorted(str(p.resolve()) for p in pip_nvidia.glob("*/lib") if p.is_dir())
+    include_dirs = [str((legacy_root / "include").resolve()), *pip_include]
+    library_dirs = [str(p.resolve()) for p in (
+        legacy_root / "lib", legacy_root / "lib64", legacy_root / "lib/stubs") if p.is_dir()]
+    library_dirs.extend(pip_libraries)
+    return {"prefix": str(cuda), "nvcc": str(nvcc.resolve()),
+            "legacy_findcuda_root": str(legacy_root.resolve()),
+            "header_dirs": include_dirs, "library_dirs": list(dict.fromkeys(library_dirs)),
+            "torch_cudatoolkit_include_override": str((legacy_root / "include").resolve()),
+            "layout": "split-target" if legacy_root == target else "flat"}
+
+
+def phase_command(phase, source, build, primary, cuda, compilers, layout):
     if phase == "configure":
         install_prefix = primary / "lib/python3.12/site-packages"
         return [str(compilers["cmake"]), "-S", str(source), "-B", str(build), "-G", "Ninja",
@@ -146,7 +191,12 @@ def phase_command(phase, source, build, primary, cuda, compilers):
                 f"-DCMAKE_CXX_COMPILER={compilers['gcc']}",
                 f"-DCMAKE_CUDA_HOST_COMPILER={compilers['gcc']}",
                 f"-DCMAKE_CUDA_COMPILER={compilers['nvcc']}",
-                f"-DCUDA_TOOLKIT_ROOT_DIR={cuda}", f"-DCUDAToolkit_ROOT={cuda}",
+                f"-DCUDA_NVCC_EXECUTABLE={layout['nvcc']}",
+                f"-DCUDA_TOOLKIT_ROOT_DIR={layout['legacy_findcuda_root']}",
+                f"-DCUDAToolkit_ROOT={layout['legacy_findcuda_root']}",
+                f"-DCUDAToolkit_INCLUDE_DIR={layout['torch_cudatoolkit_include_override']}",
+                f"-DCMAKE_INCLUDE_PATH={';'.join(layout['header_dirs'])}",
+                f"-DCMAKE_LIBRARY_PATH={';'.join(layout['library_dirs'])}",
                 f"-DCMAKE_INSTALL_PREFIX={install_prefix}",
                 "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                 "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON", "-DNVCC_THREADS=1"]
@@ -203,7 +253,49 @@ def probe_tool_versions(compilers, env):
     return result
 
 
-def ensure_phase_inputs(phase, build, proof_dir, source):
+def file_identity(path):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Expected a regular file, got: {path}")
+    digest = hashlib.sha256()
+    size = 0
+    with path.open("rb") as stream:
+        while True:
+            chunk = stream.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+            size += len(chunk)
+    return {"path": str(path), "size_bytes": size, "sha256": digest.hexdigest()}
+
+
+def capture_build_extension(build):
+    matches = []
+    for path in Path(build).rglob("*"):
+        if path.name.startswith(UPSTREAM_TARGET) and path.name.endswith(".so"):
+            if path.is_symlink() or not path.is_file():
+                continue
+            try:
+                with path.open("rb") as stream:
+                    is_elf = stream.read(4) == b"\x7fELF"
+            except OSError:
+                is_elf = False
+            if is_elf:
+                matches.append(path)
+    if len(matches) != 1:
+        raise ValueError(f"Expected exactly one regular ELF {UPSTREAM_TARGET} shared object in build tree; found {len(matches)}")
+    return file_identity(matches[0])
+
+
+def verify_log(path, expected, label):
+    if not isinstance(expected, dict) or expected.get("path") != str(path):
+        raise ValueError(f"Prior {label} log path does not match expected proof path")
+    actual = file_identity(path)
+    if actual["size_bytes"] != expected.get("bytes") or actual["sha256"] != expected.get("sha256"):
+        raise ValueError(f"Prior {label} log bytes differ from its receipt")
+
+
+def ensure_phase_inputs(phase, build, proof_dir, source, context):
     receipt = proof_dir / f"{phase}.json"
     stdout = proof_dir / f"{phase}.stdout.log"
     stderr = proof_dir / f"{phase}.stderr.log"
@@ -220,13 +312,47 @@ def ensure_phase_inputs(phase, build, proof_dir, source):
         prior_path = proof_dir / f"{prior}.json"
         if not prior_path.is_file():
             raise ValueError(f"{phase} requires a prior successful {prior} receipt")
-        prior_data = json.loads(prior_path.read_text())
-        if prior_data.get("status") != "success":
-            raise ValueError(f"{phase} requires successful {prior} receipt")
+        prior_bytes = prior_path.read_bytes()
+        prior_data = json.loads(prior_bytes)
+        required = {
+            "schema": "current-vllm-direct-build-phase-v1", "phase": prior,
+            "status": "success", "return_code": 0, "timed_out": False,
+            "resource_aborted": None, "interrupted_signal": None,
+            "source_path": str(source), "build_path": str(build),
+            "source": context["source_identity"],
+            "tool_paths": context["tool_paths"], "tool_versions": context["tool_versions"],
+            "effective_build_environment": context["child_env"],
+            "cuda_layout": context["cuda_layout"],
+        }
+        for key, expected in required.items():
+            if prior_data.get(key) != expected:
+                raise ValueError(f"Prior {prior} receipt field {key!r} does not match this phase")
+        if not context["source_identity"].get("clean"):
+            raise ValueError("Build/install requires a clean pinned source checkout")
+        expected_command = phase_command(prior, source, build, context["primary"],
+                                         context["cuda"], context["compilers"],
+                                         context["cuda_layout"])
+        if prior_data.get("command") != expected_command:
+            raise ValueError(f"Prior {prior} command differs from the expected pinned command")
+        if prior_data.get("wrapper_error") is not None:
+            raise ValueError(f"Prior {prior} receipt records a wrapper error")
+        for label, field in (("stdout", "stdout"), ("stderr", "stderr")):
+            verify_log(proof_dir / f"{prior}.{label}.log", prior_data.get(field), label)
         if phase == "build" and not (build / "build.ninja").is_file():
             raise ValueError("Build requires CMake's generated build.ninja")
-        if phase == "install" and not any(build.rglob("*" + UPSTREAM_TARGET + "*")):
-            raise ValueError("Install requires a built target artifact in the build tree")
+        if phase == "install":
+            artifact = prior_data.get("built_extension")
+            if not isinstance(artifact, dict):
+                raise ValueError("Install requires a verified built_extension in the build receipt")
+            artifact_path = Path(artifact.get("path", ""))
+            try:
+                artifact_path.resolve(strict=True).relative_to(build.resolve(strict=True))
+            except (OSError, ValueError):
+                raise ValueError("Built extension path is outside the expected build tree")
+            if file_identity(artifact_path) != artifact:
+                raise ValueError("Built extension bytes changed since the successful build receipt")
+        context["prior_receipt"] = {"phase": prior, "path": str(prior_path),
+                                     "sha256": sha256(prior_bytes), "bytes": len(prior_bytes)}
     return receipt, stdout, stderr
 
 
@@ -245,9 +371,11 @@ def execute(command, env, build, proof_dir, timeout_seconds, paths):
         "command": command, "return_code": None, "timed_out": False,
         "resource_aborted": None, "interrupted_signal": None,
         "source_path": str(paths["source"]), "build_path": str(build),
+        "prior_receipt": paths.get("prior_receipt"),
         "source": paths["source_identity"], "environment_allowlist": paths["environment_snapshot"],
         "effective_build_environment": paths["child_env"],
         "tool_paths": paths["tool_paths"], "tool_versions": paths["tool_versions"],
+        "cuda_layout": paths["cuda_layout"],
         "resource_samples": [],
         "stdout_log": str(stdout_path), "stderr_log": str(stderr_path),
         "torch_imported_by_wrapper": False, "gpu_inspected_by_wrapper": False,
@@ -288,7 +416,7 @@ def execute(command, env, build, proof_dir, timeout_seconds, paths):
                           "disk_path": str(disk_path), "disk_free_bytes": disk.free,
                           "cgroup_memory": memory}
                 receipt["resource_samples"].append(sample)
-                if memory["bytes"] is not None and memory["bytes"] > MAX_MEMORY_BYTES:
+                if memory["guard_bytes"] is not None and memory["guard_bytes"] > MAX_MEMORY_BYTES:
                     receipt["resource_aborted"] = "cgroup memory exceeded 200 GiB"
                     receipt["status"] = "resource_aborted"
                     break
@@ -315,6 +443,24 @@ def execute(command, env, build, proof_dir, timeout_seconds, paths):
         receipt["return_code"] = process.wait()
         if receipt["status"] == "running":
             receipt["status"] = "success" if receipt["return_code"] == 0 else "failed"
+        if receipt["status"] == "success" and phase == "build":
+            try:
+                receipt["built_extension"] = capture_build_extension(build)
+            except (OSError, ValueError) as exc:
+                receipt["status"] = "artifact_gate_failed"
+                receipt["artifact_gate_error"] = f"{type(exc).__name__}: {exc}"
+        if receipt["status"] == "success" and phase == "install":
+            expected = paths["prior_build_extension"]
+            try:
+                observed = file_identity(expected["path"])
+                unchanged = observed == expected
+            except (OSError, ValueError) as exc:
+                observed = {"error": f"{type(exc).__name__}: {exc}"}
+                unchanged = False
+            receipt["built_extension_after_install"] = observed
+            receipt["built_extension_unchanged_after_install"] = unchanged
+            if not unchanged:
+                receipt["status"] = "artifact_changed_during_install"
         receipt["finished_utc"] = utc_now()
         receipt["elapsed_seconds"] = round(time.monotonic() - start_monotonic, 3)
     except BaseException as exc:
@@ -361,6 +507,7 @@ def main():
     args = parser.parse_args()
     primary, cuda = args.primary_prefix.resolve(strict=True), args.cuda_prefix.resolve(strict=True)
     source = args.source.resolve(strict=True)
+    layout = cuda_layout(cuda, primary)
     build = args.build_dir.resolve(strict=False)
     proof_dir = args.proof_dir.resolve(strict=False)
     if not source.is_dir() or not primary.is_dir() or not cuda.is_dir():
@@ -373,12 +520,17 @@ def main():
     identity = git_source_identity(source, child_env)
     if args.phase == "configure" and not identity["clean"]:
         parser.error("Configure requires a clean pinned upstream source checkout")
-    command = phase_command(args.phase, source, build, primary, cuda, compilers)
-    artifacts = ensure_phase_inputs(args.phase, build, proof_dir, source)
+    command = phase_command(args.phase, source, build, primary, cuda, compilers, layout)
+    context = {"primary": primary, "cuda": cuda, "compilers": compilers,
+               "source_identity": identity, "tool_paths": {k: str(v) for k, v in compilers.items()},
+               "tool_versions": tool_versions, "cuda_layout": layout,
+               "child_env": child_env}
+    artifacts = ensure_phase_inputs(args.phase, build, proof_dir, source, context)
     print(json.dumps({"mode": "execute" if args.run else "plan_only", "phase": args.phase,
                       "command": command, "source": identity, "tool_paths": {
                           k: str(v) for k, v in compilers.items()},
                       "tool_versions": tool_versions,
+                      "cuda_layout": layout,
                       "environment_allowlist": environment_snapshot,
                       "artifact_paths": [str(p) for p in artifacts],
                       "limits": {"timeout_seconds": TIMEOUTS[args.phase],
@@ -394,7 +546,11 @@ def main():
                       "source_identity": identity, "environment_snapshot": environment_snapshot,
                       "tool_paths": {k: str(v) for k, v in compilers.items()},
                       "tool_versions": tool_versions,
-                      "child_env": child_env})
+                      "cuda_layout": layout,
+                      "child_env": child_env,
+                      "prior_receipt": context.get("prior_receipt"),
+                      "prior_build_extension": None if args.phase != "install" else
+                          json.loads((proof_dir / "build.json").read_text())["built_extension"]})
     print(json.dumps({"phase": args.phase, "status": result["status"],
                       "return_code": result["return_code"],
                       "receipt": str(artifacts[0])}, ensure_ascii=False))

@@ -1,0 +1,88 @@
+{
+  "status": "draft_cpu_only",
+  "registered": false,
+  "runtime_qualified": false,
+  "source_identity": {
+    "candidate": {
+      "revision": "86988d5a23eba930d29f92610b1b46c10fff9508",
+      "sources": {
+        "experiments/rmsnorm-residual/vllm/shuffle_kernel.py": {
+          "git_blob": "41bb405359479ef601a11636b829235e29fa8dc2",
+          "sha256": "d6bcff1669b46fea47cee1736012fbb6c62570874ff7e93ff4585bc34159ba71"
+        },
+        "experiments/rmsnorm-residual/vllm/grouped_kernel.py": {
+          "git_blob": "6f28eb9b3f2dbf22fa9e3a716e3f842a156bb541",
+          "sha256": "aac1b46f1e644bf454c05ac47e95cd9118b221085aed9dedae1f40f5aa785c27"
+        }
+      }
+    },
+    "fixture_origins": {
+      "revision": "86988d5a23eba930d29f92610b1b46c10fff9508",
+      "sources": {
+        "experiments/rmsnorm-residual/check.py": {
+          "git_blob": "405f4318326d60daa2a20814721ccd7086fa96a9",
+          "sha256": "06fc94defcc7b4223a1675db0f5eadff52215236681922c9890a1b5112d5a7df"
+        },
+        "experiments/rmsnorm-residual/vllm/run.py": {
+          "git_blob": "74c2e94215d14b3633f2bb97e3d6e321a82053d6",
+          "sha256": "8495521eb03e0a2da6a8321ce74c99dc97e441b38e8553fc2e7320f2b90a7f5f"
+        }
+      }
+    }
+  },
+  "proposed_units": [
+    {
+      "rows": 256,
+      "width": 4096,
+      "seed": 6500
+    },
+    {
+      "rows": 256,
+      "width": 4096,
+      "seed": 6501
+    },
+    {
+      "rows": 512,
+      "width": 4096,
+      "seed": 6500
+    },
+    {
+      "rows": 512,
+      "width": 4096,
+      "seed": 6501
+    },
+    {
+      "rows": 1024,
+      "width": 4096,
+      "seed": 6500
+    },
+    {
+      "rows": 1024,
+      "width": 4096,
+      "seed": 6501
+    },
+    {
+      "rows": 2048,
+      "width": 4096,
+      "seed": 6500
+    },
+    {
+      "rows": 2048,
+      "width": 4096,
+      "seed": 6501
+    }
+  ],
+  "fixtures": [
+    "random",
+    "zero_rows",
+    "cancellation",
+    "tiny",
+    "bf16_ties",
+    "bf16_denominator_tie",
+    "weight_rounding",
+    "signed_zero"
+  ],
+  "proposed_calls_per_backend_per_unit": 16,
+  "performance_collection": false,
+  "extension_loading_executed": false
+}
