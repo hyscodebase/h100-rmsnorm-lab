@@ -1,6 +1,6 @@
 # Paired512/2048-row four-versus-two packing comparison
 
-State: **collecting**. Closed pilot: 1/1; successful held-out units:4/18; admitted periods:32/144.
+State: **collecting**. Closed pilot: 1/1; successful held-out units:6/18; admitted periods:48/144.
 
 A=four packing;B=two packing;C is an untimed fresh full2048-row reference. Four disjoint full output tensors allocate72GiB at both sizes.512-prefix and2048-full views intentionally share each backend slot base; every period validates full2048-row active outputs, including the512-row tail.
 
@@ -10,16 +10,16 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1/6 | 0.8784 [0.8784, 0.8784] | 0.8773 [0.8773, 0.8773] | 0/6 |
+| 1 | 2/6 | 0.8740 [0.8696, 0.8784] | 0.8731 [0.8690, 0.8773] | 0/6 |
 | 64 | 2/6 | 0.8992 [0.8836, 0.9149] | 0.8985 [0.8830, 0.9141] | 0/6 |
-| 1152 | 1/6 | 0.9300 [0.9300, 0.9300] | 0.9294 [0.9294, 0.9294] | 0/6 |
+| 1152 | 2/6 | 0.9109 [0.8919, 0.9300] | 0.9104 [0.8915, 0.9294] | 0/6 |
 
 ## 2048 rows
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1/6 | 0.9693 [0.9693, 0.9693] | 0.9693 [0.9693, 0.9693] | 0/6 |
+| 1 | 2/6 | 0.9654 [0.9615, 0.9693] | 0.9654 [0.9615, 0.9693] | 0/6 |
 | 64 | 2/6 | 0.9561 [0.9533, 0.9589] | 0.9560 [0.9532, 0.9588] | 0/6 |
-| 1152 | 1/6 | 0.9608 [0.9608, 0.9608] | 0.9607 [0.9607, 0.9607] | 0/6 |
+| 1152 | 2/6 | 0.9578 [0.9549, 0.9608] | 0.9577 [0.9548, 0.9607] | 0/6 |
 
 The5% preference criterion applies separately per size/pool: both clocks, all6seeds, exactness, headroom and complete telemetry. Incomplete cohorts remain pending. Interactions are (B/A512)/(B/A2048), retained per seed/pool in interaction.csv. NVML samples are period points with raw gaps retained, not whole-session averages or energy.
