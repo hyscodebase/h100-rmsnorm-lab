@@ -22,7 +22,7 @@ def main():
     # Select canonical/transport files exclusively from the exported inventory:
     # a just-closed live unit can never slip into an older portable snapshot.
     names.update(p.relative_to(ROOT).as_posix() for p in BASE.iterdir() if p.is_file())
-    for folder in ('burst-audit','preflight','monitoring'):
+    for folder in ('burst-audit','preflight','monitoring','figures'):
         names.update(p.relative_to(ROOT).as_posix() for p in (BASE/folder).rglob('*') if p.is_file())
     names.update(p.relative_to(ROOT).as_posix() for p in Path(__file__).parent.iterdir() if p.is_file())
     entries={}
