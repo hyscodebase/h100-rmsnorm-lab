@@ -1,0 +1,17 @@
+{
+  "request": {
+    "args": [
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=15",
+      "traithon-h100",
+      "env PATH=/root/Data/h100-vllm034-cu126/env/bin:/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LD_LIBRARY_PATH=/root/Data/h100-vllm034-cu126/env/lib CUDA_HOME=/root/Data/h100-vllm034-cu126/cuda129-official-payload CUDACXX=/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc CC=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-gcc CXX=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++ CUDAHOSTCXX=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++ TORCH_CUDA_ARCH_LIST=9.0 VLLM_BATCH_INVARIANT=0 PYTHONDONTWRITEBYTECODE=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/root/Data/h100-vllm034-cu126/lab /root/Data/h100-vllm034-cu126/env/bin/python -B -"
+    ],
+    "script": "import ctypes as C,json,time,importlib.util\nfrom pathlib import Path\npath=Path('/root/Data/h100-vllm034-cu126/lab/experiments/current-four-energy-p1/energy_counter.py')\nspec=importlib.util.spec_from_file_location('pinned_energy_helper',path);m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)\nclient=m.NvmlEnergy('GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c');rows=[]\ntry:\n for name in ('nvmlDeviceGetComputeRunningProcesses_v3','nvmlDeviceGetGraphicsRunningProcesses_v3','nvmlDeviceGetMPSComputeRunningProcesses_v3'):\n  count=C.c_uint(0);start=time.perf_counter_ns()\n  try:\n   f=client.function(name,C.c_void_p,C.POINTER(C.c_uint),C.c_void_p);status=int(f(client.handle,C.byref(count),None));rows.append(dict(function=name,status=status,count=count.value,start_ns=start,end_ns=time.perf_counter_ns(),infos_null=True))\n  except Exception as exc:rows.append(dict(function=name,error=str(exc)))\nfinally:client.close()\nheaders=[]\nfor name in ['/usr/include/nvml.h','/usr/include/nvidia-ml/nvml.h','/usr/local/cuda/include/nvml.h','/root/Data/h100-vllm034-cu126/cuda129-official-payload/include/nvml.h']:\n p=Path(name)\n if p.is_file():headers.append(dict(path=name,size_bytes=p.stat().st_size))\nprint(json.dumps(dict(scope='Read-only idle API count capability, NULL infos; no process struct, CUDA import or GPU workload',calls=rows,headers=headers)))\n"
+  },
+  "returncode": 0,
+  "stdout": "{\"scope\": \"Read-only idle API count capability, NULL infos; no process struct, CUDA import or GPU workload\", \"calls\": [{\"function\": \"nvmlDeviceGetComputeRunningProcesses_v3\", \"status\": 0, \"count\": 0, \"start_ns\": 3375147390988037, \"end_ns\": 3375147391236833, \"infos_null\": true}, {\"function\": \"nvmlDeviceGetGraphicsRunningProcesses_v3\", \"status\": 0, \"count\": 0, \"start_ns\": 3375147391244869, \"end_ns\": 3375147391303101, \"infos_null\": true}, {\"function\": \"nvmlDeviceGetMPSComputeRunningProcesses_v3\", \"status\": 0, \"count\": 0, \"start_ns\": 3375147391306941, \"end_ns\": 3375147391356695, \"infos_null\": true}], \"headers\": [{\"path\": \"/root/Data/h100-vllm034-cu126/cuda129-official-payload/include/nvml.h\", \"size_bytes\": 703863}]}\n",
+  "stderr": ""
+}
