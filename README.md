@@ -2,6 +2,10 @@
 
 **[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [Latest current-C evidence and offline verifier (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
+**Exact-input temporal repeat completed18/18 matched conditions and72 periods.** All input/reference/source/work/codegen checks matched the original; 18/18 conditions stayed within the chosen1% fractional change in B/A on both clocks. Maximum absolute changes were 0.820% (wall) and 0.811% (CUDA events). This is a same-day paired repeat on one H100, with the original5% criterion unchanged. [Paired comparison and every seed](results/packing-exact-repeat/paired-comparison/REPORT.md) · [Repeat raw evidence](results/packing-exact-repeat/REPORT.md) · [Portable original+repeat ZIP](output/bundles/packing-exact-repeat-reproduction.zip)
+
+![Paired temporal changes for every condition](results/packing-exact-repeat/figures/paired-temporal-change.png)
+
 The **same-run four-vs-two packing comparison completed18/18 units and72 periods** with72GiB allocated. Four packing was faster than two packing in every measured pair; median wall-throughput advantages at pools1/64/1152 were **3.25% /4.10% /3.91%**. No pool met the chosen consistent5% rule, so no new engineering preference is admitted. Both original binaries and all output checks passed. [Every paired seed and original records](results/four-two-packing-pipeline/REPORT.md) · [Sensor-quality audit](results/four-two-packing-pipeline/telemetry-audit/AUDIT.md) · [Static compiled evidence](results/four-two-packing-pipeline/static-artifacts/README.md)
 
 ![Every paired seed in the direct packing comparison](results/four-two-packing-pipeline/figures/four-two-packing-pipeline-gains.png)
