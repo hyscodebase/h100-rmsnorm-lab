@@ -62,5 +62,22 @@ class ReaderCPU(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'HandleByUUID'):reader.read(0.)
         reader.close();reader.close()
 
+    def test_call_start_precedes_function_and_failed_end_keeps_host_error(self):
+        lib=library();called=[];events=[]
+        def failure(*unused):
+            called.append('inside');raise OSError('CPU-only function failure')
+        lib.nvmlDeviceGetUtilizationRates=Fn(failure)
+        def sink(event):
+            if event['function']=='nvmlDeviceGetUtilizationRates':
+                if event['phase']=='start':self.assertEqual(called,[])
+                else:self.assertEqual(called,['inside'])
+                events.append(event)
+        with mock.patch.object(n.C,'CDLL',return_value=lib):
+            reader=n.NvmlReader('CPU-only',require_capability=lambda:None,event_sink=sink)
+        sample=reader.read(0.)
+        self.assertEqual(sample['status'],'partial');self.assertEqual([e['phase'] for e in events],['start','end'])
+        self.assertIn('CPU-only function failure',events[-1]['error']);self.assertIsNone(reader.active_call)
+        reader.close()
+
 
 if __name__=='__main__':unittest.main()

@@ -16,9 +16,10 @@ class NvmlReader:
     class Memory(C.Structure):
         _fields_ = [("total", C.c_ulonglong), ("free", C.c_ulonglong), ("used", C.c_ulonglong)]
 
-    def __init__(self, uuid, *, require_capability):
+    def __init__(self, uuid, *, require_capability, event_sink=None):
         require_capability()  # Must precede dynamic-library loading or queries.
         self.reason, self.trace, self.initialized = None, [], False
+        self.event_sink,self.active_call=event_sink,None
         self.lib, self.handle = None, C.c_void_p()
         try:
             self.lib = C.CDLL("libnvidia-ml.so.1")
@@ -38,13 +39,19 @@ class NvmlReader:
         function.argtypes, function.restype = list(arguments), C.c_int
         def traced(*values):
             begin=time.perf_counter();status=None;error=None
+            self.active_call=dict(function=name,start_monotonic_seconds=begin)
+            if self.event_sink:self.event_sink(dict(phase='start',**self.active_call))
             try:
                 status=int(function(*values));return status
             except Exception as exc:
                 error=type(exc).__name__+': '+str(exc)[:512];raise
             finally:
-                self.trace.append(dict(function=name,start_monotonic_seconds=begin,
-                    end_monotonic_seconds=time.perf_counter(),status=status,error=error))
+                observed=dict(function=name,start_monotonic_seconds=begin,
+                    end_monotonic_seconds=time.perf_counter(),status=status,error=error)
+                self.trace.append(observed)
+                try:
+                    if self.event_sink:self.event_sink(dict(phase='end',**observed))
+                finally:self.active_call=None
         return traced
 
     def read(self, scheduled):

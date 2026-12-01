@@ -17,11 +17,13 @@ import stream_contract as framing
 
 class OwnedChild:
     def __init__(self,script,directory,source_sha256,*,require_capability,
-                 assert_supervised_worker,assert_retained_lock,arguments=(),environment=None):
+                 assert_supervised_worker,assert_retained_lock,arguments=(),environment=None,pass_fds=()):
         require_capability();assert_supervised_worker();assert_retained_lock()
         script=Path(script)
         if script.is_symlink() or not script.is_file() or hashlib.sha256(script.read_bytes()).hexdigest()!=source_sha256:
             raise ValueError('Pinned child source differs')
+        if any(type(fd) is not int or fd<0 for fd in pass_fds) or len(set(pass_fds))!=len(pass_fds):
+            raise ValueError('Explicit unique inherited descriptors required')
         self.directory=Path(directory);self.directory.mkdir(mode=0o700,exist_ok=False)
         self.trace_path=self.directory/'trace.jsonl';self.stderr_path=self.directory/'stderr.log'
         self.source_sha256=source_sha256;self.parent_pid=os.getpid();self.forced_kill=False
@@ -34,13 +36,16 @@ class OwnedChild:
             err=os.open(self.stderr_path,flags,0o600)
             try:
                 self.process=subprocess.Popen(argv,stdin=subprocess.PIPE,stdout=out,stderr=err,
-                    close_fds=True,start_new_session=False,env=environment)
+                    close_fds=True,start_new_session=False,env=environment,pass_fds=tuple(pass_fds))
             finally:os.close(err)
         finally:os.close(out)
         self.events.append(dict(event='spawned',pid=self.process.pid,monotonic_seconds=time.perf_counter()))
-        (self.directory/'OWNERSHIP.json').write_text(json.dumps(dict(argv=argv,pid=self.process.pid,
-            parent_pid=self.parent_pid,source_sha256=source_sha256,
-            scope='This Popen child only; no process-group or arbitrary-PID signal API'),indent=2)+'\n')
+        try:
+            (self.directory/'OWNERSHIP.json').write_text(json.dumps(dict(argv=argv,pid=self.process.pid,
+                parent_pid=self.parent_pid,source_sha256=source_sha256,pass_fds=list(pass_fds),
+                scope='This Popen child only; no process-group or arbitrary-PID signal API'),indent=2)+'\n')
+        except BaseException:
+            self._kill_wait('ownership_record_failure');raise
 
     def _raw(self):
         if self.trace_path.stat().st_size>framing.MAX_BYTES:raise ValueError('Child trace byte cap exceeded')
