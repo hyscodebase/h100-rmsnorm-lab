@@ -20,7 +20,9 @@ def run_loop(reader,append,poll_stop,ready_metadata,*,interval_seconds=1,maximum
         while count<maximum_samples:
             if time.perf_counter()-begin>=maximum_seconds:reason='deadline';break
             payload=poll_stop(max(0.,scheduled-time.perf_counter()))
-            if payload is not None:reason='requested_stop';break
+            if payload is not None:
+                reason='input_closed' if isinstance(payload,dict) and payload.get('input_closed') is True else 'requested_stop'
+                break
             if time.perf_counter()-begin>=maximum_seconds:reason='deadline';break
             left=time.perf_counter()
             try:sample=reader.read(scheduled)

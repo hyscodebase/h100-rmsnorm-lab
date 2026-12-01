@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 
 from owned_child import OwnedChild
 
@@ -10,15 +11,19 @@ ENTRY = Path(__file__).with_name('sampler_entry.py')
 
 
 class ProcessSampler:
-    def __init__(self, uuid, directory, lock_fd, *, require_capability,
+    def __init__(self, uuid, directory, lock_fd, *, pipeline_pin, pipeline_pin_sha256, require_capability,
                  assert_supervised_worker, assert_retained_lock):
         require_capability(); assert_supervised_worker(); assert_retained_lock()
+        if not re.fullmatch('[a-f0-9]{64}',str(pipeline_pin_sha256)):
+            raise ValueError('Explicit sampler source pin hash required')
+        self.pipeline_pin_sha256=pipeline_pin_sha256
         if type(lock_fd) is not int or lock_fd < 0:
             raise ValueError('Explicit shared-lock descriptor required')
         self.directory, self.result = Path(directory), None
         # The future registered entry will decode this bounded, non-secret request
         # only after its immutable source gate. Current entry always refuses.
-        request = dict(uuid=uuid, directory=str(self.directory.resolve()), parent_pid=os.getpid(), lock_fd=lock_fd)
+        request = dict(uuid=uuid, directory=str(self.directory.resolve()), parent_pid=os.getpid(), lock_fd=lock_fd,
+            pipeline_pin=str(Path(pipeline_pin).resolve()),pipeline_pin_sha256=pipeline_pin_sha256)
         encoded = json.dumps(request, separators=(',', ':'), allow_nan=False)
         if len(encoded.encode()) > 4096:
             raise ValueError('Sampler request exceeds bound')
@@ -27,7 +32,11 @@ class ProcessSampler:
             assert_retained_lock=assert_retained_lock, arguments=('--request', encoded), pass_fds=(lock_fd,))
 
     def wait_ready(self, timeout_seconds=15):
-        return self.child.wait_ready(timeout_seconds)
+        ready=self.child.wait_ready(timeout_seconds)
+        if ready.get('method')!='independent_process' or ready.get('pipeline_pin_sha256')!=self.pipeline_pin_sha256:
+            self.child.close()
+            raise ValueError('Sampler ready method/source pin differs')
+        return ready
 
     def finish(self, payload=None, grace_seconds=3):
         if self.result is not None:

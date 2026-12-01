@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 PLAN_PATH = HERE / "plan.json"
 STUDY_ID = "isolated-process-telemetry-diagnostic-20261201"
-CONTROL_NAMES = tuple("experiments/process-sampler-diagnostic/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py'))
+CONTROL_NAMES = tuple("experiments/process-sampler-diagnostic/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py', 'sampler_session.py'))
 _SEAL = object()
 
 
@@ -53,6 +53,7 @@ class PreparedPipeline:
     manifest: dict
     prior_controller: dict
     timing_pin_sha256: str | None
+    capability_scope: str
     _seal: object = field(repr=False)
 
 
@@ -586,7 +587,12 @@ def prepare(plan: dict, args, *, root: Path = ROOT) -> PreparedPipeline:
                                  "ablation_pin": sha(ablation_pin_bytes), "manifest": sha(manifest_bytes),
                                  "extension": sha(extension_bytes), "pipeline_pin": sha(pipeline_pin.read_bytes()),
                                  "ablation_proof": dict(proof.identity)}))
-    if args.mode == "pilot":
+    capability_scope = 'sampler_native' if args.mode == 'sampler-native' else 'gpu'
+    if args.mode == 'sampler-native':
+        if args.seed != 7900 or args.pool is not None or args.timing_pin is not None:
+            raise ValueError('Native sampler qualification uses7900/no pool/no timing pin')
+        timing_hash = None
+    elif args.mode == "pilot":
         if args.seed != 7900 or args.pool is not None or args.timing_pin is not None:
             raise ValueError("Pilot mode requires seed 7900, no pool, and no timing pin")
         timing_hash = None
@@ -595,7 +601,7 @@ def prepare(plan: dict, args, *, root: Path = ROOT) -> PreparedPipeline:
             raise ValueError("Timing mode requires a registered held-out seed and pool")
         timing = validate_timing_pin(plan, Path(args.timing_pin), eligibility_sha256=eligibility, root=root)
         if timing["pin"].get("pilot_public_proof") != {
-                "plan_sha256": sha(canonical(plan)), "eligibility_sha256": eligibility,
+                "capability_scope": "gpu", "plan_sha256": sha(canonical(plan)), "eligibility_sha256": eligibility,
                 "pipeline_pin_sha256": sha(pipeline_pin.read_bytes()),
                 "ablation_pin_sha256": sha(ablation_pin_bytes), "manifest_sha256": sha(manifest_bytes),
                 "extension_sha256": sha(extension_bytes), "source_identity": sources,
@@ -604,19 +610,21 @@ def prepare(plan: dict, args, *, root: Path = ROOT) -> PreparedPipeline:
         timing_hash = timing["sha256"]
     else:
         raise ValueError("Unknown pipeline mode")
+    if capability_scope == 'gpu':
+        validate_native_sampler_proof(plan, root=root)
     return PreparedPipeline(
         plan_sha256=sha(canonical(plan)), eligibility_sha256=eligibility,
         pipeline_pin_sha256=sha(pipeline_pin.read_bytes()), ablation_pin_sha256=sha(ablation_pin_bytes),
         manifest_sha256=sha(manifest_bytes), extension_sha256=sha(extension_bytes),
         source_identity=sources, manifest=build["manifest"], prior_controller=prior_controller,
-        timing_pin_sha256=timing_hash, _seal=_SEAL)
+        timing_pin_sha256=timing_hash, capability_scope=capability_scope, _seal=_SEAL)
 
 
 def require_prepared(prepared: PreparedPipeline, plan: dict) -> dict:
     if (not isinstance(prepared, PreparedPipeline) or prepared._seal is not _SEAL
             or prepared.plan_sha256 != sha(canonical(plan))):
         raise ValueError("Only this process's verified protocol capability may enter runtime")
-    return {"plan_sha256": prepared.plan_sha256, "eligibility_sha256": prepared.eligibility_sha256,
+    return {"capability_scope": prepared.capability_scope, "plan_sha256": prepared.plan_sha256, "eligibility_sha256": prepared.eligibility_sha256,
             "pipeline_pin_sha256": prepared.pipeline_pin_sha256, "ablation_pin_sha256": prepared.ablation_pin_sha256,
             "manifest_sha256": prepared.manifest_sha256, "extension_sha256": prepared.extension_sha256,
             "timing_pin_sha256": prepared.timing_pin_sha256,
@@ -663,3 +671,15 @@ def load_qualification_helpers(prepared: PreparedPipeline, plan: dict):
                 sys.modules.pop(name, None)
             else:
                 sys.modules[name] = old
+
+
+def require_gpu_prepared(prepared, plan):
+    identity = require_prepared(prepared, plan)
+    if identity.get('capability_scope') != 'gpu':
+        raise ValueError('Sampler-native source capability cannot enter CUDA runtime')
+    return identity
+
+
+def validate_native_sampler_proof(plan, *, root=ROOT):
+    """Completed immutable native proof gate; implementation is still pending."""
+    raise ValueError('Native sampler proof integration is incomplete; no GPU capability')

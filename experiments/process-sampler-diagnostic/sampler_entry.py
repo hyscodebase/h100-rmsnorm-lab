@@ -63,7 +63,7 @@ class StopInput:
 
 def run_child(request, *, require_capability):
     require_capability()  # Must authenticate complete published source first.
-    if set(request) != {'uuid', 'parent_pid', 'lock_fd', 'directory'}:
+    if set(request) != {'uuid', 'parent_pid', 'lock_fd', 'directory','pipeline_pin','pipeline_pin_sha256'}:
         raise ValueError('Sampler child request fields differ')
     import sampler_guard
     proof = sampler_guard.establish(request['parent_pid'], request['lock_fd'], require_capability=require_capability)
@@ -86,16 +86,28 @@ def run_child(request, *, require_capability):
             reader = NvmlReader(request['uuid'], require_capability=require_capability, event_sink=calls.append)
             return run_loop(reader, append, StopInput().poll, dict(
                 worker_pid=os.getpid(), parent_pid=os.getppid(), method='independent_process',
+                pipeline_pin_sha256=request['pipeline_pin_sha256'],
                 source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(), parent_guard=proof))
     finally:
         stdout.close()
 
 
 def main():
-    plan = framing.strict_json((HERE / 'plan.json').read_bytes())
-    framing.require_registered(plan)
-    # Wiring the immutable external pin and full GPU supervisor is outstanding.
-    # No argument, file, lock, OS guard or native-reader work is reachable here.
+    import protocol
+    plan=protocol.load_plan();protocol.require_registered(plan)
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--request',required=True)
+    args=parser.parse_args()
+    if len(args.request.encode())>4096:raise ValueError('Sampler request exceeds bound')
+    request=framing.strict_json(args.request)
+    if set(request)!={'uuid','parent_pid','lock_fd','directory','pipeline_pin','pipeline_pin_sha256'}:
+        raise ValueError('Sampler child request fields differ')
+    # Registration is checked first. Bound private files before potentially slow
+    # literal Git checks; neither operation authorizes a native reader yet.
+    bind_output(request['directory'])
+    import sampler_capability
+    source=sampler_capability.verify(plan,request['pipeline_pin'],request['pipeline_pin_sha256'])
+    run_child(request,require_capability=lambda:sampler_capability.require(source,plan))
 
 
 if __name__ == '__main__':

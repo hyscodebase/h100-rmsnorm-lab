@@ -13,7 +13,7 @@ import stream_contract as framing
 FIXTURE = '''import os,sys,json,hashlib
 from pathlib import Path
 request=json.loads(sys.argv[2]);os.fstat(request['lock_fd'])
-print(json.dumps(dict(kind='ready',schema_version=1,status='initialized',worker_pid=os.getpid(),parent_pid=os.getppid(),source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())),flush=True)
+print(json.dumps(dict(kind='ready',schema_version=1,status='initialized',method='independent_process',pipeline_pin_sha256=request['pipeline_pin_sha256'],worker_pid=os.getpid(),parent_pid=os.getppid(),source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())),flush=True)
 sys.stdin.readline()
 print(json.dumps(dict(kind='closed',sample_count=0,reason='requested_stop')),flush=True)
 '''
@@ -41,7 +41,7 @@ class ProcessCPU(unittest.TestCase):
                 raise ValueError('CPU fixture refusal')
             with mock.patch.object(adapter, 'OwnedChild') as child:
                 with self.assertRaisesRegex(ValueError, 'CPU fixture'):
-                    adapter.ProcessSampler('CPU-only', target, 0, require_capability=refuse,
+                    adapter.ProcessSampler('CPU-only', target, 0, pipeline_pin='CPU_ONLY_NOT_EXECUTED',pipeline_pin_sha256='a'*64,require_capability=refuse,
                         assert_supervised_worker=lambda: None, assert_retained_lock=lambda: None)
                 child.assert_not_called()
             self.assertFalse(target.exists())
@@ -53,7 +53,7 @@ class ProcessCPU(unittest.TestCase):
             script.write_text(FIXTURE)
             with (root / 'CPU_ONLY_lock').open('w') as lock, mock.patch.object(adapter, 'ENTRY', script):
                 sampler = adapter.ProcessSampler('CPU-only', root / 'run', lock.fileno(),
-                    require_capability=lambda: None, assert_supervised_worker=lambda: None, assert_retained_lock=lambda: None)
+                    pipeline_pin='CPU_ONLY_NOT_EXECUTED',pipeline_pin_sha256='a'*64,require_capability=lambda: None, assert_supervised_worker=lambda: None, assert_retained_lock=lambda: None)
                 self.addCleanup(sampler.close)
                 sampler.wait_ready(2)
                 result = sampler.finish(dict(CPU_FIXTURE_ONLY=True), grace_seconds=2)
@@ -66,12 +66,26 @@ class ProcessCPU(unittest.TestCase):
                 sampler.close()
                 self.assertEqual(receipt, (root / 'run/PROCESS_RECEIPT.json').read_bytes())
 
+    def test_wrong_ready_pin_kills_and_waits_only_the_owned_cpu_fixture(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);script=root/'CPU_ONLY_wrong_pin.py'
+            script.write_text(FIXTURE.replace("pipeline_pin_sha256=request['pipeline_pin_sha256']", "pipeline_pin_sha256='b'*64"))
+            with (root/'CPU_ONLY_lock').open('w') as lock,mock.patch.object(adapter,'ENTRY',script):
+                sampler=adapter.ProcessSampler('CPU-only',root/'run',lock.fileno(),
+                    pipeline_pin='CPU_ONLY_NOT_EXECUTED',pipeline_pin_sha256='a'*64,
+                    require_capability=lambda:None,assert_supervised_worker=lambda:None,assert_retained_lock=lambda:None)
+                self.addCleanup(sampler.close)
+                with self.assertRaisesRegex(ValueError,'method/source pin differs'):sampler.wait_ready(2)
+                self.assertIsNotNone(sampler.child.process.poll())
+                self.assertTrue(sampler.child.result['child_waited'])
+                self.assertGreater(sampler.child.result['trace_bytes'],0)
+
     def test_real_draft_child_exits_before_native_initialization(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             with (root / 'CPU_ONLY_lock').open('w') as lock:
                 sampler = adapter.ProcessSampler('CPU-only', root / 'run', lock.fileno(),
-                    require_capability=lambda: None, assert_supervised_worker=lambda: None, assert_retained_lock=lambda: None)
+                    pipeline_pin='CPU_ONLY_NOT_EXECUTED',pipeline_pin_sha256='a'*64,require_capability=lambda: None, assert_supervised_worker=lambda: None, assert_retained_lock=lambda: None)
                 self.addCleanup(sampler.close)
                 with self.assertRaisesRegex(ValueError, 'without readiness'):
                     sampler.wait_ready(2)

@@ -38,6 +38,11 @@ class ChildSourceCPU(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'verified protocol capability'):
                 cap.protocol.require_prepared(token, plan)
 
+    def test_source_scoped_native_token_is_refused_by_gpu_entry(self):
+        with mock.patch.object(cap.protocol,'require_prepared',return_value={'capability_scope':'sampler_native'}):
+            with self.assertRaisesRegex(ValueError,'cannot enter CUDA runtime'):
+                cap.protocol.require_gpu_prepared(object(),{'CPU_ONLY_SYNTHETIC':True})
+
     def test_changed_or_symlink_pin_never_reaches_literal_gate(self):
         with tempfile.TemporaryDirectory() as directory:
             path, digest, identity = self.fixture(Path(directory)); plan = dict(registered=True)

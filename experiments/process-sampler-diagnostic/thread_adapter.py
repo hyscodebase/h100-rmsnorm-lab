@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import queue
+import re
 import threading
 
 from event_log import EventLog
@@ -13,8 +14,10 @@ import stream_contract as framing
 
 
 class ThreadSampler:
-    def __init__(self,uuid,directory,*,require_capability,assert_supervised_worker,assert_retained_lock):
+    def __init__(self,uuid,directory,*,pipeline_pin_sha256,require_capability,assert_supervised_worker,assert_retained_lock):
         require_capability();assert_supervised_worker();assert_retained_lock()
+        if not re.fullmatch('[a-f0-9]{64}',str(pipeline_pin_sha256)):raise ValueError('Explicit sampler source pin hash required')
+        self.pipeline_pin_sha256=pipeline_pin_sha256
         self.uuid,self.require_capability=uuid,require_capability
         self.directory=Path(directory);self.directory.mkdir(mode=0o700,exist_ok=False)
         self.trace_path,self.calls_path=self.directory/'trace.jsonl',self.directory/'calls.jsonl'
@@ -35,7 +38,8 @@ class ThreadSampler:
         try:
             self.reader=NvmlReader(self.uuid,require_capability=self.require_capability,event_sink=self.calls.append)
             run_loop(self.reader,self._append,self._poll_stop,dict(worker_pid=os.getpid(),parent_pid=os.getppid(),
-                method='same_process_thread',source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()))
+                method='same_process_thread',pipeline_pin_sha256=self.pipeline_pin_sha256,
+                source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()))
         except BaseException as exc:self.error=type(exc).__name__+': '+str(exc)
         finally:self.trace.close();self.calls.close();self.ready_event.set()
 
@@ -54,7 +58,7 @@ class ThreadSampler:
         if self.result is not None:return self.result
         if self.thread is None:raise ValueError('Sampler was not started')
         if not 0<grace_seconds<=10:raise ValueError('Bounded thread-stop grace required')
-        try:self.queue.put_nowait(payload if payload is not None else dict(requested=True))
+        try:self.queue.put_nowait(dict(requested=True,payload=payload))
         except queue.Full:pass
         self.thread.join(grace_seconds)
         raw=self.trace_path.read_bytes();calls=self.calls_path.read_bytes();parsed=None;parse_error=None

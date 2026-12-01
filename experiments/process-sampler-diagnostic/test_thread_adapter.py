@@ -21,13 +21,13 @@ class ThreadCPU(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory,mock.patch.object(t,'NvmlReader') as reader:
             def refuse():raise ValueError('CPU guard')
             with self.assertRaisesRegex(ValueError,'guard'):
-                t.ThreadSampler('CPU-only',Path(directory)/'never',require_capability=refuse,
+                t.ThreadSampler('CPU-only',Path(directory)/'never',pipeline_pin_sha256='a'*64,require_capability=refuse,
                     assert_supervised_worker=lambda:None,assert_retained_lock=lambda:None)
             reader.assert_not_called();self.assertFalse((Path(directory)/'never').exists())
 
     def test_ready_stop_and_immutable_snapshot(self):
         with tempfile.TemporaryDirectory() as directory,mock.patch.object(t,'NvmlReader',side_effect=fake_reader):
-            sampler=t.ThreadSampler('CPU-only',Path(directory)/'run',require_capability=lambda:None,
+            sampler=t.ThreadSampler('CPU-only',Path(directory)/'run',pipeline_pin_sha256='a'*64,require_capability=lambda:None,
                 assert_supervised_worker=lambda:None,assert_retained_lock=lambda:None)
             self.addCleanup(sampler.close);sampler.start();sampler.wait_ready(2)
             result=sampler.finish(grace_seconds=2)
@@ -37,7 +37,7 @@ class ThreadCPU(unittest.TestCase):
 
     def test_failed_initialization_never_reports_readiness(self):
         with tempfile.TemporaryDirectory() as directory,mock.patch.object(t,'NvmlReader',return_value=types.SimpleNamespace(initialized=False,reason='CPU failure',trace=[],close=lambda:None)):
-            sampler=t.ThreadSampler('CPU-only',Path(directory)/'run',require_capability=lambda:None,
+            sampler=t.ThreadSampler('CPU-only',Path(directory)/'run',pipeline_pin_sha256='a'*64,require_capability=lambda:None,
                 assert_supervised_worker=lambda:None,assert_retained_lock=lambda:None)
             self.addCleanup(sampler.close);sampler.start()
             with self.assertRaisesRegex(RuntimeError,'not initialized'):sampler.wait_ready(2)

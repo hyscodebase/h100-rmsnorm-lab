@@ -52,6 +52,13 @@ class MetricsCPU(unittest.TestCase):
         self.assertEqual(observed['valid_count'], 3); self.assertEqual(observed['valid_required_fields_count'], 2)
         self.assertFalse(observed['legacy_start_coverage_complete'])
 
+    def test_eof_close_frame_does_not_qualify_a_stream(self):
+        frames,_,receipt,identity=fixture();frames[-1]['reason']='input_closed'
+        raw=b''.join(framing.encode(frame) for frame in frames);receipt['trace_sha256']=hashlib.sha256(raw).hexdigest()
+        observed=metrics.classify(raw,receipt,10.,13.,identity)
+        self.assertTrue(observed['legacy_start_coverage_complete'])
+        self.assertFalse(observed['lifecycle_qualified'])
+
     def test_source_identity_hash_and_ready_clock_are_required(self):
         frames, raw, receipt, identity = fixture()
         for changes in ({'source_sha256': 'c'*64}, {'pipeline_pin_sha256': 'c'*64}, {'worker_pid': 9}):

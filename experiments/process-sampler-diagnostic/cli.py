@@ -140,7 +140,7 @@ def qualify(plan, args):
             from runtime import run_prepared
             run_prepared(plan, prepared, args, record, compiled, checkpoint)
             wanted = "qualified" if args.mode == "pilot" else "measured"
-            if record.get("status") not in (wanted, "numerical_rejection"):
+            if record.get("status") not in (wanted, "numerical_rejection", "sampler_rejection"):
                 raise ValueError("Runtime did not close the registered unit with a supported outcome")
             if record.get("status") == wanted and record.get("gate_passed") is not True:
                 raise ValueError("Successful runtime outcome lacks the numerical gate")

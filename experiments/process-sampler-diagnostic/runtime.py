@@ -3,11 +3,11 @@
 No Torch/Triton/CUDA imports occur until the sealed protocol capability and
 supervised shared lock have been checked. This source has not executed a GPU.
 """
-import ctypes as C
 import math
 from pathlib import Path
 import statistics
-import threading
+import os
+import json
 import time
 
 import protocol
@@ -60,113 +60,6 @@ def logical_work(bursts, replays=8, pairs=1152, rows=2048, width=4096):
                 modeled_xr_bytes=calls * rows * width * 16,
                 traffic_scope="16 modeled X/R bytes per element; weights/cache/extra C rereads excluded; not measured HBM traffic")
 
-
-class NvmlSampler:
-    """Optional, period-bounded one-second ctypes observations, never kernel counters."""
-    class Utilization(C.Structure):
-        _fields_ = [("gpu", C.c_uint), ("memory", C.c_uint)]
-    class Memory(C.Structure):
-        _fields_ = [("total", C.c_ulonglong), ("free", C.c_ulonglong), ("used", C.c_ulonglong)]
-
-    def __init__(self, uuid):
-        self.samples, self.reason = [], None
-        self.stop_event, self.thread = threading.Event(), None
-        self.lib, self.handle = None, C.c_void_p()
-        try:
-            self.lib = C.CDLL("libnvidia-ml.so.1")
-            init = self.fn("nvmlInit_v2")
-            code = init()
-            if code:
-                raise RuntimeError("nvmlInit_v2 status " + str(code))
-            code = self.fn("nvmlDeviceGetHandleByUUID", C.c_char_p, C.POINTER(C.c_void_p))(uuid.encode(), C.byref(self.handle))
-            if code:
-                raise RuntimeError("nvmlDeviceGetHandleByUUID status " + str(code))
-        except (OSError, AttributeError, RuntimeError) as exc:
-            self.reason = type(exc).__name__ + ": " + str(exc)
-
-    def fn(self, name, *arguments):
-        function = getattr(self.lib, name)
-        function.argtypes, function.restype = list(arguments), C.c_int
-        return function
-
-    def read(self, scheduled):
-        row = dict(monotonic_seconds=time.perf_counter(), unix_time_seconds=time.time(),
-                   scheduled_monotonic_seconds=scheduled,
-                   status="valid", errors={}, function_statuses={})
-        def get(name, value, *enums):
-            try:
-                function = self.fn(name, C.c_void_p, *([C.c_uint] * len(enums)), C.POINTER(type(value)))
-                status = int(function(self.handle, *enums, C.byref(value)))
-                row["function_statuses"][name] = status
-                if status:
-                    row["errors"][name] = "NVML status " + str(status)
-                    return None
-                return value
-            except (AttributeError, OSError) as exc:
-                row["errors"][name] = type(exc).__name__ + ": " + str(exc)
-                return None
-        util = get("nvmlDeviceGetUtilizationRates", self.Utilization())
-        memory = get("nvmlDeviceGetMemoryInfo", self.Memory())
-        power = get("nvmlDeviceGetPowerUsage", C.c_uint())
-        temperature = get("nvmlDeviceGetTemperature", C.c_uint(), 0)
-        clock = get("nvmlDeviceGetClockInfo", C.c_uint(), 1)
-        row.update(utilization_percent=float(util.gpu) if util is not None else None,
-                   memory_utilization_percent=float(util.memory) if util is not None else None,
-                   memory_used_bytes=int(memory.used) if memory is not None else None,
-                   memory_total_bytes=int(memory.total) if memory is not None else None,
-                   memory_free_bytes=int(memory.free) if memory is not None else None,
-                   power_watts=power.value / 1000.0 if power is not None else None,
-                   temperature_c=float(temperature.value) if temperature is not None else None,
-                   sm_clock_mhz=float(clock.value) if clock is not None else None,
-                   query_end_monotonic_seconds=time.perf_counter())
-        required = ("utilization_percent", "power_watts", "memory_used_bytes", "temperature_c")
-        if any(row[name] is None or not math.isfinite(row[name]) or row[name] < 0 for name in required):
-            row["status"] = "partial"
-        if row["utilization_percent"] is not None and row["utilization_percent"] > 100:
-            row["status"] = "partial"
-            row["errors"]["utilization_percent"] = "outside [0,100]"
-        return row
-
-    def start(self):
-        if self.reason:
-            return
-        def loop():
-            scheduled = time.perf_counter()
-            while not self.stop_event.is_set() and len(self.samples) < 512:
-                try:
-                    self.samples.append(self.read(scheduled))
-                except Exception as exc:
-                    self.samples.append(dict(status="error", monotonic_seconds=time.perf_counter(), unix_time_seconds=time.time(),
-                                             error=type(exc).__name__ + ": " + str(exc)))
-                scheduled += 1.0
-                self.stop_event.wait(max(0.0, scheduled - time.perf_counter()))
-        self.thread = threading.Thread(target=loop, name="period-nvml", daemon=True)
-        self.thread.start()
-
-    def finish(self, start, end):
-        self.stop_event.set()
-        if self.thread:
-            self.thread.join(timeout=2)
-        if self.thread and self.thread.is_alive():
-            self.reason = "NVML reader did not stop within two seconds; samples are partial"
-        if self.lib is not None and not (self.thread and self.thread.is_alive()):
-            try:
-                self.fn("nvmlShutdown")()
-            except (AttributeError, OSError):
-                pass
-        snapshot = list(self.samples)
-        samples = [row for row in snapshot if start <= row["monotonic_seconds"] <= end]
-        if not samples:
-            return dict(status="unavailable", reason=self.reason or "No NVML observation within the measured period",
-                        samples=[], out_of_window_samples=snapshot, coverage_complete=False, interval_seconds=1)
-        timestamps = [row["monotonic_seconds"] for row in samples]
-        complete = (not self.reason and all(row["status"] == "valid" for row in samples)
-                    and timestamps[0] - start <= 1.5 and end - timestamps[-1] <= 1.5
-                    and all(right - left <= 1.5 for left, right in zip(timestamps, timestamps[1:])))
-        return dict(status="recorded", interval_seconds=1, samples=samples, sample_count=len(samples),
-                    valid_count=sum(row["status"] == "valid" for row in samples), coverage_complete=bool(complete),
-                    error=self.reason, period_start_monotonic_seconds=start, period_end_monotonic_seconds=end,
-                    scope="One-second NVML polling during this measured period; rolling device observations, not independent hardware-counter samples")
 
 
 def _codegen(kernel):
@@ -340,57 +233,59 @@ def _capture(torch, q, reset, norm, state, pool, backend, stream, record, artifa
     return graph
 
 
-def _measure(torch, graph, stream, bursts, *, telemetry_uuid=None):
+def _measure(torch, graph, stream, bursts, *, sampler_factory):
     start_event = torch.cuda.Event(enable_timing=True, blocking=False, interprocess=False)
     end_event = torch.cuda.Event(enable_timing=True, blocking=True, interprocess=False)
     stream.synchronize()
-    sampler = NvmlSampler(telemetry_uuid) if telemetry_uuid else None
-    if sampler:
-        sampler.start()
-    burst_rows = []
-    # One epoch/monotonic correlation outside the timed loop; derived epoch
-    # boundaries retain the exact monotonic classification used by NVML.
-    clock_correlation = dict(monotonic_seconds=time.perf_counter(), unix_time_seconds=time.time())
-    end = None
-    # CUDAGraph.replay launches on the CURRENT stream. Explicit event stream
-    # arguments alone are insufficient: keep events and all8B replays together.
-    with torch.cuda.stream(stream):
-        cpu_start, process_start, begin = time.thread_time_ns(), time.process_time_ns(), time.perf_counter()
-        try:
-            for index in range(bursts):
-                if time.perf_counter() - begin > PERIOD_LIMIT_SECONDS:
-                    raise TimeoutError("Measured loop exceeded its finite180-second period bound")
-                burst_begin = time.perf_counter()
-                start_event.record(stream)
-                for _ in range(8):
-                    graph.replay()
-                end_event.record(stream)
-                end_event.synchronize()
-                elapsed = float(start_event.elapsed_time(end_event)) / 1000.0
-                if not math.isfinite(elapsed) or elapsed <= 0:
-                    raise RuntimeError("Nonpositive/nonfinite R8 CUDA-event interval")
-                burst_rows.append(dict(index=index, graph_replays=8, cuda_event_seconds=elapsed,
-                                       start_monotonic_seconds=burst_begin, end_monotonic_seconds=time.perf_counter()))
-            end = time.perf_counter()
-            cpu_ns, process_ns = time.thread_time_ns() - cpu_start, time.process_time_ns() - process_start
-        finally:
-            telemetry_end = end if end is not None else time.perf_counter()
-            telemetry = sampler.finish(begin, telemetry_end) if sampler else dict(status="unavailable", reason="No NVML collection in pilot calibration", coverage_complete=False)
-    event_seconds = sum(row["cuda_event_seconds"] for row in burst_rows)
-    return dict(**logical_work(bursts), wall_seconds=end - begin, cuda_event_seconds=event_seconds,
-                calling_thread_cpu_ns=cpu_ns, process_cpu_ns=process_ns,
-                cpu_scope="calling-thread loop including inter-burst bookkeeping; validation/capture/checkpoint excluded",
-                period_start_monotonic_seconds=begin, period_end_monotonic_seconds=end, bursts=burst_rows,
-                period_start_unix_time_seconds=clock_correlation["unix_time_seconds"] + begin - clock_correlation["monotonic_seconds"],
-                period_end_unix_time_seconds=clock_correlation["unix_time_seconds"] + end - clock_correlation["monotonic_seconds"],
-                clock_correlation=clock_correlation,
-                end_event_constructor_request=dict(enable_timing=True, blocking=True, interprocess=False),
-                event_flag_observation="Python constructor invocation; no CUDA event-flags getter used", telemetry=telemetry)
+    sampler = sampler_factory()
+    try:
+        sampler.start()  # Initialized READY before the GPU measurement begins.
+        burst_rows = []
+        # One epoch/monotonic correlation outside the timed loop; derived epoch
+        # boundaries retain the exact monotonic classification used by NVML.
+        clock_correlation = dict(monotonic_seconds=time.perf_counter(), unix_time_seconds=time.time())
+        end = None
+        # CUDAGraph.replay launches on the CURRENT stream. Explicit event stream
+        # arguments alone are insufficient: keep events and all8B replays together.
+        with torch.cuda.stream(stream):
+            cpu_start, process_start, begin = time.thread_time_ns(), time.process_time_ns(), time.perf_counter()
+            try:
+                for index in range(bursts):
+                    if time.perf_counter() - begin > PERIOD_LIMIT_SECONDS:
+                        raise TimeoutError("Measured loop exceeded its finite180-second period bound")
+                    burst_begin = time.perf_counter()
+                    start_event.record(stream)
+                    for _ in range(8):
+                        graph.replay()
+                    end_event.record(stream)
+                    end_event.synchronize()
+                    elapsed = float(start_event.elapsed_time(end_event)) / 1000.0
+                    if not math.isfinite(elapsed) or elapsed <= 0:
+                        raise RuntimeError("Nonpositive/nonfinite R8 CUDA-event interval")
+                    burst_rows.append(dict(index=index, graph_replays=8, cuda_event_seconds=elapsed,
+                                           start_monotonic_seconds=burst_begin, end_monotonic_seconds=time.perf_counter()))
+                end = time.perf_counter()
+                cpu_ns, process_ns = time.thread_time_ns() - cpu_start, time.process_time_ns() - process_start
+            finally:
+                telemetry_end = end if end is not None else time.perf_counter()
+                telemetry = sampler.finish(begin, telemetry_end)
+        event_seconds = sum(row["cuda_event_seconds"] for row in burst_rows)
+        return dict(**logical_work(bursts), wall_seconds=end - begin, cuda_event_seconds=event_seconds,
+                    calling_thread_cpu_ns=cpu_ns, process_cpu_ns=process_ns,
+                    cpu_scope="calling-thread loop including inter-burst bookkeeping; validation/capture/checkpoint excluded",
+                    period_start_monotonic_seconds=begin, period_end_monotonic_seconds=end, bursts=burst_rows,
+                    period_start_unix_time_seconds=clock_correlation["unix_time_seconds"] + begin - clock_correlation["monotonic_seconds"],
+                    period_end_unix_time_seconds=clock_correlation["unix_time_seconds"] + end - clock_correlation["monotonic_seconds"],
+                    clock_correlation=clock_correlation,
+                    end_event_constructor_request=dict(enable_timing=True, blocking=True, interprocess=False),
+                    event_flag_observation="Python constructor invocation; no CUDA event-flags getter used", telemetry=telemetry)
+    finally:
+        sampler.close()
 
 
 def run_prepared(plan, prepared, args, record, compiled_artifacts, checkpoint):
     # These checks MUST remain ahead of imports of Torch/Triton/reset kernels.
-    identity = protocol.require_prepared(prepared, plan)
+    identity = protocol.require_gpu_prepared(prepared, plan)
     gpu_lock.assert_supervised_worker()
     gpu_lock.assert_retained_for_runtime()
     timing = None
@@ -400,6 +295,27 @@ def run_prepared(plan, prepared, args, record, compiled_artifacts, checkpoint):
             raise ValueError("Timing pin changed after prepared admission")
     elif args.mode != "pilot":
         raise ValueError("Unknown pipeline runtime mode")
+    from sampler_session import Session
+    pin_raw=Path(args.pipeline_pin).read_bytes()
+    if protocol.sha(pin_raw)!=identity['pipeline_pin_sha256']:raise ValueError('Sampler pin changed after admission')
+    controller=json.loads(pin_raw)['controller']
+    sampler_root=Path(args.output).parent/(Path(args.output).stem+'-samplers')
+    sampler_root.mkdir(mode=0o700,exist_ok=False)
+    record['sampler_parent_pid'],record['sampler_parent_parent_pid']=os.getpid(),os.getppid()
+    def measure_with_method(graph,stream,bursts,backend,label):
+        method=plan['sampler_diagnostic'][backend]
+        source='thread_adapter.py' if method=='same_process_thread' else 'sampler_entry.py'
+        def create():
+            return Session(method,plan['registration']['required_gpu_uuid'],sampler_root/label,label,compiled_artifacts,
+                pipeline_pin=args.pipeline_pin,pipeline_pin_sha256=identity['pipeline_pin_sha256'],
+                expected_source_sha256=controller['experiments/process-sampler-diagnostic/'+source],
+                lock_fd=int(os.environ[gpu_lock.INHERITED_FD]),
+                require_capability=lambda:protocol.require_gpu_prepared(prepared,plan),
+                assert_supervised_worker=gpu_lock.assert_supervised_worker,assert_retained_lock=gpu_lock.assert_retained_for_runtime)
+        return _measure(torch,graph,stream,bursts,sampler_factory=create)
+    def sampler_rejection(stage):
+        record.update(status='sampler_rejection',gate_passed=False,timing_admitted=False,sampler_rejection_stage=stage)
+        checkpoint()
     q = protocol.load_qualification_helpers(prepared, plan)
     import torch
     import triton
@@ -488,10 +404,12 @@ def run_prepared(plan, prepared, args, record, compiled_artifacts, checkpoint):
                         if not before["active_pool_outputs_bit_exact"]:
                             _reject(record, "pilot_pre_" + backend + "_p" + str(pool), checkpoint)
                             return
-                        sample = _measure(torch, graphs[backend, pool], stream, 1)
+                        sample = measure_with_method(graphs[backend,pool],stream,1,backend,f'pilot-{backend}-p{pool}-i{index}')
                         sample.update(index=index, replay_count=8)
                         condition["samples"].append(sample)
                         checkpoint()
+                        if sample['telemetry'].get('lifecycle_qualified') is not True:
+                            sampler_rejection('pilot_'+backend+'_p'+str(pool)+'_i'+str(index));return
                         after = _validate(torch, q, operator, state, pool, stream)
                         sample["validation"] = after
                         checkpoint()
@@ -499,7 +417,7 @@ def run_prepared(plan, prepared, args, record, compiled_artifacts, checkpoint):
                             _reject(record, "pilot_post_" + backend + "_p" + str(pool), checkpoint)
                             return
             record["calibration"] = derive_work(record["pilot_conditions"])
-            record["telemetry"] = dict(status="unavailable", reason="Pilot uses calibration-only R8 samples; no held-out period telemetry", coverage_complete=False)
+            record["telemetry"] = dict(status="pilot_sampler_frames_retained",reason="Short calibration windows are not held-out coverage evidence",coverage_complete=False)
             record.update(status="qualified", gate_passed=True, timing_admitted=False)
         else:
             bursts = timing["replay_bursts_per_period"]
@@ -511,12 +429,13 @@ def run_prepared(plan, prepared, args, record, compiled_artifacts, checkpoint):
                 if not before["active_pool_outputs_bit_exact"]:
                     _reject(record, "timing_pre_period_" + str(index), checkpoint)
                     return
-                period = _measure(torch, graphs[backend, args.pool], stream, bursts,
-                                  telemetry_uuid=plan["registration"]["required_gpu_uuid"])
+                period = measure_with_method(graphs[backend,args.pool],stream,bursts,backend,'timing-'+str(index)+'-'+backend)
                 period.update(index=index, backend=backend, pool=args.pool, pre_validation=before,
                               validation=dict(active_pool_outputs_bit_exact=False))
                 record["periods"].append(period)
                 checkpoint()
+                if period['telemetry'].get('lifecycle_qualified') is not True:
+                    sampler_rejection('timing_period_'+str(index));return
                 after = _validate(torch, q, operator, state, args.pool, stream)
                 period["validation"] = after
                 checkpoint()

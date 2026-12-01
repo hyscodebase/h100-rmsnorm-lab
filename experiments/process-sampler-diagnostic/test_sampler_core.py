@@ -55,5 +55,11 @@ class CoreCPU(unittest.TestCase):
             s.run_loop(reader,fail,lambda timeout:None,dict(worker_pid=123,parent_pid=122))
         self.assertEqual(closed,[True])
 
+    def test_parent_input_eof_is_not_an_acknowledged_requested_stop(self):
+        frames=[];reader=types.SimpleNamespace(reason=None,initialized=True,trace=[],close=lambda:None)
+        s.run_loop(reader,frames.append,lambda timeout:dict(input_closed=True,incomplete_command_hex='7b'),dict(worker_pid=123,parent_pid=122))
+        self.assertEqual(frames[-1]['reason'],'input_closed')
+        self.assertEqual(frames[-1]['stop_payload']['incomplete_command_hex'],'7b')
+
 
 if __name__=='__main__':unittest.main()
