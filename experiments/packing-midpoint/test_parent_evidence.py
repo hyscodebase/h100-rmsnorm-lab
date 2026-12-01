@@ -35,14 +35,15 @@ class ParentCPU(unittest.TestCase):
         import protocol
         with mock.patch.object(parent, 'check') as read, mock.patch.object(protocol, '_git_blob') as git:
             with self.assertRaisesRegex(ValueError, 'registered=false'):
-                protocol.verify_positive_prerequisite(protocol.load_plan())
+                protocol.verify_positive_prerequisite(dict(protocol.load_plan(), registered=False))
             read.assert_not_called(); git.assert_not_called()
 
     def test_outer_true_cannot_override_false_embedded_design(self):
         import protocol
-        plan = protocol.load_plan(); plan['registered'] = True
-        with self.assertRaisesRegex(ValueError, 'registered=false'):
-            protocol.require_registered(plan)
+        plan = protocol.load_plan(); plan['registered'] = True; plan['row_factorial']['registered'] = False
+        with mock.patch('contract.load_plan', return_value=plan['row_factorial']):
+            with self.assertRaisesRegex(ValueError, 'registered=false'):
+                protocol.require_registered(plan)
 
     def test_closed_bytes_and_literal_publication_are_both_required(self):
         with tempfile.TemporaryDirectory() as directory:
