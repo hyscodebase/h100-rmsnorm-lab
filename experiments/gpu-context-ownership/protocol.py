@@ -120,6 +120,10 @@ def validate_plan(plan: dict) -> dict:
         "Study identity or bounded deadline changed",
     )
     _require(
+        sample.get("maximum_resource_query_seconds") == 5,
+        "Bounded native resource-query deadline changed",
+    )
+    _require(
         registration.get("source_pin_path") == SOURCE_PIN_PATH
         and registration.get("prior_energy_publication_revision") == PARENT_ENERGY_REVISION
         and registration.get("prior_energy_record_path") == PARENT_ENERGY_PATH

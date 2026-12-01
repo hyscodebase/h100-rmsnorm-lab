@@ -123,6 +123,21 @@ class RuntimeCPU(unittest.TestCase):
         process.kill.assert_called_once();process.wait.assert_called_once_with(timeout=10)
         self.assertEqual(result['returncode'],-9);self.assertTrue(result['waited'])
 
+    def test_private_cuda_child_requires_actual_observer_and_public_ancestor(self):
+        with tempfile.TemporaryDirectory(prefix='context-owner-ancestry-CPU-') as temp:
+            root=Path(temp);base=root/'123';base.mkdir();(base/'cwd').symlink_to(HERE,target_is_directory=True)
+            (base/'status').write_text('PPid:\t777\n')
+            (base/'cmdline').write_bytes(b'python\0'+str(HERE/'cli.py').encode()+b'\0_worker\0')
+            lock=SimpleNamespace(SUPERVISOR_PID='CPU_PUBLIC_PARENT',_is_qualify_supervisor=lambda pid:pid==777)
+            with mock.patch.dict(os.environ,{'CPU_PUBLIC_PARENT':'777'}):
+                child.validate_observer_ancestry(123,gpu_lock=lock,proc_root=root)
+                (base/'cmdline').write_bytes(b'python\0not-an-observer.py\0')
+                with self.assertRaisesRegex(ValueError,'source-pinned observer'):
+                    child.validate_observer_ancestry(123,gpu_lock=lock,proc_root=root)
+                lock._is_qualify_supervisor=lambda pid:False
+                with self.assertRaisesRegex(ValueError,'public qualify ancestor'):
+                    child.validate_observer_ancestry(123,gpu_lock=lock,proc_root=root)
+
     def test_context_ready_failure_still_kills_waits_and_closes_all_pipes(self):
         process=SimpleNamespace(pid=123,poll=lambda:None,kill=mock.Mock(),wait=mock.Mock(return_value=-9),
             stdin=io.BytesIO(),stdout=io.BytesIO(),stderr=io.BytesIO())

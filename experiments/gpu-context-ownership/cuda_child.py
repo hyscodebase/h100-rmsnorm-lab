@@ -89,9 +89,25 @@ def establish_child_guard(nonce, *, gpu_lock):
         raise OSError(C.get_errno(), "Cannot arm CUDA-child parent-death signal")
     if os.getppid() != expected:
         raise ValueError("Observer exited while child armed parent-death protection")
+    validate_observer_ancestry(expected,gpu_lock=gpu_lock)
     held = gpu_lock.acquire().retain_until_process_exit()
     gpu_lock.assert_retained_for_runtime()
     return held
+
+
+def validate_observer_ancestry(parent, *, gpu_lock, proc_root=Path('/proc')):
+    """The private CUDA child belongs to the actual public supervisor chain."""
+    outer=os.environ.get(gpu_lock.SUPERVISOR_PID,'')
+    if not outer.isdecimal() or int(outer)<=1 or not gpu_lock._is_qualify_supervisor(int(outer)):
+        raise ValueError('CUDA child requires its real public qualify ancestor')
+    base=proc_root/str(parent)
+    fields=[line.split(':',1)[1].strip() for line in (base/'status').read_text().splitlines() if line.startswith('PPid:')]
+    arguments=[os.fsdecode(x) for x in (base/'cmdline').read_bytes().split(b'\0') if x]
+    cwd=(base/'cwd').resolve(strict=True);expected=Path(__file__).with_name('cli.py').resolve()
+    if fields!=[outer] or not any(arguments[i+1]=='_worker'
+            and (Path(a) if Path(a).is_absolute() else cwd/a).resolve()==expected
+            for i,a in enumerate(arguments[:-1]) if not a.startswith('-')):
+        raise ValueError('CUDA child parent is not the source-pinned observer worker')
 
 
 def graph_metadata(raw_graph, *, library=None):

@@ -1,6 +1,6 @@
 # GPU 컨텍스트 소유권 단일 진단
 
-이 namespace는 `registered=false`인 준비 코드다. 하나의 public supervisor가 공용 GPU lock을 보유하고, NVML 전용 observer worker가 24/48/72 GiB CUDA child 세 개를 순차 실행하는 단일 원자적 진단을 위한 수명주기를 제공한다. 각 child의 64 fill node × 64 graph replay 조건은 PLAN의 고정 진단 설계다. 이 문서를 작성하며 CUDA·NVML 관측이나 원격 실행을 하지 않았다.
+실행 등록 상태는 `plan.json`에 기록한다. 하나의 public supervisor가 공용 GPU lock을 보유하고, NVML 전용 observer worker가 24/48/72 GiB CUDA child 세 개를 순차 실행하는 단일 원자적 진단을 위한 수명주기를 제공한다. 각 child의 64 fill node × 64 graph replay 조건은 PLAN의 고정 진단 설계다. 실제 관측과 종료 증거는 별도의 결과 파일을 따른다.
 
 CPU 확인:
 
@@ -21,7 +21,7 @@ python3 -B experiments/gpu-context-ownership/cli.py qualify \
 
 공용 lock은 기존 RMSNorm 실행과 같은 `${TMPDIR:-/tmp}/rmsnorm-vllm-${UID}.lock`이다. 기존 검토된 `gpu_lock.py` 바이트를 유지한다. observer는 실제 public 부모 PID와 상속 FD를 검증하고 Linux parent-death 보호를 설정해야 한다. CUDA child 역시 observer PID·nonce·같은 FD·같은 process group을 확인하고 parent-death 보호와 race 재검사를 마친 후에만 Torch를 import한다. child-specific guard와 순차 child 관리 코드는 runtime/cuda_child의 소유 범위다.
 
-public supervisor는 900초 작업 제한 후 전체 observer process group을 종료하고, 최대 30초의 정리 구간 안에서 worker 및 인계받은 child를 회수한다. child별 제한은 180초다. observer가 살아 있는 동안은 그 observer가 child를 kill/wait하며, observer가 사라지면 살아 있는 Linux public supervisor가 subreaper로 자식을 인계받아 종료·회수한다. 정상 observer 종료 후 자식이 남아 있던 경우는 별도 lifecycle 실패로 기록하며 qualified로 바꾸지 않는다. 그룹이 비었음을 확인하기 전에는 닫힌 supervisor 영수증을 쓰지 않는다.
+public supervisor는 1200초 작업 제한 후 전체 observer process group을 종료하고, 최대 30초의 정리 구간 안에서 worker 및 인계받은 child를 회수한다. child별 제한은 300초다. observer가 살아 있는 동안은 그 observer가 child를 kill/wait하며, observer가 사라지면 살아 있는 Linux public supervisor가 subreaper로 자식을 인계받아 종료·회수한다. 정상 observer 종료 후 자식이 남아 있던 경우는 별도 lifecycle 실패로 기록하며 qualified로 바꾸지 않는다. 그룹이 비었음을 확인하기 전에는 닫힌 supervisor 영수증을 쓰지 않는다.
 
 TERM/HUP/INT와 timeout은 부분 contexts·artifact·마지막 checkpoint를 보존한다. public supervisor 자체가 SIGKILL 등으로 사라지면 정상 종료 영수증을 추정하지 않으며, 상속 FD와 parent-death guard의 OS 수명주기를 따른다. 불명확한 종료를 GPU 호출 0회나 정상 완료로 바꾸지 않는다. root의 수동 검토 없이 반쪽 출력이나 새 output 경로로 진단을 자동 반복하지 않는다.
 
