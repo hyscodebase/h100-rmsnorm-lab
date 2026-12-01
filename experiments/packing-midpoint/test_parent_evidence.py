@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import parent_evidence as parent
 
@@ -29,6 +30,13 @@ class ParentCPU(unittest.TestCase):
         (root / parent.PATH).write_bytes(raw)
         metadata = dict(path=parent.PATH, complete_required=True, sha256=sha(raw), publication_revision='a' * 40)
         return summary, metadata
+
+    def test_false_registration_refuses_before_parent_reads_or_git(self):
+        import protocol
+        with mock.patch.object(parent, 'check') as read, mock.patch.object(protocol, '_git_blob') as git:
+            with self.assertRaisesRegex(ValueError, 'registered=false'):
+                protocol.verify_positive_prerequisite(protocol.load_plan())
+            read.assert_not_called(); git.assert_not_called()
 
     def test_closed_bytes_and_literal_publication_are_both_required(self):
         with tempfile.TemporaryDirectory() as directory:

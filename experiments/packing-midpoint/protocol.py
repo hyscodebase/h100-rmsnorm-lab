@@ -289,15 +289,11 @@ def _git_blob(root: Path, revision: str, name: str) -> bytes:
 
 
 def verify_positive_prerequisite(plan: dict, *, root: Path = ROOT) -> dict:
+    """Authenticate the closed row-size parent and original two-warp publication."""
+    require_registered(plan)
     import parent_evidence
     parent_evidence.check(root, plan['row_factorial']['registration']['preceding_row_size_study'],
         published=lambda revision,name:_git_blob(root,revision,name))
-    """Authenticate the future positive two-warp publication before imports.
-
-    Legacy ablation_* / matched_audit API labels refer only to this NEW
-    qualification, never permission to reuse an eight-warp result.
-    """
-    require_registered(plan)
     reg = plan["registration"]
     publication = reg["prior_ablation_publication_revision"]
     names = {"summary":reg["prior_ablation_summary_path"], "audit":reg["matched_predecessor_path"],
