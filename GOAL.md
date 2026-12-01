@@ -6,6 +6,7 @@
 
 | 실험 | 상태 | 근거와 결정 |
 | --- | --- | --- |
+| 물리2워프 후보의 현재 C++ 비트 호환성 | 완료 ·16/16 | 256/512/1024/2048행과 기존6500/6501·새7500/7501 시드에서 두 출력128첫비교·128재검사가 모두 일치했다. 구현별256회 호출과2워프·레지스터96·스필0 실제 컴파일 자료를 보존했다. 기존 입력과 C 기준 출력 해시도 모두 맞았다. 아직 성능 결과는 없으며 다음은 새72GiB reset+norm 처리량 비교를 별도 등록하는 것이다. [결과·원자료](results/current-two-physical-qualification/REPORT.md) · [PR103](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/103) |
 | 직접 NVML 프로세스 버퍼로 귀속 검증 | 종료 ·판정불가 | 첫24GiB에서 두 사전 조회는 같은compute PID와 빈graphics/MPS를 반환했지만 세 번째 sampler가5초 timeout으로 중단됐다. 시작·Git소스검사·NVML 호출 중 어디가 지연됐는지는 미확정이다. GO는 보내지 않았고 초기화 외 주 재생은 없다. 전력 비교 경로를 보류하고, 별도2물리워프 후보의 정확성과 검증된 합성 처리량 경로를 다음 가설로 선택한다. [원자료·한계](results/gpu-context-ownership-nvml/OBSERVATIONS.md) · [PR101](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/101) |
 | 빈 이름을 명시한 CUDA 수명주기 대응 | 종료 ·판정불가 | 첫24GiB의 사전 단일 프로세스3표본은 통과했고 고정 작업을 시작했다. 부하 중 XML 조회5초 timeout으로 자식을 종료·회수했다.38개 유효 활성 표본의 사용률 중앙값100%, 최대VRAM25.22GiB이며 완료된4096-fill 구간은 확인하지 못했다. 다음 별도 버전은 전체 CLI XML 대신 직접 NVML 목록 API의 ABI·기능을 먼저 검토한다. [원자료·한계](results/gpu-context-ownership-v2/OBSERVATIONS.md) · [PR99](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/99) |
 | 장치 프로세스와 CUDA 수명주기의 대응 | 종료 ·판정불가 | 첫24GiB 자식의 초기화와64노드 그래프 준비 후 XML의 빈 process_name을 엄격한 파서가 거부해rc3으로 닫혔다. 주4096회 fill 구간과48/72GiB는 시작하지 않았다. 자식 종료·회수와 원본 응답을 보존했다. 다음 별도 버전은 이름 누락을 명시적으로 기록하면서 생성·알려진 메모리·고정 작업·종료의 대응을 검증한다. [관측·한계](results/gpu-context-ownership/OBSERVATIONS.md) · [PR97](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/97) |
