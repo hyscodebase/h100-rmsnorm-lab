@@ -1,0 +1,11 @@
+# Final internal review
+
+The public coordinator closed all 18 registered timing units with return code 0, plus the qualified pilot. The frozen nine-file controller, original qualification/rounding studies, pipeline pin and pilot-derived B=78 work pin are unchanged. Both outputs passed every actual full active-slot check:144 timing pre/post observations and 60 pilot observations. All42 observed graphs meet the 2304-node/2303-edge serial topology.
+
+The offline exporter reproduced340 input SHA bindings and all generated scientific outputs. The 19 accepted transports preserve 76 transport hashes, 190 downloaded-file hashes, 114 compiled payloads and 19 canonical unit records. The figure's 18 points per panel bind summary SHA256 `85bec099d9844ead7df25da918801047724abf05e804b274aa17e24336dbe8e4`; root visually inspected the final PNG and found no clipped labels or missing points.
+
+CUDA-event measured intervals total 36.92206494547526 minutes; measured wall intervals total 36.982536097996245 minutes. The median six-seed wall ratios B/A are 0.9704481066,0.9810777953 and 0.9794832705 for pools 1, 64 and 1,152. All18 ratios are below 1 under both clocks. None meets the registered +5% criterion; retain the unchanged C operator for this tested composite. This is not isolated normalization latency, a default compiled-engine comparison or measured DRAM bandwidth.
+
+All 2,162 NVML resource rows are valid observations: median utilization 100%, median power 492.987 W, peak memory 73.376220703125 GiB. Actual polling gaps make every pool's complete-unit telemetry count 0/6. The separate sensor audit retains 60 internal gaps above 1.5 seconds and 8 query completions beyond their measured-period end. Calling-thread CPU/wall is 0.00106752 across the measured loops. These are measured-period observations; no continuous whole-session utilization or independent-sample claim is made.
+
+An interim publication-order error at 222dc8a was corrected at ac507d6 before final data closure; see the synchronization note. No GPU record or frozen measurement code changed. CPU engineering validation remains 47 execution/protocol tests plus 20 reporter tests; final local source/pin/raw/archive/codegen/data export checks pass. Reviews are internal model-assisted checks, not human peer review.
