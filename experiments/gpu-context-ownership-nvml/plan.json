@@ -1,0 +1,147 @@
+{
+  "study_id": "gpu-context-owner-qualification-nvml-20261201",
+  "registered": true,
+  "maximum_unit_seconds": 1200,
+  "child_maximum_seconds": 300,
+  "cleanup_grace_seconds": 30,
+  "scope": "One supervised diagnostic unit testing whether the sole observed NVML compute-process row behaviorally tracks three sequential, uniquely launched CUDA child contexts on one pinned H100. This is not a general PID namespace mapping, benchmark, energy study, or performance claim.",
+  "registration": {
+    "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/100",
+    "source_pin_path": "results/gpu-context-ownership-nvml/SOURCE_PIN.json",
+    "prior_energy_study_id": "current-four-energy-p1-20261201",
+    "prior_energy_publication_revision": "42b2991df51a35d7875d441eeae981f3fcf8f1f2",
+    "prior_energy_record_path": "results/current-four-energy-p1/collected/timing/records/timing-p1-s7301.json",
+    "prior_energy_record_sha256": "3bf43503b5647a5d6b54c9d1e4309fa818453eda13b5ddea77cdceab97063d71",
+    "prior_energy_terminal_status": "energy_inconclusive",
+    "prior_energy_supervisor_returncode": 3,
+    "prior_energy_work_performed": false,
+    "prior_energy_inconclusive_reason": "resource_process_before",
+    "prior_energy_observer_pid": 3119167,
+    "prior_energy_nvml_pid": 3166878,
+    "prior_pilot_publication_revision": "92cae8f43d437d36b5084e0bd23d09b4cfba9bed",
+    "prior_pilot_record_path": "results/current-four-energy-p1/pilot-publication/pilot-s7300.json",
+    "prior_pilot_record_sha256": "3368b6d63d3b7e63750ec46498a7d623656fe10b01e8b04630f8f2c2b7040df1",
+    "prior_pilot_summary_sha256": "f3de2993a47e0d6dec1b88289e9603962f1f54f4de380aec3f1c2b8b87670250",
+    "required_gpu_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+    "required_gpu_driver": "550.144.03",
+    "prior_energy_counter_helper_sha256": "98db5e5106e1728ee14200488a9f164631ae363925e929246e831be5333be788",
+    "review_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/pull/101",
+    "prior_context_publication_revision": "65e032a61ec1e8aa96cb91c85d152ce356854270",
+    "prior_context_record_path": "results/gpu-context-ownership/record.json",
+    "prior_context_record_sha256": "4ef7d811e313ae6a48e22eda31110670e9775361e7c46be1fb98370f92d2ea3c",
+    "prior_v2_publication_revision": "c01a7cc07ea83f80c861c549af2055478c8f0547",
+    "prior_v2_record_path": "results/gpu-context-ownership-v2/record.json",
+    "prior_v2_record_sha256": "dff9892b699e38a8793409e3fffa701268258cc9f36397e11ab7c3c2d40536ff"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "pytorch": "2.14.0+cu126",
+    "cuda_runtime": "12.6",
+    "triton": "3.8.0",
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+    "driver": "550.144.03",
+    "observer_imports_torch": false
+  },
+  "contexts": {
+    "allocations_bytes": [
+      25769803776,
+      51539607552,
+      77309411328
+    ],
+    "allocation_labels_gib": [
+      24,
+      48,
+      72
+    ],
+    "dtype": "uint8",
+    "allocation_pattern": "Allocate one contiguous CUDA uint8 tensor per child, retain it for the whole child lifetime, initialize it, then capture one graph with 64 dedicated Triton full-buffer fill nodes and replay the graph 64 times. Use int64 offsets and persistent grid-stride traversal so each node covers the entire allocation without int32 indexing or graph-node splitting.",
+    "fill_kernel": "Triton 3.8.0, BLOCK=65536, num_warps=8, grid=8*actual_SM_count; each program loops with int64 persistent grid-stride offsets",
+    "graph_kernel_nodes": 64,
+    "graph_edges": 63,
+    "graph_replays": 64,
+    "full_buffer_fill_operations_per_context": 4096,
+    "logical_bytes_written_per_context": [
+      105553116266496,
+      211106232532992,
+      316659348799488
+    ],
+    "serial_context_order": [
+      24,
+      48,
+      72
+    ],
+    "distinct_child_nonce_required": true,
+    "distinct_nvml_pid_required": true,
+    "child_ready_work_sentinel": "CUDA graph completed with stream synchronization; record selected sentinel indices and values only. Do not claim a full-buffer readback or hash.",
+    "child_maximum_seconds": 300
+  },
+  "sampling": {
+    "initial_empty_samples": 2,
+    "per_context_before_empty_samples": 2,
+    "pre_samples_after_ready": 3,
+    "during_samples_minimum": 3,
+    "post_samples_before_child_exit": 3,
+    "after_empty_samples": 2,
+    "minimum_sample_spacing_ns": 500000000,
+    "empty_device_memory_tolerance_bytes": 1073741824,
+    "memory_restore_deadline_seconds": 15,
+    "process_memory_overhead_max_bytes": 3221225472,
+    "minimum_adjacent_process_memory_increase_bytes": 21474836480,
+    "required_process_type": "C",
+    "compute_process_rows_during_context": 1,
+    "graphics_process_rows_allowed": 0,
+    "mps_process_rows_allowed": 0,
+    "all_rows_must_be_stable_within_context": true,
+    "all_process_rows_must_be_empty_between_contexts": true,
+    "minimum_free_bytes_before_first_allocation": 81671495680,
+    "memory_checks_are_point_observations": true,
+    "maximum_resource_query_seconds": 5,
+    "process_name_policy": "Process names unavailable in direct NVML APIs; record empty strings without host lookup.",
+    "require_reported_type_c": true,
+    "inventory_method": "Direct documented v3 compute/graphics/MPS lists in one bounded NVML-only child per point",
+    "process_capacity": 64,
+    "process_structure_size_bytes": 24,
+    "process_header_sha256": "5a9ed049520b02354b74280f3a1e83b27292cf9f7958beb227461c0bc8676b99"
+  },
+  "failure_policy": {
+    "ambiguous_pid_or_process_identity": "inconclusive_stop",
+    "foreign_or_extra_gpu_process": "inconclusive_stop",
+    "mps_or_graphics_process_present": "inconclusive_stop",
+    "unavailable_or_invalid_process_inventory": "inconclusive_stop",
+    "child_exit_or_nvml_timeout": "inconclusive_stop",
+    "failed_context_cleanup": "inconclusive_stop",
+    "automatic_retry": false,
+    "continue_after_first_failed_context": false
+  },
+  "interpretation_limits": [
+    "A passing unit supports only behavioral association of a unique child-owned CUDA context with one observed NVML process row on this pinned device and software stack.",
+    "The experiment does not translate NVML PIDs into host PIDs, prove a general PID namespace mapping, or establish behavior with concurrent GPU users.",
+    "Short-lived external contexts between point samples remain unobserved; the global study lock is not GPU exclusivity proof.",
+    "Per-process NVML memory includes context and allocator overhead; only the registered bounds and monotonic step criterion are checked.",
+    "No timing, energy, throughput, power, or kernel performance conclusion is in scope.",
+    "Names are not queried; compute/graphics/MPS classification comes from separate documented API lists. These sequential dynamic snapshots cannot prove continuous exclusivity."
+  ],
+  "primary_sources": [
+    {
+      "title": "NVIDIA NVML Device Queries: compute running processes",
+      "url": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html",
+      "support": "nvmlDeviceGetComputeRunningProcesses_v3 lists active compute-context processes, reports per-process usedGpuMemory, and warns that the result is dynamic."
+    },
+    {
+      "title": "NVIDIA nvidia-smi process reporting",
+      "url": "https://docs.nvidia.com/deploy/nvidia-smi/",
+      "support": "The Processes section documents PID, process type, name, and GPU memory; process types distinguish C, MPS, graphics, and other usage."
+    },
+    {
+      "title": "Linux kernel /proc process status documentation",
+      "url": "https://docs.kernel.org/filesystems/proc.html",
+      "support": "The status table defines NSpid as the descendant namespace process-ID hierarchy."
+    },
+    {
+      "title": "NVIDIA R550 direct process APIs and process struct",
+      "url": "https://docs.nvidia.com/deploy/archive/R550/nvml-api/group__nvmlDeviceQueries.html",
+      "support": "Documented compute/graphics/MPS v3 arrays and dynamic counts; struct has pid/usedGpuMemory/gpuInstanceId/computeInstanceId. Native CUDA12.9 header layout/prototypes were CPU-compiled separately."
+    }
+  ]
+}
