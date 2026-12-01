@@ -1,8 +1,8 @@
 """Offline analysis corruption/aggregation checks; no GPU evidence."""
-import copy
 import csv
 import importlib.util
 import json
+import io
 from pathlib import Path
 import tempfile
 import unittest
@@ -24,12 +24,16 @@ class ComparisonTests(unittest.TestCase):
 
     def test_closed_data_agrees_with_scientific_report(self):
         summary = m.analyze()
-        by_key = {(int(r['pool']), int(r['seed'])): r for r in csv.DictReader((m.ROOT / m.RESULTS / 'primary.csv').open()) if r['complete'] == 'True'}
+        by_key = {(int(r['pool']), int(r['seed'])): r for r in csv.DictReader(io.StringIO((m.ROOT / m.RESULTS / 'primary.csv').read_text())) if r['complete'] == 'True'}
+        self.assertEqual({(r['pool'], r['seed']) for r in summary['rows']}, set(by_key))
         for r in summary['rows']:
             base = by_key[r['pool'], r['seed']]
             self.assertAlmostEqual(r['wall_repeat_B_over_A'], float(base['wall_ratio_B_over_A']), places=14)
             self.assertAlmostEqual(r['cuda_event_repeat_B_over_A'], float(base['cuda_ratio_B_over_A']), places=14)
-        self.assertIsNone(summary['final_descriptive_tolerance_met'] if len(by_key) < 18 else None)
+        if len(by_key) < 18:
+            self.assertIsNone(summary['final_descriptive_tolerance_met'])
+        else:
+            self.assertEqual(summary['final_descriptive_tolerance_met'], all(r['both_clocks_within_1percent'] for r in summary['rows']))
 
     def test_source_and_matching_proof_corruption_are_rejected(self):
         summary = m.analyze()
