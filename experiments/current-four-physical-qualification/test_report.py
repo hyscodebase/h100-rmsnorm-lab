@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -28,17 +29,82 @@ class StrictInputTests(unittest.TestCase):
         self.assertFalse(r.compare_build_core(old, changed))
 
 
+class PortableSnapshotTests(unittest.TestCase):
+    def config(self):
+        remote = dict(lab=r.c.LAB, primary_prefix=r.c.PRIMARY,
+                      cuda_prefix=str(r.c.DATA / "cuda129-official-payload"),
+                      upstream_source=r.c.UPSTREAM_LOCAL_DISK,
+                      extension=str(r.c.DATA / "proof/_C_stable_libtorch.abi3.so"),
+                      source_pin=str(r.c.DATA / "inputs/SOURCE_PIN.json"),
+                      build_manifest=str(r.c.DATA / "proof/manifest.json"),
+                      output_dir=str(r.c.DATA / "qualification/CPU-ONLY-HISTORICAL"))
+        local = {name: "/historical/unavailable-checkout/inputs/" + name for name in
+                 ("source_pin", "build_manifest", "source_identity")}
+        local.update(state_dir="/historical/unavailable-checkout/state", results_dir="/historical/unavailable-checkout/results")
+        return dict(schema_version=1, reviewed=True, host=r.c.HOST,
+                    review_url="https://github.com/hyscodebase/h100-rmsnorm-lab/issues/999999",
+                    local=local, remote=remote, runtime_environment=r.c.expected_environment(remote))
+
+    def test_relocated_public_config_preserves_original_bytes_and_binding(self):
+        """Private CPU files only; old local paths are metadata, never opened."""
+        with tempfile.TemporaryDirectory(prefix="four-report-portable-CPU-") as temporary:
+            root = Path(temporary).resolve()
+            public = root / "results/current-four-physical-qualification/transport"
+            public.mkdir(parents=True)
+            config = self.config()
+            raw = json.dumps(config, indent=2).encode() + b"\n"
+            (public / "campaign-config.json").write_bytes(raw)
+            inputs = r.Inputs(root=root)
+            self.assertEqual(r.historical_config(inputs.read(public / "campaign-config.json")), config)
+            expected = dict(schema_version=1, config_sha256=k.sha(raw))
+            binding = {**expected, "binding_sha256": k.sha(k.canonical(expected))}
+            (public / "binding.json").write_bytes(k.canonical(binding))
+            args = SimpleNamespace(state_root=public)
+            self.assertEqual(r.validate_binding(args, inputs, expected), binding)
+            # Same parsed configuration, different preserved bytes: no re-signing
+            # or weakening the exact historical config/binding identity.
+            changed = raw + b"\n"
+            self.assertEqual(r.historical_config(changed), config)
+            with self.assertRaisesRegex(ValueError, "reviewed local evidence"):
+                r.validate_binding(args, inputs, dict(expected, config_sha256=k.sha(changed)))
+
+    def test_historical_remote_environment_tamper_is_refused(self):
+        config = self.config()
+        config["runtime_environment"]["LD_LIBRARY_PATH"] += ":/synthetic/stubs"
+        with self.assertRaisesRegex(ValueError, "runtime environment"):
+            r.historical_config(k.canonical(config))
+
+    def test_actual_evidence_rejects_escape_symlink_ancestors_and_size(self):
+        with tempfile.TemporaryDirectory(prefix="four-report-paths-CPU-") as temporary:
+            root = Path(temporary).resolve()
+            inside = root / "inside"
+            inside.mkdir()
+            data = inside / "record.json"
+            data.write_bytes(b"{}\n")
+            inputs = r.Inputs(root=inside)
+            self.assertEqual(inputs.read(data), b"{}\n")
+            with self.assertRaises(ValueError):
+                inputs.read(root / "outside.json")
+            with self.assertRaises(ValueError):
+                inputs.read(inside / "../inside/record.json")
+            (inside / "linked").symlink_to(inside, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "Symlink"):
+                inputs.read(inside / "linked/record.json")
+            with patch.object(r.c, "MAX_ARCHIVE", 2), self.assertRaisesRegex(ValueError, "oversized"):
+                inputs.read(data)
+
+
 class MatchedCandidateSemanticsTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="four-physical-report-CPU-")
         self.addCleanup(self.temp.cleanup)
-        self.prior_root = Path(self.temp.name)
+        self.prior_root = Path(self.temp.name).resolve()
         self.plan = k.load_plan()
         self.plan = copy.deepcopy(self.plan)
         self.plan["rows"] = [256]
         self.plan["fixtures"] = ["random"]
         self.plan["registration"]["prior_ablation_extension_sha256"] = "a" * 64
-        self.inputs = r.Inputs()
+        self.inputs = r.Inputs(root=self.prior_root)
         self.records = []
         inv = {}
         for seed in r.MATCHED_SEEDS:

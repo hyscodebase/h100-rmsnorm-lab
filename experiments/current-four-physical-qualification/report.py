@@ -20,7 +20,7 @@ RESULTS = ROOT / "results/current-four-physical-qualification"
 POSITIVE = ROOT / "results/current-vllm-rounding-ablation"
 NEGATIVE = ROOT / "results/current-vllm-qualification"
 NATIVE = ROOT / "results/wait-replay-factorial"
-CONFIG = ROOT / ".lab/current-four-physical-qualification/reviewed-config.json"
+CONFIG = RESULTS / "transport/campaign-config.json"
 MATCHED_SEEDS = (6500, 6501)
 FRESH_SEEDS = (6900, 6901)
 MAP_STAGES = ("after_environment_query", "after_extension_load", "after_all_fixture_passes")
@@ -55,12 +55,25 @@ def label(path):
 
 
 class Inputs:
-    def __init__(self):
+    def __init__(self, root=None):
+        self.root = Path(ROOT if root is None else root).resolve()
         self.inventory = {}
 
-    def read(self, path):
+    def path(self, path):
         path = Path(path)
-        require(path.is_file() and not path.is_symlink(), "Missing/nonregular audit input: " + str(path))
+        path = path if path.is_absolute() else self.root / path
+        require(".." not in path.parts and path.is_relative_to(self.root),
+                "Audit evidence must be inside this checkout: " + str(path))
+        for ancestor in (path, *path.parents):
+            if ancestor == self.root:
+                break
+            require(not ancestor.is_symlink(), "Symlink audit evidence ancestor: " + str(ancestor))
+        return path
+
+    def read(self, path):
+        path = self.path(path)
+        require(path.is_file() and path.stat().st_size <= c.MAX_ARCHIVE,
+                "Missing/nonregular/oversized audit input: " + str(path))
         data = path.read_bytes()
         self.inventory[label(path)] = dict(sha256=k.sha(data), size_bytes=len(data))
         return data
@@ -70,7 +83,7 @@ class Inputs:
 
 
 def audit_tree(inputs, root):
-    root = Path(root)
+    root = inputs.path(root)
     require(root.is_dir() and not root.is_symlink(), "Missing/unsafe audit tree: " + str(root))
     for path in sorted(root.rglob("*")):
         require(not path.is_symlink(), "Symlink in preserved audit tree: " + str(path))
@@ -78,6 +91,40 @@ def audit_tree(inputs, root):
             inputs.read(path)
         else:
             require(path.is_dir(), "Nonregular preserved audit tree entry: " + str(path))
+
+
+def historical_config(data):
+    """Validate preserved config metadata without accessing its old local paths."""
+    config = strict_json(data)
+    c.exact_keys(config, ("schema_version", "reviewed", "review_url", "host", "local", "remote", "runtime_environment"), "config")
+    require(type(config["schema_version"]) is int and config["schema_version"] == 1
+            and config["reviewed"] is True and config["host"] == c.HOST
+            and str(config["review_url"]).startswith("https://github.com/hyscodebase/h100-rmsnorm-lab/"),
+            "Preserved configuration is not a reviewed traithon-h100 configuration")
+    c.exact_keys(config["local"], ("source_pin", "build_manifest", "source_identity", "state_dir", "results_dir"), "local config")
+    for name, value in config["local"].items():
+        require(Path(c.clean_text(value, "historical local " + name)).is_absolute() and "REPLACE" not in value,
+                "Historical local declarations must be explicit absolute paths")
+    local = config["local"]
+    require(local["state_dir"] != local["results_dir"] and not any(
+        Path(local[name]).is_relative_to(Path(local[out]))
+        for name in ("source_pin", "build_manifest", "source_identity") for out in ("state_dir", "results_dir")),
+        "Historical inputs overlap mutable outputs")
+    c.exact_keys(config["remote"], ("lab", "primary_prefix", "cuda_prefix", "upstream_source", "extension",
+                                   "source_pin", "build_manifest", "output_dir"), "remote config")
+    remote = config["remote"]
+    for name, value in remote.items():
+        c.remote_path(value, name)
+        require("REPLACE" not in value, "Historical remote placeholders are unsupported")
+    require(remote["lab"] == c.LAB and remote["primary_prefix"] == c.PRIMARY,
+            "Historical lab or primary environment differs")
+    output = c.PurePosixPath(remote["output_dir"])
+    require(output.is_relative_to(c.DATA / "qualification") and output != c.DATA / "qualification",
+            "Historical remote output is not a dedicated qualification child")
+    require(c.PurePosixPath(remote["extension"]).name.startswith("_C_stable_libtorch") and remote["extension"].endswith(".so"),
+            "Historical stable-LibTorch extension path differs")
+    require(config["runtime_environment"] == c.expected_environment(remote), "Historical runtime environment differs")
+    return config
 
 
 def compare_build_core(current, prior):
@@ -528,18 +575,17 @@ def main(argv=None):
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args(argv)
     try:
-        config, config_bytes = c.load_config(args.config, ROOT)
-        local = config["local"]
-        args.state_root = (args.state_root or Path(local["state_dir"])).resolve()
-        args.records = (args.records or Path(local["results_dir"]) / "records").resolve()
-        args.source_pin = (args.source_pin or Path(local["source_pin"])).resolve()
-        args.manifest = (args.manifest or Path(local["build_manifest"])).resolve()
-        args.source_identity = (args.source_identity or Path(local["source_identity"])).resolve()
-        require(args.state_root == Path(local["state_dir"]).resolve() and args.records == Path(local["results_dir"]).resolve() / "records",
-                "State/record paths must match reviewed configuration")
         inputs = Inputs()
+        args.config = inputs.path(args.config)
+        config_bytes = inputs.read(args.config)
+        config = historical_config(config_bytes)
+        args.state_root = inputs.path(args.state_root or RESULTS / "transport")
+        args.records = inputs.path(args.records or RESULTS / "units/records")
+        args.source_pin = inputs.path(args.source_pin or RESULTS / "SOURCE_PIN.json")
+        args.manifest = inputs.path(args.manifest or RESULTS / "BUILD_MANIFEST.json")
+        args.source_identity = inputs.path(args.source_identity or RESULTS / "SOURCE_IDENTITY.json")
+        args.output = inputs.path(args.output)
         inputs.read(Path(__file__))
-        inputs.read(args.config)
         plan, pin, manifest, identity, old_summary, old_audit, old_manifest, expected_binding = validate_sources_and_evidence(args, inputs, config, config_bytes)
         binding = validate_binding(args, inputs, expected_binding)
         records = validate_units(args, inputs, plan, config, binding, manifest, identity, expected_binding)
