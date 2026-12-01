@@ -1,6 +1,6 @@
 # Draft paired row-size comparison of exact packing variants
 
-**Registration false; GPU entry points refuse execution. No qualified native capability or GPU proof exists for this source yet.** This prospective controller/runtime/offline reporter is conditional on the completed, audited direct4-vs2 study. It is prepared in a separate worktree while the active exact-input repeat source remains frozen.
+**Registered prospectively in Issue110; execution still requires a literal14-file source pin and exact-byte native capability. No GPU proof exists for this source yet.** This prospective controller/runtime/offline reporter is conditional on the completed, audited direct4-vs2 study. It is prepared in a separate worktree while the active exact-input repeat source remains frozen.
 
 ## Question
 

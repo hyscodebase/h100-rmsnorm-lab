@@ -23,11 +23,6 @@ def load_plan():
     return plan
 
 
-def require_registered(plan):
-    if plan['registered'] is not True:raise ValueError('registered=false: no GPU runtime path')
-    raise ValueError('Draft has no implemented source-pin/native capability gate')
-
-
 def period_order(plan,seed):
     order=plan['timing']['orders'][str(seed)]
     return [(rows,backend) for rows in order['row_order'] for backend in order['backend_order_by_rows'][str(rows)]]

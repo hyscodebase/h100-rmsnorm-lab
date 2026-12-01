@@ -2,13 +2,12 @@
 import copy
 import unittest
 import contract as c
+import protocol as k
 
 class DraftContract(unittest.TestCase):
-    def test_false_and_unimplemented_gate_refuse_execution(self):
-        p=c.load_plan()
-        with self.assertRaisesRegex(ValueError,'registered=false'):c.require_registered(p)
-        p=copy.deepcopy(p);p['registered']=True
-        with self.assertRaisesRegex(ValueError,'no implemented'):c.require_registered(p)
+    def test_false_guard_uses_the_actual_sealed_protocol(self):
+        p=copy.deepcopy(k.load_plan());p['registered']=False
+        with self.assertRaisesRegex(ValueError,'registered=false'):k.require_registered(p)
     def test_marginal_orders_and_work(self):
         p=c.load_plan()
         for rows in (512,2048):
