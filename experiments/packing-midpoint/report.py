@@ -94,7 +94,7 @@ def source_inputs(reader, result=RESULT):
     plan = strict_json(plan_bytes)
     k.require_registered(plan)
     import parent_evidence
-    parent_evidence.check(root, plan['row_factorial']['registration']['preceding_row_size_study'], read=reader.read)
+    parent_evidence.check(reader.root, plan['row_factorial']['registration']['preceding_row_size_study'], read=reader.read)
     parent_path=plan['row_factorial']['registration']['prior_direct_comparison']
     require(k.sha(reader.read(parent_path))==plan['row_factorial']['registration']['prior_direct_summary_sha256'],'Completed direct parent summary changed')
     paths = dict(pipeline_pin=result/'PIPELINE_PIN.json', source_pin=PRIOR/'SOURCE_PIN.json',
