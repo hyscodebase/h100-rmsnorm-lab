@@ -103,7 +103,7 @@ def _sample(observer, destination, checkpoint, *, previous=None):
         delay=(previous["perf_counter_ns"]+GAP_NS-time.perf_counter_ns())/1e9
         if delay>0:time.sleep(delay)
     sample=observer.sample();destination.append(sample);checkpoint()
-    if sample.get("status")!="valid":raise Inconclusive("NVML resource or XML process inventory unavailable")
+    if sample.get("status")!="valid":raise Inconclusive("NVML scalar or direct process inventory unavailable")
     if sample.get("gpu_uuid")!=GPU_UUID or sample.get("driver")!=DRIVER:
         raise Inconclusive("Observed GPU UUID/driver changed")
     return sample

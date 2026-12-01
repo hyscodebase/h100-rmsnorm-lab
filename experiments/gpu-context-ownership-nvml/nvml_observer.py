@@ -1,44 +1,15 @@
-"""NVML resource points and literal nvidia-smi XML process observations.
-
-No CUDA/Torch import and no process-structure ABI guesses. NVML scalar/resource
-prototypes are reused from the byte-pinned, CPU-reviewed field-83 helper; this
-diagnostic never calls an energy query.
-"""
+"""Bounded direct NVML point observer; no CUDA imports or CLI inventory queries."""
 import ctypes as C
 import hashlib
 import importlib.util
 from pathlib import Path
-import re
 import subprocess
 import time
-import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 DEPENDENCY = "experiments/current-four-energy-p1/energy_counter.py"
 DEPENDENCY_SHA256 = "98db5e5106e1728ee14200488a9f164631ae363925e929246e831be5333be788"
 GIB = 1 << 30
-
-
-def parse_inventory(raw, gpu_uuid, driver):
-    """Parse one GPU's actual XML, retaining process type and reported PID."""
-    tree = ET.fromstring(raw)
-    devices = tree.findall("gpu")
-    if len(devices) != 1 or tree.findtext("driver_version") != driver:
-        raise ValueError("XML must describe exactly the pinned GPU/driver")
-    gpu = devices[0]
-    if gpu.findtext("uuid") != gpu_uuid or gpu.find("processes") is None:
-        raise ValueError("XML UUID/process inventory is missing or different")
-    rows = []
-    for item in gpu.findall("processes/process_info"):
-        pid, kind, name, used = (item.findtext(key) for key in ("pid", "type", "process_name", "used_memory"))
-        match = re.fullmatch(r"([0-9]+) MiB", used or "")
-        if (not pid or not pid.isdecimal() or int(pid) <= 0 or not kind or item.find("process_name") is None or not isinstance(name,str) or not match):
-            raise ValueError("XML contains an unknown process row or memory unit")
-        rows.append(dict(pid=int(pid), type=kind, process_name=name,
-                         used_gpu_memory_bytes=int(match[1]) * (1 << 20)))
-    if len({row["pid"] for row in rows}) != len(rows):
-        raise ValueError("XML contains duplicate reported process PIDs")
-    return rows
 
 
 def require_inventory(sample, *, owner=None, allocation_bytes=None, empty=False):
