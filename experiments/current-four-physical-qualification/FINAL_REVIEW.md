@@ -1,0 +1,11 @@
+# Final internal exactness review
+
+All16 registered row/seed units closed qualified with return code0. Across eight fixtures and two passes, both outputs have zero bit mismatches in128 first-pass comparisons and128 same-input rechecks:256 C calls and256 candidate calls (512 combined explicit normalization invocations). The eight matched and eight fresh units all pass. No timing or continuous resource collection is claimed.
+
+Root regenerated and byte-verified the portable offline report. An independent GPT-6 Luna agent verified all255 input SHA/size entries,16 accepted receipts,64 raw transport files and112 downloaded regular files; the112 includes48 compiled payload files. Original archive, extracted and canonical record bytes agree. All48 recorded driver-map stages retain the real driver without loaded stubs. The C ELF remains86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a; only the candidate-inclusive source identity changes in its authenticated build manifest.
+
+The shared6500/6501 seeds reproduce64 input triplets,128 C output-hash pairs and128 candidate output-hash pairs from the positive eight-warp predecessor. C-reference pairing and new-candidate exactness are separate report fields. All16 actual compiled candidates have the same cubin495862213228f5dc88854ae3b31d76e86f38dd6f77e0843e368d053b2cf12873:4 warps,56 registers,0 spills. The eight-logical-group mapping remains a source declaration; no dynamic instruction trace is claimed.
+
+Final summary SHA2561792d13e1df2879b1bec7d409b9fca514841b7b78e4223b04f1f8b8aad69384a; matched audit SHA256cb3adc24b9c87e0ec5ef99356be7402898255348a1e0cc65b1cac68e9177361c. Source controller25474ebdbd01a0231c170d86dc3f38d459a7d8dc and SOURCE_PINee701ff6d50bebc16af07a46027e72c11c4f8f4f6a9ae5b429dbf957a7e3cdd3 are unchanged.
+
+Validation includes82 CPU execution/source tests with the actual local upstream checkout,8 auxiliary report tests, actual H100 CPU-only admission, final raw-data audit, and a relocated261-file evidence snapshot without .git or .lab that reproduces the report byte for byte. Original config bytes are retained as metadata; local historical paths are not opened by the portable verifier. Reviews are internal model-assisted checks, not human peer review. A separate registered performance study is required before any speed or adoption claim.
