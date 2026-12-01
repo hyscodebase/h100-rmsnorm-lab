@@ -1,6 +1,6 @@
 # P1 current-C versus four-physical candidate: field83 energy comparison
 
-State: **collecting**. Closed qualified pilot: 1/1; successful held-out units: 0/6; admitted periods: 0/24; all retained period observations: 0.
+State: **energy_inconclusive**. Closed qualified pilot: 1/1; successful held-out units: 0/6; admitted periods: 0/24; all retained period observations: 1.
 
 A is unchanged current C and B is the independently qualified four-physical candidate. This is one H100, P1, BF16 2048x4096, 1152 reset-plus-normalization pairs per graph and fixed R8 work, with four output pools totaling 72 GiB. It is not isolated operator or serving-engine energy.
 
