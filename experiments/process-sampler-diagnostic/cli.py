@@ -84,7 +84,7 @@ def atomic(path, data):
 
 
 def unit_args(plan, args):
-    if args.mode == "pilot":
+    if args.mode in ("pilot", "sampler-native"):
         if args.pool is not None or args.seed != plan["pilot"]["seed"] or args.timing_pin is not None:
             raise ValueError("Pilot requires pool/timing-pin omitted and the registered pilot seed")
     elif args.mode == "timing":
@@ -108,7 +108,7 @@ def qualify(plan, args):
     with deadline(plan["maximum_unit_seconds"]):
         prepared = k.prepare(plan, args)
         identity = k.require_prepared(prepared, plan)
-        record = dict(study_id=plan["study_id"], status="running", gate_passed=False,
+        record = dict(study_id=plan["study_id"], status="running", gate_passed=False, worker_pid=os.getpid(),
                       mode=args.mode, pool=args.pool, seed=args.seed,
                       started_utc=datetime.now(timezone.utc).isoformat(),
                       public_proof=identity, plan_sha256=k.sha(k.PLAN_PATH.read_bytes()),
@@ -137,9 +137,14 @@ def qualify(plan, args):
 
         checkpoint()
         try:
-            from runtime import run_prepared
-            run_prepared(plan, prepared, args, record, compiled, checkpoint)
-            wanted = "qualified" if args.mode == "pilot" else "measured"
+            if args.mode=='sampler-native':
+                from native_qualification import run
+                run(plan,prepared,args,record,compiled,checkpoint)
+                wanted='sampler_qualified'
+            else:
+                from runtime import run_prepared
+                run_prepared(plan, prepared, args, record, compiled, checkpoint)
+                wanted = "qualified" if args.mode == "pilot" else "measured"
             if record.get("status") not in (wanted, "numerical_rejection", "sampler_rejection"):
                 raise ValueError("Runtime did not close the registered unit with a supported outcome")
             if record.get("status") == wanted and record.get("gate_passed") is not True:
@@ -263,9 +268,26 @@ def _supervise_locked(plan, args, held):
         else:
             mark_interrupted(output, args.mode, args.pool, args.seed, signum)
 
-    code, stdout, stderr = run_supervised_process(command, supervisor_timeout(plan),
-                                                  environment=held.child_environment(), pass_fds=(held.fd,),
-                                                  on_termination=terminated)
+    if args.mode=='sampler-native':
+        from lifecycle_fixture import monitor_owned_worker
+        with supervisor_handlers() as state:
+            with blocked_spawn_signals():
+                process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                    start_new_session=True,close_fds=True,pass_fds=(held.fd,),env=held.child_environment())
+            try:
+                code,stdout,stderr=monitor_owned_worker(process,output,supervisor_timeout(plan),
+                    k.sha(Path(args.pipeline_pin).read_bytes()),atomic)
+            except SupervisorInterrupted as exc:
+                terminated('interrupted',exc.signum)
+                code,stdout,stderr=128+exc.signum,exc.stdout or b'',exc.stderr or b''
+            except TimeoutError as exc:
+                terminated('timeout',None)
+                code,stdout,stderr=1,b'',str(exc).encode()
+            state['stopping']=True
+    else:
+        code, stdout, stderr = run_supervised_process(command, supervisor_timeout(plan),
+                                                      environment=held.child_environment(), pass_fds=(held.fd,),
+                                                      on_termination=terminated)
     close_supervisor_record(output, code)
     sys.stdout.buffer.write(stdout)
     sys.stderr.buffer.write(stderr)
@@ -288,7 +310,7 @@ def main(argv=None):
         for name in ("upstream-source", "extension", "build-manifest", "source-pin", "pipeline-pin", "ablation-summary", "matched-audit"):
             command.add_argument("--" + name, type=Path, required=True)
         command.add_argument("--timing-pin", type=Path)
-        command.add_argument("--mode", choices=("pilot", "timing"), required=True)
+        command.add_argument("--mode", choices=("pilot", "timing", "sampler-native"), required=True)
         command.add_argument("--pool", type=int)
         command.add_argument("--seed", type=int, required=True)
         command.add_argument("--output", type=Path, required=True)

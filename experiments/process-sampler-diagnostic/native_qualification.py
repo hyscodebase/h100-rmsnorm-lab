@@ -25,7 +25,7 @@ def run(plan, prepared, args, record, artifacts, checkpoint):
     pin=json.loads(pin_raw)
     directory=Path(args.output).parent/(Path(args.output).stem+'-samplers')
     directory.mkdir(mode=0o700,exist_ok=False)
-    record.update(gpu_work_started=False,requested_gpu_uuid=plan['registration']['required_gpu_uuid'],
+    record.update(gpu_work_started=False,native_sampler_parent_pid=os.getppid(),requested_gpu_uuid=plan['registration']['required_gpu_uuid'],
         native_sampler_methods=[],native_sampler_source_controller=pin['controller'],
         native_registration_plan_sha256=protocol.sha(protocol.canonical(plan)),
         native_sampler_environment=dict(python=sys.version,platform=platform.platform(),
@@ -60,10 +60,7 @@ def run(plan, prepared, args, record, artifacts, checkpoint):
             record['native_sampler_methods'][-1]['abi_valid_points_including_out_of_window']=len(points)
             checkpoint()
         finally:sampler.close()
-    record['native_parent_death_fixture']=lifecycle_fixture.qualify(plan,prepared,args,artifacts)
-    if record['native_parent_death_fixture'].get('qualified') is not True:
-        raise ValueError('Actual Linux parent-death fixture did not qualify')
     if 'torch' in sys.modules or 'triton' in sys.modules:
         raise ValueError('Sampler-only qualification imported a CUDA-capable framework')
-    record.update(status='sampler_qualified',gate_passed=True,native_sampler_qualified=True)
-    checkpoint()
+    lifecycle_fixture.arm_probe(plan,prepared,args,record,artifacts,checkpoint)
+    raise RuntimeError('Owner-only death probe unexpectedly returned')

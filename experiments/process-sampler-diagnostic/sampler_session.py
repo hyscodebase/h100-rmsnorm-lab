@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import threading
 
 from process_adapter import ProcessSampler
 from thread_adapter import ThreadSampler
@@ -19,6 +20,8 @@ class Session:
     def __init__(self, method, uuid, directory, label, artifacts, *, pipeline_pin, pipeline_pin_sha256,
                  expected_source_sha256, lock_fd, require_capability, assert_supervised_worker, assert_retained_lock):
         require_capability(); assert_supervised_worker(); assert_retained_lock()
+        if threading.current_thread() is not threading.main_thread():
+            raise ValueError('Sampler owners must be created by the stable worker main thread')
         if method not in ('same_process_thread', 'independent_process') or not re.fullmatch('[A-Za-z0-9-]{1,80}', label):
             raise ValueError('Registered method and safe unique sampler label required')
         if not re.fullmatch('[a-f0-9]{64}', str(expected_source_sha256)):

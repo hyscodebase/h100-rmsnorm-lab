@@ -267,6 +267,7 @@ def prepare_binding(plan, config_path, stage, *, root=k.ROOT):
     """Mac CPU identity binding only; no fake PreparedPipeline is minted here."""
     k.require_registered(plan)
     k.verify_positive_prerequisite(plan, root=root)
+    k.validate_native_sampler_proof(plan, root=root)
     config, config_raw = load_config(config_path, root)
     local, remote = config["local"], config["remote"]
     if stage == "timing" and any(local[name] is None for name in ("timing_pin", "pilot_record")):
@@ -321,7 +322,7 @@ def prepare_binding(plan, config_path, stage, *, root=k.ROOT):
                                         ablation_pin=k.sha(raw["source_pin"]), manifest=k.sha(raw["build_manifest"]),
                                         extension=manifest["extension"]["sha256"], pipeline_pin=k.sha(raw["pipeline_pin"]),
                                         ablation_proof=proof)))
-    public_proof = dict(plan_sha256=k.sha(k.canonical(plan)), eligibility_sha256=eligibility,
+    public_proof = dict(capability_scope='gpu',plan_sha256=k.sha(k.canonical(plan)), eligibility_sha256=eligibility,
                         pipeline_pin_sha256=k.sha(raw["pipeline_pin"]), ablation_pin_sha256=k.sha(raw["source_pin"]),
                         manifest_sha256=k.sha(raw["build_manifest"]), extension_sha256=manifest["extension"]["sha256"],
                         timing_pin_sha256=None,

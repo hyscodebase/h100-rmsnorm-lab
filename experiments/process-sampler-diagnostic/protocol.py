@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 PLAN_PATH = HERE / "plan.json"
 STUDY_ID = "isolated-process-telemetry-diagnostic-20261201"
-CONTROL_NAMES = tuple("experiments/process-sampler-diagnostic/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py', 'sampler_session.py'))
+CONTROL_NAMES = tuple("experiments/process-sampler-diagnostic/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py', 'sampler_session.py', 'native_proof.py'))
 _SEAL = object()
 
 
@@ -123,6 +123,19 @@ def validate_plan(plan: dict) -> dict:
             or plan.get("telemetry", {}).get("post_capture_minimum_free_bytes") != 4 * (1 << 30)
             or plan.get("telemetry", {}).get("auto_shrink_pool_on_resource_failure") is not False):
         raise ValueError("C-buffer pipeline plan differs from the frozen workload and factorial order")
+    if type(plan.get('gpu_runtime_implemented')) is not bool:
+        raise ValueError('Explicit implementation state is required')
+    spec=plan.get('sampler_diagnostic',{})
+    expected=dict(A='same_process_thread',B='independent_process',same_four_kernel_both_arms=True,
+        ready_timeout_seconds=15,stop_grace_seconds=10,maximum_sampler_seconds=180,coverage_gap_limit_seconds=1.5,
+        process_periods=36,minimum_paired_throughput_ratio_both_clocks_every_pair=.99,
+        native_qualification_required=True,native_qualification_path='results/process-sampler-diagnostic/native-qualification/record.json',
+        include_query_end_overruns_as_separate_stricter_operational_guard=True)
+    if any(spec.get(name)!=value for name,value in expected.items()):
+        raise ValueError('Sampler method/lifecycle/operational design differs')
+    prior=spec.get('preceding_midpoint',{})
+    if prior.get('path')!='results/packing-midpoint/summary.json' or prior.get('complete_units')!=18 or prior.get('complete_periods')!=144:
+        raise ValueError('Explicit complete preceding midpoint design is required')
     registration = plan.get("registration")
     if not isinstance(registration, dict):
         raise ValueError("Explicit registration and eligibility metadata are required")
@@ -148,6 +161,9 @@ def require_registered(plan: dict) -> None:
         raise ValueError("Draft C-buffer pipeline has registered=false; runtime path is disabled")
     if plan.get('gpu_runtime_implemented') is not True:
         raise ValueError('Unfinished sampler integration has no GPU runtime capability')
+    prior=plan['sampler_diagnostic']['preceding_midpoint']
+    _hex(prior.get('sha256'),64,'completed midpoint summary hash')
+    _hex(prior.get('publication_revision'),40,'completed midpoint publication')
     reg = plan["registration"]
     if not re.fullmatch(r"https://github\.com/hyscodebase/h100-rmsnorm-lab/issues/[1-9][0-9]*", str(reg.get("issue_url"))):
         raise ValueError("A separately registered pipeline issue is required")
@@ -290,6 +306,8 @@ def verify_positive_prerequisite(plan: dict, *, root: Path = ROOT) -> dict:
     qualification, never permission to reuse an eight-warp result.
     """
     require_registered(plan)
+    import native_proof
+    native_proof.closed_midpoint(plan,root,published=lambda revision,name:_git_blob(root,revision,name))
     reg = plan["registration"]
     publication = reg["prior_ablation_publication_revision"]
     names = {"summary":reg["prior_ablation_summary_path"], "audit":reg["matched_predecessor_path"],
@@ -681,5 +699,5 @@ def require_gpu_prepared(prepared, plan):
 
 
 def validate_native_sampler_proof(plan, *, root=ROOT):
-    """Completed immutable native proof gate; implementation is still pending."""
-    raise ValueError('Native sampler proof integration is incomplete; no GPU capability')
+    import native_proof
+    return native_proof.check(plan,root,CONTROL_NAMES,published=lambda revision,name:_git_blob(root,revision,name))

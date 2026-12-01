@@ -4,6 +4,8 @@ The future thread/process adapters supply the same guarded reader and bounded
 record writer. Runtime registration/native qualification are still absent.
 """
 import time
+import resource
+import sys
 
 
 def run_loop(reader,append,poll_stop,ready_metadata,*,interval_seconds=1,maximum_seconds=180,maximum_samples=512):
@@ -12,7 +14,7 @@ def run_loop(reader,append,poll_stop,ready_metadata,*,interval_seconds=1,maximum
     if not 0<maximum_seconds<=180:raise ValueError('Finite sampler deadline required')
     if reader.reason is not None or reader.initialized is not True:
         reader.close();raise ValueError('Reader not initialized; no ready acknowledgement')
-    begin=time.perf_counter();scheduled=begin;count=0;reason=None;payload=None
+    begin=time.perf_counter();thread_begin=time.thread_time_ns();process_begin=time.process_time_ns();scheduled=begin;count=0;reason=None;payload=None
     ready=dict(ready_metadata,kind='ready',schema_version=1,status='initialized',
         ready_monotonic_seconds=begin,initialization_trace=list(reader.trace))
     try:
@@ -35,6 +37,12 @@ def run_loop(reader,append,poll_stop,ready_metadata,*,interval_seconds=1,maximum
     finally:
         # A hanging/failed shutdown cannot produce a misleading closed frame.
         reader.close()
+    usage=resource.getrusage(resource.RUSAGE_SELF);children=resource.getrusage(resource.RUSAGE_CHILDREN)
     closed=dict(kind='closed',sample_count=count,reason=reason,stop_payload=payload,
-        finished_monotonic_seconds=time.perf_counter(),scope='Framing/lifecycle completion is not coverage eligibility')
+        finished_monotonic_seconds=time.perf_counter(),sampler_loop_thread_cpu_ns=time.thread_time_ns()-thread_begin,
+        sampler_loop_process_cpu_ns=time.process_time_ns()-process_begin,
+        process_usage_at_close=dict(user_seconds=usage.ru_utime,system_seconds=usage.ru_stime,maxrss=usage.ru_maxrss,
+            waited_children_user_seconds=children.ru_utime,waited_children_system_seconds=children.ru_stime,platform=sys.platform),
+        cpu_scope='Loop counters exclude reader initialization; process counters include all parent threads in the thread arm. Usage-at-close covers the whole owning process and its waited children; no total sampler/energy comparison is inferred.',
+        scope='Framing/lifecycle completion is not coverage eligibility')
     append(closed);return closed
