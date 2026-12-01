@@ -17,7 +17,7 @@ def main():
     state=summary['dataset_state'];units=summary['successful_timing_units']
     if units<1:raise ValueError('At least one closed timing unit is required for this snapshot')
     names=set(summary['inputs_sha256'])
-    names.add('experiments/packing-row-factorial/telemetry_audit.py')
+    names.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'experiments/packing-row-factorial').iterdir() if p.is_file() and p.suffix in ('.py','.json','.md'))
     for name,digest in summary['inputs_sha256'].items():
         if sha((ROOT/name).read_bytes())!=digest:raise ValueError('Scientific snapshot input changed: '+name)
     # Select canonical/transport files exclusively from the exported inventory:
@@ -38,7 +38,9 @@ def main():
             info=zipfile.ZipInfo(name,(2026,12,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
             z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
     commands=[['experiments/packing-row-factorial/report.py','--verify'],['analysis/packing-row-bursts/audit.py','--verify']]
-    if state=='complete':commands.append(['experiments/packing-row-factorial/telemetry_audit.py','--verify-output-dir','results/packing-row-factorial/telemetry-audit'])
+    if state=='complete':
+        commands.append(['experiments/packing-row-factorial/telemetry_audit.py','--verify-output-dir','results/packing-row-factorial/telemetry-audit'])
+        commands.append(['analysis/packing-row-bursts/lifecycle.py'])
     checks=[]
     with tempfile.TemporaryDirectory(prefix='h100-row-evidence-relocated-') as directory:
         target=Path(directory)
@@ -49,6 +51,8 @@ def main():
             p=subprocess.run([sys.executable,'-B',*command],cwd=target,capture_output=True,text=True,timeout=90)
             if p.returncode:raise ValueError('Relocated verification failed: '+p.stderr)
             checks.append(dict(command='python3 -B '+' '.join(command),stdout=p.stdout,stderr=p.stderr))
+        for name,data in entries.items():
+            if (target/name).read_bytes()!=data:raise ValueError('Relocated analysis changed retained output: '+name)
     manifest=dict(status='pass',dataset_state=state,closed_timing_units=units,registered_timing_units=18,
         admitted_periods=summary['observed_admitted_periods'],registered_periods=144,
         progress_snapshot=state!='complete',scope='Fresh relocated stdlib scientific and burst-audit verification; no.git/.lab/Git/SSH/GPU/compiler/C ELF or new native execution',
