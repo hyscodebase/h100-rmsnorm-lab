@@ -1,6 +1,6 @@
 # Prospective source preparation
 
-This namespace includes a CPU-only contract, sealed protocol, finite public supervisor/coordinator, paired runtime and stdlib offline reporter. Registration is false. Parsing and CPU fixtures do not qualify GPU behavior; no source pin/native capability or GPU result has been published yet.
+This namespace includes a CPU-only contract, sealed protocol, finite public supervisor/coordinator, paired runtime and stdlib offline reporter. Issue110 now registers the prospective study; source b7dda0a29b48b1e7602bcfc56fae086af4f78165 is pinned by14-file SHA2f46faf43bd5aef5c7621df023198b6e1517bb6d1f8e91f93825e2d7ae11eb25. Parsing and CPU fixtures do not qualify GPU behavior; no native prepared build capability or GPU result has been published yet. Local source/prerequisite binding passes.63 Mac CPU tests and63 actual Linux CPU fixtures from an isolated Git archive pass; that snapshot does not query a GPU or change the active checkout.
 
 The source-controller map has14 files:13 new prospective controls plus the literal historical reset source at `experiments/four-two-packing-pipeline/reset_kernel.py`. The reset adapter imports that canonical historical module only after capability/supervisor/retained-lock guards, preserving the original full-size JIT function path.512-row prefix reset is a new constexpr specialization requiring actual bit-copy and binary proof.
 
