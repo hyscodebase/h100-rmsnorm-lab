@@ -5,3 +5,7 @@ The frozen `runtime._measure` collector loop is Python. Each of78 groups calls `
 CUDA-event seconds sum the78 measured intervals. Wall/thread/process CPU clocks cover the collector loop including inter-burst bookkeeping, excluding validation, capture and outer checkpoint work. Every raw burst and the original source pin remain available. Native refers to actual H100 execution or CUDA event semantics, not proof that the surrounding Python loop is implemented in C++.
 
 NVML values are period-bounded points with query envelopes and availability status; gaps and overruns remain in raw data. Power points are not integrated energy savings. Point inventories do not establish continuous exclusivity or generic PID mapping. The energy-attribution limitations remain separate from this paired reset-plus-normalization throughput comparison.
+
+## Frozen-plan transcription erratum
+
+The frozen PLAN.md workload paragraph accidentally says the candidate executes with4 physical warps. Its title, fixed-comparison paragraph, executable plan.json, pinned two-packing source, qualified identity and every actual compiled record require and show2 physical warps (96 registers,0 spills). Reset is independently8 warps. The frozen document/controller bytes are retained unchanged; no candidate or measured work was changed to repair this prose typo.
