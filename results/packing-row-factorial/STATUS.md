@@ -1,0 +1,11 @@
+# Paired row-size study status
+
+Collecting the registered7801..7806×3pool queue:18units/144periods, eight periods per unit. `REPORT.md` exports closed observations only; partial coverage never admits a final decision. The actual source-pinned pilot7800 completed all12conditions and full2048-row pre/post output/tail checks. Both original normalization PTX/cubin identities and the historical2048-row reset are unchanged. The new512-row reset is frozen by the published pilot.
+
+Scientific source:b7dda0a29b48b1e7602bcfc56fae086af4f78165;14-control pin:2f46faf43bd5aef5c7621df023198b6e1517bb6d1f8e91f93825e2d7ae11eb25. Pilot publication:21b92317778b32be6819e122b001d7be15f902d9. Timing publication:97c053c4e4cbc30abb3cd5a015e5aa648c496ecc; timing pin03783025079980e5895d91e0a658eef299886a03a3c09148ff53af55c0fc1e38. Fixed R8-burst counts:512rows377;2048rows79. Pilot event-target/wall-cap numbers are projections; observed periods may be shorter or longer and never trigger mid-cohort recalibration.
+
+Actual native source/build/pilot and timing capabilities match the local reviewed bindings;63 Mac and63 Linux CPU tests pass separately from actual GPU proof. Native timing proof publicationacce8c5303ebde085c5634abe2fad3bcc25a1465; internal pre-held-out review6128645163. Native checkout97c053c4e4cbc30abb3cd5a015e5aa648c496ecc stays fixed during collection. Local integration of verified main15f8a4ae014e60252d3939506edf5866a1a3696f leaves all14 source hashes unchanged.
+
+The frozen PLAN.md/PREPARATION.md describe earlier preparation boundaries; this status and retained capability/closed-data records identify later milestones without rewriting active pinned source. All reviews are model-internal, not independent human review. Raw NVML points/gaps are auxiliary observations, not energy savings or whole-session averages. Same72GiB allocation does not hold active working bytes fixed across row sizes; interactions do not isolate occupancy/cache/DRAM or warp-count causes.
+
+An explicitly partial portable snapshot of the first closed unit8periods is preserved at `output/bundles/packing-row-factorial-progress-1u.zip` (156members,2957700bytes,SHAfd6795977f92b668ea71ea0cc0d76b8219e944d43f6b9a0c796eac95148d696e). Fresh extraction without.git/.lab/Git/SSH/GPU passes both the scientific and burst-audit verifiers. This snapshot is not final18-unit evidence.

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "traithon-h100",
+    "env PATH=/root/Data/h100-vllm034-cu126/env/bin:/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LD_LIBRARY_PATH=/root/Data/h100-vllm034-cu126/env/lib CUDA_HOME=/root/Data/h100-vllm034-cu126/cuda129-official-payload CUDACXX=/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc CC=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-gcc CXX=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++ CUDAHOSTCXX=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++ TORCH_CUDA_ARCH_LIST=9.0 VLLM_BATCH_INVARIANT=0 PYTHONDONTWRITEBYTECODE=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/root/Data/h100-vllm034-cu126/lab /root/Data/h100-vllm034-cu126/env/bin/python -B -c 'import io,tarfile,sys,json,hashlib,subprocess\nfrom pathlib import Path\nq=json.loads(sys.argv[1]);raw=sys.stdin.buffer.read();assert hashlib.sha256(raw).hexdigest()==q['\"'\"'archive_sha256'\"'\"'];target=Path(q['\"'\"'target'\"'\"']);target.mkdir(exist_ok=False)\nlab=Path('\"'\"'/root/Data/h100-vllm034-cu126/lab'\"'\"');gethead=lambda:subprocess.check_output(['\"'\"'git'\"'\"','\"'\"'-C'\"'\"',str(lab),'\"'\"'rev-parse'\"'\"','\"'\"'HEAD'\"'\"'],text=True).strip();before=gethead();assert before=='\"'\"'9b3f3eb048f6aee2c05696d5776893468a43d9f7'\"'\"'\nwith tarfile.open(fileobj=io.BytesIO(raw)) as archive:\n assert all(not Path(m.name).is_absolute() and '\"'\"'..'\"'\"' not in Path(m.name).parts and (m.isfile() or m.isdir()) for m in archive.getmembers());archive.extractall(target,filter='\"'\"'data'\"'\"')\npin=json.loads((target/'\"'\"'results/packing-row-factorial/PIPELINE_PIN.json'\"'\"').read_bytes());sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\nassert all(sha(target/n)==v for n,v in pin['\"'\"'controller'\"'\"'].items())\np=subprocess.run([sys.executable,'\"'\"'-B'\"'\"','\"'\"'-m'\"'\"','\"'\"'unittest'\"'\"','\"'\"'discover'\"'\"','\"'\"'-s'\"'\"',str(target/'\"'\"'experiments/packing-row-factorial'\"'\"'),'\"'\"'-p'\"'\"','\"'\"'test_*.py'\"'\"','\"'\"'-q'\"'\"'],capture_output=True,text=True,timeout=90)\nassert p.returncode==0 and '\"'\"'Ran 63 tests'\"'\"' in p.stderr and '\"'\"'skipped'\"'\"' not in p.stderr,p.stdout+p.stderr\nassert all(sha(target/n)==v for n,v in pin['\"'\"'controller'\"'\"'].items());assert gethead()==before\nassert '\"'\"'torch'\"'\"' not in sys.modules and '\"'\"'triton'\"'\"' not in sys.modules\nprint(json.dumps(dict(status='\"'\"'pass'\"'\"',scope='\"'\"'Actual Linux CPU63 fixtures from an isolated literal Git archive; no active checkout changes/shared GPU lock/CUDA imports/device queries, no native prepared build capability'\"'\"',archive_sha256=q['\"'\"'archive_sha256'\"'\"'],source_revision=q['\"'\"'head'\"'\"'],target=q['\"'\"'target'\"'\"'],tests_stdout=p.stdout,tests_stderr=p.stderr,active_checkout_unchanged=before)))\n' '{\"head\": \"ec3186e51bf6e92e2aeb338ce74e90cc5b5060e9\", \"archive_sha256\": \"80336ff2d34ecb59d5ad2ff1baf46379c3473182318074d085661aa743444cf4\", \"target\": \"/root/Data/h100-vllm034-cu126/qualification/cpu-only-row-snapshot-ec3186e51bf6\"}'"
+  ],
+  "archive_paths": [
+    "experiments",
+    "results/current-two-physical-qualification",
+    "results/current-four-physical-qualification",
+    "results/four-two-packing-pipeline/summary.json",
+    "results/packing-row-factorial/PIPELINE_PIN.json"
+  ],
+  "archive_sha256": "80336ff2d34ecb59d5ad2ff1baf46379c3473182318074d085661aa743444cf4",
+  "head": "ec3186e51bf6e92e2aeb338ce74e90cc5b5060e9"
+}
