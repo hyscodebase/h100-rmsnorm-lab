@@ -1,10 +1,10 @@
 # Two-physical candidate versus current-C reset-plus-normalization pipeline
 
-State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 0/18; admitted periods: 0/72.
+State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 4/18; admitted periods: 16/72.
 
 A is the unchanged current C extension; B is the qualified two-physical-warp late-rounding candidate. The workload is a reset-plus-normalization composite, with four full output pools totaling 72 GiB and 1,152 reset/norm pairs per graph. This is not isolated operator latency or measured DRAM bandwidth.
 
-Audit scope: pilot. Held-out records are not audited in this pilot-only export. Within each seed, every active slot receives the same deterministic Gaussian BF16 X/R sources and shared random BF16 weight before each normalization. Pool size changes buffer-address reuse in this synthetic repeated-source workload; it is not a production-engine or serving-distribution result.
+Audit scope: all. Within each seed, every active slot receives the same deterministic Gaussian BF16 X/R sources and shared random BF16 weight before each normalization. Pool size changes buffer-address reuse in this synthetic repeated-source workload; it is not a production-engine or serving-distribution result.
 
 The direct comparison is the two-physical-warp candidate versus current C; differences from a separate earlier study cannot be attributed solely to warp count.
 
@@ -12,9 +12,9 @@ Pilot samples calibrate one fixed held-out work count and are reported separatel
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0/6 | — | — | 0/6 |
-| 64 | 0/6 | — | — | 0/6 |
-| 1152 | 0/6 | — | — | 0/6 |
+| 1 | 1/6 | 0.9733 [0.9733, 0.9733] | 0.9731 [0.9731, 0.9731] | 0/6 |
+| 64 | 2/6 | 0.9500 [0.9496, 0.9504] | 0.9499 [0.9495, 0.9503] | 0/6 |
+| 1152 | 1/6 | 0.9501 [0.9501, 0.9501] | 0.9499 [0.9499, 0.9499] | 0/6 |
 
 The table uses only closed observed seed pairs; n<6 is partial coverage. Brackets show the observed seed minimum and maximum, not an uncertainty interval. Complete telemetry counts require complete coverage in all four measured periods of that unit.
 
