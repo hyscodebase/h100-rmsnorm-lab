@@ -22,7 +22,7 @@ class FourPrerequisiteTests(unittest.TestCase):
         self.assertEqual(result['proof']['codegen']['num_warps'],4)
         self.assertEqual(result['proof']['codegen']['n_regs'],56)
         self.assertIn('experiments/current-four-physical-qualification/candidate_kernel.py',reader.inventory)
-        self.assertEqual(len(result['controller']),12)
+        self.assertEqual(len(result['controller']),11)  # Original four-packing pin has11 files; two-packing has12.
 
     def test_changed_prerequisite_source_or_results_are_rejected(self):
         for name in ('experiments/four-physical-c-buffer-pipeline/protocol.py',
