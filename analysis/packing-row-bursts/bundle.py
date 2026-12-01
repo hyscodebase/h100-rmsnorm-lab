@@ -17,12 +17,13 @@ def main():
     state=summary['dataset_state'];units=summary['successful_timing_units']
     if units<1:raise ValueError('At least one closed timing unit is required for this snapshot')
     names=set(summary['inputs_sha256'])
+    names.add('experiments/packing-row-factorial/telemetry_audit.py')
     for name,digest in summary['inputs_sha256'].items():
         if sha((ROOT/name).read_bytes())!=digest:raise ValueError('Scientific snapshot input changed: '+name)
     # Select canonical/transport files exclusively from the exported inventory:
     # a just-closed live unit can never slip into an older portable snapshot.
     names.update(p.relative_to(ROOT).as_posix() for p in BASE.iterdir() if p.is_file())
-    for folder in ('burst-audit','preflight','monitoring','figures'):
+    for folder in ('burst-audit','preflight','monitoring','figures','telemetry-audit','lifecycle-audit'):
         names.update(p.relative_to(ROOT).as_posix() for p in (BASE/folder).rglob('*') if p.is_file())
     names.update(p.relative_to(ROOT).as_posix() for p in Path(__file__).parent.iterdir() if p.is_file())
     entries={}
@@ -37,6 +38,7 @@ def main():
             info=zipfile.ZipInfo(name,(2026,12,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
             z.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
     commands=[['experiments/packing-row-factorial/report.py','--verify'],['analysis/packing-row-bursts/audit.py','--verify']]
+    if state=='complete':commands.append(['experiments/packing-row-factorial/telemetry_audit.py','--verify-output-dir','results/packing-row-factorial/telemetry-audit'])
     checks=[]
     with tempfile.TemporaryDirectory(prefix='h100-row-evidence-relocated-') as directory:
         target=Path(directory)
