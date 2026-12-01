@@ -28,10 +28,12 @@ def compare(parent,record):
     return dict(all_matched=all(fields.values()),fields=fields)
 
 
-def prepare(config_path,pin_path):
+def prepare(config_path,pin_path,pin_sha256=None):
     plan=json.loads((HERE/'plan.json').read_bytes())
     if plan.get('registered') is not True:raise ValueError('registered=false; no repeat submission')
-    pin=json.loads(pin_path.read_bytes())
+    pin_bytes=pin_path.read_bytes()
+    if not pin_sha256 or sha(pin_bytes)!=pin_sha256:raise ValueError('Explicit published repeat pin hash differs')
+    pin=json.loads(pin_bytes)
     if pin['cohort_id']!=plan['cohort_id'] or pin['plan_sha256']!=sha((HERE/'plan.json').read_bytes()):raise ValueError('Repeat registration differs')
     def blob(revision,name):
         return subprocess.run(['git','-C',str(ROOT),'cat-file','blob',revision+':'+name],check=True,capture_output=True,timeout=30).stdout
@@ -54,6 +56,10 @@ def prepare(config_path,pin_path):
             or set(parent)!=set(c.jobs(base))):raise ValueError('Repeat differs from unchanged scientific protocol')
     if not str(config['local']['results_dir']).endswith('/results/packing-exact-repeat/collected'):
         raise ValueError('Repeat data must have its own output namespace')
+    for key,record in parent.items():
+        k.validate_completed_record(base,record,mode=key[0],pool=key[1],seed=key[2],replay_bursts_per_period=79)
+        if record['public_proof']!=binding['public_proof'] or not compare(record,record)['all_matched']:
+            raise ValueError('Original cohort proof or numerical/headroom gates differ')
     state,_=c.stage_paths(config,'timing')
     for path in (state/'attempts').glob('*/receipt.json'):
         receipt=json.loads(path.read_bytes())
@@ -66,8 +72,8 @@ def prepare(config_path,pin_path):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--config',type=Path,required=True);p.add_argument('--pin',type=Path,required=True)
-    p.add_argument('--run',action='store_true');args=p.parse_args()
-    plan,pin,c,k,base,config,binding,evidence,parent=prepare(args.config,args.pin)
+    p.add_argument('--pin-sha256',required=True);p.add_argument('--run',action='store_true');args=p.parse_args()
+    plan,pin,c,k,base,config,binding,evidence,parent=prepare(args.config,args.pin,args.pin_sha256)
     if not args.run:
         print(json.dumps(dict(status='verified_cpu_only',cohort_id=plan['cohort_id'],units=len(parent),gpu_submitted=False)));return
     def runner(request,cfg,*,capture_dir):

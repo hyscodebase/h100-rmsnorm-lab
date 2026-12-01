@@ -1,6 +1,6 @@
-# Draft exact-input remeasurement of the packing comparison
+# Exact-input remeasurement of the packing comparison
 
-Registration is false. This is a separate operational cohort of the unchanged scientific protocol, not a new kernel or a retuned primary experiment. The original18-unit dataset must close and be frozen/published before this cohort's source/configuration/parent pin is registered.
+Prospective registration for Issue #108; no repeated GPU result is claimed. This is a separate operational cohort of the unchanged scientific protocol, not a new kernel or a retuned primary experiment. The original18-unit dataset must close and be frozen/published before this cohort's source/configuration/parent pin is registered.
 
 Keep every original scientific source, both original candidate binaries, C reference, graph geometry,72GiB allocation, pools, seeds7701..7706, pool/backend orders and79R8 bursts unchanged. Reuse the original published pilot and timing pin; do not spend GPU time recalibrating or tune work after seeing repeat data. Each repeated seed/pool must match the original immutable X/R/weight and C-reference hashes, compiled resources, work counts and source/build proof. A wrapper around the unchanged finite coordinator checks these comparisons and writes a pause marker before another unit if a mismatch occurs. Raw failed/inconclusive evidence remains preserved; no uncertain unit is retried automatically.
 

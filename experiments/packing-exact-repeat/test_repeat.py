@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import unittest
+import tempfile
 from unittest.mock import patch
 import repeat as r
 
@@ -11,9 +12,11 @@ class RepeatContract(unittest.TestCase):
         path=next((r.ROOT/'results/four-two-packing-pipeline/collected/timing/records').glob('*.json'))
         self.parent=json.loads(path.read_bytes())
     def test_false_guard_precedes_git_and_missing_config(self):
-        with patch('subprocess.run',side_effect=AssertionError('No process before registration')):
-            with self.assertRaisesRegex(ValueError,'registered=false'):
-                r.prepare(Path('/missing-config'),Path('/missing-pin'))
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);plan=json.loads((r.HERE/'plan.json').read_bytes());plan['registered']=False;(root/'plan.json').write_text(json.dumps(plan))
+            with patch.object(r,'HERE',root),patch('subprocess.run',side_effect=AssertionError('No process before registration')):
+                with self.assertRaisesRegex(ValueError,'registered=false'):
+                    r.prepare(Path('/missing-config'),Path('/missing-pin'))
     def test_same_input_metadata_matches_while_clocks_may_change(self):
         actual=copy.deepcopy(self.parent);actual['periods'][0]['wall_seconds']*=1.5
         self.assertTrue(r.compare(self.parent,actual)['all_matched'])
