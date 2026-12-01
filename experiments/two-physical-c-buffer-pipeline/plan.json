@@ -1,0 +1,186 @@
+{
+  "study_id": "two-physical-current-c-buffer-pipeline-20261201",
+  "registered": true,
+  "registration": {
+    "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/104",
+    "prior_ablation_publication_revision": "89824341d0018cdfbb35955df9412cb77ad26eca",
+    "prior_ablation_qualification_revision": "7061e4b508c1daec68ce2c181816c43b7cb55a7e",
+    "prior_ablation_summary_path": "results/current-two-physical-qualification/summary.json",
+    "prior_ablation_summary_sha256": "3e922d1facec50b67025f0e9bb5aeaa6a55f6d22edc272379396f5472b74bd75",
+    "prior_ablation_review_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/pull/103#pullrequestreview-6126117823",
+    "prior_ablation_source_pin_sha256": "f208c79a4979ca5327a46b10863b356bc687f62b4d6c4acc85155f80bfb0700b",
+    "prior_ablation_manifest_sha256": "762d59a53aa0be2cc3ca96aecdee7532302c49448735d69c4ebbf22d4ffe5c3e",
+    "prior_ablation_controller_sha256": "7acbc590d90e3a62a050cf2eb2875a93321d8f45f7b322a29966279d6e3db9e0",
+    "prior_ablation_candidate_revision": "9a1b829706336a721af4bb8de9e1f9a63b2be588",
+    "prior_ablation_candidate_sha256": "521163cf77cda584b5fbc5b0641eb922128cfe07a0b72700c8a58f149c85199f",
+    "prior_ablation_extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+    "matched_predecessor_all_matched": true,
+    "matched_predecessor_sha256": "df3e303da33be4667a70dad7b5781d9f0b7cd47b3ae2179227e5da1a2a9ae6ba",
+    "matched_predecessor_path": "results/current-two-physical-qualification/MATCHED_PREDECESSOR.json",
+    "required_gpu_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+    "required_gpu_driver": "550.144.03",
+    "prior_qualification_source_identity_sha256": "dfd810c9c6f11e82dfc29264b58fa5bc0cd64f082ac1ea03632e330e8b8957f9",
+    "prior_qualification_report_path": "experiments/current-two-physical-qualification/report.py",
+    "prior_qualification_report_sha256": "9204a95a6d8fa7b612a10242045450e1c1c38e37e9d1aaab0b7ebde2eb0aa4f1",
+    "qualified_candidate_codegen": {
+      "num_warps": 2,
+      "n_regs": 96,
+      "n_spills": 0,
+      "artifact_sha256": {
+        "ptx": "cdde3042df4206064f0d2401926cc35476941f9afced8eba9bbdadde891bda26",
+        "cubin": "e2e2085c38de51ed9806b947d8701233e312efc03ac7f8d35c3bd315090b1901"
+      }
+    }
+  },
+  "scope": "Reset-plus-RMSNorm composite graph throughput only; no isolated operator-latency or default-engine claim",
+  "maximum_unit_seconds": 900,
+  "cleanup_grace_seconds": 30,
+  "operator": {
+    "upstream_revision": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+    "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+    "candidate_revision": "9a1b829706336a721af4bb8de9e1f9a63b2be588",
+    "candidate_kernel_sha256": "521163cf77cda584b5fbc5b0641eb922128cfe07a0b72700c8a58f149c85199f",
+    "candidate_helpers_revision": "86988d5a23eba930d29f92610b1b46c10fff9508"
+  },
+  "tensor": {
+    "dtype": "bfloat16",
+    "rows": 2048,
+    "width": 4096,
+    "epsilon": 1e-06,
+    "pool_sizes": [
+      1,
+      64,
+      1152
+    ],
+    "graph_pairs": 1152,
+    "streams": 1,
+    "pairs_per_graph_node_count": 2304,
+    "source_input_residual_bytes": 33554432,
+    "weight_bytes": 8192,
+    "pool_bytes_per_tensor": {
+      "1": 16777216,
+      "64": 1073741824,
+      "1152": 19327352832
+    },
+    "total_pool_bytes_both_implementations": 77309411328
+  },
+  "qualification": {
+    "reference": "fresh current C operator output from immutable source X/R/weight",
+    "compare": [
+      "updated_residual",
+      "normalized_output"
+    ],
+    "bit_mismatches_required": 0,
+    "active_pool_validation": "chunked comparisons bounded to 64 MiB temporary; check every slot for both implementations",
+    "verify_source_hashes_pointers_before_and_after_each_period": true
+  },
+  "pilot": {
+    "seed": 7600,
+    "conditions": "both implementations x pool sizes",
+    "replays_per_burst": 8,
+    "burst_count": null,
+    "samples_per_backend_pool_condition": 5,
+    "derive_work_rule": "For each condition collect five one-burst wall and CUDA-event samples, each burst containing exactly eight graph replays. Set burst_count to ceil(30 / minimum condition median CUDA-event seconds), then require burst_count times maximum condition median wall seconds <= 90 seconds; pin every condition median and projected wall/event duration",
+    "requirement": "publish pilot raw data and immutable timing pin before held-out measurements"
+  },
+  "timing": {
+    "heldout_seeds": [
+      7601,
+      7602,
+      7603,
+      7604,
+      7605,
+      7606
+    ],
+    "units": 18,
+    "periods_per_unit": 4,
+    "orders": [
+      "ABBA",
+      "BAAB"
+    ],
+    "order_balance": {
+      "7601": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "backend_order": "ABBA"
+      },
+      "7602": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "backend_order": "BAAB"
+      },
+      "7603": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "backend_order": "ABBA"
+      },
+      "7604": {
+        "pool_order": [
+          1,
+          1152,
+          64
+        ],
+        "backend_order": "BAAB"
+      },
+      "7605": {
+        "pool_order": [
+          1152,
+          64,
+          1
+        ],
+        "backend_order": "ABBA"
+      },
+      "7606": {
+        "pool_order": [
+          64,
+          1,
+          1152
+        ],
+        "backend_order": "BAAB"
+      }
+    },
+    "fixed_burst_count_from_timing_pin": true,
+    "replays_per_burst": 8,
+    "cuda_end_event_blocking": true,
+    "same_replay_work_all_conditions": true,
+    "wall_and_cuda_event_throughput": true,
+    "cpu_scope": "calling-thread loop including inter-burst bookkeeping",
+    "performance_collection": true,
+    "total_periods": 72,
+    "estimated_measured_cuda_minutes": [
+      36,
+      108
+    ]
+  },
+  "telemetry": {
+    "nvml_interval_seconds": 1,
+    "nvml_required_for_unit_success": false,
+    "engineering_recommendation_requires_complete_telemetry": true,
+    "collect": [
+      "utilization",
+      "power",
+      "memory",
+      "temperature"
+    ],
+    "pre_allocation_minimum_free_bytes": 81671495680,
+    "post_capture_minimum_free_bytes": 4294967296,
+    "auto_shrink_pool_on_resource_failure": false
+  },
+  "interpretation_limits": [
+    "Both implementations allocate the same four output pools totaling 72 GiB; only one implementation is timed per period.",
+    "Each captured pair resets from immutable shared sources before normalization; this is not a recurrence experiment.",
+    "Reported modeled traffic is 16 bytes per element for X/R read and write, excluding weight and cache effects.",
+    "Throughput is composite reset-plus-normalization throughput, not isolated normalization latency or measured DRAM bandwidth.",
+    "No hardware-counter causal L2/HBM claim is in scope.",
+    "Direct two-physical-warp candidate versus current C only; no cross-study causal attribution to physical warp count."
+  ]
+}
