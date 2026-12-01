@@ -1,6 +1,6 @@
 # Same-run four- versus two-physical packing reset-plus-normalization pipeline
 
-State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 4/18; admitted periods: 16/72.
+State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 7/18; admitted periods: 28/72.
 
 A is the qualified four-physical packing; B is the qualified two-physical packing. Current C provides fresh untimed references only. The workload is a reset-plus-normalization composite, with four full output pools totaling 72 GiB and 1,152 reset/norm pairs per graph. This is not isolated operator latency or measured DRAM bandwidth.
 
@@ -12,9 +12,9 @@ Pilot samples calibrate one fixed held-out work count and are reported separatel
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1/6 | 0.9734 [0.9734, 0.9734] | 0.9735 [0.9735, 0.9735] | 0/6 |
+| 1 | 2/6 | 0.9679 [0.9624, 0.9734] | 0.9679 [0.9623, 0.9735] | 0/6 |
 | 64 | 2/6 | 0.9618 [0.9553, 0.9683] | 0.9617 [0.9552, 0.9682] | 0/6 |
-| 1152 | 1/6 | 0.9681 [0.9681, 0.9681] | 0.9680 [0.9680, 0.9680] | 0/6 |
+| 1152 | 3/6 | 0.9680 [0.9550, 0.9681] | 0.9680 [0.9549, 0.9680] | 0/6 |
 
 The table uses only closed observed seed pairs; n<6 is partial coverage. Brackets show the observed seed minimum and maximum, not an uncertainty interval. Complete telemetry counts require complete coverage in all four measured periods of that unit.
 
