@@ -1,6 +1,6 @@
 # Paired temporal repeat comparison
 
-State: collecting; 10/18 closed matching units. Both clocks within the chosen1% fractional tolerance: 10.
+State: collecting; 14/18 closed matching units. Both clocks within the chosen1% fractional tolerance: 14.
 
 B/A is the ratio of median per-backend calls/second over two periods each. Temporal change is (repeat B/A)/(original B/A)-1. The tolerance is descriptive; it is not a confidence interval or a new adoption rule. Same seed labels are paired repeated inputs, not extra independent samples.
 
@@ -15,9 +15,13 @@ The original scientific protocol,5% criterion, pilot calibration and primary rec
 | 64 | 7701 | 0.39014 | 0.38496 | True |
 | 64 | 7702 | -0.14772 | -0.14993 | True |
 | 64 | 7703 | 0.19983 | 0.21177 | True |
+| 64 | 7704 | 0.82047 | 0.81104 | True |
+| 64 | 7705 | 0.00084 | 0.01398 | True |
 | 1152 | 7701 | 0.25821 | 0.24853 | True |
 | 1152 | 7702 | -0.22453 | -0.21197 | True |
 | 1152 | 7703 | 0.19122 | 0.20641 | True |
+| 1152 | 7704 | 0.40740 | 0.39945 | True |
+| 1152 | 7705 | 0.09213 | 0.09468 | True |
 
 Final decision remains pending while registered units are incomplete.
 
