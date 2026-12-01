@@ -1,6 +1,6 @@
 # Current-C reset-plus-normalization pipeline
 
-State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 9/18; admitted periods: 36/72.
+State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 16/18; admitted periods: 64/72.
 
 A is the unchanged current C extension; B is the qualified late-rounding candidate. The workload is a reset-plus-normalization composite, with four full output pools totaling 72 GiB and 1,152 reset/norm pairs per graph. This is not isolated operator latency or measured DRAM bandwidth.
 
@@ -10,14 +10,14 @@ Pilot samples calibrate one fixed held-out work count and are reported separatel
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 3/6 | 0.9696 [0.9692, 0.9717] | 0.9695 [0.9691, 0.9717] | 0/6 |
-| 64 | 3/6 | 0.9814 [0.9797, 0.9821] | 0.9813 [0.9795, 0.9822] | 0/6 |
-| 1152 | 3/6 | 0.9795 [0.9783, 0.9798] | 0.9794 [0.9783, 0.9798] | 0/6 |
+| 1 | 5/6 | 0.9703 [0.9692, 0.9717] | 0.9702 [0.9691, 0.9717] | 0/6 |
+| 64 | 6/6 | 0.9811 [0.9747, 0.9821] | 0.9811 [0.9746, 0.9822] | 0/6 |
+| 1152 | 5/6 | 0.9795 [0.9783, 0.9798] | 0.9795 [0.9783, 0.9798] | 0/6 |
 
 The table uses only closed observed seed pairs; n<6 is partial coverage. Brackets show the observed seed minimum and maximum, not an uncertainty interval. Complete telemetry counts require complete coverage in all four measured periods of that unit.
 
 - Pool 1: pending coverage.
-- Pool 64: pending coverage.
+- Pool 64: criterion not met.
 - Pool 1152: pending coverage.
 
 NVML samples cover their measured periods only; polling gaps, partial/unavailable observations and failed transports remain in raw evidence. Period event seconds are summed measured intervals, not the prospective duration estimate. Source verification compares local bytes against preserved pins; publication Git objects are not re-fetched or rechecked by this offline program.
