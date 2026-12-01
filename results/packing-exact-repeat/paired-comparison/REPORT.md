@@ -1,0 +1,21 @@
+# Paired temporal repeat comparison
+
+State: collecting; 7/18 closed matching units. Both clocks within the chosen1% fractional tolerance: 7.
+
+B/A is the ratio of median per-backend calls/second over two periods each. Temporal change is (repeat B/A)/(original B/A)-1. The tolerance is descriptive; it is not a confidence interval or a new adoption rule. Same seed labels are paired repeated inputs, not extra independent samples.
+
+The original scientific protocol,5% criterion, pilot calibration and primary records are unchanged. This cohort reuses the original pilot; its pilot export is provenance, not new calibration GPU work. No energy, hardware-cause or whole-session-utilization inference is made.
+
+| Pool | Seed | Wall change % | CUDA-event change % | Both within1% |
+| --- | --- | --- | --- | --- |
+| 1 | 7701 | 0.22926 | 0.23976 | True |
+| 1 | 7702 | -0.22019 | -0.21906 | True |
+| 64 | 7701 | 0.39014 | 0.38496 | True |
+| 64 | 7702 | -0.14772 | -0.14993 | True |
+| 1152 | 7701 | 0.25821 | 0.24853 | True |
+| 1152 | 7702 | -0.22453 | -0.21197 | True |
+| 1152 | 7703 | 0.19122 | 0.20641 | True |
+
+Final decision remains pending while registered units are incomplete.
+
+Run the original report verifier for source/build/transport/numerical/clock validation, then this analysis with --verify. This additional analyzer rechecks parent raw hashes, original matching proofs and canonical repeat bytes; it does not establish new native execution.
