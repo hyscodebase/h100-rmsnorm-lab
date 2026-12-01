@@ -1,6 +1,6 @@
-# Draft same-run comparison of qualified four- and two-physical packing
+# Same-run comparison of qualified four- and two-physical packing
 
-**Not registered, not executable, no GPU work authorized by this draft.** Issue #106 tracks this draft. A separate controller/source pin, CPU review and native capability checks must be published before calibration. The current two-versus-C campaign remains in its original checkout with unchanged scientific sources.
+**Prospective registration for Issue #106. No measured result or native runtime capability is claimed.** A separate literal controller/source pin, final source review and native capability checks must be published before calibration. The current two-versus-C campaign remains in its original checkout with unchanged scientific sources.
 
 A is the previously qualified four-physical-warp implementation (56 registers,0 spills); B is the previously qualified two-physical-warp implementation (96 registers,0 spills). Reuse each original source file and require the original PTX/cubin identities. Both have positive fresh/current-C bit-exact qualifications. Preserve both positive summaries, their published revisions, literal12-file controllers, manifest/source identities and matched audits. C remains the unchanged86163ea ELF and supplies fresh untimed reference outputs; it is not a timed backend in this study.
 
