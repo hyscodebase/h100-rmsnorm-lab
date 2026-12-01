@@ -1,6 +1,6 @@
 # Four-physical candidate versus current-C reset-plus-normalization pipeline
 
-State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 12/18; admitted periods: 48/72.
+State: **complete**. Closed pilot: 1/1; accepted successful held-out units: 18/18; admitted periods: 72/72.
 
 A is the unchanged current C extension; B is the qualified four-physical-warp late-rounding candidate. The workload is a reset-plus-normalization composite, with four full output pools totaling 72 GiB and 1,152 reset/norm pairs per graph. This is not isolated operator latency or measured DRAM bandwidth.
 
@@ -12,14 +12,14 @@ Pilot samples calibrate one fixed held-out work count and are reported separatel
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 4/6 | 1.0003 [0.9998, 1.0056] | 1.0003 [0.9997, 1.0057] | 0/6 |
-| 64 | 4/6 | 0.9905 [0.9893, 0.9908] | 0.9905 [0.9892, 0.9908] | 0/6 |
-| 1152 | 4/6 | 0.9892 [0.9879, 0.9893] | 0.9892 [0.9877, 0.9893] | 0/6 |
+| 1 | 6/6 | 1.0003 [0.9992, 1.0056] | 1.0003 [0.9993, 1.0057] | 0/6 |
+| 64 | 6/6 | 0.9898 [0.9891, 0.9908] | 0.9898 [0.9890, 0.9908] | 0/6 |
+| 1152 | 6/6 | 0.9892 [0.9879, 0.9901] | 0.9892 [0.9877, 0.9902] | 0/6 |
 
 The table uses only closed observed seed pairs; n<6 is partial coverage. Brackets show the observed seed minimum and maximum, not an uncertainty interval. Complete telemetry counts require complete coverage in all four measured periods of that unit.
 
-- Pool 1: pending coverage.
-- Pool 64: pending coverage.
-- Pool 1152: pending coverage.
+- Pool 1: criterion not met.
+- Pool 64: criterion not met.
+- Pool 1152: criterion not met.
 
 NVML samples cover their measured periods only; polling gaps, partial/unavailable observations and failed transports remain in raw evidence. Period event seconds are summed measured intervals, not the prospective duration estimate. Source verification compares local bytes against preserved pins; publication Git objects are not re-fetched or rechecked by this offline program.

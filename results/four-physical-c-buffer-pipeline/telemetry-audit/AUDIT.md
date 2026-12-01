@@ -1,12 +1,12 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 12/18 timing units, 48/72 periods, 1433 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **complete**; 18/18 timing units, 72/72 periods, 2152 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 48 | 1433 | 45 | 0.000261093 / 4.15167 | 3.52344 | 4 | 0.00108488 | 0.00290089 |
-| A | 24 | 709 | 24 | 0.000261603 / 4.15167 | 3.52344 | 2 | 0.00108788 | 0.00291317 |
-| B | 24 | 724 | 21 | 0.000260644 / 2.67943 | 2.75408 | 2 | 0.00108189 | 0.00288869 |
+| all | 72 | 2152 | 75 | 0.00026161 / 4.23106 | 4.56098 | 6 | 0.00109342 | 0.00291178 |
+| A | 36 | 1064 | 41 | 0.000262485 / 4.23106 | 4.56098 | 4 | 0.00109925 | 0.00292071 |
+| B | 36 | 1088 | 34 | 0.00026103 / 2.67943 | 2.75408 | 2 | 0.00108762 | 0.0029029 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
