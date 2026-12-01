@@ -1,6 +1,8 @@
 # Current vLLM dispatch scope
 
-**Source snapshot:** `vllm-project/vllm` commit [`62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`](https://github.com/vllm-project/vllm/tree/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca), audited from the pinned local clone. This is static source analysis only; no vLLM runtime, engine route, or GPU path was qualified.
+**Source snapshot:** `vllm-project/vllm` commit [`62d4bc3c7e33b1b6c906e233e6af2d3506c482ca`](https://github.com/vllm-project/vllm/tree/62d4bc3c7e33b1b6c906e233e6af2d3506c482ca), audited from the pinned local clone. The routing findings below are static source analysis; they do not establish a selected default engine route.
+
+**Subsequent direct-operator evidence:** the unmodified current C extension was built and directly invoked on the H100. The [original candidate qualification](../results/current-vllm-qualification/REPORT.md) found normalized-output mismatches; the separate [final-rounding ablation](../results/current-vllm-rounding-ablation/REPORT.md) then qualified both outputs in all 16 registered units. A separately registered [reset-plus-normalization pipeline study](../results/current-c-buffer-pipeline/REPORT.md) is collecting current-C comparisons. These direct `_C::fused_add_rms_norm` observations do not trace IR selection or qualify a full compiled serving engine.
 
 ## Routing inference
 

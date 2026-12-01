@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-01T00:28:09.807526+00:00",
+  "source_files": {
+    "summary": {
+      "path": "results/current-c-buffer-pipeline/summary.json",
+      "sha256": "85bec099d9844ead7df25da918801047724abf05e804b274aa17e24336dbe8e4"
+    },
+    "primary": {
+      "path": "results/current-c-buffer-pipeline/primary.csv",
+      "sha256": "a52611cfa1a09c0ef454470cb13d55ad64ef6e409eb7cf9bb1e7832ebf29506e"
+    },
+    "nvml": {
+      "path": "results/current-c-buffer-pipeline/nvml.csv",
+      "sha256": "2337f811e54e7245a639ebfe78654f10810d4384da67048e5a6aaca0da42a052"
+    },
+    "periods": {
+      "path": "results/current-c-buffer-pipeline/periods.csv",
+      "sha256": "aaf7e3b6e6d7c854ce9b88fb7e048e72d2f5b4b6a467cad9191ce7ace514ccdf"
+    },
+    "plan": {
+      "path": "experiments/current-c-buffer-pipeline/plan.json",
+      "sha256": "ae594f3d61b05865decb47a76ba5de300806cb58e493432cf9c36f06005777cf"
+    },
+    "pipeline_pin": {
+      "path": "results/current-c-buffer-pipeline/PIPELINE_PIN.json",
+      "sha256": "1a1292e977086fcc4ceaa0dc8a6fdafaf9352a0d844b8c4fcbb15006a47569a1"
+    },
+    "timing_pin": {
+      "path": "results/current-c-buffer-pipeline/TIMING_PIN.json",
+      "sha256": "491895bb7e1bdc11214389b67026d127b989d32037c458cdd1099981ae1b4331"
+    },
+    "reporter": {
+      "path": "experiments/current-c-buffer-pipeline/report.py",
+      "sha256": "4a3bca5eee746ee32c7c0998281d319c7391a02d1e30791c860b59c9a6f96421"
+    },
+    "plot": {
+      "path": "experiments/current-c-buffer-pipeline/plot.py",
+      "sha256": "80c8a6737b1d2697e4bf069080b8a1e9dea35b65aa7fbb7c2d766f6eff60833b"
+    }
+  },
+  "input_verification": "All frozen offline reporter exports reproduced byte-for-byte; local source/pin/receipt/artifact audit, no Git/SSH/runtime re-execution",
+  "input_inventory_entries": 340,
+  "source_summary_sha256": "85bec099d9844ead7df25da918801047724abf05e804b274aa17e24336dbe8e4",
+  "source_primary_sha256": "a52611cfa1a09c0ef454470cb13d55ad64ef6e409eb7cf9bb1e7832ebf29506e",
+  "source_nvml_sha256": "2337f811e54e7245a639ebfe78654f10810d4384da67048e5a6aaca0da42a052",
+  "script_sha256": "80c8a6737b1d2697e4bf069080b8a1e9dea35b65aa7fbb7c2d766f6eff60833b",
+  "python_version": "3.13.7",
+  "matplotlib_version": "3.10.8",
+  "caption": "Candidate B versus unchanged current-C implementation A on one H100: 100 times (paired B/A throughput ratio minus one). Every registered seed/pool point is retained separately for wall and CUDA-event throughput. Within each backend the rate is the median of two same-work period rates; no averaging across seeds or confidence intervals are shown. Each graph contains 1,152 reset-plus-normalization pairs. Four output tensors allocate 72 GiB across both implementations regardless of active pool size. Before every normalization, each active slot receives the same immutable random BF16 X/R source pair and shared weight for that seed. This synthetic repeated-source composite is not isolated normalization latency, production engine performance, or measured DRAM bandwidth. The +5% line is a chosen throughput criterion; a recommendation additionally requires both metrics in all six seeds, exactness, headroom and complete period NVML coverage. NVML observations do not establish whole-session utilization or hardware counter causes. Pilot samples are excluded from these held-out points.",
+  "points": [
+    {
+      "pool": 1,
+      "seed": 6601,
+      "wall_ratio_B_over_A": 0.969192377040187,
+      "cuda_ratio_B_over_A": 0.9690733464095543,
+      "wall_gain_percent": -3.0807622959812986,
+      "cuda_gain_percent": -3.0926653590445663,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 6602,
+      "wall_ratio_B_over_A": 0.9717113135795761,
+      "cuda_ratio_B_over_A": 0.9716537624184104,
+      "wall_gain_percent": -2.8288686420423925,
+      "cuda_gain_percent": -2.8346237581589606,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 6603,
+      "wall_ratio_B_over_A": 0.9695992905230234,
+      "cuda_ratio_B_over_A": 0.9695439990246146,
+      "wall_gain_percent": -3.0400709476976595,
+      "cuda_gain_percent": -3.0456000975385367,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 6604,
+      "wall_ratio_B_over_A": 0.9702504369459312,
+      "cuda_ratio_B_over_A": 0.9701894015571116,
+      "wall_gain_percent": -2.974956305406884,
+      "cuda_gain_percent": -2.981059844288836,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 6605,
+      "wall_ratio_B_over_A": 0.9706457763001596,
+      "cuda_ratio_B_over_A": 0.9706169335317607,
+      "wall_gain_percent": -2.935422369984042,
+      "cuda_gain_percent": -2.9383066468239294,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 6606,
+      "wall_ratio_B_over_A": 0.9711986170054486,
+      "cuda_ratio_B_over_A": 0.9711581428551719,
+      "wall_gain_percent": -2.880138299455137,
+      "cuda_gain_percent": -2.884185714482812,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 6601,
+      "wall_ratio_B_over_A": 0.9821159599119381,
+      "cuda_ratio_B_over_A": 0.982166752640144,
+      "wall_gain_percent": -1.788404008806188,
+      "cuda_gain_percent": -1.783324735985603,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 6602,
+      "wall_ratio_B_over_A": 0.9796578496367006,
+      "cuda_ratio_B_over_A": 0.9794879085788528,
+      "wall_gain_percent": -2.034215036329945,
+      "cuda_gain_percent": -2.0512091421147183,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 6603,
+      "wall_ratio_B_over_A": 0.9813851958557034,
+      "cuda_ratio_B_over_A": 0.9812973440518448,
+      "wall_gain_percent": -1.8614804144296615,
+      "cuda_gain_percent": -1.8702655948155233,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 6604,
+      "wall_ratio_B_over_A": 0.9809526051176783,
+      "cuda_ratio_B_over_A": 0.9810241646588107,
+      "wall_gain_percent": -1.9047394882321655,
+      "cuda_gain_percent": -1.8975835341189295,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 6605,
+      "wall_ratio_B_over_A": 0.9746979803443022,
+      "cuda_ratio_B_over_A": 0.9745880479948742,
+      "wall_gain_percent": -2.5302019655697783,
+      "cuda_gain_percent": -2.5411952005125804,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 6606,
+      "wall_ratio_B_over_A": 0.9812029854247691,
+      "cuda_ratio_B_over_A": 0.9811205372814336,
+      "wall_gain_percent": -1.8797014575230864,
+      "cuda_gain_percent": -1.8879462718566442,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 6601,
+      "wall_ratio_B_over_A": 0.9798425877699563,
+      "cuda_ratio_B_over_A": 0.9798344123058705,
+      "wall_gain_percent": -2.0157412230043747,
+      "cuda_gain_percent": -2.016558769412946,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 6602,
+      "wall_ratio_B_over_A": 0.9782857226896513,
+      "cuda_ratio_B_over_A": 0.9782529495380808,
+      "wall_gain_percent": -2.1714277310348695,
+      "cuda_gain_percent": -2.174705046191916,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 6603,
+      "wall_ratio_B_over_A": 0.9794910077480358,
+      "cuda_ratio_B_over_A": 0.9794184543205766,
+      "wall_gain_percent": -2.050899225196423,
+      "cuda_gain_percent": -2.0581545679423385,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 6604,
+      "wall_ratio_B_over_A": 0.9797569259114669,
+      "cuda_ratio_B_over_A": 0.9798271848598368,
+      "wall_gain_percent": -2.0243074088533097,
+      "cuda_gain_percent": -2.0172815140163225,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 6605,
+      "wall_ratio_B_over_A": 0.9794755331863401,
+      "cuda_ratio_B_over_A": 0.97946826552839,
+      "wall_gain_percent": -2.0524466813659936,
+      "cuda_gain_percent": -2.0531734471610052,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 6606,
+      "wall_ratio_B_over_A": 0.9782968295935698,
+      "cuda_ratio_B_over_A": 0.9782647704831636,
+      "wall_gain_percent": -2.1703170406430217,
+      "cuda_gain_percent": -2.1735229516836374,
+      "telemetry_complete": false
+    }
+  ],
+  "points_per_panel": 18,
+  "panels": [
+    "wall_gain_percent",
+    "cuda_gain_percent"
+  ],
+  "gain_formula": "100 * (B/A - 1)",
+  "chosen_gain_criterion_percent": 5,
+  "constant_output_allocation_bytes": 77309411328,
+  "seed_averages_shown": false,
+  "confidence_intervals_shown": false,
+  "independent_sample_claim": false,
+  "measured_dram_bandwidth_claim": false,
+  "production_engine_claim": false,
+  "recommendations": [
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 1
+    },
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 64
+    },
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 1152
+    }
+  ],
+  "output_sha256": {
+    "current-c-buffer-pipeline-gains.png": "76125590040a344506f718bf7a7ee28910431d624ed89a11a11b495cb71a58dd",
+    "current-c-buffer-pipeline-gains.svg": "988c3c9c957e017f462658e280b1982417c0c18ca9994ce55701d3c501b54c6b"
+  }
+}
