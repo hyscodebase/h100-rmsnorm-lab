@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "study_id": "four-vs-two-physical-packing-pipeline-20261201",
+  "generated_utc": "2026-12-01T08:40:45.297067+00:00",
+  "source_files": {
+    "summary": {
+      "path": "results/four-two-packing-pipeline/summary.json",
+      "sha256": "50c2087db35cf9a0b338f037e01d3202e322bbc853d745ce90986c1b2ebf713e"
+    },
+    "primary": {
+      "path": "results/four-two-packing-pipeline/primary.csv",
+      "sha256": "20ef5d206dd5c612c96cf1f4b1a0e6195b7b0e10a3edcb074840582cc18833a5"
+    },
+    "nvml": {
+      "path": "results/four-two-packing-pipeline/nvml.csv",
+      "sha256": "69fbcc2281f609a417a3493fad14cf94b12ff94ddea23cd406596143b8505bcc"
+    },
+    "periods": {
+      "path": "results/four-two-packing-pipeline/periods.csv",
+      "sha256": "bdc01e40e31984bd1b1fee2ebb93abd32a6f0a55aa32cebffc9139e3b60e592d"
+    },
+    "plan": {
+      "path": "experiments/four-two-packing-pipeline/plan.json",
+      "sha256": "f9ed30310e427371a156524fcef923682210e053e4553c7ad76705f7204e8a48"
+    },
+    "pipeline_pin": {
+      "path": "results/four-two-packing-pipeline/PIPELINE_PIN.json",
+      "sha256": "be80d68ac531b8959bd3f3bd16bdf121a5449d71aae7a13d0bccb987dec4587e"
+    },
+    "timing_pin": {
+      "path": "results/four-two-packing-pipeline/TIMING_PIN.json",
+      "sha256": "e924caf812a450b33567a2d46f6fa27f7eef1ebd829f112e18554e1c57618ad8"
+    },
+    "reporter": {
+      "path": "experiments/four-two-packing-pipeline/report.py",
+      "sha256": "5db3dfc35ba163da9d037e31a50e8256d8e65b3d8c24167a8da7fa38aa28cc4e"
+    },
+    "plot": {
+      "path": "analysis/packing-figures/plot.py",
+      "sha256": "61624d19b19263e5d493b106a839b9c1ab6d5cfb53ccf5758204e48d75812f30"
+    }
+  },
+  "input_verification": "All frozen offline reporter exports reproduced byte-for-byte; local source/pin/receipt/artifact audit, no Git/SSH/runtime re-execution",
+  "input_inventory_entries": 423,
+  "source_summary_sha256": "50c2087db35cf9a0b338f037e01d3202e322bbc853d745ce90986c1b2ebf713e",
+  "source_primary_sha256": "20ef5d206dd5c612c96cf1f4b1a0e6195b7b0e10a3edcb074840582cc18833a5",
+  "source_nvml_sha256": "69fbcc2281f609a417a3493fad14cf94b12ff94ddea23cd406596143b8505bcc",
+  "script_sha256": "61624d19b19263e5d493b106a839b9c1ab6d5cfb53ccf5758204e48d75812f30",
+  "python_version": "3.13.7",
+  "matplotlib_version": "3.10.8",
+  "caption": "Two-physical packing B versus four-physical packing A on one H100, with unchanged current C used only for untimed exact references. Points are100*(paired B/A throughput ratio-1), separately for wall and CUDA-event clocks, six matched seeds and three pools. Both candidates retain their historical source/PTX/cubin/resource identities. Each graph contains1152reset+norm pairs; four output tensors allocate72GiB regardless of active pool. Repeated immutable BF16 sources and shared weights are copied before every norm. The +5% B criterion is B/A>=1.05; the +5% A criterion is B/A<=1/1.05 (about-4.762% on this plotted axis). Either engineering preference also needs both metrics for all six seeds, exactness, headroom and complete telemetry. No seed averages, independent-sample confidence intervals, isolated normalization, serving, HBM-bandwidth or hardware-causal claim is made. Packing changes map, per-thread work and register allocation together. Static PTX sites are not dynamic instructions. Pilot calibration is excluded.",
+  "points": [
+    {
+      "pool": 1,
+      "seed": 7701,
+      "wall_ratio_B_over_A": 0.9711734786411889,
+      "cuda_ratio_B_over_A": 0.9711761278737862,
+      "wall_gain_percent": -2.882652135881114,
+      "cuda_gain_percent": -2.8823872126213845,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7702,
+      "wall_ratio_B_over_A": 0.9644987056458907,
+      "cuda_ratio_B_over_A": 0.964458062016171,
+      "wall_gain_percent": -3.5501294354109314,
+      "cuda_gain_percent": -3.5541937983828986,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7703,
+      "wall_ratio_B_over_A": 0.9722407120674685,
+      "cuda_ratio_B_over_A": 0.9722485359363733,
+      "wall_gain_percent": -2.7759287932531462,
+      "cuda_gain_percent": -2.775146406362672,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7704,
+      "wall_ratio_B_over_A": 0.9658020695541318,
+      "cuda_ratio_B_over_A": 0.9657843942414421,
+      "wall_gain_percent": -3.4197930445868163,
+      "cuda_gain_percent": -3.4215605758557865,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7705,
+      "wall_ratio_B_over_A": 0.9745098674544047,
+      "cuda_ratio_B_over_A": 0.9745147471279936,
+      "wall_gain_percent": -2.549013254559529,
+      "cuda_gain_percent": -2.5485252872006425,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7706,
+      "wall_ratio_B_over_A": 0.9644068771207986,
+      "cuda_ratio_B_over_A": 0.9642200345497879,
+      "wall_gain_percent": -3.5593122879201355,
+      "cuda_gain_percent": -3.5779965450212114,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7701,
+      "wall_ratio_B_over_A": 0.9645142601593596,
+      "cuda_ratio_B_over_A": 0.9644492489165197,
+      "wall_gain_percent": -3.5485739840640407,
+      "cuda_gain_percent": -3.555075108348027,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7702,
+      "wall_ratio_B_over_A": 0.9567075663896639,
+      "cuda_ratio_B_over_A": 0.9566581502636248,
+      "wall_gain_percent": -4.329243361033608,
+      "cuda_gain_percent": -4.334184973637523,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7703,
+      "wall_ratio_B_over_A": 0.966746997389815,
+      "cuda_ratio_B_over_A": 0.966649421270598,
+      "wall_gain_percent": -3.3253002610185045,
+      "cuda_gain_percent": -3.3350578729401947,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7704,
+      "wall_ratio_B_over_A": 0.9544775245172649,
+      "cuda_ratio_B_over_A": 0.9544215745532769,
+      "wall_gain_percent": -4.552247548273513,
+      "cuda_gain_percent": -4.557842544672308,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7705,
+      "wall_ratio_B_over_A": 0.967675414000699,
+      "cuda_ratio_B_over_A": 0.9676245263817188,
+      "wall_gain_percent": -3.232458599930099,
+      "cuda_gain_percent": -3.237547361828119,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7706,
+      "wall_ratio_B_over_A": 0.9545395254993629,
+      "cuda_ratio_B_over_A": 0.9544717336856772,
+      "wall_gain_percent": -4.546047450063706,
+      "cuda_gain_percent": -4.552826631432283,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7701,
+      "wall_ratio_B_over_A": 0.9655730267473825,
+      "cuda_ratio_B_over_A": 0.9655761629081813,
+      "wall_gain_percent": -3.4426973252617454,
+      "cuda_gain_percent": -3.442383709181873,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7702,
+      "wall_ratio_B_over_A": 0.9571055477582882,
+      "cuda_ratio_B_over_A": 0.9569462197967413,
+      "wall_gain_percent": -4.2894452241711845,
+      "cuda_gain_percent": -4.305378020325867,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7703,
+      "wall_ratio_B_over_A": 0.9661112660941336,
+      "cuda_ratio_B_over_A": 0.9659980565639449,
+      "wall_gain_percent": -3.388873390586644,
+      "cuda_gain_percent": -3.4001943436055115,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7704,
+      "wall_ratio_B_over_A": 0.9548859587978196,
+      "cuda_ratio_B_over_A": 0.9548178397026914,
+      "wall_gain_percent": -4.511404120218043,
+      "cuda_gain_percent": -4.518216029730859,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7705,
+      "wall_ratio_B_over_A": 0.9670544492269317,
+      "cuda_ratio_B_over_A": 0.96700726274747,
+      "wall_gain_percent": -3.2945550773068266,
+      "cuda_gain_percent": -3.2992737252530047,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7706,
+      "wall_ratio_B_over_A": 0.9592255143710968,
+      "cuda_ratio_B_over_A": 0.9591905241019758,
+      "wall_gain_percent": -4.077448562890318,
+      "cuda_gain_percent": -4.0809475898024195,
+      "telemetry_complete": false
+    }
+  ],
+  "points_per_panel": 18,
+  "panels": [
+    "wall_gain_percent",
+    "cuda_gain_percent"
+  ],
+  "gain_formula": "100 * (B/A - 1)",
+  "chosen_gain_criterion_percent": 5,
+  "reciprocal_B_over_A_threshold": 0.9523809523809523,
+  "constant_output_allocation_bytes": 77309411328,
+  "seed_averages_shown": false,
+  "confidence_intervals_shown": false,
+  "independent_sample_claim": false,
+  "measured_dram_bandwidth_claim": false,
+  "production_engine_claim": false,
+  "cross_study_causal_warp_count_claim": false,
+  "recommendations": [
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 1,
+      "preferred_packing": "pending_or_ineligible"
+    },
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 64,
+      "preferred_packing": "pending_or_ineligible"
+    },
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 1152,
+      "preferred_packing": "pending_or_ineligible"
+    }
+  ],
+  "output_sha256": {
+    "four-two-packing-pipeline-gains.png": "6260874f1bce26ef9a37cf2b108af9a72076ac1f2c5e85543ad82cfab1d3ecee",
+    "four-two-packing-pipeline-gains.svg": "20b39e81fc82e1f29fdc0bb47df99dd5f748d397e35da176507829933187680b"
+  }
+}
