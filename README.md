@@ -1,6 +1,6 @@
 # H100 RMSNorm Lab
 
-**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [H100 measurements and offline verifier (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
+**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [Latest current-C evidence and offline verifier (ZIP)](output/bundles/four-physical-current-c-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
 The **four-physical-warp candidate completed all 18 current-C comparison units and 72 measured periods**, with 72 GiB allocated across both implementations. Across six matched seeds, median wall-throughput changes at active pool sizes 1/64/1152 were **+0.03% / −1.02% / −1.08%**. Every output check passed, but no pool met the chosen +5% gain criterion: retain the unchanged C baseline for this tested workload. [Every seed, original records and portable verifier](results/four-physical-c-buffer-pipeline/REPORT.md) · [Resource and sensor-quality audit](results/four-physical-c-buffer-pipeline/telemetry-audit/AUDIT.md) · [Internal review and reproduction](results/four-physical-c-buffer-pipeline/FINAL_REVIEW.json)
 
