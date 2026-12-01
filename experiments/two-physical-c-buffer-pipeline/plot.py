@@ -19,7 +19,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 RESULT = ROOT / 'results/two-physical-c-buffer-pipeline'
 NAME = 'two-physical-c-buffer-pipeline-gains'
-REPORTER_SHA256 = '40e2b566e7ef6a529c67bb5bb6c4751a95e8bb68a6206db41818355d3fee33ac'
+REPORTER_SHA256 = 'c07fade1c62f678a6de3932393393dc4201429686170f6eb038d3a1befab54ed'
 COLORS = {1:'#0072B2',64:'#D55E00',1152:'#009E73'}
 MARKERS = {1:'o',64:'s',1152:'D'}
 SEEDS = list(range(7601,7607))

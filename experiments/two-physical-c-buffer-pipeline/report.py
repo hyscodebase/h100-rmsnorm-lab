@@ -396,6 +396,10 @@ def audit_stage(reader, plan, inputs, stage_dir, config_path, canonical_dir, sta
             require(k.sha(reader.read(directory/name)) == digest, 'Original transport bytes changed: '+name)
         require(reader.json(directory/'request.json') == c.request_for(plan,config,binding,*job)
                 and reader.json(directory/'ssh.json') == dict(returncode=0,timed_out=False), 'Request/SSH status differs')
+        if any((directory/name).exists() for name in ('original-failure','recovery','RECONCILIATION.json')):
+            from recovery_audit import audit_reconciliation
+            reader.read(Path(__file__).with_name("recovery_audit.py"))
+            row['transport_recovered'] = audit_reconciliation(directory,reader,c.request_for(plan,config,binding,*job),receipt)
         files = c.unpack(reader.read(directory/'ssh.stdout.tar.gz'))
         for name,data in files.items():
             if name.endswith('.json'): strict_json(data)
