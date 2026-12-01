@@ -28,6 +28,7 @@ def main():
     colors={1:'#0072B2',64:'#D55E00',1152:'#009E73'}
     markers={1:'o',64:'s',1152:'D'}
     fig,axes=plt.subplots(1,2,figsize=(11,4.6),sharey=True)
+    limit=max(1.25,max(abs(100*r[c+'_fractional_change']) for r in data['rows'] for c in ('wall','cuda_event'))*1.15)
     for ax,clock,title in zip(axes,('wall','cuda_event'),('Wall clock','CUDA events')):
         for pool,offset in ((1,-.16),(64,0),(1152,.16)):
             rows=[r for r in data['rows'] if r['pool']==pool]
@@ -36,7 +37,7 @@ def main():
                 color=colors[pool],marker=markers[pool],s=46,label=f'Pool {pool}',zorder=3)
         ax.axhline(0,color='#333333',linewidth=.8)
         for y in (-1,1):ax.axhline(y,color='#777777',linestyle='--',linewidth=1)
-        ax.set(title=title,xlabel='Matched input seed (7701–7706)',xticks=range(1,7),ylim=(-1.25,1.25))
+        ax.set(title=title,xlabel='Matched input seed',xticks=range(1,7),xticklabels=range(7701,7707),ylim=(-limit,limit))
         ax.grid(axis='y',alpha=.2)
     axes[0].set_ylabel('Change in B/A throughput ratio (%)')
     axes[1].legend(loc='lower left',frameon=False)
