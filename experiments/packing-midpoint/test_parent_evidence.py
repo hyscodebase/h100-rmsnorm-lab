@@ -38,6 +38,12 @@ class ParentCPU(unittest.TestCase):
                 protocol.verify_positive_prerequisite(protocol.load_plan())
             read.assert_not_called(); git.assert_not_called()
 
+    def test_outer_true_cannot_override_false_embedded_design(self):
+        import protocol
+        plan = protocol.load_plan(); plan['registered'] = True
+        with self.assertRaisesRegex(ValueError, 'registered=false'):
+            protocol.require_registered(plan)
+
     def test_closed_bytes_and_literal_publication_are_both_required(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory); _, metadata = self.fixture(root)

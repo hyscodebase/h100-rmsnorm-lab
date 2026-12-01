@@ -144,7 +144,7 @@ def validate_plan(plan: dict) -> dict:
 
 def require_registered(plan: dict) -> None:
     validate_plan(plan)
-    if plan.get("registered") is not True:
+    if plan.get("registered") is not True or plan["row_factorial"].get("registered") is not True:
         raise ValueError("Draft C-buffer pipeline has registered=false; runtime path is disabled")
     parent=plan['row_factorial']['registration']
     if (parent.get('prior_direct_summary_sha256')!='50c2087db35cf9a0b338f037e01d3202e322bbc853d745ce90986c1b2ebf713e'
