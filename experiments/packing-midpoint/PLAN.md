@@ -1,6 +1,6 @@
 # Paired1024/2048-row packing midpoint follow-up
 
-Draft registered=false. No source pin, native qualification, positive pilot or GPU measurement exists. Issue115 tracks this new cohort. The active512/2048-row study retains its exact14 controls and native checkout.
+Registered prospective protocol after the preceding512/2048-row cohort closed18units/144periods and its source/raw audit was reviewed. Issue115 tracks this new cohort. Literal final parent summary/publication are bound in design.json. A new15-control source pin and actual native/pilot proofs are required before held-out measurements; published proof files record the chronology. Final report packaging/merge of the preceding closed cohort may overlap the next separately guarded pilot, without editing either frozen controller.
 
 ## Question and selection scope
 
