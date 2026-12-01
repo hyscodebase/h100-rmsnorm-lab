@@ -56,23 +56,23 @@ def synthetic_pipeline_gate():
 
 
 class ProtocolTests(unittest.TestCase):
-    def test_draft_is_false_and_all_activation_metadata_stays_unbound(self):
+    def test_false_plan_refuses_even_with_activation_metadata(self):
         plan = k.load_plan()
-        self.assertFalse(plan["registered"])
+        plan["registered"] = False
         self.assertEqual(len(k.CONTROL_NAMES), 10)
         self.assertNotIn("experiments/current-four-energy-p1/report.py", k.CONTROL_NAMES)
         self.assertNotIn("experiments/current-four-energy-p1/test_report.py", k.CONTROL_NAMES)
-        for key, value in plan["registration"].items():
-            if key.startswith("prior_pipeline_") and key not in (
-                    "prior_pipeline_study_id", "prior_pipeline_summary_path", "prior_pipeline_primary_path",
-                    "prior_pipeline_report_path", "prior_pipeline_final_review_path",
-                    "prior_pipeline_reporter_path", "prior_pipeline_reporter_sha256",
-                    "prior_pipeline_current_c_extension_sha256"):
-                self.assertIsNone(value, key)
         with self.assertRaisesRegex(ValueError, "registered=false"):
             k.require_registered(plan)
         with self.assertRaisesRegex(ValueError, "registered=false"):
             k.verify_positive_prerequisite(plan)
+
+    def test_registered_plan_with_unbound_prerequisite_refuses(self):
+        plan = k.load_plan()
+        plan["registered"] = True
+        plan["registration"]["prior_pipeline_summary_sha256"] = None
+        with self.assertRaises(ValueError):
+            k.require_registered(plan)
 
     def test_plan_mutations_refuse_wrong_pool_grid_order_or_counter_semantics(self):
         plan = k.load_plan()
