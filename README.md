@@ -1,6 +1,13 @@
 # H100 RMSNorm Lab
 
-**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [Latest current-C evidence and offline verifier (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
+**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [Latest current-C evidence and offline verifier (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
+
+The **same-run four-vs-two packing comparison completed18/18 units and72 periods** with72GiB allocated. Four packing was faster than two packing in every measured pair; median wall-throughput advantages at pools1/64/1152 were **3.25% /4.10% /3.91%**. No pool met the chosen consistent5% rule, so no new engineering preference is admitted. Both original binaries and all output checks passed. [Every paired seed and original records](results/four-two-packing-pipeline/REPORT.md) · [Sensor-quality audit](results/four-two-packing-pipeline/telemetry-audit/AUDIT.md) · [Static compiled evidence](results/four-two-packing-pipeline/static-artifacts/README.md)
+
+![Every paired seed in the direct packing comparison](results/four-two-packing-pipeline/figures/four-two-packing-pipeline-gains.png)
+
+This direct synthetic comparison collected37.98 CUDA-event minutes and2,227 valid NVML points (100% point-median utilization,73.38GiB peak);57periods had incomplete sampling coverage. Packing changes mapping, per-thread work and register allocation together, so these observations do not isolate a warp-count or register-pressure cause. A separately registered [exact-input remeasurement](https://github.com/hyscodebase/h100-rmsnorm-lab/issues/108) retains the original source/seeds/orders/work and checks input/reference hashes before comparing clocks.
+
 
 The **four-physical-warp candidate completed all 18 current-C comparison units and 72 measured periods**, with 72 GiB allocated across both implementations. Across six matched seeds, median wall-throughput changes at active pool sizes 1/64/1152 were **+0.03% / −1.02% / −1.08%**. Every output check passed, but no pool met the chosen +5% gain criterion: retain the unchanged C baseline for this tested workload. [Every seed, original records and portable verifier](results/four-physical-c-buffer-pipeline/REPORT.md) · [Resource and sensor-quality audit](results/four-physical-c-buffer-pipeline/telemetry-audit/AUDIT.md) · [Internal review and reproduction](results/four-physical-c-buffer-pipeline/FINAL_REVIEW.json)
 

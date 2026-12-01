@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULT = ROOT/'results/four-two-packing-pipeline'
-REPORTER_SHA256 = '40e2b566e7ef6a529c67bb5bb6c4751a95e8bb68a6206db41818355d3fee33ac'
+REPORTER_SHA256 = '5db3dfc35ba163da9d037e31a50e8256d8e65b3d8c24167a8da7fa38aa28cc4e'
 RESOURCE_FIELDS = ('utilization_percent','memory_utilization_percent','power_watts',
                    'memory_used_bytes','memory_total_bytes','memory_free_bytes',
                    'temperature_c','sm_clock_mhz')
@@ -32,7 +32,7 @@ LIMITS = [
     'Resource summaries use each finite present field and state its count; absent/partial values are never filled with zero.',
     'Calling-thread CPU covers the replay loop and inter-burst bookkeeping. Process CPU also includes other process threads and can exceed wall time.',
     'Frozen scientific eligibility and coverage decisions remain unchanged; this is a descriptive sensor-quality audit.',
-    'This is the two-physical-candidate versus current-C study; no cross-study causal attribution to warp count is made.',
+    'This is the same-run four-versus-two packing study; no cross-study causal attribution to warp count is made.',
 ]
 
 
