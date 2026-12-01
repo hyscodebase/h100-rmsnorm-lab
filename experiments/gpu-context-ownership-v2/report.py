@@ -144,7 +144,7 @@ def csv_bytes(rows):
 
 def build(root=ROOT,result=RESULT):
     reader=Reader(root);result=Path(result);plan,proof=source_inputs(reader,result)
-    for directory in ('preflight','post-closure'):
+    for directory in ('preflight','post-closure','monitoring'):
         base=reader.root/result/directory
         if base.exists():
             for path in sorted(base.rglob('*')):
