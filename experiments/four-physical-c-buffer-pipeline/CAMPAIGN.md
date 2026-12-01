@@ -1,6 +1,8 @@
 # 로컬 실행 조정기: 등록된 유한 단위 실행
 
-`plan.json`은 `registered=false`인 조건부 준비 코드다. 새 4-warp 후보의 16개 전체 자격 검증이 통과·공개·검토된 후, 필요한 publication/SHA와 실제 PIPELINE_PIN 및 검토 설정을 갖춰야 활성화할 수 있다. 현재 `--pilot`과 `--run` 모두 설정·상태·SSH 접근 전에 거부한다. 이 문서는 사용법이며 파일럿, H100 자원 사용, 처리량 또는 정확도 결과를 뜻하지 않는다. 과학적 범위와 고정 설계는 [PLAN.md](PLAN.md)에 있다.
+`plan.json`은 `registered=true`로 등록되어 있다. 새 4-warp 후보의 16개 전체 자격 검증과 독립 검토를 완료하고, 실제 PIPELINE_PIN·검토 설정·양성 파일럿·TIMING_PIN을 공개한 뒤 held-out 측정을 시작했다. 최신 완료 수와 측정값은 [결과 보고서](../../results/four-physical-c-buffer-pipeline/REPORT.md)와 [원자료를 검증한 요약](../../results/four-physical-c-buffer-pipeline/summary.json)에 기록한다. 이 문서는 실행·중단·재개 방법을 설명한다. 과학적 범위와 고정 설계는 [PLAN.md](PLAN.md)에 있다.
+
+자격 검증 원자료 revision은 `e06a81d0d58ea851757879a8e0a1a326dd202fa3`, 실행 소스 revision은 `005f08eccf1f9d4e76c7bd3452e64f6e2041c017`이다. 파일럿 seed 7100의 공개 revision은 `494406e2a73df00b6d7e158f6af03d72b660b119`, 고정 작업량 B=78의 TIMING_PIN 공개 revision은 `0a9c82477bf0517e989459ec6a51e084adba6d69`이다. 파일럿과 held-out 측정은 별도로 집계하며, 부분 결과로 최종 채택 결론을 내리지 않는다.
 
 이 조정기는 원격 **public `cli.py qualify` 한 건만** 실행한 뒤 실제 종료 JSON과 모든 선언된 컴파일 산출물을 가져온다. `_worker` 직접 호출이나 외부 `flock`, 원격 반복 대기열은 사용하지 않는다. Mac이 끊기면 다음 단위는 시작되지 않는다. 이미 시작한 단위는 public supervisor의 유한 종료 절차를 따른다.
 
@@ -8,7 +10,7 @@
 
 등록 전에는 새 4-warp 자격 검증의 공개·검토된 16개 양성 종료 결과와 보고서, 동일한 원본 C ELF/빌드 근거, 독립 matched audit, 4-warp 검증의 SOURCE_PIN과 이 파이프라인의 PIPELINE_PIN을 준비해야 한다. 기존 8-warp 후보의 양성 결과만으로 실행하지 않는다. SOURCE_PIN은 앞선 4-warp 자격 검증의 핀이며 이 파이프라인의 핀으로 대체하지 않는다. PIPELINE_PIN에는 CLI·공용 잠금·조정기를 포함한 과학 실행 파일의 실제 Git 바이트가 포함되어야 한다. 핀 자체의 SHA를 자신이 해시하는 plan에 넣는 순환 참조는 만들지 않는다.
 
-`ablation_summary`, `matched_audit`, `ablation_pin_sha256` 등 기존 public 인자·필드 이름은 전송 호환을 위해 유지한다. 이 이름이 가리키는 입력은 새 4-warp 검증 자료이며 기존 8-warp 자료로 대신할 수 없다. 두 구현·72 GiB 고정 할당·P=1/64/1152·R8·1152 reset/norm 쌍·2304 kernel node와 센서 방식은 기존 실험과 같다. B는 새 4-warp 후보이며 reset kernel은 8-warp다. 성능이나 더 높은 자원 사용을 아직 확인했다는 뜻이 아니다.
+`ablation_summary`, `matched_audit`, `ablation_pin_sha256` 등 기존 public 인자·필드 이름은 전송 호환을 위해 유지한다. 이 이름이 가리키는 입력은 새 4-warp 검증 자료이며 기존 8-warp 자료로 대신할 수 없다. 두 구현·72 GiB 고정 할당·P=1/64/1152·R8·1152 reset/norm 쌍·2304 kernel node와 센서 방식은 기존 실험과 같다. B는 새 4-warp 후보이며 reset kernel은 8-warp다. 실제 성능·자원 관측은 위 결과 보고서를 따른다.
 
 `campaign-config.example.json`은 `reviewed=false`와 `REPLACE` 경로로 실행을 거부한다. 별도 설정 파일에 실제 경로와 검토 링크를 넣고 검토한다. 비밀번호·토큰·개인 키를 넣지 않는다. 로컬 입력·상태·출력은 이 checkout 안의 절대 경로이며, 검토된 입력은 조정기의 가변 출력 폴더와 분리한다. 원격 lab·주 환경은 고정이고, `upstream_source`만 정확한 `/tmp/h100-vllm034-cu126/src/vllm` 경로를 예외로 허용한다. 나머지는 전용 Data 경로 안에 둔다.
 
@@ -31,7 +33,7 @@ python3 -B experiments/four-physical-c-buffer-pipeline/campaign.py --config /ABS
 python3 -B experiments/four-physical-c-buffer-pipeline/campaign.py --config /ABSOLUTE/REVIEWED/config.json --resume
 ```
 
-`--pause`는 현재 단위의 원본 수신·검증·원자적 저장 후 다음 단위 전에 적용된다. `--resume`은 공통 PAUSED 표시만 지우며 실행을 시작하거나 실패 기록을 삭제하지 않는다. 등록·검토 후의 실행 명령은 `--pilot` 또는 `--run`이다. 이 문서 작성 시 두 실행 경로는 실행하지 않았다.
+`--pause`는 현재 단위의 원본 수신·검증·원자적 저장 후 다음 단위 전에 적용된다. `--resume`은 공통 PAUSED 표시만 지우며 실행을 시작하거나 실패 기록을 삭제하지 않는다. 등록·검토 후의 실행 명령은 `--pilot` 또는 `--run`이다. 이미 완료한 파일럿을 다시 실행하거나 새 조정기를 중복 실행하지 않는다. 재개할 때는 기존 설정과 상태를 먼저 확인한다.
 
 재개 시 원래 binding, 동일 config/plan/핀/manifest/의존 소스, 닫힌 receipt, SSH 원본 archive, 추출 파일, canonical JSON과 산출물 해시를 다시 확인한다. 중간 종료·오류·불명확한 진행 상태·고아 파일은 보존하고 자동 재시도하지 않는다. 원격 단위 디렉터리도 이미 있으면 덮어쓰지 않는다. 검토 없이 상태를 지워 GPU 작업을 다시 제출하지 않는다.
 
