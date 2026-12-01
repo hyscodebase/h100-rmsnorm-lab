@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "study_id": "two-physical-current-c-buffer-pipeline-20261201",
+  "generated_utc": "2026-12-01T07:55:34.063427+00:00",
+  "source_files": {
+    "summary": {
+      "path": "results/two-physical-c-buffer-pipeline/summary.json",
+      "sha256": "e65cd6f535754856ee2b8c3aa3710b2deb1e231990c1d633472448a501becadb"
+    },
+    "primary": {
+      "path": "results/two-physical-c-buffer-pipeline/primary.csv",
+      "sha256": "df7d22128bbba92ca287fb939aaf8a84e6cf52f11bd8723597968dd162bdb864"
+    },
+    "nvml": {
+      "path": "results/two-physical-c-buffer-pipeline/nvml.csv",
+      "sha256": "f14feb7b0b6af0001380d4c6858bd071c73e2f639de0521cd8df745f5b0d929f"
+    },
+    "periods": {
+      "path": "results/two-physical-c-buffer-pipeline/periods.csv",
+      "sha256": "40536f7a494be46dcf13c44fcc3f3656354c77412c6e982ae27a9aab034bfa5e"
+    },
+    "plan": {
+      "path": "experiments/two-physical-c-buffer-pipeline/plan.json",
+      "sha256": "522231e4351d111e9ef88cf38eed13a68d6c2c904f153c8b2115ac1410743a5e"
+    },
+    "pipeline_pin": {
+      "path": "results/two-physical-c-buffer-pipeline/PIPELINE_PIN.json",
+      "sha256": "f74fda3239d68340dfabadc44fdbfd7bf71908308e7cf9b462dd5d68a4fe04f9"
+    },
+    "timing_pin": {
+      "path": "results/two-physical-c-buffer-pipeline/TIMING_PIN.json",
+      "sha256": "8a452739fafd9e6e7a673249e52ee025717f6af89180d00e657032b393e61a95"
+    },
+    "reporter": {
+      "path": "experiments/two-physical-c-buffer-pipeline/report.py",
+      "sha256": "c07fade1c62f678a6de3932393393dc4201429686170f6eb038d3a1befab54ed"
+    },
+    "plot": {
+      "path": "experiments/two-physical-c-buffer-pipeline/plot.py",
+      "sha256": "775848ca07200b0f234f03b18df60add878f8ce412f027e8e72b44df4b657866"
+    }
+  },
+  "input_verification": "All frozen offline reporter exports reproduced byte-for-byte; local source/pin/receipt/artifact audit, no Git/SSH/runtime re-execution",
+  "input_inventory_entries": 356,
+  "source_summary_sha256": "e65cd6f535754856ee2b8c3aa3710b2deb1e231990c1d633472448a501becadb",
+  "source_primary_sha256": "df7d22128bbba92ca287fb939aaf8a84e6cf52f11bd8723597968dd162bdb864",
+  "source_nvml_sha256": "f14feb7b0b6af0001380d4c6858bd071c73e2f639de0521cd8df745f5b0d929f",
+  "script_sha256": "775848ca07200b0f234f03b18df60add878f8ce412f027e8e72b44df4b657866",
+  "python_version": "3.13.7",
+  "matplotlib_version": "3.10.8",
+  "caption": "Two-physical-warp candidate B versus unchanged current-C implementation A on one H100: 100 times (paired B/A throughput ratio minus one). Every registered seed/pool point is retained separately for wall and CUDA-event throughput. Within each backend the rate is the median of two same-work period rates; no averaging across seeds or confidence intervals are shown. Each graph contains 1,152 reset-plus-normalization pairs. Four output tensors allocate 72 GiB across both implementations regardless of active pool size. Before every normalization, each active slot receives the same immutable random BF16 X/R source pair and shared weight for that seed. This synthetic repeated-source composite is not isolated normalization latency, production engine performance, or measured DRAM bandwidth. The +5% line is a chosen throughput criterion; a recommendation additionally requires both metrics in all six seeds, exactness, headroom and complete period NVML coverage. NVML observations do not establish whole-session utilization or hardware counter causes. Pilot samples are excluded from these held-out points. The direct comparison is two-physical candidate versus current C; no cross-study causal attribution to warp count is made.",
+  "points": [
+    {
+      "pool": 1,
+      "seed": 7601,
+      "wall_ratio_B_over_A": 0.9732514625420073,
+      "cuda_ratio_B_over_A": 0.9730758293188672,
+      "wall_gain_percent": -2.674853745799266,
+      "cuda_gain_percent": -2.692417068113284,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7602,
+      "wall_ratio_B_over_A": 0.976428548276705,
+      "cuda_ratio_B_over_A": 0.9763866165335136,
+      "wall_gain_percent": -2.3571451723295,
+      "cuda_gain_percent": -2.361338346648645,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7603,
+      "wall_ratio_B_over_A": 0.9743247885723859,
+      "cuda_ratio_B_over_A": 0.9743599733729847,
+      "wall_gain_percent": -2.5675211427614086,
+      "cuda_gain_percent": -2.5640026627015255,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7604,
+      "wall_ratio_B_over_A": 0.9754277521480843,
+      "cuda_ratio_B_over_A": 0.9754173241972097,
+      "wall_gain_percent": -2.4572247851915696,
+      "cuda_gain_percent": -2.4582675802790277,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7605,
+      "wall_ratio_B_over_A": 0.971795960591117,
+      "cuda_ratio_B_over_A": 0.9716966044175951,
+      "wall_gain_percent": -2.8204039408883053,
+      "cuda_gain_percent": -2.830339558240491,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1,
+      "seed": 7606,
+      "wall_ratio_B_over_A": 0.9743911926131411,
+      "cuda_ratio_B_over_A": 0.9743774422134062,
+      "wall_gain_percent": -2.560880738685889,
+      "cuda_gain_percent": -2.5622557786593836,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7601,
+      "wall_ratio_B_over_A": 0.9503878968808488,
+      "cuda_ratio_B_over_A": 0.9502948957819471,
+      "wall_gain_percent": -4.961210311915121,
+      "cuda_gain_percent": -4.970510421805285,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7602,
+      "wall_ratio_B_over_A": 0.9496205597065526,
+      "cuda_ratio_B_over_A": 0.9494788141419591,
+      "wall_gain_percent": -5.037944029344743,
+      "cuda_gain_percent": -5.052118585804088,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7603,
+      "wall_ratio_B_over_A": 0.9502721127530195,
+      "cuda_ratio_B_over_A": 0.9501854323872646,
+      "wall_gain_percent": -4.972788724698052,
+      "cuda_gain_percent": -4.98145676127354,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7604,
+      "wall_ratio_B_over_A": 0.9504443230984996,
+      "cuda_ratio_B_over_A": 0.9503888862880695,
+      "wall_gain_percent": -4.955567690150042,
+      "cuda_gain_percent": -4.96111137119305,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7605,
+      "wall_ratio_B_over_A": 0.9504602448265287,
+      "cuda_ratio_B_over_A": 0.950368814885735,
+      "wall_gain_percent": -4.953975517347131,
+      "cuda_gain_percent": -4.963118511426501,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 64,
+      "seed": 7606,
+      "wall_ratio_B_over_A": 0.9504339254111225,
+      "cuda_ratio_B_over_A": 0.950365071014116,
+      "wall_gain_percent": -4.956607458887752,
+      "cuda_gain_percent": -4.963492898588395,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7601,
+      "wall_ratio_B_over_A": 0.9501285870989834,
+      "cuda_ratio_B_over_A": 0.9499426523326916,
+      "wall_gain_percent": -4.987141290101659,
+      "cuda_gain_percent": -5.005734766730841,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7602,
+      "wall_ratio_B_over_A": 0.9503437442565256,
+      "cuda_ratio_B_over_A": 0.9502057011157142,
+      "wall_gain_percent": -4.965625574347444,
+      "cuda_gain_percent": -4.979429888428577,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7603,
+      "wall_ratio_B_over_A": 0.9505332112525179,
+      "cuda_ratio_B_over_A": 0.9504915396541014,
+      "wall_gain_percent": -4.946678874748212,
+      "cuda_gain_percent": -4.950846034589862,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7604,
+      "wall_ratio_B_over_A": 0.9503791291832057,
+      "cuda_ratio_B_over_A": 0.9503678868770393,
+      "wall_gain_percent": -4.962087081679433,
+      "cuda_gain_percent": -4.9632113122960675,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7605,
+      "wall_ratio_B_over_A": 0.9499614153622059,
+      "cuda_ratio_B_over_A": 0.9497740032893134,
+      "wall_gain_percent": -5.003858463779409,
+      "cuda_gain_percent": -5.022599671068662,
+      "telemetry_complete": false
+    },
+    {
+      "pool": 1152,
+      "seed": 7606,
+      "wall_ratio_B_over_A": 0.9516370952580336,
+      "cuda_ratio_B_over_A": 0.9515210664863077,
+      "wall_gain_percent": -4.836290474196636,
+      "cuda_gain_percent": -4.847893351369226,
+      "telemetry_complete": false
+    }
+  ],
+  "points_per_panel": 18,
+  "panels": [
+    "wall_gain_percent",
+    "cuda_gain_percent"
+  ],
+  "gain_formula": "100 * (B/A - 1)",
+  "chosen_gain_criterion_percent": 5,
+  "constant_output_allocation_bytes": 77309411328,
+  "seed_averages_shown": false,
+  "confidence_intervals_shown": false,
+  "independent_sample_claim": false,
+  "measured_dram_bandwidth_claim": false,
+  "production_engine_claim": false,
+  "cross_study_causal_warp_count_claim": false,
+  "recommendations": [
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 1
+    },
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 64
+    },
+    {
+      "all_exact": true,
+      "all_six_both_ratios_at_least_1_05": false,
+      "complete_six_seed_coverage": true,
+      "complete_telemetry": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "eligible": false,
+      "headroom_passed": true,
+      "pool": 1152
+    }
+  ],
+  "output_sha256": {
+    "two-physical-c-buffer-pipeline-gains.png": "f46be7eacc5ca61a8d5410d3b79d6e9ca790bed32a7268008764b7883f48201b",
+    "two-physical-c-buffer-pipeline-gains.svg": "2ccb7632ad91832ac8f6c093f306ff98db657de72a3d439fed9a28c677ea2fba"
+  }
+}
