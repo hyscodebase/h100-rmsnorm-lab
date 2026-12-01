@@ -7,7 +7,7 @@ import statistics
 HERE=Path(__file__).resolve().parent
 
 def load_plan():
-    plan=json.loads((HERE/'plan.json').read_bytes())
+    plan=json.loads((HERE/'design.json').read_bytes())
     if (plan['workload']['rows']!=[512,2048] or plan['workload']['width']!=4096
             or plan['workload']['persistent_output_bytes']!=72*(1<<30)
             or plan['workload']['pools']!=[1,64,1152] or plan['timing']['units']!=18

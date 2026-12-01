@@ -1,6 +1,6 @@
 # Draft paired row-size comparison of exact packing variants
 
-**Registration false; no executable GPU entry point or native capability exists.** This draft is conditional on the completed, audited current direct4-vs2 study. It is prepared in a separate worktree while the existing source remains frozen.
+**Registration false; GPU entry points refuse execution. No qualified native capability or GPU proof exists for this source yet.** This prospective controller/runtime/offline reporter is conditional on the completed, audited direct4-vs2 study. It is prepared in a separate worktree while the active exact-input repeat source remains frozen.
 
 ## Question
 
@@ -18,7 +18,7 @@ Reset remains an8-warp integer bit-copy kernel, restricted to contiguous per-slo
 
 Each captured graph has1152serial reset+norm pairs,2304kernel nodes and2303edges. Capture2sizes×2backends for the active pool with one stream and the explicitly scoped Python R8/blocking-event collector. Pilot7800 collects five one-R8 samples at all12conditions. Derive a separate fixed burst count per row size from all six backend/pool medians so each size's fastest projected event period>=30s and slowest projected wall<=90s. Publish every pilot observation and both fixed counts before timing. Different sizes may perform different call counts; within a given size all backends/pools use the same frozen work.
 
-Fresh7801..7806×3pools gives18units and144periods. Each unit measures both sizes, fourABBA/BAAB periods per size. The explicit schedule in plan.json balances marginal size order and backend order; it is not described as a fully orthogonal factorial design. Deadlines remain900s+30s cleanup; errors preserve checkpoints and stop future submission. No second GPU job overlaps the active preceding study.
+Fresh7801..7806×3pools gives18units and144periods. Each unit measures both sizes, fourABBA/BAAB periods per size. The explicit schedule in design.json, embedded verbatim in plan.json, balances marginal size order and backend order; it is not described as a fully orthogonal factorial design. Deadlines remain900s+30s cleanup; errors preserve checkpoints and stop future submission. No second GPU job overlaps the active preceding study. Both per-size reset codegen identities are frozen from the actual pilot and required in every held-out worker and accepted transport. Original2048-row reset cubin952f66b8c4627750e50d29c347ab49728e1e34f9398a101551891493f402375b must remain unchanged.
 
 ## Analysis and interpretation
 
