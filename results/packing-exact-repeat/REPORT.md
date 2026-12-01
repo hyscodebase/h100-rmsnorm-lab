@@ -1,0 +1,25 @@
+# Same-run four- versus two-physical packing reset-plus-normalization pipeline
+
+State: **collecting**. Closed pilot: 1/1; accepted successful held-out units: 4/18; admitted periods: 16/72.
+
+A is the qualified four-physical packing; B is the qualified two-physical packing. Current C provides fresh untimed references only. The workload is a reset-plus-normalization composite, with four full output pools totaling 72 GiB and 1,152 reset/norm pairs per graph. This is not isolated operator latency or measured DRAM bandwidth.
+
+Audit scope: all. Within each seed, every active slot receives the same deterministic Gaussian BF16 X/R sources and shared random BF16 weight before each normalization. Pool size changes buffer-address reuse in this synthetic repeated-source workload; it is not a production-engine or serving-distribution result.
+
+This compares whole packing variants within each unit; per-thread mapping, warp count and registers change together, so no pure warp-count or register-pressure causal effect is identified.
+
+Pilot samples calibrate one fixed held-out work count and are reported separately. Paired rates use the median of two actual period calls/s per backend, then B/A within each seed and pool. Partial coverage leaves decisions pending. A chosen engineering criterion requires both wall and CUDA-event ratios >=1.05 in all six seeds for two packing, or both reciprocal ratios >=1.05 for four packing, exact outputs, complete period NVML observations and frozen headroom. No confidence intervals or independent-sample claim are made.
+
+| Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 1/6 | 0.9734 [0.9734, 0.9734] | 0.9735 [0.9735, 0.9735] | 0/6 |
+| 64 | 2/6 | 0.9618 [0.9553, 0.9683] | 0.9617 [0.9552, 0.9682] | 0/6 |
+| 1152 | 1/6 | 0.9681 [0.9681, 0.9681] | 0.9680 [0.9680, 0.9680] | 0/6 |
+
+The table uses only closed observed seed pairs; n<6 is partial coverage. Brackets show the observed seed minimum and maximum, not an uncertainty interval. Complete telemetry counts require complete coverage in all four measured periods of that unit.
+
+- Pool 1: pending coverage.
+- Pool 64: pending coverage.
+- Pool 1152: pending coverage.
+
+NVML samples cover their measured periods only; polling gaps, partial/unavailable observations and failed transports remain in raw evidence. Period event seconds are summed measured intervals, not the prospective duration estimate. Source verification compares local bytes against preserved pins; publication Git objects are not re-fetched or rechecked by this offline program.
