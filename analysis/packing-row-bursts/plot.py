@@ -71,7 +71,7 @@ def main():
         ax.set_ylabel('Two / four throughput ratio change (%)')
     for ax in axes[-1]:
         ax.set_xlabel('Matched input seed')
-    axes[0, 1].legend(frameon=False, loc='lower right')
+    axes[0, 1].legend(frameon=False, loc='upper right')
     fig.suptitle('Same 72 GiB allocation, paired 512 / 2048 active rows', fontsize=14)
     fig.text(.5, .015, '18 conditions per size. Dashed: +5% for two packing; -4.7619% for a 5% four-packing gain.\n'
              'Threshold crossing alone is not adoption: all six seeds, both clocks, coverage and correctness gates apply.',
@@ -94,7 +94,7 @@ def main():
         ax.set(title=title, xlabel='Matched input seed', xticks=range(1, 7), xticklabels=range(7801, 7807))
         ax.grid(axis='y', alpha=.2)
     axes[0].set_ylabel('Change in B/A ratio: 512 vs 2048 rows (%)')
-    axes[1].legend(frameon=False)
+    axes[1].legend(frameon=False, loc='upper right')
     fig.suptitle('Within-unit descriptive row-size interaction', fontsize=14)
     fig.text(.5, .015, '18 paired conditions per panel; (B/A at 512) / (B/A at 2048) - 1.\n'
              'Rows jointly change grid, reset work and active bytes; no isolated hardware cause or independent-sample CI.',
