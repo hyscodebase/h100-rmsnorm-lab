@@ -1,6 +1,6 @@
 # Four physical warps: exact-output qualification
 
-This is an isolated numerical qualification, not a benchmark. It is currently source preparation only: `registered=false`, with no GPU outcome for the new candidate.
+This is an isolated numerical qualification, not a benchmark. It is registered for sixteen finite units after literal controller/source/build pins and actual H100 admission pass. No GPU outcome exists for the new candidate at this source freeze.
 
 ## Question and scope
 
