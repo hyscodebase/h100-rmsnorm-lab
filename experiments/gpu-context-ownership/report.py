@@ -108,8 +108,18 @@ def evidence_rows(record,reader,result):
             and done.get('graph_replays')==64 and done.get('allocation_bytes')==c.get('allocation_bytes'))
         if finished:
             known_fills+=4096;logical_bytes+=c['allocation_bytes']*4096
+        owner=None
+        for sample in c.get('pre_samples',[]):
+            if sample.get('status')=='valid':
+                k._check_sample(sample,context='context%s/pre_samples'%i)
+                processes=sample.get('processes',[])
+                if len(processes)==1:
+                    owner={name:processes[0][name] for name in ('pid','process_name')}
+                    break
+        if c.get('reported_owner') is not None:
+            require(c['reported_owner']==owner,'Context owner annotation differs from original process evidence')
         contexts.append(dict(index=i,allocation_bytes=c.get('allocation_bytes'),nonce=c.get('nonce'),
-            child_pid=c.get('spawn_pid'),reported_owner=c.get('reported_owner'),known_fixed_work_completed=finished,
+            child_pid=c.get('spawn_pid'),reported_owner=owner,known_fixed_work_completed=finished,
             work_start_ns=done.get('work_start_ns'),work_end_ns=done.get('work_end_ns'),canary_valid=done.get('canary_valid'),
             initialization=ready.get('initialization'),exit=c.get('exit'),memory_restored=c.get('memory_restored')))
         for stage in ['before_empty_samples','pre_samples','during_poll_samples','during_samples','post_samples','after_empty_samples','exit_inventory_polls']:
@@ -134,6 +144,11 @@ def csv_bytes(rows):
 
 def build(root=ROOT,result=RESULT):
     reader=Reader(root);result=Path(result);plan,proof=source_inputs(reader,result)
+    for directory in ('preflight','post-closure'):
+        base=reader.root/result/directory
+        if base.exists():
+            for path in sorted(base.rglob('*')):
+                if path.is_file():reader.read(path.relative_to(reader.root))
     record_path=result/'record.json';record=None;validation=None;rows=[];points=[];fills=logical=0
     if (reader.root/record_path).exists():
         raw=reader.read(record_path);record=k.strict_json(raw)

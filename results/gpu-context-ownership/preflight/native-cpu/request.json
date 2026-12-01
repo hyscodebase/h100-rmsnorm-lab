@@ -1,0 +1,12 @@
+{
+  "ssh_arguments": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=15",
+    "traithon-h100",
+    "env PATH=/root/Data/h100-vllm034-cu126/env/bin:/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LD_LIBRARY_PATH=/root/Data/h100-vllm034-cu126/env/lib CUDA_HOME=/root/Data/h100-vllm034-cu126/cuda129-official-payload CUDACXX=/root/Data/h100-vllm034-cu126/cuda129-official-payload/bin/nvcc CC=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-gcc CXX=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++ CUDAHOSTCXX=/root/Data/h100-vllm034-cu126/env/bin/x86_64-conda-linux-gnu-g++ TORCH_CUDA_ARCH_LIST=9.0 VLLM_BATCH_INVARIANT=0 PYTHONDONTWRITEBYTECODE=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0=/root/Data/h100-vllm034-cu126/lab /root/Data/h100-vllm034-cu126/env/bin/python -B -"
+  ],
+  "script": "NS='/root/Data/h100-vllm034-cu126/lab/experiments/gpu-context-ownership'\nEXPECTED_PIN='c7ec32884c536f98da8833507233a1cecbe70a96ca952c81f71785c90e7b6fa0'\nimport sys,json,subprocess,hashlib,platform,importlib.metadata\nfrom pathlib import Path\nfrom types import SimpleNamespace\nsys.path.insert(0,NS)\nimport protocol as p\npin=Path(p.ROOT)/p.SOURCE_PIN_PATH\nassert p.sha(pin.read_bytes())==EXPECTED_PIN\nproof=p.require_prepared(p.prepare(p.load_plan(),SimpleNamespace(source_pin=pin)),p.load_plan())\nversions={'python':platform.python_version(),'torch':importlib.metadata.version('torch'),'triton':importlib.metadata.version('triton')}\nassert versions=={'python':'3.12.16','torch':'2.14.0+cu126','triton':'3.8.0'}\nf=Path('/usr/lib/x86_64-linux-gnu/libcuda.so.550.144.03');assert f.stat().st_size==p.RUNTIME_DRIVER_SIZE and p.sha(f.read_bytes())==p.RUNTIME_DRIVER_SHA256\nq=subprocess.run([sys.executable,'-B','-m','unittest','-q','test_protocol.py','test_lifecycle.py','test_runtime.py','test_report.py'],cwd=NS,capture_output=True,text=True,timeout=90)\nassert q.returncode==0,q.stdout+q.stderr\nassert 'skipped' not in q.stderr,q.stderr\nassert 'torch' not in sys.modules and 'triton' not in sys.modules\nprint(json.dumps(dict(status='pass',scope='Actual Linux CPU source/prerequisite/lifecycle tests and driver-file bytes; no CUDA child or NVML client constructed',public_proof=proof,versions=versions,tests_stdout=q.stdout,tests_stderr=q.stderr,runtime_imports=False,checkout=subprocess.check_output(['git','-C',str(p.ROOT),'rev-parse','HEAD'],text=True).strip())))\n"
+}

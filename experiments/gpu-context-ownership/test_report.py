@@ -95,6 +95,11 @@ class OfflineReportCPU(unittest.TestCase):
         self.write_transport()
         with self.assertRaisesRegex(ValueError,'original XML'):r.build(root=self.root)
 
+    def test_owner_annotation_cannot_override_original_process_evidence(self):
+        self.record['contexts'][0]['reported_owner']={'pid':999,'process_name':'invented'}
+        self.write_transport()
+        with self.assertRaisesRegex(ValueError,'owner annotation'):r.build(root=self.root)
+
     def test_archive_links_and_traversal_are_not_extracted(self):
         for name,kind in [('../outside',tarfile.REGTYPE),('link',tarfile.SYMTYPE)]:
             stream=io.BytesIO()
