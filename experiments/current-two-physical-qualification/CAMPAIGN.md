@@ -1,8 +1,8 @@
-# 4-warp 후보의 유한 자격 검증 실행기
+# 2-warp 후보의 유한 자격 검증 실행기
 
-이 코드는 기존 8-warp final-round 후보의 16단위 검증 실행기를 복사해 새 4-warp 후보에 맞춘 준비 코드다. 새 후보는 아직 GPU 자격 검증을 통과하지 않았다. 계획은 등록되었으며, 동결된 SOURCE_PIN·새 source identity에 맞춘 build manifest·검토 설정과 실제 H100 진입 검사가 모두 갖춰져야 실행할 수 있다. 이전 후보의 통과 결과를 새 후보의 통과로 간주하지 않는다.
+이 코드는 기존 검토된 final-round 후보의 16단위 검증 실행기를 바탕으로 새 2-warp 후보에 맞춘 준비 코드다. 새 후보는 아직 GPU 자격 검증을 통과하지 않았다. 계획은 등록되었으며, 동결된 SOURCE_PIN·새 source identity에 맞춘 build manifest·검토 설정과 실제 H100 진입 검사가 모두 갖춰져야 실행할 수 있다. 이전 후보의 통과 결과를 새 후보의 통과로 간주하지 않는다.
 
-검증 그리드는 256/512/1024/2048행 × 6500/6501/7500/7501 시드의 16단위다. 6500/6501은 기존 자료와 입력을 맞출 시드이고, 7500/7501은 새 시드다. 각 단위는 8개 fixture를 두 번 비교하므로 구현별 16회, 전체 구현별 256회(두 구현 합계 512회) 정규화 연산을 호출한다. 첫 비교 128개와 재확인 128개는 독립 표본이라는 뜻이 아니다. 두 출력의 비트 일치, in-place 포인터 계약, weight 보존과 후보의 실제 4-warp codegen을 확인한다. 성능 측정과 연속 NVML 수집은 하지 않는다.
+검증 그리드는 256/512/1024/2048행 × 6500/6501/7500/7501 시드의 16단위다. 6500/6501은 기존 자료와 입력을 맞출 시드이고, 7500/7501은 새 시드다. 각 단위는 8개 fixture를 두 번 비교하므로 구현별 16회, 전체 구현별 256회(두 구현 합계 512회) 정규화 연산을 호출한다. 첫 비교 128개와 재확인 128개는 독립 표본이라는 뜻이 아니다. 두 출력의 비트 일치, in-place 포인터 계약, weight 보존과 후보의 실제 2-warp codegen을 확인한다. 성능 측정과 연속 NVML 수집은 하지 않는다.
 
 CPU에서 사용할 명령:
 
@@ -31,6 +31,6 @@ python3 -B experiments/current-two-physical-qualification/campaign.py --config /
 
 호스트는 `traithon-h100`, lab은 `/root/Data/h100-vllm034-cu126/lab`, 주 환경은 `/root/Data/h100-vllm034-cu126/env`로 제한한다. 원격 입력/출력 경로는 Data 아래만 허용하며, `upstream_source`의 실제 root 소유 `/tmp/h100-vllm034-cu126/src/vllm` 한 경로만 예외다. 설정과 Git의 `rmsnorm.host`도 일치해야 한다. 환경은 검토된 primary Python/GCC13, CUDA prefix, `LD_LIBRARY_PATH=primary/lib`, 정확한 lab 한 곳의 process-local Git safe.directory를 사용한다. CUDA stubs, 추가 preload나 GPU mask를 삽입하지 않는다. TMPDIR을 보존해 공용 lock 위치를 바꾸지 않는다.
 
-단위마다 request, public CLI stdout/stderr, 반환값, 닫힌 JSON, PTX/cubin/선택적 SASS·TTGIR를 보존한다. tar는 일반 파일의 안전한 상대경로만 허용하며 링크·중복·상위 경로와 크기 초과를 거부한다. 로컬에는 원본 SSH bytes와 반환값, 추출 파일, SHA와 수집 영수증을 남긴다. 실제 16회씩의 두 구현 호출·전체 fixture·환경·codegen·닫힌 supervisor를 검증한 rc 0/2만 수집 완료다. rc 2는 수치 실패 자료로 보존하고 다음 등록 단위를 계속 수집한다. rc 1·시간 초과·불분명한 전송은 진행을 중단한다.
+단위마다 request, public CLI stdout/stderr, 반환값, 닫힌 JSON, PTX/cubin/선택적 SASS·TTGIR를 보존한다. tar는 일반 파일의 안전한 상대경로만 허용하며 링크·중복·상위 경로와 크기 초과를 거부한다. 로컬에는 원본 SSH bytes와 반환값, 추출 파일, SHA와 수집 영수증을 남긴다. 실제 16회씩의 두 구현 호출·전체 fixture·환경·codegen·닫힌 supervisor를 검증한 rc 0/2만 수집 완료다. rc 2는 해당 단위의 전체 fixture 실패 자료로 보존하고 다음 단위를 시작하지 않는다. 같은 상태에서 재실행해도 음성 결과가 있으면 새 단위를 제출하지 않는다. rc 1·시간 초과·불분명한 전송은 진행을 중단한다.
 
 재개는 config/pin/manifest/source/controller 바이트와 기존 완료 영수증·archive·아티팩트가 모두 같을 때만 허용한다. 실패·중간 상태·고아 canonical 파일·변경된 입력은 보존하고 자동 재시도를 거부한다. 자동 commit/push/PR은 하지 않는다. 테스트의 private 임시 파일과 합성 codegen은 CPU 동작 검증이며 실제 Linux 연동·빌드·GPU 검증 증거가 아니다.

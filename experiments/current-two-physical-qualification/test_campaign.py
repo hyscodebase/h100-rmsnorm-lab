@@ -350,7 +350,7 @@ class CampaignTests(unittest.TestCase):
                 never.assert_not_called()
             self.assertFalse(Path(config["local"]["state_dir"]).exists())
 
-    def test_rc2_continues_then_resume_same_bytes_without_launch(self):
+    def test_rc2_stops_before_next_unit_and_resume_keeps_negative_without_launch(self):
         with tempfile.TemporaryDirectory(prefix="qualification-campaign-CPU-") as temp:
             plan, config, binding, evidence, path = synthetic(temp)
             seen = []
@@ -361,15 +361,17 @@ class CampaignTests(unittest.TestCase):
             prepare = lambda *_: (config, binding, evidence)
             with patch.object(c.k, "require_registered"):
                 result, code = c.run_campaign(plan, path, prepare=prepare, runner=runner)
-                self.assertEqual((result["completed_units"], result["numerical_rejections"], code), (16, 1, 2))
-                self.assertEqual(result["observed_calls_per_implementation"], 256)
+                self.assertEqual((result["completed_units"], result["numerical_rejections"], code), (1, 1, 2))
+                self.assertEqual(result["observed_calls_per_implementation"], 16)
+                self.assertFalse(result['next_unit_started'])
+                self.assertEqual(c.local_status(plan,config)['state'],'numerical_rejection')
                 never = unittest.mock.Mock(side_effect=AssertionError("No repeated unit"))
                 c.run_campaign(plan, path, prepare=prepare, runner=never)
                 never.assert_not_called()
                 changed = dict(binding, manifest_sha256="9" * 64)
                 with self.assertRaisesRegex(ValueError, "Resume refused"):
                     c.run_campaign(plan, path, prepare=lambda *_: (config, changed, evidence), runner=never)
-            self.assertEqual(len(seen), 16)
+            self.assertEqual(len(seen), 1)
 
     def test_rc1_preserved_and_aborts_without_retry(self):
         with tempfile.TemporaryDirectory(prefix="qualification-campaign-CPU-") as temp:

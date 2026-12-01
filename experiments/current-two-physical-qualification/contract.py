@@ -90,6 +90,7 @@ SEMANTICS = {'candidate': {'entrypoint': 'candidate_kernel.fused_two_physical_la
               'source_kind': 'unmodified_release_extension',
               'target': '_C_stable_libtorch'},
  'width': 4096}
+SEMANTICS["stop_after_first_rejected_unit"] = True
 NATIVE_REVISION = "67a4f8a0fa05a1b6f03451c67e30b89bc9267831"
 FIXTURES = ("random", "zero_rows", "cancellation", "tiny", "bf16_ties", "bf16_denominator_tie",
             "weight_rounding", "signed_zero")

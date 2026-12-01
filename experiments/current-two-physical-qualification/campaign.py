@@ -566,6 +566,13 @@ def run_campaign(plan, config_path, *, prepare=prepare_binding, runner=ssh_unit)
     state = Path(config["local"]["state_dir"])
     with local_lock(state):
         completed = resume_records(plan, config, binding, evidence)
+        def rejected_result():
+            return dict(state='numerical_rejection',completed_units=len(completed),
+                numerical_rejections=sum(r['status']=='numerical_rejection' for r in completed.values()),
+                observed_calls_per_implementation=sum(r['candidate_call_count'] for r in completed.values()),
+                next_unit_started=False,performance_collection=False),2
+        if any(r['status']=='numerical_rejection' for r in completed.values()):
+            return rejected_result()
         if not (state / "binding.json").exists():
             write_json(state / "binding.json", binding)
         for rows, seed in jobs(plan):
@@ -605,6 +612,8 @@ def run_campaign(plan, config_path, *, prepare=prepare_binding, runner=ssh_unit)
                                execution_status="Closed public supervisor; complete numerical fixture grid retained")
                 write_json(attempt / "receipt.json", receipt)
                 completed[rows, seed] = record
+                if code==2:
+                    return rejected_result()
             except Exception as exc:
                 receipt.update(phase="aborted", finished_utc=now(), error=type(exc).__name__ + ": " + str(exc))
                 write_json(attempt / "receipt.json", receipt)
@@ -624,7 +633,8 @@ def local_status(plan, config):
     accepted = sum(item["phase"] == "accepted" for item in receipts)
     directories = list((state / "attempts").glob("*"))
     ambiguous = len(directories) != len(receipts) or any(item["phase"] != "accepted" for item in receipts)
-    status = "review_required" if ambiguous else "complete" if accepted == len(jobs(plan)) else "paused" if (state / "PAUSED").exists() else "idle"
+    status = ("review_required" if ambiguous else "numerical_rejection" if any(r.get('outcome')=='numerical_rejection' for r in receipts)
+              else "complete" if accepted == len(jobs(plan)) else "paused" if (state / "PAUSED").exists() else "idle")
     return dict(state=status, registered=plan["registered"], accepted_receipts=accepted, planned_units=len(jobs(plan)),
                 receipts=receipts, scope="Local receipt status only; no remote query or scientific revalidation")
 
