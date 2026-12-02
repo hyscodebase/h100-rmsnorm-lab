@@ -1,6 +1,6 @@
 # Ready thread versus independent-process scalar sampling
 
-State: **collecting**. Closed pilot:1/1; held-out units:2/18; admitted periods:8/72.
+State: **collecting**. Closed pilot:1/1; held-out units:3/18; admitted periods:12/72.
 
 A=same-process initialized thread; B=independent initialized process. Both GPU arms execute the identical original four-packing kernel, reset, full2048-row inputs/outputs and72GiB allocation. Current C is only an untimed exactness reference. READY precedes every measured GPU interval and source/native lifecycle qualification is separate from later coverage outcomes.
 
@@ -8,7 +8,7 @@ A=same-process initialized thread; B=independent initialized process. Both GPU a
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1/6 | 0.9957 [0.9957, 0.9957] | 0.9957 [0.9957, 0.9957] | 0/6 |
 | 64 | 1/6 | 1.0005 [1.0005, 1.0005] | 1.0006 [1.0006, 1.0006] | 0/6 |
-| 1152 | 0/6 | — | — | 0/6 |
+| 1152 | 1/6 | 1.0004 [1.0004, 1.0004] | 1.0003 [1.0003, 1.0003] | 0/6 |
 
 The global chosen operational criterion requires all36 process periods to satisfy the original start/status/1.5s-gap component, explicit orderly lifecycle and the separately added no-query-end-overrun guard. All18 paired B/A wall and event throughput ratios must also be >=.99 with exactness/headroom. A method comparison changes IPC, interpreter placement and scheduling jointly; it does not isolate GIL/NVML/driver causes.
 
