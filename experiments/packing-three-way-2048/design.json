@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "study_id": "same-output-2048-three-backend-20261203",
+  "registered": false,
+  "phase": "prospective_design_only",
+  "question": "Does the same-input, same-output four/two/C++ decision contrast observed at 512 active rows persist at 2048 active rows?",
+  "workload": {
+    "rows": 2048,
+    "full_validation_rows": 2048,
+    "width": 4096,
+    "dtype": "bfloat16",
+    "pools": [
+      1,
+      64,
+      1152
+    ],
+    "persistent_output_bytes": 77347160064,
+    "minimum_free_bytes": 4294967296,
+    "same_output_addresses_for_all_timed_backends": true,
+    "reference_output_group": "reference",
+    "timed_output_group": "treatment",
+    "untimed_reference_separate": true,
+    "full_outputs_and_tail_every_period": true,
+    "reset_plus_normalization": true,
+    "guard_rows_per_output": 1,
+    "guard_pattern_bf16_bits": "3f80"
+  },
+  "backends": {
+    "qualified_cpp": {
+      "kind": "qualified_vllm_cpp",
+      "operator": "torch.ops._C.fused_add_rms_norm",
+      "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+      "upstream_revision": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+      "same_operator_as_untimed_reference": true
+    },
+    "four_physical": {
+      "kind": "original_triton",
+      "source": "experiments/current-four-physical-qualification/candidate_kernel.py",
+      "num_warps": 4,
+      "n_regs": 56,
+      "n_spills": 0,
+      "cubin_sha256": "495862213228f5dc88854ae3b31d76e86f38dd6f77e0843e368d053b2cf12873"
+    },
+    "two_physical": {
+      "kind": "original_triton",
+      "source": "experiments/current-two-physical-qualification/candidate_kernel.py",
+      "num_warps": 2,
+      "n_regs": 96,
+      "n_spills": 0,
+      "cubin_sha256": "e2e2085c38de51ed9806b947d8701233e312efc03ac7f8d35c3bd315090b1901"
+    }
+  },
+  "pilot": {
+    "seed": 8600,
+    "conditions": 9,
+    "r8_samples_per_condition": 5,
+    "work_rule": "One ceil(30/minimum of all9 backend/pool median R8 CUDA-event seconds); all9 projected wall durations<=90seconds; publish before timing pin"
+  },
+  "timing": {
+    "seeds": [
+      8601,
+      8602,
+      8603,
+      8604,
+      8605,
+      8606
+    ],
+    "units": 18,
+    "periods_per_unit": 6,
+    "periods": 108,
+    "orders": {
+      "8601": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "64": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ]
+        }
+      },
+      "8602": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "64": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ]
+        }
+      },
+      "8603": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "64": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "8604": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "64": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "8605": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ]
+        }
+      },
+      "8606": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "1152": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ]
+        }
+      }
+    },
+    "queue_rule": "Seeds ascending, explicit per-seed pool order; sequence is a three-backend permutation followed by its reverse"
+  },
+  "analysis": {
+    "rate": "Median of two period norm_calls/actual_duration per backend in each input/pool; wall and CUDA events separately",
+    "ratios": [
+      "four_physical/two_physical",
+      "four_physical/qualified_cpp",
+      "two_physical/qualified_cpp"
+    ],
+    "performance_component": "Within each pool, all six input ratios must be>=1.05 on both clocks for each direct comparison",
+    "baseline_component_disagreement": "four/two performance component passes and four/qualified_cpp component fails; original complete-memory composite preference reported separately",
+    "primary_contrast": "Compare component booleans on the same triplets; preserve every per-input ratio and every raw period",
+    "telemetry": "Original full-memory thread sampler, unmodified coverage rules; missing values never filled",
+    "inference": "Descriptive six matched inputs; no population CI, energy, serving-default, isolated hardware cause or universal row threshold"
+  },
+  "lifecycle": {
+    "maximum_unit_seconds": 900,
+    "cleanup_grace_seconds": 30,
+    "closed_units_resumable": true,
+    "automatic_failed_gpu_retry": false,
+    "overlap_other_gpu_study": false,
+    "native_source_frozen_for_whole_cohort": true
+  },
+  "prerequisite": "Current-C18/144cohort fully closed and published, original two/four and C identities authenticated, new source registration/review/pin, actual server CPU/source/build preparation, positive fresh8600pilot and timing proof required before GPU timing",
+  "selection_evidence": [
+    {
+      "path": "results/packing-three-way/summary.json",
+      "sha256": "a38594ab2a8f804207eb207d1c9192250c4ff8d5f0c3039ff7f1d20ef4cdd1de",
+      "publication_revision": "17f63a13e06622c9a1e45e12582b1b3eda9ab59c",
+      "expected_study_id": "same-output-512-three-backend-20261202",
+      "successful_timing_units": 18,
+      "observed_admitted_periods": 108
+    }
+  ],
+  "comparison_with_prior_rows": "Treat the already published 512-row three-way cohort as its own cohort. Compare per-pool decision booleans descriptively; do not pool periods or claim a repeated-measures test across campaigns.",
+  "preregistered_registration_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/142"
+}
