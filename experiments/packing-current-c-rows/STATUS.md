@@ -1,6 +1,6 @@
 # Paired current-C timing snapshot
 
-State:collecting; **17/18accepted units,136/144periods**. A=qualified current C++,B=unchanged original four-physical candidate. All scientific exports reproduce from authenticated closed transport; all31416R8bursts remain. Event sum:70.237min; period wall:70.572min. Sensor starts:4148; internal gaps>1.5s:157; query-end overruns:14. These are measured-period observations, not whole-session/time-weighted utilization or energy.
+State:complete; **18/18accepted units,144/144periods**. A=qualified current C++,B=unchanged original four-physical candidate. All scientific exports reproduce from authenticated closed transport; all33264R8bursts remain. Event sum:74.468min; period wall:74.823min. Sensor starts:4398; internal gaps>1.5s:168; query-end overruns:15. These are measured-period observations, not whole-session/time-weighted utilization or energy.
 
 Source13controls9654fe158dfa7599532bbefebdd3bdd5096d3914/PIPELINE_PIN28c4e464440e1859f95d519bb9a91ba73339bfc5e2b262383227bec83f11cd5d and native82cab157490e64069eab3cf0f3d5d1baf1bbd888 remain frozen through all18fresh8401..8406×3pool units. TIMING_PINa4d7e205f2e7f698b5758f723d3291babcd8ae4f4a3d21ae2baf10cdaaeb8e98 fixes384/78R8at512/2048rows from published8400pilot1820ce4. Original full-memory telemetry and direct4/C>=1.05both-clock/all-six rules remain separate from performance components. No partial final judgment or serving/default claim.
 
