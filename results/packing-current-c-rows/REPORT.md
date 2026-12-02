@@ -1,6 +1,6 @@
 # Paired512/2048-row qualified-C-versus-four comparison
 
-State: **collecting**. Closed pilot: 1/1; successful held-out units:4/18; admitted periods:32/144.
+State: **collecting**. Closed pilot: 1/1; successful held-out units:5/18; admitted periods:40/144.
 
 A=qualified current C;B=original four-physical implementation. The same C operator is the untimed fresh full2048-row reference. Four disjoint full output tensors allocate72GiB at both sizes.512-prefix and2048-full views intentionally share each backend slot base; every period validates full2048-row active outputs, including the512-row tail.
 
@@ -12,7 +12,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1/6 | 1.0000 [1.0000, 1.0000] | 0.9995 [0.9995, 0.9995] | 0/6 |
 | 64 | 2/6 | 0.9890 [0.9838, 0.9941] | 0.9889 [0.9837, 0.9941] | 0/6 |
-| 1152 | 1/6 | 1.0141 [1.0141, 1.0141] | 1.0138 [1.0138, 1.0138] | 0/6 |
+| 1152 | 2/6 | 0.9997 [0.9853, 1.0141] | 0.9993 [0.9848, 1.0138] | 0/6 |
 
 ## 2048 rows
 
@@ -20,6 +20,6 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1/6 | 1.0011 [1.0011, 1.0011] | 1.0011 [1.0011, 1.0011] | 0/6 |
 | 64 | 2/6 | 0.9901 [0.9893, 0.9909] | 0.9900 [0.9892, 0.9909] | 0/6 |
-| 1152 | 1/6 | 0.9895 [0.9895, 0.9895] | 0.9894 [0.9894, 0.9894] | 0/6 |
+| 1152 | 2/6 | 0.9865 [0.9835, 0.9895] | 0.9864 [0.9834, 0.9894] | 0/6 |
 
 The5% preference criterion applies separately per size/pool: both clocks, all6seeds, exactness, headroom and complete telemetry. Incomplete cohorts remain pending. Interactions are (B/A512)/(B/A2048), retained per seed/pool in interaction.csv. NVML samples are period points with raw gaps retained, not whole-session averages or energy.

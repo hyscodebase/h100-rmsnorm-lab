@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 4/18 timing units, 32/144 periods, 987 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 5/18 timing units, 40/144 periods, 1237 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 32 | 987 | 31 | 0.000263839 / 4.40311 | 4.13929 | 2 | 0.00294715 | 0.00551449 |
-| A | 16 | 491 | 14 | 0.000265803 / 4.40311 | 4.13929 | 1 | 0.00297564 | 0.00545308 |
-| B | 16 | 496 | 17 | 0.000260899 / 2.72701 | 4.10142 | 1 | 0.00291878 | 0.00557562 |
-| m512-A | 8 | 253 | 8 | 0.000266938 / 4.40311 | 4.13929 | 1 | 0.00479764 | 0.0080298 |
-| m512-B | 8 | 252 | 8 | 0.000261883 / 2.51499 | 1.5498 | 1 | 0.00470186 | 0.00767284 |
-| m2048-A | 8 | 238 | 6 | 0.000265025 / 2.59804 | 3.30078 | 0 | 0.00106505 | 0.00275107 |
-| m2048-B | 8 | 244 | 9 | 0.000259825 / 2.72701 | 4.10142 | 0 | 0.00105973 | 0.00338903 |
+| all | 40 | 1237 | 41 | 0.000262818 / 4.40311 | 4.47205 | 3 | 0.00294385 | 0.00548408 |
+| A | 20 | 615 | 19 | 0.000264776 / 4.40311 | 4.47205 | 2 | 0.0029858 | 0.00545402 |
+| B | 20 | 622 | 22 | 0.000260456 / 2.72701 | 4.10142 | 1 | 0.00290218 | 0.00551394 |
+| m512-A | 10 | 317 | 12 | 0.000265803 / 4.40311 | 4.47205 | 1 | 0.00481414 | 0.00802412 |
+| m512-B | 10 | 316 | 12 | 0.000261851 / 2.51499 | 2.49108 | 1 | 0.00466965 | 0.00763393 |
+| m2048-A | 10 | 298 | 7 | 0.000263804 / 2.59804 | 3.30078 | 1 | 0.00106718 | 0.00275701 |
+| m2048-B | 10 | 306 | 10 | 0.000258823 / 2.72701 | 4.10142 | 0 | 0.0010566 | 0.00330027 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
