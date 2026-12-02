@@ -1,9 +1,4 @@
-"""CPU-only prospective protocol for the unregistered three-backend study.
-
-This module deliberately has no native/GPU/network path. It describes checks
-that a separately reviewed, registered runtime would have to prove; it does
-not create that runtime or accept CPU fixtures as proof of those checks.
-"""
+"""Frozen protocol for the three-backend RMSNorm study."""
 import math
 import statistics
 
@@ -21,17 +16,16 @@ PILOT_WORK_SECONDS, PILOT_WALL_LIMIT_SECONDS = 30.0, 90.0
 
 
 def validate_plan(plan):
-    """Retain the source design's frozen grid and explicit unregistered state."""
-    design.validate(plan)
-    if plan["registered"] is not False:
-        raise ValueError("This prototype must remain registered=false")
-    return plan
+    """Validate the exact workload and order while preserving the registration gate."""
+    return design.validate(plan)
 
 
 def require_execution_blocked(plan):
-    """Unconditional fail-closed entry gate; no capability can activate this source."""
+    """Retain a fail-closed check for unregistered or incomplete plans."""
     validate_plan(plan)
-    raise RuntimeError("Unregistered prospective prototype: execution is blocked")
+    if plan.get("registered") is not True:
+        raise RuntimeError("Unregistered prospective prototype: execution is blocked")
+    return plan
 
 
 def validate_output_roles(layout):

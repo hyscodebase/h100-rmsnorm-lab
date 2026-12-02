@@ -1,4 +1,4 @@
-"""CPU-only prospective design checks. There is no GPU runtime in this prototype."""
+"""Literal three-backend experiment design and frozen-order checks."""
 from collections import Counter
 import itertools
 import json
@@ -13,8 +13,11 @@ def load():
 
 
 def validate(p):
-    if p.get('registered') is not False or p.get('phase')!='prospective_design_only':
-        raise ValueError('This prototype is unregistered and has no executable runtime')
+    if type(p.get('registered')) is not bool:
+        raise ValueError('Registration state must be an explicit boolean')
+    expected_phase = 'registered_runtime' if p['registered'] else 'prospective_design_only'
+    if p.get('phase') != expected_phase:
+        raise ValueError('Plan phase and registration state disagree')
     w=p['workload'];t=p['timing'];pilot=p['pilot']
     if (w['rows']!=512 or w['full_validation_rows']!=2048 or w['width']!=4096
             or w['pools']!=[1,64,1152] or w['persistent_output_bytes']!=72*(1<<30)
@@ -58,12 +61,23 @@ def validate(p):
     for position in range(3):
         if Counter(t['orders'][str(s)]['pool_order'][position] for s in t['seeds'])!=Counter({q:2 for q in w['pools']}):
             raise ValueError('Pool position imbalance')
+    if p['registered']:
+        registration = p.get('registration')
+        if not isinstance(registration, dict):
+            raise ValueError('Registered plan requires reviewed evidence bindings')
+        parent = registration.get('preceding_current_c')
+        if not isinstance(parent, dict) or parent.get('path') != 'results/packing-current-c-rows/summary.json':
+            raise ValueError('Registered plan must bind the published current-C cohort')
+        source_pin = registration.get('three_way_source_pin')
+        if not isinstance(source_pin, dict) or source_pin.get('path') != 'results/packing-three-way/SOURCE_PIN.json':
+            raise ValueError('Registered plan must bind its own published source pin')
     return p
 
 
 def require_executable(p):
+    validate(p)
     if p.get('registered') is not True:raise ValueError('Unregistered: native and GPU execution blocked')
-    raise ValueError('No runtime, source pin, native proof or new pilot exists in this design prototype')
+    return p
 
 
 if __name__=='__main__':

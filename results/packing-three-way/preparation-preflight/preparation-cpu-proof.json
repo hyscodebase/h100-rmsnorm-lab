@@ -1,0 +1,59 @@
+{
+  "capability_minted": false,
+  "captured_output_sha256": {
+    "controller.stderr.txt": "6fb5f511ac21751f69b8b731b93c1791820ed205d934cf439383c0ffac026e5a",
+    "controller.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "design.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "design.stdout.txt": "a9ba3c89f1ad1aec81fd9d25e446fdb249c5047b6a14af7432a9060ac08e1972",
+    "preparation.stderr.txt": "8ebd61595a973fd2a2c1a397f58f32f4f653d76d81364fca09e68cd713e5eace",
+    "preparation.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime.stdout.txt": "154c364649c2fcd27ce03087d01a0b926ea3bf75bb2a704ea63efec018c3fb71",
+    "unittest.stderr.txt": "8ffd9f672df4fba536558707441db404b3ab393f060ed9fa11e890ce7451fb8b",
+    "unittest.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "commands": [
+    {
+      "command": "python3 -B -m unittest discover -s experiments/packing-three-way -p 'test_preparation.py' -q",
+      "exit_code": 0,
+      "tests": 12
+    },
+    {
+      "command": "python3 -B -m unittest discover -s experiments/packing-three-way -p 'test_*.py' -q",
+      "exit_code": 0,
+      "tests": 51
+    },
+    {
+      "command": "python3 -B experiments/packing-three-way/design.py",
+      "exit_code": 0,
+      "result": "CPU_DESIGN_CHECK_ONLY"
+    },
+    {
+      "command": "python3 -B experiments/packing-three-way/controller.py",
+      "exit_code": 2,
+      "result": "EXECUTION_BLOCKED"
+    },
+    {
+      "command": "python3 -B experiments/packing-three-way/runtime_skeleton.py",
+      "exit_code": 2,
+      "result": "EXECUTION_BLOCKED"
+    }
+  ],
+  "git_or_network_operations": false,
+  "gpu_or_native_execution": false,
+  "registered": false,
+  "remaining_gaps": [
+    "The reviewed three-way source pin and registered plan schema do not exist; prepare() refuses even a registered-shaped proposal and mints no token.",
+    "Parent/qualification publication bytes are not yet bound to actual reviewed Git publication revisions by this module.",
+    "No framework or native helper load, ELF load, GPU check, allocation, graph capture, numerical validation, or telemetry was run.",
+    "Future runtime wiring and all hardware evidence remain root-owned and pending review."
+  ],
+  "schema_version": 1,
+  "scope": "Three-way preparation validators and isolated helper-loader interface; no activation.",
+  "source_sha256": {
+    "analysis/packing-three-way/PREPARATION_STATUS.md": "e99436371d154eccc069767286a048064fd7689d69bdab70888cc238006d4aef",
+    "experiments/packing-three-way/preparation.py": "5be9048a7c583426ee9ad75e5053175321273666744e0ef8fc3cf6f730f341b6",
+    "experiments/packing-three-way/test_preparation.py": "acebfa7d67e7bcca9947556e2bc0dada2c157e0af7a7fbc8807eb0ba47dd5264"
+  },
+  "status": "SOURCE_ONLY_CPU_VALIDATION"
+}

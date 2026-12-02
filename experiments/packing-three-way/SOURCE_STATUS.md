@@ -1,25 +1,28 @@
-# Three-backend prototype status
+# Three-backend experiment source status
 
-Status: unregistered prospective source prototype. `design.json` remains
-`registered: false`; the controller exits with `EXECUTION_BLOCKED`.
+Status: implementation and evidence gates are being completed. H100 execution
+remains blocked while `design.json` is unregistered or lacks a published
+source pin and closed qualification inputs.
 
-`protocol.py` defines CPU-checkable role binding for four full 18 GiB output
-tensors, one ordered common timed pair shared by all three implementations,
-and a disjoint untimed C++ reference pair. It also validates the nine-condition
-pilot projection, the literal six-period order, separately reported per-backend
-full-output/tail checks, original one-second full-memory coverage, and the
-descriptive two-period-rate summaries, including four/two, four/C++, and
-two/C++ ratios. The two performance-component decisions use their own
-denominators and remain separate from the common full-memory composite gate.
-That gate preserves the original per-triplet meaning: exactness, headroom and
-full-memory coverage across all six periods for each of the six inputs.
+`protocol.py` defines common output roles for four full 18 GiB tensors, with
+one ordered timed pair shared by the C++ operator and both original Triton
+implementations. The separate untimed C++ reference pair supports full-row
+checks and tail-preservation checks. The prospective protocol also freezes the
+nine-condition pilot, six-period ordering, one-second telemetry coverage, and
+three matched performance comparisons.
 
-The local tests demonstrate structural invariants and fail-closed controller
-behavior only. They are not source/build identity proof, native preparation,
-graph pointer capture, numerical validation, headroom observation, telemetry
-collection, or H100 performance evidence. No backend runtime or remote
-submission path exists. Activation still needs the completed and published
-preceding 18-unit current-C cohort, separately approved registration and source
-review, actual immutable source/build bindings, a newly qualified common-output
-graph and numerical path, a positive fresh pilot and timing pin, and a reviewed
-execution controller. No such evidence is fabricated by this prototype.
+The validators, adapters, and runtime are source code only until their
+prerequisite publications and source pin are verified on the H100 host. No
+hardware result is claimed here. Execution requires the complete published
+18/144 current-C parent, both positive original-kernel qualifications, one
+matching C++ ELF and H100 identity, a fresh positive pilot, and its timing pin.
+
+The public supervisor launches one unit at a time under the shared GPU lock.
+It keeps a finite timeout, writes durable checkpoints, preserves partial
+records, and does not automatically retry an interrupted unit. The full 72
+GiB output allocation is fixed; it is not reduced to fit available memory.
+
+The earlier 32-test adapter receipt is historical. Its source bytes remain
+under `results/packing-three-way/adapters-preflight/historical-source/32-tests/`.
+The corrected adapter hardening receipt applies only to its recorded source
+snapshot and does not establish runtime, graph, numerical, or H100 evidence.

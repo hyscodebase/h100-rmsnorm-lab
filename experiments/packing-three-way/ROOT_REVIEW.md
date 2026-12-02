@@ -1,9 +1,51 @@
-# Implementing-root review of the blocked prototype
+# Implementing-root source review
 
-The Luna source draft (requested subagent model:gpt-6-luna) was reviewed by the implementing root. This is not blinded independent review or GitHub CI. The root actually reran21local CPU tests, the design check and the controller refusal:all passed in their narrow scopes, with controller2/EXECUTION_BLOCKED. The Luna receipt hashes matched before a final EOF-only formatting correction. Its original protocol bytes are archived, and ROOT_CPU_PROOF.json binds the corrected source and actual root21-test/controller rerun. No native or GPU experiment ran.
+Review date: 2026-12-02 (Asia/Seoul)
 
-Review corrected a missing global fixed-work guard, tuple-key pilot output that could not be serialized to JSON, a missing two/C++ descriptive ratio and nonfinite-ratio handling. Tests cover those corrections. The initial agent-owned receipt was written outside its worktree; only that exact file was relocated byte-for-byte with original hash/provenance retained. No user file was removed.
+This is the implementing root's source review, not blinded independent review,
+GitHub CI, or H100 evidence. It covers the registered-gate prototype, sealed
+preparation path, one-unit public supervisor, resumable coordinator, H100
+runtime source, and raw-result reconstruction.
 
-The planned implementations share a common timed pair and a disjoint untimed reference pair, retaining four full18GiB tensors. CPU-described address ranges must be full-size, nonoverlapping and identical across treatments. Actual captured graph pointers, adapters, numerical/full2048/tail checks, source/build bindings, server preparation, pilot/timing data and a runnable controller are still absent. CPU structure does not prove those physical properties.
+## Review outcome
 
-Registration remains false, and the preceding-current-C publication/SHA are unbound while its GPU cohort runs. Flipping a flag cannot enable this prototype. Future implementation must bind the completed parent and sources, then qualify a new runtime and pilot. Denominator-specific5%components remain separate from the intentionally common whole-triplet/all-six-period full-memory gate.
+The execution order keeps the plan and publication checks ahead of CUDA-capable
+imports. The worker must inherit the public supervisor's live PID and shared
+GPU-lock descriptor. The source pin covers the runtime and coordinator source
+bytes. The coordinator accepts only closed successful records, preserves raw
+SSH transport and compiled artifacts, and refuses automatic retry after an
+ambiguous unit. The fixed output allocation remains 72 GiB and refuses to
+shrink if the host lacks the declared reserve.
+
+The measurements compare C++, four-warp Triton, and two-warp Triton using the
+same two timed output objects. A separate C++ reference pair supports full-row
+checks and prefix-tail validation. The report computes the four/two and
+four/C++ decisions independently and keeps the whole-triplet full-memory gate
+separate.
+
+## CPU-only evidence from this continuation
+
+- Python syntax compilation succeeded for 17 modified/new source files.
+- `cli.py dryrun` returned `registered: false` and `gpu_queried: false`.
+- `design.py` reported the frozen 18-unit/108-period grid without GPU work.
+- Registration evidence validation passed against `origin/main`: it authenticated
+  the current-C summary at publication `2e785a79f2ed131354838d0a4a20355c879f88e7`,
+  its historical input blobs, and both published positive qualification packages.
+- Public campaign, registration, timing-pin, and publication help commands
+  loaded successfully.
+- No unit-test suite was run for this continuation. Earlier design and adapter
+  test receipts remain tied to their historical source snapshots.
+
+## Limits before results
+
+The current PR still leaves registration false; the passing evidence check did
+not generate a source pin or enable execution. The H100 host's repository
+checkout must be advanced from its stale source revision before registration
+and remote source-byte checks can pass. The H100 runtime has not yet admitted a
+pilot, and no graph capture, numerical equality, headroom, telemetry coverage,
+or performance conclusion is established by this review.
+
+The CUDA graph API does not expose opaque kernel argument pointers through the
+used inspection surface. The run records tensor addresses passed at capture,
+graph topology metadata, source hashes, replay results, and full-output checks;
+the paper must not describe this as direct kernel-parameter introspection.
