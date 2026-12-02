@@ -1,0 +1,219 @@
+{
+  "study_id": "paired-512-2048-four-current-c-20261202",
+  "registered": true,
+  "registration": {
+    "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/121",
+    "completed_selection_evidence": [
+      {
+        "path": "results/packing-row-factorial/summary.json",
+        "sha256": "465f0c4ceb7a7e0a16ff537a3894c8ca58feff2f9eaee307db6ea3e4a62a69fa",
+        "publication_revision": "f5df786e28811333adff3b43f7b125259b4055ab",
+        "complete_required": true
+      },
+      {
+        "path": "results/four-physical-c-buffer-pipeline/summary.json",
+        "sha256": "d2839c9159676a515ac80a359a318aa62c6d0f324c209becb23a74bb64173eac",
+        "publication_revision": "f5df786e28811333adff3b43f7b125259b4055ab",
+        "complete_required": true
+      }
+    ],
+    "preceding_active_study": {
+      "path": "results/packing-transition/summary.json",
+      "publication_revision": "0072a7ae2814bf715c1ff530fcb65ec2b94b795d",
+      "sha256": "5d91d1a162f1faba625aea61168d84cc3f74180af579b33575b2fea3fbe88c18",
+      "complete_required": true,
+      "scope": "Administrative/lifecycle prerequisite; current GPU source and work must remain unchanged"
+    },
+    "selection_scope": "Data-informed strong-baseline follow-up after completed512/2048four-vs-two and2048four-vs-C cohorts; no global preregistration claim"
+  },
+  "operator": {
+    "A": {
+      "kind": "qualified_vllm_cpp",
+      "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+      "operator": "torch.ops._C.fused_add_rms_norm",
+      "upstream_revision": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca"
+    },
+    "B": {
+      "num_warps": 4,
+      "n_regs": 56,
+      "n_spills": 0,
+      "artifact_sha256": {
+        "ptx": "ac601b1dd41c57f847889a55345f36456d15fd89bb81fe0443a89ae06a3d7410",
+        "cubin": "495862213228f5dc88854ae3b31d76e86f38dd6f77e0843e368d053b2cf12873"
+      }
+    },
+    "B_source": "experiments/current-four-physical-qualification/candidate_kernel.py",
+    "source_changes_allowed": false,
+    "C_reference_elf_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+    "timed_current_C": true,
+    "C_reference_and_timed_operator_must_match": true
+  },
+  "workload": {
+    "rows": [
+      512,
+      2048
+    ],
+    "width": 4096,
+    "dtype": "bfloat16",
+    "epsilon": 1e-06,
+    "pools": [
+      1,
+      64,
+      1152
+    ],
+    "full_storage_shape": [
+      1152,
+      2048,
+      4096
+    ],
+    "output_tensors": 4,
+    "persistent_output_bytes": 77309411328,
+    "small_rows_source": "First512 rows of the same full2048-row source X/R; identical shared weight",
+    "validation": "Compare complete2048-row outputs for both backends against fresh C before/after every timed period, including unchanged tail after512-row graphs",
+    "graphs_per_backend_pool": 2,
+    "graph_pairs": 1152,
+    "kernel_nodes": 2304,
+    "serial_edges": 2303,
+    "replays_per_burst": 8,
+    "python_collector": true,
+    "blocking_end_event": true,
+    "one_stream": true
+  },
+  "pilot": {
+    "seed": 8400,
+    "samples_per_backend_rows_pool": 5,
+    "condition_count": 12,
+    "burst_count_by_rows": null,
+    "derive_rule": "For each row size independently, ceil(30/minimum backend/pool median one-R8 event seconds); maximum projected wall<=90s. Freeze both work counts and all12condition medians before held-out timing."
+  },
+  "timing": {
+    "seeds": [
+      8401,
+      8402,
+      8403,
+      8404,
+      8405,
+      8406
+    ],
+    "units": 18,
+    "periods_per_unit": 8,
+    "total_periods": 144,
+    "orders": {
+      "8401": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "row_order": [
+          512,
+          2048
+        ],
+        "backend_order_by_rows": {
+          "512": "ABBA",
+          "2048": "BAAB"
+        }
+      },
+      "8402": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "row_order": [
+          2048,
+          512
+        ],
+        "backend_order_by_rows": {
+          "512": "ABBA",
+          "2048": "BAAB"
+        }
+      },
+      "8403": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "row_order": [
+          512,
+          2048
+        ],
+        "backend_order_by_rows": {
+          "512": "BAAB",
+          "2048": "ABBA"
+        }
+      },
+      "8404": {
+        "pool_order": [
+          1,
+          1152,
+          64
+        ],
+        "row_order": [
+          2048,
+          512
+        ],
+        "backend_order_by_rows": {
+          "512": "BAAB",
+          "2048": "ABBA"
+        }
+      },
+      "8405": {
+        "pool_order": [
+          1152,
+          64,
+          1
+        ],
+        "row_order": [
+          512,
+          2048
+        ],
+        "backend_order_by_rows": {
+          "512": "ABBA",
+          "2048": "ABBA"
+        }
+      },
+      "8406": {
+        "pool_order": [
+          64,
+          1,
+          1152
+        ],
+        "row_order": [
+          2048,
+          512
+        ],
+        "backend_order_by_rows": {
+          "512": "BAAB",
+          "2048": "BAAB"
+        }
+      }
+    },
+    "unit_deadline_seconds": 900,
+    "cleanup_grace_seconds": 30,
+    "fixed_work_per_rows_from_pilot": true
+  },
+  "decision": {
+    "primary": "Per-size paired four/current-C wall/event rates and within-unit (four/C512)/(four/C2048)",
+    "packing_preference": "Within a row size/pool, four/current-C>=1.05 in all6inputs and both clocks, exactness/headroom/original full-memory telemetry; otherwise retain qualified C baseline",
+    "interaction": "Descriptive paired direction and magnitude; no confidence interval or independent-sample assertion",
+    "engine_adoption": false
+  },
+  "limits": [
+    "Whole packing variants are compared; not pure warp-count or register-pressure causality.",
+    "Changing rows changes grid size, reset volume and active working set together; no isolated occupancy/cache/DRAM explanation.",
+    "72GiB is constant allocation; active bytes differ with row size and pool.",
+    "Static PTX textual sites are not dynamic instruction counts.",
+    "No GPU starts until the preceding direct study closes and this new source/pin/native gates are published."
+  ],
+  "execution_state": {
+    "runtime_implemented": true,
+    "source_pin_published": false,
+    "native_prepared": false,
+    "gpu_pilot_completed": false,
+    "heldout_started": false,
+    "implementation_evidence_scope": "Local CPU/source tests and fake-graph CPP/Triton boundary only; no native/GPU qualification"
+  },
+  "telemetry_policy": "Original full-memory per-period sampler and coverage rules; no substitution of the narrower memory-omitting policy"
+}
