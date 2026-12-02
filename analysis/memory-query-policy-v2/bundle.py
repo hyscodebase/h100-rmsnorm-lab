@@ -18,6 +18,14 @@ def main():
     units=snapshot['successful_timing_units']
     if units<1:raise ValueError('At least one admitted timing unit required')
     names=set(snapshot['inputs_sha256'])
+    # The old V1 closed unit remains unadmitted. Include its original source,
+    # transport and review-required export so the schema failure is inspectable.
+    oldbase=ROOT/'results/memory-query-policy'
+    old=json.loads((oldbase/'summary.json').read_bytes())
+    names.update(old['inputs_sha256'])
+    names.update(p.relative_to(ROOT).as_posix() for p in oldbase.iterdir() if p.is_file())
+    names.update(p.relative_to(ROOT).as_posix() for p in (oldbase/'transport/timing').rglob('*') if p.is_file())
+    names.update(p.relative_to(ROOT).as_posix() for p in (ROOT/'experiments/memory-query-policy').iterdir() if p.is_file() and p.suffix in ('.py','.json','.md'))
     for name,digest in snapshot['inputs_sha256'].items():
         if sha((ROOT/name).read_bytes())!=digest:raise ValueError('Scientific input changed: '+name)
     # Only the scientific inventory selects live timing canonical/transport
@@ -47,7 +55,9 @@ def main():
     commands=[['experiments/memory-query-policy-v2/report.py','--verify'],
               ['analysis/memory-query-policy-v2/diagnostic.py','--verify'],
               ['analysis/memory-query-policy-v2/call_audit.py'],
-              ['analysis/memory-query-policy-v2/call_context.py','--verify']]
+              ['analysis/memory-query-policy-v2/call_context.py','--verify'],
+              ['experiments/memory-query-policy/report.py','--verify'],
+              ['analysis/memory-query-policy-v2/failure_audit.py']]
     checks=[]
     with tempfile.TemporaryDirectory(prefix='h100-sampler-portable-') as directory:
         relocated=Path(directory)

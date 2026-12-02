@@ -98,8 +98,9 @@ def build():
             period_rows.append(row)
             observations.append((row, telemetry['samples']))
             bursts = period['bursts']
-            if len(bursts) != 79 or period['replay_bursts'] != 79 or period['graph_replays'] != 632:
-                raise ValueError('Frozen B79 work differs')
+            count=summary['calibration']['replay_bursts_per_period']
+            if len(bursts) != count or period['replay_bursts'] != count or period['graph_replays'] != count*8:
+                raise ValueError('Pilot-frozen work differs')
             previous = begin
             for index, burst in enumerate(bursts):
                 left, right, event = (burst[n] for n in ('start_monotonic_seconds', 'end_monotonic_seconds', 'cuda_event_seconds'))

@@ -1,12 +1,12 @@
 # Matched full versus explicitly memory-omitting process queries
 
-State: **collecting**. Closed pilot:1/1; held-out units:0/18; admitted periods:0/72.
+State: **collecting**. Closed pilot:1/1; held-out units:1/18; admitted periods:4/72.
 
 A=initialized independent process with full scalar queries; B=initialized independent process omitting only live memory-information queries. Both GPU arms execute the identical original four-packing/reset, full2048-row exactness checks and72GiB allocation. READY/profile identity precedes measured GPU work. Native lifecycle qualification is separate from loaded coverage.
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0/6 | — | — | 0/6 |
+| 1 | 1/6 | 0.9943 [0.9943, 0.9943] | 0.9943 [0.9943, 0.9943] | 0/6 |
 | 64 | 0/6 | — | — | 0/6 |
 | 1152 | 0/6 | — | — | 0/6 |
 
