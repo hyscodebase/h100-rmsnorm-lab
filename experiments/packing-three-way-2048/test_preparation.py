@@ -49,18 +49,29 @@ class RegisteredShapeTests(unittest.TestCase):
             extension = Path(directory) / "test-extension.so"
             extension.write_bytes(extension_bytes)
             original_git_blob = preparation._git_blob
+            original_read_root_file = preparation._read_root_file
 
             def git_blob(root, revision, relative):
-                if relative == "experiments/packing-three-way-2048/preparation.py":
+                if (relative in preparation.CONTROL_NAMES
+                        or relative == "results/packing-three-way-2048/SOURCE_PIN.json"):
                     return (Path(root) / relative).read_bytes()
+                if relative == "experiments/packing-three-way-2048/design.json":
+                    return preparation.canonical(self.plan)
                 return original_git_blob(root, revision, relative)
+
+            def read_root_file(root, relative, label):
+                if relative == "experiments/packing-three-way-2048/design.json":
+                    return preparation.canonical(self.plan)
+                return original_read_root_file(root, relative, label)
 
             with (
                 patch.object(preparation, "EXTENSION_SHA256", preparation.sha(extension_bytes)),
                 patch.object(preparation, "require_source_pin_on_main"),
                 patch.object(preparation, "_git_blob", side_effect=git_blob),
+                patch.object(preparation, "_read_root_file", side_effect=read_root_file),
                 patch.object(preparation, "validate_three_way_source_pin",
-                             return_value={"pin_sha256": self.plan["registration"]["three_way_source_pin"]["sha256"]}),
+                             return_value={"pin_sha256": self.plan["registration"]["three_way_source_pin"][
+                                 "sha256"]}),
                 patch.object(preparation, "validate_qualification_package",
                              return_value={"codegen": {}}),
                 patch.object(preparation, "validate_qualification_pair"),
