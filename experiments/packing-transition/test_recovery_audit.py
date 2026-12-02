@@ -8,7 +8,7 @@ import report
 from recovery_audit import audit_reconciliation
 
 ROOT=Path(__file__).resolve().parents[2]
-DIRECTORY=ROOT/'results/process-sampler-diagnostic/transport/timing/attempts/timing-p64-s7901-8550fa5a-1e8d-447b-afb5-4233eda8b40f'
+DIRECTORY=ROOT/'results/packing-transition/transport/timing/attempts/timing-p1-s8303-10d0c160-2391-46e2-bf79-86b4ff54cf72'
 
 
 class ChangedReader(report.Reader):
