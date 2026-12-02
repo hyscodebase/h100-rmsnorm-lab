@@ -1,6 +1,6 @@
 # Paired768/2048-row four-versus-two packing comparison
 
-State: **collecting**. Closed pilot: 1/1; successful held-out units:5/18; admitted periods:40/144.
+State: **collecting**. Closed pilot: 1/1; successful held-out units:6/18; admitted periods:48/144.
 
 A=four packing;B=two packing;C is an untimed fresh full2048-row reference. Four disjoint full output tensors allocate72GiB at both sizes.768-prefix and2048-full views intentionally share each backend slot base; every period validates full2048-row active outputs, including the768-row tail.
 
@@ -10,7 +10,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1/6 | 0.9612 [0.9612, 0.9612] | 0.9609 [0.9609, 0.9609] | 0/6 |
+| 1 | 2/6 | 0.9581 [0.9550, 0.9612] | 0.9579 [0.9549, 0.9609] | 0/6 |
 | 64 | 2/6 | 0.9519 [0.9516, 0.9523] | 0.9517 [0.9514, 0.9521] | 0/6 |
 | 1152 | 2/6 | 0.9512 [0.9453, 0.9571] | 0.9508 [0.9447, 0.9570] | 0/6 |
 
@@ -18,7 +18,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1/6 | 0.9651 [0.9651, 0.9651] | 0.9651 [0.9651, 0.9651] | 0/6 |
+| 1 | 2/6 | 0.9647 [0.9643, 0.9651] | 0.9647 [0.9642, 0.9651] | 0/6 |
 | 64 | 2/6 | 0.9581 [0.9568, 0.9594] | 0.9580 [0.9568, 0.9592] | 0/6 |
 | 1152 | 2/6 | 0.9596 [0.9594, 0.9598] | 0.9594 [0.9592, 0.9596] | 0/6 |
 
