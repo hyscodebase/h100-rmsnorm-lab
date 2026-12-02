@@ -163,6 +163,8 @@ def reconstruct(plan, records):
         resource[field] = dict(valid_n=len(values), median=statistics.median(values) if values else None,
                                maximum=max(values) if values else None)
     resource.update(total_samples=len(nvml), valid_samples=len(valid), incomplete_samples=len(nvml)-len(valid),
+                    telemetry_complete_periods=sum(row["telemetry_coverage_complete"] for row in rows),
+                    telemetry_periods=len(rows),
                     coverage_fraction=(len(valid)/len(nvml) if nvml else 0.0),
                     minimum_observed_free_bytes=minimum_free,
                     scope="One-second in-period NVML snapshots; not hardware counters or an energy measurement")
@@ -222,6 +224,32 @@ def write_outputs():
     }
     write_csv(destination / "periods.csv", periods)
     write_csv(destination / "primary.csv", primary)
+    nvml_samples = []
+    for (seed, pool), record in sorted(records.items()):
+        for period in record["periods"]:
+            telemetry = period["telemetry"]
+            coverage_complete = protocol.telemetry_complete(
+                telemetry, period["period_start_monotonic_seconds"], period["period_end_monotonic_seconds"])
+            for sample_index, sample in enumerate(telemetry["samples"]):
+                nvml_samples.append(dict(
+                    study_id=plan["study_id"], seed=seed, pool=pool, backend=period["backend"],
+                    period_index=period["index"], sample_index=sample_index,
+                    period_coverage_complete=coverage_complete,
+                    sample_status=sample.get("status"),
+                    monotonic_seconds=sample.get("monotonic_seconds"),
+                    unix_time_seconds=sample.get("unix_time_seconds"),
+                    scheduled_monotonic_seconds=sample.get("scheduled_monotonic_seconds"),
+                    query_end_monotonic_seconds=sample.get("query_end_monotonic_seconds"),
+                    utilization_percent=sample.get("utilization_percent"),
+                    memory_utilization_percent=sample.get("memory_utilization_percent"),
+                    memory_used_bytes=sample.get("memory_used_bytes"),
+                    memory_free_bytes=sample.get("memory_free_bytes"),
+                    memory_total_bytes=sample.get("memory_total_bytes"),
+                    power_watts=sample.get("power_watts"), temperature_c=sample.get("temperature_c"),
+                    sm_clock_mhz=sample.get("sm_clock_mhz"),
+                    function_statuses_json=canonical(sample.get("function_statuses", {})).decode(),
+                    errors_json=canonical(sample.get("errors", {})).decode()))
+    write_csv(destination / "nvml_samples.csv", nvml_samples)
     summary["analysis_controller_sha256"] = {
         "report.py": sha(Path(__file__).read_bytes()),
         "protocol.py": sha((ROOT / "experiments/packing-three-way-2048/protocol.py").read_bytes()),
@@ -248,15 +276,19 @@ def write_outputs():
                        "- Component disagreement: **%s**" % decisions["component_disagreement"],
                        "- Full-memory coverage complete: **%s**" % decisions["full_memory_coverage_complete"], ""])
     report.extend(["## H100 observations", "",
-                   "Valid one-second NVML observations: %d / %d; median GPU utilization %s; median power %s W; peak memory %s GiB." % (
+                   "Valid one-second NVML observations: %d / %d; %d / %d periods meet the registered full-window coverage rule; median GPU utilization %.1f%%; median power %.3f W; maximum sampled power %.3f W; peak sampled memory %.3f GiB." % (
                        resource["valid_samples"], resource["total_samples"],
+                       resource["telemetry_complete_periods"], resource["telemetry_periods"],
                        resource["utilization_percent"]["median"], resource["power_watts"]["median"],
+                       resource["power_watts"]["maximum"],
                        (resource["memory_used_bytes"]["maximum"] / (1 << 30)
                         if resource["memory_used_bytes"]["maximum"] is not None else None)), "",
+                   "All individual sensor reads were valid, but the registered period-edge/gap rule was complete for only %d of %d periods; the full-memory composite therefore remains ineligible for every pool." % (
+                       resource["telemetry_complete_periods"], resource["telemetry_periods"]), "",
                    "These are sampled device snapshots, not energy measurement or hardware-counter evidence.", "",
                    "## Reproduction limits", "",
                    "This is a descriptive six-input study on one H100 and one pinned software/build stack. Two periods per backend are technical repeats. The results do not establish a universal row threshold, a serving default, or an isolated warp/register/cache mechanism.", "",
-                   "Raw unit records and PTX/cubin artifacts are retained beside the summary. See `periods.csv`, `primary.csv`, `TIMING_PIN.json`, and `SOURCE_PIN.json`.", ""])
+                   "Raw unit records and PTX/cubin artifacts are retained beside the summary. See `periods.csv`, `primary.csv`, `nvml_samples.csv`, `TIMING_PIN.json`, and `SOURCE_PIN.json`.", ""])
     (destination / "REPORT.md").write_text("\n".join(report), encoding="utf-8")
     checksums = []
     for path in sorted(destination.rglob("*")):
