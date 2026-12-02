@@ -108,6 +108,7 @@ def registration_from_main(plan, revision):
         preparation.validate_qualification_metadata(
             kind, expected_package, json.loads(summary_bytes), pin_object,
             json.loads(manifest_bytes), controller_bytes)
+    preparation.qualified_source_hashes(ROOT)
     return {
         "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/123",
         "selection_evidence": plan.get("registration", {}).get("selection_evidence", []),
