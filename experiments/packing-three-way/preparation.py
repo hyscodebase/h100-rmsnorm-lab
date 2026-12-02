@@ -490,20 +490,9 @@ def prepare(plan, args, root=None):
     source_identity = validate_three_way_source_pin(
         pin_bytes, published_pin, plan_bytes, published_plan, plan, controls)
 
-    # The original pair is loaded only after all byte/publication gates above.
-    expected_source_hashes = {}
-    grouped = "experiments/rmsnorm-residual/vllm/grouped_kernel.py"
-    four_candidate = "experiments/current-four-physical-qualification/candidate_kernel.py"
-    two_candidate = "experiments/current-two-physical-qualification/candidate_kernel.py"
-    four_map, two_map = dict(four_identity["controller"]), dict(two_identity["controller"])
-    if (grouped not in four_map or grouped not in two_map or four_map[grouped] != two_map[grouped]
-            or four_candidate not in four_map or two_candidate not in two_map):
-        raise PreparationError("Original two/four candidate loader source inventory is incomplete")
-    expected_source_hashes.update({grouped: four_map[grouped], four_candidate: four_map[four_candidate],
-                                   two_candidate: two_map[two_candidate]})
-    for relative, digest in expected_source_hashes.items():
-        if sha(_read_root_file(root, relative, "original candidate source")) != digest:
-            raise PreparationError("Original candidate source differs from its qualification pin: " + relative)
+    # Candidate revisions are separately pinned in each qualification summary;
+    # the candidate and shared grouped helper are not entries in its controller map.
+    expected_source_hashes = qualified_source_hashes(root)
 
     mode = getattr(args, "mode", None)
     if mode == "pilot":
@@ -706,6 +695,26 @@ def published_blobs(root, revision, relatives):
     if offset != len(raw):
         raise PreparationError("Published blob batch contains unexpected trailing bytes")
     return output
+
+
+def qualified_source_hashes(root):
+    """Authenticate the original candidate/helper blobs at both fixed commits."""
+    grouped = "experiments/rmsnorm-residual/vllm/grouped_kernel.py"
+    candidates = {
+        "four_physical": "experiments/current-four-physical-qualification/candidate_kernel.py",
+        "two_physical": "experiments/current-two-physical-qualification/candidate_kernel.py",
+    }
+    retained = {}
+    for kind, candidate in candidates.items():
+        revision = EXPECTED_QUALIFICATIONS[kind]["candidate_revision"]
+        blobs = published_blobs(root, revision, (grouped, candidate))
+        for relative, raw in blobs.items():
+            if _read_root_file(root, relative, "qualified original source") != raw:
+                raise PreparationError("Original source differs from its fixed candidate Git revision: " + relative)
+            if relative in retained and retained[relative] != raw:
+                raise PreparationError("Four/two qualifications pin different shared grouped helper bytes")
+            retained[relative] = raw
+    return {relative: sha(raw) for relative, raw in retained.items()}
 
 
 def _published_file(root, revision, relative):

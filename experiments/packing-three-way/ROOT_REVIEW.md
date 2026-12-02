@@ -21,6 +21,11 @@ Both the local coordinator and the remote worker require the registered
 source-pin commit to be an ancestor of `origin/main`; a local or unpublished
 registration branch cannot submit a GPU unit.
 
+The four/two candidate kernels and shared grouped helper are authenticated at
+their exact candidate commits. They are separate from the qualification
+controller source maps and are checked directly before the loaders can import
+them.
+
 The measurements compare C++, four-warp Triton, and two-warp Triton using the
 same two timed output objects. A separate C++ reference pair supports full-row
 checks and prefix-tail validation. The report computes the four/two and
@@ -44,6 +49,9 @@ separate.
 - After adding the main-publication gate, syntax compilation succeeded for the
   updated preparation and coordinator sources; the design-only CLI still
   reported `registered: false` and `gpu_queried: false`.
+- Remote CPU-only admission exposed a mismatch between candidate source blobs
+  and qualification controller maps; the runtime now authenticates those
+  candidate/helper blobs directly from their fixed candidate commits.
 - Public campaign, registration, timing-pin, and publication help commands
   loaded successfully.
 - No unit-test suite was run for this continuation. Earlier design and adapter
