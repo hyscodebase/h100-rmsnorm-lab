@@ -46,6 +46,13 @@ def main():
     util=[s['utilization_percent'] for s in valid]
     text+=f"측정 CUDA 이벤트 합은 **{summary['total_admitted_cuda_event_seconds']/60:.3f}분**, wall 합은 **{summary['total_admitted_period_wall_seconds']/60:.3f}분**이다. **{audit['R8_bursts']:,}개 R8**를 모두 보존했다. 유효 profile 포인트 **{len(valid):,}개**의 사용률 포인트 중앙값은 **{statistics.median(util):g}%**다. 실제 메모리 관측 **{len(memory):,}개**는 전체 조회 A에서 왔으며 최대 **{max(memory)/(1<<30):.3f}GiB**다. 이 값은 B의 연속 메모리 사용량, 전체 세션의 시간 가중 사용률 또는 에너지를 뜻하지 않는다. 할당·여유 메모리 검사는 측정 밖의 별도 시각에 수행했다.\n\n"
     text+='V1의8101/pool1 실행은 GPU에서4구간을 정상 종료했지만 로컬 전체 레코드 검증이3항목 형식에 네 번째 항목을 참조해 IndexError를 냈다. 원래25개 소스와45개 실패/전송/다운로드 파일을 보존했고 해당4구간은 본 V2의72구간에 합산하지 않았다. V2는 같은 비음수 규칙을 선택된 모든 필드에 적용하는 수정과 회귀 검사를 거쳤다. 별도 소스·서버·native 검증, 새8200 파일럿과 새8201..8206 입력을 사용했으며 기존 GPU 출력을 재실행하지 않았다. [원래 오류와 보존 자료](../memory-query-policy/ADMISSION_FAILURE.md)는 파일만으로 재현할 수 있다.\n\n'
+    context=json.loads((BASE/'call-context/inventory.json').read_bytes())
+    text+='| 정책 | 측정 시작 표본에 대응한 함수 | 호출 래퍼 수 | 중앙값 / 최대 초 |1.5초 초과 래퍼 |\n| --- | --- | ---: | ---: | ---: |\n'
+    for g in context['groups']:
+        if g['context']!='sample_start_inside_period':continue
+        values=g['envelopes']
+        text+=f"| {g['profile']} | {g['function']} | {values['n']} | {values['median']:.6g} / {values['maximum']:.6g} | {g['envelopes_over_1_5_seconds']} |\n"
+    text+='\n이 표는 raw call log와 표본의 정확한 대응으로 만든 기술 통계다.1.5초 초과 **함수 래퍼 수**는 사전 기준의 **표본 시작 공백 수**와 다른 항목이며 새로운 제외·채택 기준으로 사용하지 않는다. 시작 전 초기화·측정 밖·종료 호출도 별도 보존한다.\n\n'
     text+='호스트 호출 래퍼에는 Python·로그 쓰기·스케줄링·네이티브 호출이 포함된다. 조회 정책은 스케줄과 드라이버 상호작용도 바꾸므로, 단일 API/GIL/드라이버 원인을 분리해 증명하지 않는다. 부모 CPU는 두 별도 reader를 포함하지 않으며 reader·전체 프로세스 계수의 범위도 구분한다. 총 CPU 절감·독립 표본 CI·에너지·하드웨어 카운터 또는 서빙 성능 주장을 만들지 않는다. 한H100·고정 소프트웨어·합성 작업의 기술적 결과다.\n\n'
     text+='[과학적 재구성](REPORT.md) · [방법·자원·모든 R8·실행 시각](diagnostic-audit/README.md) · [원시 호출/표본 대응](call-context/README.md) · [원래 실패의 파일 검증·재현](../../analysis/memory-query-policy-v2/failure_audit.py) · [완전 오프라인 검증 ZIP](../../output/bundles/memory-query-policy-v2-complete.zip) · [PR118](https://github.com/hyscodebase/h100-rmsnorm-lab/pull/118)\n'
     (BASE/'OBSERVATIONS.md').write_text(text)
