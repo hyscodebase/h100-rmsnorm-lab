@@ -6,14 +6,14 @@ The 1.5s wrapper count is descriptive only; the frozen criterion applies to samp
 
 | Profile | Function | Measured-sample call envelopes | Median / maximum wrapper (s) | Wrappers >1.5s |
 | --- | --- | ---: | ---: | ---: |
-| full_scalar | nvmlDeviceGetClockInfo | 906 | 3.10349e-05 / 0.000108732 | 0 |
-| full_scalar | nvmlDeviceGetMemoryInfo | 906 | 0.000129681 / 4.18111 | 30 |
-| full_scalar | nvmlDeviceGetPowerUsage | 906 | 3.49893e-05 / 0.00011617 | 0 |
-| full_scalar | nvmlDeviceGetTemperature | 906 | 3.55991e-05 / 8.17329e-05 | 0 |
-| full_scalar | nvmlDeviceGetUtilizationRates | 906 | 0.00019464 / 0.000309947 | 0 |
-| omit_memory_info | nvmlDeviceGetClockInfo | 920 | 3.11399e-05 / 0.000103636 | 0 |
-| omit_memory_info | nvmlDeviceGetPowerUsage | 920 | 4.30401e-05 / 0.000136688 | 0 |
-| omit_memory_info | nvmlDeviceGetTemperature | 920 | 3.68208e-05 / 0.000122296 | 0 |
-| omit_memory_info | nvmlDeviceGetUtilizationRates | 920 | 0.000194702 / 0.00236045 | 0 |
+| full_scalar | nvmlDeviceGetClockInfo | 1087 | 3.10158e-05 / 0.000108732 | 0 |
+| full_scalar | nvmlDeviceGetMemoryInfo | 1087 | 0.00012973 / 4.18111 | 39 |
+| full_scalar | nvmlDeviceGetPowerUsage | 1087 | 3.49963e-05 / 0.00011617 | 0 |
+| full_scalar | nvmlDeviceGetTemperature | 1087 | 3.55709e-05 / 8.17329e-05 | 0 |
+| full_scalar | nvmlDeviceGetUtilizationRates | 1087 | 0.000194332 / 0.000309947 | 0 |
+| omit_memory_info | nvmlDeviceGetClockInfo | 1104 | 3.10796e-05 / 0.000103636 | 0 |
+| omit_memory_info | nvmlDeviceGetPowerUsage | 1104 | 4.30206e-05 / 0.000136688 | 0 |
+| omit_memory_info | nvmlDeviceGetTemperature | 1104 | 3.6746e-05 / 0.000122296 | 0 |
+| omit_memory_info | nvmlDeviceGetUtilizationRates | 1104 | 0.000194898 / 0.0127502 | 0 |
 
 Full initialization, outside-window and unreferenced/shutdown groups are preserved in inventory.json and envelopes.csv. A sample may start inside a period while a later function starts or ends outside it; both flags remain in the CSV. No observations are removed from the scientific report.
