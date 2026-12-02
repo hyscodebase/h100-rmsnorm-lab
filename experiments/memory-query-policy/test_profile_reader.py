@@ -4,7 +4,7 @@ from unittest import mock
 
 import nvml_reader as n
 from test_nvml_reader import Fn, library
-from coverage import validate_profile
+from query_coverage import validate_profile
 
 
 class QueryPolicyReaderCPU(unittest.TestCase):

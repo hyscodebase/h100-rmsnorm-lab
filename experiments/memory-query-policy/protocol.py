@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 PLAN_PATH = HERE / "plan.json"
 STUDY_ID = "matched-process-memory-query-policy-20261202"
-CONTROL_NAMES = tuple("experiments/memory-query-policy/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py', 'sampler_session.py', 'native_proof.py', 'coverage.py'))
+CONTROL_NAMES = tuple("experiments/memory-query-policy/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py', 'sampler_session.py', 'native_proof.py', 'query_coverage.py'))
 RESET_CODEGEN = {'num_warps': 8, 'n_regs': 18, 'n_spills': 0, 'artifact_sha256': {'ptx': '5dd08a714a58a1ccc84e7c4023dee21145d50c2aae1ab17009d61125ce23a7f7', 'cubin': '952f66b8c4627750e50d29c347ab49728e1e34f9398a101551891493f402375b'}}
 _SEAL = object()
 
@@ -519,7 +519,7 @@ def validate_completed_record(plan: dict, record: dict, *, mode: str, pool, seed
                     raise ValueError("NVML sample clock value must be finite when present")
             if _finite_number(sample.get("monotonic_seconds")):
                 timestamps.append(sample["monotonic_seconds"])
-            import coverage as query_coverage
+            import query_coverage
             profile=sample.get("sample_profile");query_coverage.validate_profile(sample,profile)
             fields = ("utilization_percent", "power_watts", "temperature_c") + (("memory_used_bytes",) if profile=="full_scalar" else ())
             if sample["status"] == "valid":

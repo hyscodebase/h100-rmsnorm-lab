@@ -71,7 +71,7 @@ def classify(raw, receipt, begin, end, expected_ready):
         lifecycle_rejection_reasons=reasons, method=method,
         period_start_monotonic_seconds=begin, period_end_monotonic_seconds=end,
         scope='Period-start point classification; lifecycle and no-query-end-overrun guards are separately declared. No time-weighted utilization, energy or isolated hardware/GIL/NVML/driver cause.')
-    import coverage as query_coverage
+    import query_coverage
     policy=query_coverage.classify(parsed['samples'],begin,end,expected_ready['sample_profile'],lifecycle_qualified=lifecycle)
     if policy['original_full_field_start_coverage_complete']!=legacy:
         raise ValueError('Original full-field classifier changed')

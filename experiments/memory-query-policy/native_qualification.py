@@ -54,7 +54,7 @@ def run(plan, prepared, args, record, artifacts, checkpoint):
             from sampler_metrics import finite
             points=observed.get('samples',[])+observed.get('out_of_window_samples',[])
             def valid(point):
-                import coverage as query_coverage
+                import query_coverage
                 query_coverage.validate_profile(point,profile)
                 fields=('utilization_percent','power_watts','temperature_c')+ (('memory_used_bytes',) if profile=='full_scalar' else ())
                 values=[point.get(n) for n in fields]

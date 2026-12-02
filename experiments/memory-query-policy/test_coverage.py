@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from coverage import classify
+from query_coverage import classify
 
 
 def points(profile='omit_memory_info'):

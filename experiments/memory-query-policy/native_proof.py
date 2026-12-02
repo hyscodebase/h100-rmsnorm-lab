@@ -128,7 +128,7 @@ def check(plan,root,controls,*,published=None,read=None):
             observation['period_start_monotonic_seconds'],observation['period_end_monotonic_seconds'],expected)
         require(derived['lifecycle_qualified'] is True,'Native lifecycle was not qualified')
         points=derived['samples']+derived['out_of_window_samples']
-        import coverage as query_coverage
+        import query_coverage
         for point in points:query_coverage.validate_profile(point,profile)
         fields=('utilization_percent','power_watts','temperature_c')+(('memory_used_bytes',) if profile=='full_scalar' else ())
         require(bool(points) and all(p.get('status')=='valid' and query_coverage.common_valid(p) and all(sampler_metrics.finite(p.get(field)) and p[field]>=0
