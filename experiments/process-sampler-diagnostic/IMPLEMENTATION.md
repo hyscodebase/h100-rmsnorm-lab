@@ -15,3 +15,5 @@ Remaining work: immutable S1 source pin publication and actual Linux CPU/source/
 The preceding midpoint parent now points to the separately disclosed two-date continuation report. Its complete18/144 summary hash and publication remain unset until collection and review finish. No old partial snapshot can activate the diagnostic.
 
 The80CPU suite also passed from an isolated copied source tree with synthetic registered/implemented flags and fake parent publication metadata, without native/GPU execution. False-registration tests now construct their own explicit false draft and copied child entry, so they do not depend on the live experiment staying unregistered. The source-controlled reader adds observational mapped NVML backing-file metadata to READY; this changes no coverage/throughput threshold.
+
+Actual S1 Linux verification passed80 CPU tests and source/build narrow sampler-native preparation at native checkout c802daad7b3771fb332cb06329655c5d5d636c24. No Torch/Triton import, native NVML reader or GPU replay occurred in that preflight. Native sampler/parent-death qualification remains the next separate action.
