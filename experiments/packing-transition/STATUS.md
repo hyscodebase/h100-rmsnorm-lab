@@ -1,6 +1,6 @@
 # Held-out timing snapshot
 
-State:collecting; **10/18accepted units,80/144periods**. All scientific exports reproduce from authenticated closed transport; all14520R8bursts remain. Measured CUDA events:42.937min; measured wall:43.093min. Sensor starts:2537; internal gaps>1.5s:95; query-end overruns:6. These are measured-period observations, not whole-session/time-weighted utilization or energy.
+State:collecting; **11/18accepted units,88/144periods**. All scientific exports reproduce from authenticated closed transport; all15972R8bursts remain. Measured CUDA events:47.421min; measured wall:47.593min. Sensor starts:2803; internal gaps>1.5s:105; query-end overruns:7. These are measured-period observations, not whole-session/time-weighted utilization or energy.
 
 Source15controls2018c53488ff9ba831186cb5a8b64b1558d57530/PIPELINE_PIN26834a52ab0d627344aadf2a341f6e0180f9ee06b1d73890d6878713456259df and native42e641dcff154ea2207cc2acba40c7afcae1d981 stay frozen through18fresh8301..8306×3pool units. TIMING_PIN4c49c256c2e4d0b1115187740e3f1b80e032a5f3e8203bba3242ff552afd89ce fixes284/79R8at768/2048rows from published8300pilot55883d79ca0c4e9e06f89d082b613201b5075822. Original full-memory telemetry and5%rules stay separate from performance components. No partial final judgment.
 
