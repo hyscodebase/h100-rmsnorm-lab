@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 5/18 timing units, 40/144 periods, 1237 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 6/18 timing units, 48/144 periods, 1468 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 40 | 1237 | 41 | 0.000262818 / 4.40311 | 4.47205 | 3 | 0.00294385 | 0.00548408 |
-| A | 20 | 615 | 19 | 0.000264776 / 4.40311 | 4.47205 | 2 | 0.0029858 | 0.00545402 |
-| B | 20 | 622 | 22 | 0.000260456 / 2.72701 | 4.10142 | 1 | 0.00290218 | 0.00551394 |
-| m512-A | 10 | 317 | 12 | 0.000265803 / 4.40311 | 4.47205 | 1 | 0.00481414 | 0.00802412 |
-| m512-B | 10 | 316 | 12 | 0.000261851 / 2.51499 | 2.49108 | 1 | 0.00466965 | 0.00763393 |
-| m2048-A | 10 | 298 | 7 | 0.000263804 / 2.59804 | 3.30078 | 1 | 0.00106718 | 0.00275701 |
-| m2048-B | 10 | 306 | 10 | 0.000258823 / 2.72701 | 4.10142 | 0 | 0.0010566 | 0.00330027 |
+| all | 48 | 1468 | 51 | 0.000262056 / 4.40311 | 4.47205 | 3 | 0.00298214 | 0.00552706 |
+| A | 24 | 729 | 23 | 0.00026392 / 4.40311 | 4.47205 | 2 | 0.00302994 | 0.00550883 |
+| B | 24 | 739 | 28 | 0.000260052 / 2.72701 | 4.10142 | 1 | 0.00293471 | 0.00554514 |
+| m512-A | 12 | 373 | 14 | 0.000265573 / 4.40311 | 4.47205 | 1 | 0.0049228 | 0.00816054 |
+| m512-B | 12 | 374 | 16 | 0.00026153 / 2.55857 | 2.61578 | 1 | 0.00474588 | 0.00775281 |
+| m2048-A | 12 | 356 | 9 | 0.000262879 / 2.59804 | 3.30078 | 1 | 0.0010677 | 0.00275992 |
+| m2048-B | 12 | 365 | 12 | 0.000258908 / 2.72701 | 4.10142 | 0 | 0.00106148 | 0.00326182 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
