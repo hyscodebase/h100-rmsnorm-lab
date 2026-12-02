@@ -131,7 +131,7 @@ def check(plan,root,controls,*,published=None,read=None):
         import coverage as query_coverage
         for point in points:query_coverage.validate_profile(point,profile)
         fields=('utilization_percent','power_watts','temperature_c')+(('memory_used_bytes',) if profile=='full_scalar' else ())
-        require(bool(points) and all(p.get('status')=='valid' and all(sampler_metrics.finite(p.get(field)) and p[field]>=0
+        require(bool(points) and all(p.get('status')=='valid' and query_coverage.common_valid(p) and all(sampler_metrics.finite(p.get(field)) and p[field]>=0
             for field in fields) and p['utilization_percent']<=100 for p in points),'Native scalar ABI points invalid')
     fixture=record.get('native_parent_death_fixture',{})
     require(fixture.get('qualified') is True and fixture.get('worker_pid')==worker and fixture.get('worker_returncode')==-9

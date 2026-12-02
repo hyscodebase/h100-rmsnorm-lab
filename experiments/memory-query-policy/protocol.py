@@ -621,7 +621,7 @@ def prepare(plan: dict, args, *, root: Path = ROOT) -> PreparedPipeline:
     capability_scope = 'sampler_native' if args.mode == 'sampler-native' else 'gpu'
     if args.mode == 'sampler-native':
         if args.seed != 8100 or args.pool is not None or args.timing_pin is not None:
-            raise ValueError('Native sampler qualification uses7900/no pool/no timing pin')
+            raise ValueError('Native sampler qualification uses8100/no pool/no timing pin')
         timing_hash = None
     elif args.mode == "pilot":
         if args.seed != 8100 or args.pool is not None or args.timing_pin is not None:

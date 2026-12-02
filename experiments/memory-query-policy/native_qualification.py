@@ -58,7 +58,7 @@ def run(plan, prepared, args, record, artifacts, checkpoint):
                 query_coverage.validate_profile(point,profile)
                 fields=('utilization_percent','power_watts','temperature_c')+ (('memory_used_bytes',) if profile=='full_scalar' else ())
                 values=[point.get(n) for n in fields]
-                return point.get('status')=='valid' and all(finite(v) and v>=0 for v in values) and values[0]<=100
+                return point.get('status')=='valid' and query_coverage.common_valid(point) and all(finite(v) and v>=0 for v in values) and values[0]<=100
             if observed.get('lifecycle_qualified') is not True or not points or not all(valid(p) for p in points):
                 raise ValueError('Native sampler startup/read/stop qualification failed: '+method)
             record['native_sampler_methods'][-1]['abi_valid_points_including_out_of_window']=len(points)
