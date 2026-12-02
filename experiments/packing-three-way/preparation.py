@@ -619,7 +619,7 @@ def load_qualification_helpers(prepared, plan):
     root = Path(prepared.root_path).resolve()
     loaded = {}
     for kind in EXPECTED_QUALIFICATIONS:
-        source_map = capability.qualification_controller_hashes[kind]
+        source_map = prepared.qualification_controller_hashes[kind]
         directory_rel = "experiments/current-" + kind.replace("_", "-") + "-qualification/"
         required_modules = {directory_rel + name for name in
                             ("contract.py", "fixtures.py", "gpu_lock.py", "qualification.py")}

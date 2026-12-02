@@ -163,7 +163,8 @@ def run_prepared(plan,prepared,args,record,compiled_artifacts,checkpoint):
         if args.seed!=8500 or args.pool is not None:raise ValueError('Fresh pilot8500 with no pool required')
         bursts=None
     else:raise ValueError('Unknown runtime stage')
-    helpers=preparation.load_qualification_helpers(prepared,plan);q=helpers['two']
+    helpers = preparation.load_qualification_helpers(prepared, plan)
+    q = helpers["two_physical"]
     import torch
     import triton
     import reset_views
