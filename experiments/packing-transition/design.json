@@ -1,0 +1,225 @@
+{
+  "study_id": "paired-transition-four-two-packing-20261202",
+  "registered": true,
+  "registration": {
+    "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/119",
+    "prior_direct_comparison": "results/four-two-packing-pipeline/summary.json",
+    "prior_direct_comparison_complete_required": true,
+    "prior_direct_summary_sha256": "50c2087db35cf9a0b338f037e01d3202e322bbc853d745ce90986c1b2ebf713e",
+    "preceding_row_size_study": {
+      "path": "results/packing-row-factorial/summary.json",
+      "sha256": "465f0c4ceb7a7e0a16ff537a3894c8ca58feff2f9eaee307db6ea3e4a62a69fa",
+      "publication_revision": "901f584d58bf8544ac813df290a20abb6ed9973d",
+      "complete_required": true,
+      "selection_scope": "Data-informed midpoint follow-up after the completed 512/2048 study; no retrospective global preregistration claim"
+    },
+    "completed_selection_evidence": [
+      {
+        "path": "results/packing-row-factorial/summary.json",
+        "sha256": "465f0c4ceb7a7e0a16ff537a3894c8ca58feff2f9eaee307db6ea3e4a62a69fa",
+        "publication_revision": "bb28248f3b0bfc9bb4a9ea473f3f7dcab6db5ab1",
+        "complete_required": true
+      },
+      {
+        "path": "results/packing-midpoint-continuation/summary.json",
+        "sha256": "64bbff24de86b408f1ef52b7be2ecd4ad0e7274d72daf377b74b1e067d95a8ab",
+        "publication_revision": "bb28248f3b0bfc9bb4a9ea473f3f7dcab6db5ab1",
+        "complete_required": true
+      }
+    ],
+    "selection_scope": "Data-informed 768-row follow-up after completed 512/2048 and 1024/2048 cohorts; not retrospective global preregistration"
+  },
+  "operator": {
+    "A": {
+      "num_warps": 4,
+      "n_regs": 56,
+      "n_spills": 0,
+      "artifact_sha256": {
+        "ptx": "ac601b1dd41c57f847889a55345f36456d15fd89bb81fe0443a89ae06a3d7410",
+        "cubin": "495862213228f5dc88854ae3b31d76e86f38dd6f77e0843e368d053b2cf12873"
+      }
+    },
+    "B": {
+      "num_warps": 2,
+      "n_regs": 96,
+      "n_spills": 0,
+      "artifact_sha256": {
+        "ptx": "cdde3042df4206064f0d2401926cc35476941f9afced8eba9bbdadde891bda26",
+        "cubin": "e2e2085c38de51ed9806b947d8701233e312efc03ac7f8d35c3bd315090b1901"
+      }
+    },
+    "A_source": "experiments/current-four-physical-qualification/candidate_kernel.py",
+    "B_source": "experiments/current-two-physical-qualification/candidate_kernel.py",
+    "source_changes_allowed": false,
+    "C_reference_elf_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+    "timed_current_C": false
+  },
+  "workload": {
+    "rows": [
+      768,
+      2048
+    ],
+    "width": 4096,
+    "dtype": "bfloat16",
+    "epsilon": 1e-06,
+    "pools": [
+      1,
+      64,
+      1152
+    ],
+    "full_storage_shape": [
+      1152,
+      2048,
+      4096
+    ],
+    "output_tensors": 4,
+    "persistent_output_bytes": 77309411328,
+    "small_rows_source": "First768 rows of the same full2048-row source X/R; identical shared weight",
+    "validation": "Compare full2048-row active outputs before/after every period, including untouched tail after768-row graphs",
+    "graphs_per_backend_pool": 2,
+    "graph_pairs": 1152,
+    "kernel_nodes": 2304,
+    "serial_edges": 2303,
+    "replays_per_burst": 8,
+    "python_collector": true,
+    "blocking_end_event": true,
+    "one_stream": true
+  },
+  "pilot": {
+    "seed": 8300,
+    "samples_per_backend_rows_pool": 5,
+    "condition_count": 12,
+    "burst_count_by_rows": null,
+    "derive_rule": "For each row size independently, ceil(30/minimum backend/pool median one-R8 event seconds); maximum projected wall<=90s. Freeze both work counts and all12condition medians before held-out timing."
+  },
+  "timing": {
+    "seeds": [
+      8301,
+      8302,
+      8303,
+      8304,
+      8305,
+      8306
+    ],
+    "units": 18,
+    "periods_per_unit": 8,
+    "total_periods": 144,
+    "orders": {
+      "8301": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "row_order": [
+          768,
+          2048
+        ],
+        "backend_order_by_rows": {
+          "768": "ABBA",
+          "2048": "BAAB"
+        }
+      },
+      "8302": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "row_order": [
+          2048,
+          768
+        ],
+        "backend_order_by_rows": {
+          "768": "ABBA",
+          "2048": "BAAB"
+        }
+      },
+      "8303": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "row_order": [
+          768,
+          2048
+        ],
+        "backend_order_by_rows": {
+          "768": "BAAB",
+          "2048": "ABBA"
+        }
+      },
+      "8304": {
+        "pool_order": [
+          1,
+          1152,
+          64
+        ],
+        "row_order": [
+          2048,
+          768
+        ],
+        "backend_order_by_rows": {
+          "768": "BAAB",
+          "2048": "ABBA"
+        }
+      },
+      "8305": {
+        "pool_order": [
+          1152,
+          64,
+          1
+        ],
+        "row_order": [
+          768,
+          2048
+        ],
+        "backend_order_by_rows": {
+          "768": "ABBA",
+          "2048": "ABBA"
+        }
+      },
+      "8306": {
+        "pool_order": [
+          64,
+          1,
+          1152
+        ],
+        "row_order": [
+          2048,
+          768
+        ],
+        "backend_order_by_rows": {
+          "768": "BAAB",
+          "2048": "BAAB"
+        }
+      }
+    },
+    "unit_deadline_seconds": 900,
+    "cleanup_grace_seconds": 30,
+    "fixed_work_per_rows_from_pilot": true
+  },
+  "decision": {
+    "primary": "Per-size paired B/A wall/event rates and within-unit (B/A768)/(B/A2048)",
+    "packing_preference": "Within a row size/pool: consistent>=5% gain for same packing across all6seeds on both clocks, exactness/headroom/complete telemetry",
+    "interaction": "Descriptive paired direction and magnitude; no confidence interval or independent-sample assertion",
+    "engine_adoption": false
+  },
+  "limits": [
+    "Whole packing variants are compared; not pure warp-count or register-pressure causality.",
+    "Changing rows changes grid size, reset volume and active working set together; no isolated occupancy/cache/DRAM explanation.",
+    "72GiB is constant allocation; active bytes differ with row size and pool.",
+    "Static PTX textual sites are not dynamic instruction counts.",
+    "No GPU starts before the preceding 512/2048-row cohort closes and final parent/source/pin/native/pilot checks pass."
+  ],
+  "telemetry_policy": "Keep the original full-query per-period sampler and all original full-memory criteria. Performance components remain separate. No retrospective narrow-policy adoption.",
+  "execution_state_at_source_registration": {
+    "runtime_implemented": true,
+    "source_pin_published": false,
+    "native_qualified": false,
+    "gpu_pilot_completed": false,
+    "heldout_started": false,
+    "implementation_evidence_scope": "Prospective source implementation with local Mac CPU tests only; no native or GPU execution"
+  }
+}
