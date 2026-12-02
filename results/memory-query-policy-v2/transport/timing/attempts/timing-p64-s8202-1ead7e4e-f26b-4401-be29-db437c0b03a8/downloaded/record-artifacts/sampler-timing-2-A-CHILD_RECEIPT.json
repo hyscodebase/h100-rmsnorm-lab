@@ -1,0 +1,2117 @@
+{
+  "child_waited": true,
+  "events": [
+    {
+      "event": "spawned",
+      "monotonic_seconds": 3453661.891017514,
+      "pid": 3324418
+    },
+    {
+      "event": "ready",
+      "monotonic_seconds": 3453662.346064192
+    }
+  ],
+  "forced_kill": false,
+  "parent_pid": 3324077,
+  "parse_error": null,
+  "pid": 3324418,
+  "reason": "requested_stop",
+  "returncode": 0,
+  "scope": "Lifecycle/framing only; no GPU or observation-coverage eligibility follows",
+  "stream": {
+    "closed": {
+      "cpu_scope": "Loop counters exclude reader initialization; process counters include all parent threads in the thread arm. Usage-at-close covers the whole owning process and its waited children; no total sampler/energy comparison is inferred.",
+      "finished_monotonic_seconds": 3453693.911615883,
+      "kind": "closed",
+      "process_usage_at_close": {
+        "maxrss": 942112,
+        "platform": "linux",
+        "system_seconds": 0.060161,
+        "user_seconds": 0.158997,
+        "waited_children_system_seconds": 0.073585,
+        "waited_children_user_seconds": 0.052962999999999996
+      },
+      "reason": "requested_stop",
+      "sample_count": 32,
+      "sampler_loop_process_cpu_ns": 46708177,
+      "sampler_loop_thread_cpu_ns": 46708523,
+      "scope": "Framing/lifecycle completion is not coverage eligibility",
+      "stop_payload": {
+        "payload": {
+          "period_end_monotonic_seconds": 3453693.904754833
+        },
+        "requested": true
+      }
+    },
+    "ready": {
+      "initialization_trace": [
+        {
+          "end_monotonic_seconds": 3453662.329174265,
+          "error": null,
+          "function": "nvmlInit_v2",
+          "start_monotonic_seconds": 3453662.290881229,
+          "status": 0
+        },
+        {
+          "end_monotonic_seconds": 3453662.33613248,
+          "error": null,
+          "function": "nvmlDeviceGetHandleByUUID",
+          "start_monotonic_seconds": 3453662.329386257,
+          "status": 0
+        }
+      ],
+      "kind": "ready",
+      "method": "independent_process",
+      "nvml_library_mapping": {
+        "libraries": [
+          {
+            "mapped_path": "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.144.03",
+            "pathname_file_sha256": "51d4ac8866536c6d21b1e91af63b658a4d24042cd3a686cc9283fdbcd946be65",
+            "pathname_matches_maps_identity": true,
+            "resolved_path": "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.144.03",
+            "size_bytes": 2082456
+          }
+        ],
+        "scope": "Observed mapped backing-file identity, not mapped memory bytes or a new eligibility criterion",
+        "status": "recorded"
+      },
+      "parent_guard": {
+        "host_lock_fd": 3,
+        "linux_parent_death_signal": 9,
+        "parent_pid": 3324077,
+        "pid": 3324418
+      },
+      "parent_pid": 3324077,
+      "pipeline_pin_sha256": "bfddec43785b287f2d5d51222505a8222586e31a10f7cbea7718ba5a2572e5a6",
+      "ready_monotonic_seconds": 3453662.336771385,
+      "sample_profile": "full_scalar",
+      "schema_version": 1,
+      "source_sha256": "bc66ad63a164b4351334a98533b337eac28606edc04c7d8ba528a193ce963d34",
+      "status": "initialized",
+      "worker_pid": 3324418
+    },
+    "samples": [
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453662.343102622,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453662.337061577,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453662.343284673,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453662.343230521,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453662.343365625,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453662.343339092,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453662.343419984,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453662.343394722,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453662.34347149,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453662.343444128,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 0.0,
+        "monotonic_seconds": 3453662.336964437,
+        "power_watts": 154.011,
+        "query_end_monotonic_seconds": 3453662.343495294,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453662.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 43.0,
+        "unix_time_seconds": 1796181457.7729175,
+        "utilization_percent": 0.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453663.33806922,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453663.337868163,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453663.338306469,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453663.338174405,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453663.338398802,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453663.338364894,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453663.338486154,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453663.338446107,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453663.338561492,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453663.338529964,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453663.337807853,
+        "power_watts": 461.857,
+        "query_end_monotonic_seconds": 3453663.338613418,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453663.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181458.773761,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453664.338111977,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453664.337920308,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453664.338340347,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453664.338211799,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453664.338431094,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453664.338397207,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453664.338514422,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453664.33847976,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453664.338614763,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453664.338583075,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453664.337864639,
+        "power_watts": 482.361,
+        "query_end_monotonic_seconds": 3453664.338660118,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453664.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181459.7738175,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453665.338182529,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453665.337991946,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453665.33840665,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453665.338278346,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453665.338497477,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453665.338463585,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453665.338579955,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453665.338544587,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453665.338651743,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453665.338621625,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453665.337937439,
+        "power_watts": 481.755,
+        "query_end_monotonic_seconds": 3453665.338696238,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453665.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181460.7738905,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453666.338073452,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453666.337874164,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453666.338299028,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453666.338171329,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453666.338394019,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453666.338355518,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453666.338476791,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453666.338442405,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453666.338553245,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453666.338520728,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453666.337818003,
+        "power_watts": 482.133,
+        "query_end_monotonic_seconds": 3453666.338598791,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453666.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181461.773771,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453667.338111622,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453667.33791673,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453667.338342422,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453667.338213789,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453667.33843577,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453667.338400643,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453667.338520138,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453667.338484496,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453667.338618599,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453667.338563073,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453667.337861839,
+        "power_watts": 481.261,
+        "query_end_monotonic_seconds": 3453667.338664349,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453667.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181462.7738147,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453668.338112804,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453668.33791971,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453668.338338688,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453668.33821031,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453668.338428186,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453668.338394549,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453668.338509244,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453668.338475187,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453668.338580763,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453668.338550785,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453668.337864925,
+        "power_watts": 482.146,
+        "query_end_monotonic_seconds": 3453668.338625169,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453668.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181463.7738178,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453669.338037961,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453669.337843953,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453669.338262811,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453669.338134881,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453669.338351979,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453669.338318571,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453669.338434521,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453669.338399343,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453669.338506515,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453669.338476803,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453669.337789459,
+        "power_watts": 481.817,
+        "query_end_monotonic_seconds": 3453669.338552001,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453669.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181464.7737427,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453670.338065631,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453670.337872998,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453670.338294741,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453670.338164042,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453670.338385458,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453670.338351386,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453670.338467956,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453670.338433419,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453670.338539639,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453670.338509751,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453670.337818087,
+        "power_watts": 482.07,
+        "query_end_monotonic_seconds": 3453670.338606929,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453670.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 47.0,
+        "unix_time_seconds": 1796181465.773771,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453671.338077873,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453671.337886163,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453671.338303552,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453671.338175678,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453671.338392895,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453671.338359668,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453671.338476328,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453671.338441036,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453671.338548402,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453671.338518548,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453671.337830958,
+        "power_watts": 482.05,
+        "query_end_monotonic_seconds": 3453671.338592528,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453671.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181466.7737842,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453672.338149339,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453672.337937817,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453672.338388163,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453672.338255645,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453672.338481075,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453672.338445628,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453672.338567858,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453672.338531641,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453672.338641487,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453672.338610339,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453672.337879394,
+        "power_watts": 482.076,
+        "query_end_monotonic_seconds": 3453672.338687792,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453672.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181467.7738326,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453673.338108608,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453673.33791538,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453673.338341788,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453673.338207594,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453673.338438459,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453673.338402503,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453673.338523336,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453673.338487205,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453673.338598021,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453673.338566217,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453673.337858094,
+        "power_watts": 482.125,
+        "query_end_monotonic_seconds": 3453673.338645675,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453673.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181468.773811,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453674.338097364,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453674.337874599,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453674.338325784,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453674.338199056,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453674.338413147,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453674.338379994,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453674.338494942,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453674.338460018,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453674.338566773,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453674.338536551,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453674.337819468,
+        "power_watts": 483.031,
+        "query_end_monotonic_seconds": 3453674.33861067,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453674.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181469.7737725,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453675.338036095,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453675.337843578,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453675.338261996,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453675.338132983,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453675.338352948,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453675.338318815,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453675.338435225,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453675.338400183,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453675.33850738,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453675.338477257,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453675.337787997,
+        "power_watts": 483.253,
+        "query_end_monotonic_seconds": 3453675.338551426,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453675.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181470.773741,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453676.338185445,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453676.337992201,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453676.338410205,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453676.338282787,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453676.338500103,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453676.338466215,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453676.338583361,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453676.338548483,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453676.33865585,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453676.338625612,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453676.337936352,
+        "power_watts": 483.469,
+        "query_end_monotonic_seconds": 3453676.338700094,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453676.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181471.7738893,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453677.338188309,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453677.33799385,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453677.338435752,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453677.338306832,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453677.338525938,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453677.338492791,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453677.338608196,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453677.338573544,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453677.338680371,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453677.338650088,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453677.337938639,
+        "power_watts": 483.475,
+        "query_end_monotonic_seconds": 3453677.338724866,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453677.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181472.7738917,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453678.338071477,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453678.337872764,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453678.338298962,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453678.338169519,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453678.338388375,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453678.338354782,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453678.338470753,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453678.33843665,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453678.338543047,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453678.338512704,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453678.337817185,
+        "power_watts": 483.492,
+        "query_end_monotonic_seconds": 3453678.338586943,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453678.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181473.7737703,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453679.33803776,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453679.337844152,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453679.338262655,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453679.338135522,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453679.338354198,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453679.33832038,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453679.338436625,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453679.338402329,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453679.33850806,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453679.338477991,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453679.337789001,
+        "power_watts": 483.745,
+        "query_end_monotonic_seconds": 3453679.338552236,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453679.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181474.7737422,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453680.338119574,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453680.337925345,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453680.338370782,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453680.338218384,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453680.338465757,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453680.338430431,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453680.33855146,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453680.338515628,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453680.338626028,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453680.338595002,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453680.337870184,
+        "power_watts": 483.791,
+        "query_end_monotonic_seconds": 3453680.338670834,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453680.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181475.7738233,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453681.338056826,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453681.337862192,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453681.338285135,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453681.338155957,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453681.338375398,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453681.338341801,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453681.338457686,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453681.338423669,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453681.338529788,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453681.338499512,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453681.337807846,
+        "power_watts": 483.622,
+        "query_end_monotonic_seconds": 3453681.338573981,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453681.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181476.7737608,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453682.338069421,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453682.337874053,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453682.338297141,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453682.338166858,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453682.338386954,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453682.338353671,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453682.338469526,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453682.338435419,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453682.338541,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453682.338511293,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453682.337819153,
+        "power_watts": 484.365,
+        "query_end_monotonic_seconds": 3453682.338586421,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453682.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181477.7737722,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453683.33803945,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453683.337845983,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453683.338265442,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453683.338136442,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453683.338380111,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453683.338344805,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453683.338461985,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453683.338427822,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453683.338540252,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453683.338509559,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453683.337791207,
+        "power_watts": 484.051,
+        "query_end_monotonic_seconds": 3453683.338584763,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453683.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181478.773744,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453684.338170944,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453684.337948662,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453684.849230162,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453684.338277238,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453684.849542215,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453684.849465386,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453684.849646144,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453684.849604599,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453684.849726388,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453684.849693196,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453684.337881839,
+        "power_watts": 484.011,
+        "query_end_monotonic_seconds": 3453684.849773668,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453684.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181479.7738347,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453685.337493022,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453685.337338866,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453685.337703684,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453685.337580224,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453685.337789027,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453685.337756344,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453685.337873669,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453685.337838886,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453685.337947067,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453685.337916585,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453685.337295499,
+        "power_watts": 484.114,
+        "query_end_monotonic_seconds": 3453685.337989779,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453685.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181480.7732484,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453686.337986615,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453686.337832707,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453686.338200456,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453686.338075997,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453686.338305786,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453686.338254251,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453686.33838786,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453686.338354282,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453686.338458468,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453686.338429226,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453686.337789326,
+        "power_watts": 484.601,
+        "query_end_monotonic_seconds": 3453686.338500875,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453686.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181481.7737422,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453687.337962858,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453687.337807421,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.456831587,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453687.338050456,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.457104473,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453689.457033779,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.457205319,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453689.457165872,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.457283862,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453689.457251182,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453687.337763376,
+        "power_watts": 483.845,
+        "query_end_monotonic_seconds": 3453689.457328438,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453687.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181482.7737162,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453689.457614634,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453689.457574703,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.557462469,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453689.457662865,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.557728936,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453689.557658632,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.557827693,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453689.557788702,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.557903962,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453689.557872268,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453689.457554264,
+        "power_watts": 483.898,
+        "query_end_monotonic_seconds": 3453689.557949718,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453688.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181484.893507,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453689.558231173,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453689.558186237,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.559745336,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453689.558281408,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.559999109,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453689.559928789,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.56015905,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453689.560118472,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453689.560237577,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453689.56020516,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453689.558165934,
+        "power_watts": 483.898,
+        "query_end_monotonic_seconds": 3453689.560282453,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453689.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181484.9941187,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453690.337841939,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453690.337686623,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453690.344333254,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453690.337930951,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453690.344567214,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453690.344505135,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453690.344655826,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453690.344621305,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453690.344724575,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453690.344696148,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453690.33764334,
+        "power_watts": 482.617,
+        "query_end_monotonic_seconds": 3453690.344762923,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453690.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181485.773596,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453691.338028192,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453691.337873508,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453691.628748625,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453691.338115155,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453691.629011272,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453691.628940129,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453691.629111453,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453691.629072326,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453691.629190622,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453691.629157869,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453691.337831044,
+        "power_watts": 483.64,
+        "query_end_monotonic_seconds": 3453691.629235212,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453691.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181486.773784,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453692.33777349,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453692.337602039,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453692.337977438,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453692.337864687,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453692.33806776,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453692.338032622,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453692.3381749,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453692.338116435,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453692.338250918,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453692.338219905,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453692.337552104,
+        "power_watts": 484.209,
+        "query_end_monotonic_seconds": 3453692.338296449,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453692.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181487.773505,
+        "utilization_percent": 100.0
+      },
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3453693.338070155,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3453693.33785763,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453693.338302345,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3453693.338171003,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453693.338393247,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3453693.338358336,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453693.338475955,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3453693.338440953,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3453693.33854753,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3453693.338517436,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6733692928,
+        "memory_info_policy": "sampled_each_query",
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78787117056,
+        "memory_utilization_percent": 99.0,
+        "monotonic_seconds": 3453693.3377966,
+        "power_watts": 484.344,
+        "query_end_monotonic_seconds": 3453693.338593116,
+        "sample_profile": "full_scalar",
+        "scheduled_monotonic_seconds": 3453693.336771385,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 48.0,
+        "unix_time_seconds": 1796181488.7737498,
+        "utilization_percent": 100.0
+      }
+    ],
+    "stream_complete": true,
+    "trailing_bytes_hex": ""
+  },
+  "stream_complete": true,
+  "trace_bytes": 53020,
+  "trace_sha256": "48b63fcc10063b222dc4a296e81fc3b8203c112b2625a8af551659de834e59d9"
+}
