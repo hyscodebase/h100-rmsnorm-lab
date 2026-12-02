@@ -78,6 +78,12 @@ class ReaderCPU(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,'HandleByUUID'):reader.read(0.)
         reader.close();reader.close()
 
+    def test_failed_shutdown_cannot_be_reported_as_orderly_reader_close(self):
+        lib=library();lib.nvmlShutdown=Fn(lambda:9)
+        with mock.patch.object(n.C,'CDLL',return_value=lib):reader=n.NvmlReader('CPU-only',require_capability=lambda:None)
+        with self.assertRaisesRegex(RuntimeError,'nvmlShutdown status 9'):reader.close()
+        self.assertFalse(reader.initialized);reader.close()
+
     def test_call_start_precedes_function_and_failed_end_keeps_host_error(self):
         lib=library();called=[];events=[]
         def failure(*unused):

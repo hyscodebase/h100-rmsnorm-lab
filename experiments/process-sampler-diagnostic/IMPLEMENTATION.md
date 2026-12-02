@@ -1,6 +1,6 @@
 # Integration status: CPU prototype, not native qualification
 
-Both registered and gpu_runtime_implemented remain false. The 78 CPU tests pass with fabricated proof tapes, mocked NVML/guards, actual fake-reader threads and owned CPU-only child processes. No native diagnostic, parent-death probe or GPU diagnostic has executed. The active midpoint study uses a separate checkout and unchanged 15 controls.
+Both registered and gpu_runtime_implemented remain false. The 79 CPU tests pass with fabricated proof tapes, mocked NVML/guards, actual fake-reader threads and owned CPU-only child processes. No native diagnostic, parent-death probe or GPU diagnostic has executed. The active midpoint study uses a separate checkout and unchanged 15 controls.
 
 The prospective supervisor, coordinator and four/four GPU runtime now bind initialized sampler sessions to published source pins. Both GPU graph arms use the same original four-packing candidate, full 72 GiB allocation, reset, exactness and headroom gates. A narrow sampler-native token cannot enter CUDA runtime. Native initialization/readiness/closure must pass before any diagnostic pilot; native startup qualification does not condition admission on the coverage outcome under study.
 
@@ -14,4 +14,4 @@ Remaining work: full source/admission review; completion and binding of the prec
 
 The preceding midpoint parent now points to the separately disclosed two-date continuation report. Its complete18/144 summary hash and publication remain unset until collection and review finish. No old partial snapshot can activate the diagnostic.
 
-The78CPU suite also passed from an isolated copied source tree with synthetic registered/implemented flags and fake parent publication metadata, without native/GPU execution. False-registration tests now construct their own explicit false draft and copied child entry, so they do not depend on the live experiment staying unregistered. The source-controlled reader adds observational mapped NVML backing-file metadata to READY; this changes no coverage/throughput threshold.
+The79CPU suite also passed from an isolated copied source tree with synthetic registered/implemented flags and fake parent publication metadata, without native/GPU execution. False-registration tests now construct their own explicit false draft and copied child entry, so they do not depend on the live experiment staying unregistered. The source-controlled reader adds observational mapped NVML backing-file metadata to READY; this changes no coverage/throughput threshold.

@@ -124,6 +124,8 @@ class NvmlReader:
 
     def close(self):
         if self.initialized:
-            try:self.fn('nvmlShutdown')()
+            try:
+                code=self.fn('nvmlShutdown')()
+                if code:raise RuntimeError('nvmlShutdown status '+str(code))
             finally:self.initialized=False
 
