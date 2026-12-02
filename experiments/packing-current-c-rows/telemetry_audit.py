@@ -199,7 +199,7 @@ def analyze(result=RESULT):
     for backend in ('A','B'):
         indexes = [index for index,period in enumerate(periods) if period['backend']==backend]
         groups.append(aggregate(backend,[periods[i] for i in indexes],[internals[i] for i in indexes]))
-    for rows in (768,2048):
+    for rows in (512,2048):
         for backend in ('A','B'):
             indexes=[i for i,p in enumerate(periods) if p['rows']==rows and p['backend']==backend]
             groups.append(aggregate(f'm{rows}-{backend}',[periods[i] for i in indexes],[internals[i] for i in indexes]))
