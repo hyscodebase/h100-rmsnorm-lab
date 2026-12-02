@@ -25,6 +25,19 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
 
+NVML_FIELDS = (
+    "study_id", "seed", "pool", "backend", "period_index", "sample_index",
+    "period_coverage_complete", "sample_status", "monotonic_seconds", "unix_time_seconds",
+    "scheduled_monotonic_seconds", "query_end_monotonic_seconds", "utilization_percent",
+    "memory_utilization_percent", "memory_used_bytes", "memory_free_bytes", "memory_total_bytes",
+    "power_watts", "temperature_c", "sm_clock_mhz", "function_statuses_json", "errors_json",
+)
+
+
+def display_metric(value, digits, unit=""):
+    return "unavailable" if value is None else ("%.*f%s" % (digits, value, unit))
+
+
 def require_counts(value, label):
     fields = ("normalized_mismatches", "residual_mismatches", "tail_mismatches", "guard_mismatches")
     if not isinstance(value, dict) or any(type(value.get(name)) is not int or value[name] != 0 for name in fields):
@@ -171,10 +184,14 @@ def reconstruct(plan, records):
     return rows, by_pool, resource
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, fieldnames=None):
     path = Path(path)
+    if fieldnames is None:
+        if not rows:
+            raise ValueError("CSV field names are required when the dataset has no rows")
+        fieldnames = list(rows[0])
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -249,7 +266,7 @@ def write_outputs():
                     sm_clock_mhz=sample.get("sm_clock_mhz"),
                     function_statuses_json=canonical(sample.get("function_statuses", {})).decode(),
                     errors_json=canonical(sample.get("errors", {})).decode()))
-    write_csv(destination / "nvml_samples.csv", nvml_samples)
+    write_csv(destination / "nvml_samples.csv", nvml_samples, fieldnames=NVML_FIELDS)
     summary["analysis_controller_sha256"] = {
         "report.py": sha(Path(__file__).read_bytes()),
         "protocol.py": sha((ROOT / "experiments/packing-three-way-2048-replication/protocol.py").read_bytes()),
@@ -274,17 +291,29 @@ def write_outputs():
                        "- Four vs two performance component: **%s**" % ("pass" if decisions["four_vs_two_performance_component"] else "fail"),
                        "- Four vs C++ performance component: **%s**" % ("pass" if decisions["four_vs_cpp_performance_component"] else "fail"),
                        "- Component disagreement: **%s**" % decisions["component_disagreement"],
-                       "- Full-memory coverage complete: **%s**" % decisions["full_memory_coverage_complete"], ""])
+                       "- Full-memory coverage complete: **%s**" % decisions["full_memory_coverage_complete"],
+                       "- Four vs two full-memory composite eligible: **%s**" % decisions["four_vs_two_full_memory_composite_eligible"],
+                       "- Four vs C++ full-memory composite eligible: **%s**" % decisions["four_vs_cpp_full_memory_composite_eligible"], ""])
+    coverage_pools = [str(pool) for pool in protocol.POOLS
+                      if by_pool[str(pool)]["decisions"]["full_memory_coverage_complete"]]
+    coverage_text = ", ".join(coverage_pools) if coverage_pools else "none"
+    four_two_pools = [str(pool) for pool in protocol.POOLS
+                      if by_pool[str(pool)]["decisions"]["four_vs_two_full_memory_composite_eligible"]]
+    four_cpp_pools = [str(pool) for pool in protocol.POOLS
+                      if by_pool[str(pool)]["decisions"]["four_vs_cpp_full_memory_composite_eligible"]]
+    four_two_text = ", ".join(four_two_pools) if four_two_pools else "none"
+    four_cpp_text = ", ".join(four_cpp_pools) if four_cpp_pools else "none"
+    peak_memory = resource["memory_used_bytes"]["maximum"]
     report.extend(["## H100 observations", "",
-                   "Valid one-second NVML observations: %d / %d; %d / %d periods meet the registered full-window coverage rule; median GPU utilization %.1f%%; median power %.3f W; maximum sampled power %.3f W; peak sampled memory %.3f GiB." % (
+                   "Valid NVML observations: %d / %d; %d / %d periods meet the registered full-window coverage rule; median GPU utilization %s; median power %s; maximum sampled power %s; peak sampled memory %s." % (
                        resource["valid_samples"], resource["total_samples"],
                        resource["telemetry_complete_periods"], resource["telemetry_periods"],
-                       resource["utilization_percent"]["median"], resource["power_watts"]["median"],
-                       resource["power_watts"]["maximum"],
-                       (resource["memory_used_bytes"]["maximum"] / (1 << 30)
-                        if resource["memory_used_bytes"]["maximum"] is not None else None)), "",
-                   "All individual sensor reads were valid, but the registered period-edge/gap rule was complete for only %d of %d periods; the full-memory composite therefore remains ineligible for every pool." % (
-                       resource["telemetry_complete_periods"], resource["telemetry_periods"]), "",
+                       display_metric(resource["utilization_percent"]["median"], 1, "%"),
+                       display_metric(resource["power_watts"]["median"], 3, " W"),
+                       display_metric(resource["power_watts"]["maximum"], 3, " W"),
+                       display_metric(peak_memory / (1 << 30) if peak_memory is not None else None, 3, " GiB")),
+                   "Complete full-window NVML coverage was observed for pools: %s. The full-memory composite was eligible for pools %s (four vs two) and %s (four vs C++)." % (
+                       coverage_text, four_two_text, four_cpp_text), "",
                    "These are sampled device snapshots, not energy measurement or hardware-counter evidence.", "",
                    "## Reproduction limits", "",
                    "This is a descriptive 18-input independent replication on one H100 and one pinned software/build stack. Two periods per backend are technical repeats. The results do not establish a universal row threshold, a serving default, or an isolated warp/register/cache mechanism.", "",
