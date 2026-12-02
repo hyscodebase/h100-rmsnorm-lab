@@ -1,0 +1,3 @@
+# CPU snapshot setup attempts
+
+All attempts were CPU-only and left the active GPU checkout/controller unchanged. The first SSH command used an unavailable bare python3 PATH entry and exited127 before extraction. The first source archive omitted the original two-packing source and historical reset payload; its tests failed on missing files. The second archive added those files but still omitted qualification.py, which the loader tests inspect with AST. The final archive includes the complete two-qualification source set and passes68 actual Linux CPU tests. Failed stdout/stderr/JSON results are preserved here; none is GPU or native sampler evidence.
