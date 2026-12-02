@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "study_id": "same-output-2048-three-backend-20261203",
-  "registered": false,
-  "phase": "prospective_design_only",
+  "registered": true,
+  "phase": "registered_runtime",
   "question": "Does the same-input, same-output four/two/C++ decision contrast observed at 512 active rows persist at 2048 active rows?",
   "workload": {
     "rows": 2048,
@@ -303,5 +303,60 @@
     }
   ],
   "comparison_with_prior_rows": "Treat the already published 512-row three-way cohort as its own cohort. Compare per-pool decision booleans descriptively; do not pool periods or claim a repeated-measures test across campaigns.",
-  "preregistered_registration_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/142"
+  "preregistered_registration_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/142",
+  "registration": {
+    "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/142",
+    "selection_evidence": [
+      {
+        "path": "results/packing-three-way/summary.json",
+        "sha256": "a38594ab2a8f804207eb207d1c9192250c4ff8d5f0c3039ff7f1d20ef4cdd1de",
+        "publication_revision": "17f63a13e06622c9a1e45e12582b1b3eda9ab59c",
+        "expected_study_id": "same-output-512-three-backend-20261202",
+        "successful_timing_units": 18,
+        "observed_admitted_periods": 108
+      }
+    ],
+    "preceding_current_c": {
+      "path": "results/packing-current-c-rows/summary.json",
+      "publication_revision": "2e785a79f2ed131354838d0a4a20355c879f88e7",
+      "sha256": "6b89b014af15b33c8fed9546768ee03d08d4713cf20ff2c438381d0669f2acc8",
+      "complete_units_required": 18,
+      "complete_periods_required": 144
+    },
+    "qualifications": {
+      "four_physical": {
+        "summary_path": "results/current-four-physical-qualification/summary.json",
+        "summary_sha256": "1792d13e1df2879b1bec7d409b9fca514841b7b78e4223b04f1f8b8aad69384a",
+        "summary_publication_revision": "026136de480f5869774e988d34297e48885ad1d5",
+        "pin_path": "results/current-four-physical-qualification/SOURCE_PIN.json",
+        "pin_sha256": "ee701ff6d50bebc16af07a46027e72c11c4f8f4f6a9ae5b429dbf957a7e3cdd3",
+        "pin_publication_revision": "026136de480f5869774e988d34297e48885ad1d5",
+        "manifest_path": "results/current-four-physical-qualification/BUILD_MANIFEST.json",
+        "manifest_sha256": "eddb89e54b61fe50b704a43f93498f8b21ce471c0bd2a58487cba5d7136fa69b",
+        "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+        "device_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+        "driver": "550.144.03"
+      },
+      "two_physical": {
+        "summary_path": "results/current-two-physical-qualification/summary.json",
+        "summary_sha256": "3e922d1facec50b67025f0e9bb5aeaa6a55f6d22edc272379396f5472b74bd75",
+        "summary_publication_revision": "026136de480f5869774e988d34297e48885ad1d5",
+        "pin_path": "results/current-two-physical-qualification/SOURCE_PIN.json",
+        "pin_sha256": "f208c79a4979ca5327a46b10863b356bc687f62b4d6c4acc85155f80bfb0700b",
+        "pin_publication_revision": "026136de480f5869774e988d34297e48885ad1d5",
+        "manifest_path": "results/current-two-physical-qualification/BUILD_MANIFEST.json",
+        "manifest_sha256": "762d59a53aa0be2cc3ca96aecdee7532302c49448735d69c4ebbf22d4ffe5c3e",
+        "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+        "device_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+        "driver": "550.144.03"
+      }
+    },
+    "three_way_source_pin": {
+      "path": "results/packing-three-way-2048/SOURCE_PIN.json",
+      "sha256": "2bab535080da693918a9e111795bbdb20de235113a239f5d3108888ade45fe51",
+      "publication_revision": null
+    },
+    "pilot_record_path": "results/packing-three-way-2048/pilot/record.json",
+    "timing_pin_path": "results/packing-three-way-2048/TIMING_PIN.json"
+  }
 }

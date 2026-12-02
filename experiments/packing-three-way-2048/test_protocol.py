@@ -185,14 +185,17 @@ class ProtocolChecks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "wall and CUDA"):
             protocol.component_decision(damaged, "two_physical")
 
-    def test_structural_source_design_is_unchanged_and_unregistered(self):
+    def test_structural_source_design_has_explicit_registration_state(self):
         plan = design.load()
         self.assertIs(protocol.validate_plan(plan), plan)
-        self.assertIs(plan["registered"], False)
+        self.assertIs(type(plan["registered"]), bool)
         self.assertEqual(set(plan["backends"]), set(protocol.BACKENDS))
 
     def test_execution_entry_fails_closed_without_importing_gpu_modules(self):
-        plan = design.load()
+        plan = copy.deepcopy(design.load())
+        plan["registered"] = False
+        plan["phase"] = "prospective_design_only"
+        plan.pop("registration", None)
         with self.assertRaisesRegex(RuntimeError, "registered prospective prototype"):
             protocol.require_execution_blocked(plan)
         self.assertFalse(any(name in sys.modules for name in ("torch", "triton", "cupy")))
@@ -207,6 +210,9 @@ class ProtocolChecks(unittest.TestCase):
 
     def test_activation_attempt_is_rejected_even_if_a_copy_flips_registration(self):
         plan = copy.deepcopy(design.load())
+        plan["registered"] = False
+        plan["phase"] = "prospective_design_only"
+        plan.pop("registration", None)
         plan["registered"] = True
         plan["phase"] = "registered_runtime"
         with self.assertRaisesRegex(ValueError, "reviewed evidence"):
