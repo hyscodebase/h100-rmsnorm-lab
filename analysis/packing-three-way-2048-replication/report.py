@@ -31,6 +31,7 @@ NVML_FIELDS = (
     "scheduled_monotonic_seconds", "query_end_monotonic_seconds", "utilization_percent",
     "memory_utilization_percent", "memory_used_bytes", "memory_free_bytes", "memory_total_bytes",
     "power_watts", "temperature_c", "sm_clock_mhz", "function_statuses_json", "errors_json",
+    "raw_sample_json",
 )
 
 
@@ -168,7 +169,8 @@ def reconstruct(plan, records):
             per_seed=matched,
             decisions=protocol.pool_decisions(matched, full),
             full_memory_by_seed={str(seed): full[seed] for seed in plan["timing"]["seeds"]})
-    valid = [sample for sample in nvml if sample.get("status") == "valid"]
+    valid = [sample for sample in nvml
+             if isinstance(sample, dict) and sample.get("status") == "valid"]
     resource = {}
     for field in ("utilization_percent", "memory_used_bytes", "power_watts", "temperature_c", "sm_clock_mhz"):
         values = [sample[field] for sample in valid if type(sample.get(field)) in (int, float)
@@ -244,10 +246,17 @@ def write_outputs():
     nvml_samples = []
     for (seed, pool), record in sorted(records.items()):
         for period in record["periods"]:
-            telemetry = period["telemetry"]
+            telemetry = period.get("telemetry")
+            if not isinstance(telemetry, dict):
+                telemetry = {}
             coverage_complete = protocol.telemetry_complete(
                 telemetry, period["period_start_monotonic_seconds"], period["period_end_monotonic_seconds"])
-            for sample_index, sample in enumerate(telemetry["samples"]):
+            samples = telemetry.get("samples")
+            if not isinstance(samples, list):
+                samples = []
+            for sample_index, sample in enumerate(samples):
+                if not isinstance(sample, dict):
+                    sample = {"status": "malformed", "raw_value": sample}
                 nvml_samples.append(dict(
                     study_id=plan["study_id"], seed=seed, pool=pool, backend=period["backend"],
                     period_index=period["index"], sample_index=sample_index,
@@ -265,7 +274,8 @@ def write_outputs():
                     power_watts=sample.get("power_watts"), temperature_c=sample.get("temperature_c"),
                     sm_clock_mhz=sample.get("sm_clock_mhz"),
                     function_statuses_json=canonical(sample.get("function_statuses", {})).decode(),
-                    errors_json=canonical(sample.get("errors", {})).decode()))
+                    errors_json=canonical(sample.get("errors", {})).decode(),
+                    raw_sample_json=canonical(sample).decode()))
     write_csv(destination / "nvml_samples.csv", nvml_samples, fieldnames=NVML_FIELDS)
     summary["analysis_controller_sha256"] = {
         "report.py": sha(Path(__file__).read_bytes()),
