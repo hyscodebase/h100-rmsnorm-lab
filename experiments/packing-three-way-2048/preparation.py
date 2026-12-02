@@ -362,8 +362,8 @@ def validate_three_way_source_pin(pin_bytes, published_pin_bytes,
                              "controller_count": len(CONTROL_NAMES)})
 
 
-def validate_registered_shape(plan):
-    """Reject unreviewed or incomplete future registration schemas without I/O."""
+def validate_registered_shape(plan, root):
+    """Reject incomplete registration schemas and authenticate their local evidence."""
     if not isinstance(plan, Mapping) or plan.get("registered") is not True:
         raise PreparationError("Unregistered prospective prototype: preparation is blocked")
     registration = plan.get("registration")
@@ -436,8 +436,8 @@ def prepare(plan, args, root=None):
     """Authenticate every published prerequisite and mint a process-local seal."""
     if not isinstance(plan, Mapping) or plan.get("registered") is not True:
         raise PreparationError("Unregistered prospective prototype: preparation is blocked")
-    registration = validate_registered_shape(plan)
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
+    registration = validate_registered_shape(plan, root)
     require_source_pin_on_main(root, registration["three_way_source_pin"]["publication_revision"])
     plan_relative = "experiments/packing-three-way-2048/design.json"
     plan_bytes = _read_root_file(root, plan_relative, "three-way plan")
