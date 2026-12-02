@@ -17,8 +17,8 @@ import statistics
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULT = ROOT/'results/four-physical-c-buffer-pipeline'
-REPORTER_SHA256 = '40e2b566e7ef6a529c67bb5bb6c4751a95e8bb68a6206db41818355d3fee33ac'
+RESULT = ROOT/'results/packing-current-c-rows'
+REPORTER_SHA256 = '8f47a473377cff4a80f99e8e71bbe75b87dcc72594df782c7e3224468e41562e'
 RESOURCE_FIELDS = ('utilization_percent','memory_utilization_percent','power_watts',
                    'memory_used_bytes','memory_total_bytes','memory_free_bytes',
                    'temperature_c','sm_clock_mhz')
