@@ -1,6 +1,6 @@
 # Paired768/2048-row four-versus-two packing comparison
 
-State: **collecting**. Closed pilot: 1/1; successful held-out units:2/18; admitted periods:16/144.
+State: **collecting**. Closed pilot: 1/1; successful held-out units:3/18; admitted periods:24/144.
 
 A=four packing;B=two packing;C is an untimed fresh full2048-row reference. Four disjoint full output tensors allocate72GiB at both sizes.768-prefix and2048-full views intentionally share each backend slot base; every period validates full2048-row active outputs, including the768-row tail.
 
@@ -12,7 +12,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1/6 | 0.9612 [0.9612, 0.9612] | 0.9609 [0.9609, 0.9609] | 0/6 |
 | 64 | 1/6 | 0.9516 [0.9516, 0.9516] | 0.9514 [0.9514, 0.9514] | 0/6 |
-| 1152 | 0/6 | — | — | 0/6 |
+| 1152 | 1/6 | 0.9571 [0.9571, 0.9571] | 0.9570 [0.9570, 0.9570] | 0/6 |
 
 ## 2048 rows
 
@@ -20,6 +20,6 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 1/6 | 0.9651 [0.9651, 0.9651] | 0.9651 [0.9651, 0.9651] | 0/6 |
 | 64 | 1/6 | 0.9594 [0.9594, 0.9594] | 0.9592 [0.9592, 0.9592] | 0/6 |
-| 1152 | 0/6 | — | — | 0/6 |
+| 1152 | 1/6 | 0.9598 [0.9598, 0.9598] | 0.9596 [0.9596, 0.9596] | 0/6 |
 
 The5% preference criterion applies separately per size/pool: both clocks, all6seeds, exactness, headroom and complete telemetry. Incomplete cohorts remain pending. Interactions are (B/A768)/(B/A2048), retained per seed/pool in interaction.csv. NVML samples are period points with raw gaps retained, not whole-session averages or energy.

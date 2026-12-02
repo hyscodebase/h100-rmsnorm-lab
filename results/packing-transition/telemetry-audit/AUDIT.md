@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 2/18 timing units, 16/144 periods, 502 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 3/18 timing units, 24/144 periods, 769 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 16 | 502 | 17 | 0.00026167 / 2.66398 | 3.45213 | 0 | 0.00239458 | 0.00466759 |
-| A | 8 | 245 | 7 | 0.000262194 / 2.66398 | 2.47013 | 0 | 0.00246279 | 0.00480245 |
-| B | 8 | 257 | 10 | 0.000260895 / 2.50118 | 3.45213 | 0 | 0.00232917 | 0.00453825 |
-| m768-A | 4 | 125 | 4 | 0.000262049 / 2.66398 | 2.47013 | 0 | 0.00378117 | 0.00669275 |
-| m768-B | 4 | 132 | 6 | 0.000260451 / 2.50118 | 3.45213 | 0 | 0.00356959 | 0.00626616 |
-| m2048-A | 4 | 120 | 3 | 0.000262262 / 2.43145 | 1.43173 | 0 | 0.0010984 | 0.00284616 |
-| m2048-B | 4 | 125 | 4 | 0.000261761 / 2.15401 | 1.15421 | 0 | 0.00103731 | 0.0027387 |
+| all | 24 | 769 | 27 | 0.000261761 / 2.66398 | 3.45213 | 0 | 0.00237602 | 0.00463297 |
+| A | 12 | 376 | 11 | 0.000262066 / 2.66398 | 2.47013 | 0 | 0.0024405 | 0.00476306 |
+| B | 12 | 393 | 16 | 0.000261545 / 2.52861 | 3.45213 | 0 | 0.0023142 | 0.00450824 |
+| m768-A | 6 | 194 | 7 | 0.000262749 / 2.66398 | 2.47013 | 0 | 0.00370645 | 0.00658301 |
+| m768-B | 6 | 204 | 9 | 0.000261532 / 2.52242 | 3.45213 | 0 | 0.0035196 | 0.00619023 |
+| m2048-A | 6 | 182 | 4 | 0.00026124 / 2.50362 | 1.50381 | 0 | 0.00110385 | 0.00284147 |
+| m2048-B | 6 | 189 | 7 | 0.000261569 / 2.52861 | 2.06389 | 0 | 0.00103505 | 0.00272336 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
