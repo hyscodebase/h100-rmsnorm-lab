@@ -32,7 +32,7 @@ LIMITS = [
     'Resource summaries use each finite present field and state its count; absent/partial values are never filled with zero.',
     'Calling-thread CPU covers the replay loop and inter-burst bookkeeping. Process CPU also includes other process threads and can exceed wall time.',
     'Frozen scientific eligibility and coverage decisions remain unchanged; this is a descriptive sensor-quality audit.',
-    'This is the four-physical-candidate versus current-C study; no cross-study causal attribution to warp count is made.',
+    'This is the paired row-size/four-physical-versus-qualified-current-C study; grid/reset/active-byte changes are joint, with no isolated hardware cause.',
 ]
 
 
@@ -180,28 +180,33 @@ def analyze(result=RESULT):
     summary,sources,raw = verified_inputs(result)
     source_periods,source_samples = csv_rows(raw['periods']),csv_rows(raw['nvml'])
     primary = csv_rows(raw['primary'])
-    unit_coverage = {(int(row['pool']),int(row['seed'])):row['telemetry_complete']=='True' for row in primary if row['complete']=='True'}
+    unit_coverage = {(int(row['pool']),int(row['seed']),int(row['rows'])):row['telemetry_complete']=='True' for row in primary if row['complete']=='True'}
     by_key,period_map = {},{}
     for period in source_periods:
-        key = int(period['pool']),int(period['seed']),int(period['index']),period['backend']
+        key = int(period['pool']),int(period['seed']),int(period['rows']),int(period['index']),period['backend']
         require(key not in period_map,'Duplicate period key')
         period_map[key] = period;by_key[key] = []
     for sample in source_samples:
-        key = int(sample['pool']),int(sample['seed']),int(sample['period']),sample['backend']
+        key = int(sample['pool']),int(sample['seed']),int(sample['rows']),int(sample['period']),sample['backend']
         require(key in by_key,'Sensor sample has no admitted measured period')
         by_key[key].append(sample)
     periods,internals = [],[]
     for key,period in period_map.items():
-        observed,internal = audit_period(period,by_key[key],unit_coverage[key[:2]])
+        observed,internal = audit_period(period,by_key[key],unit_coverage[key[:3]])
+        observed['rows']=int(period['rows'])
         periods.append(observed);internals.append(internal)
     groups = [aggregate('all',periods,internals)]
     for backend in ('A','B'):
         indexes = [index for index,period in enumerate(periods) if period['backend']==backend]
         groups.append(aggregate(backend,[periods[i] for i in indexes],[internals[i] for i in indexes]))
+    for rows in (768,2048):
+        for backend in ('A','B'):
+            indexes=[i for i,p in enumerate(periods) if p['rows']==rows and p['backend']==backend]
+            groups.append(aggregate(f'm{rows}-{backend}',[periods[i] for i in indexes],[internals[i] for i in indexes]))
     require(len(periods)==summary['observed_admitted_periods'],'Audited period count differs from frozen summary')
     audit = dict(schema_version=1,study_id=summary['study_id'],dataset_state=summary['dataset_state'],
         successful_timing_units=summary['successful_timing_units'],registered_timing_units=18,
-        observed_periods=len(periods),registered_periods=72,observed_samples=len(source_samples),
+        observed_periods=len(periods),registered_periods=144,observed_samples=len(source_samples),
         source_files={name:dict(path=path.relative_to(ROOT).as_posix(),sha256=sha(raw[name])) for name,path in sources.items()},
         source_verification='Every frozen reporter export reproduced byte-for-byte before analysis; no runtime or Git-object re-execution',
         classification='Sample-start timestamp inside each measured period; query completion can extend past period end',
@@ -235,7 +240,7 @@ def csv_bytes(rows):
 def markdown(audit):
     def fmt(value): return '—' if value is None else f'{value:.6g}'
     text = '# Period NVML observation-quality audit\n\n'
-    text += f"State: **{audit['dataset_state']}**; {audit['successful_timing_units']}/18 timing units, {audit['observed_periods']}/72 periods, {audit['observed_samples']} recorded samples. Partial data remains partial. Frozen eligibility is unchanged.\n\n"
+    text += f"State: **{audit['dataset_state']}**; {audit['successful_timing_units']}/18 timing units, {audit['observed_periods']}/144 periods, {audit['observed_samples']} recorded samples. Partial data remains partial. Frozen eligibility is unchanged.\n\n"
     text += '| Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |\n'
     text += '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |\n'
     for group in audit['groups']:
@@ -257,17 +262,22 @@ def atomic(path,data):
     os.replace(temporary,path)
 
 
-def write_outputs(destination,audit,sources,raw):
+def artifact_outputs(destination,audit,sources,raw):
     destination = Path(destination).resolve()
     auxiliary_root = Path(sources['summary']).parent/'telemetry-audit'
     require(destination.is_relative_to(auxiliary_root),'Auxiliary output must reside within results/packing-current-c-rows/telemetry-audit; scientific exports cannot be overwritten')
-    destination.mkdir(parents=True,exist_ok=True)
     outputs = {'AUDIT.json':json.dumps(audit,indent=2,allow_nan=False).encode()+b'\n',
                'AUDIT.md':markdown(audit),'periods.csv':csv_bytes(audit['periods']),'groups.csv':csv_bytes(audit['groups'])}
     inventory = {os.path.relpath(path,destination):sha(raw[name]) for name,path in sources.items()}
     inventory.update({name:sha(data) for name,data in outputs.items()})
     outputs['SHA256SUMS'] = ''.join(digest+'  '+name+'\n' for name,digest in sorted(inventory.items())).encode()
-    for name,data in outputs.items(): atomic(destination/name,data)
+    return destination,outputs
+
+
+def write_outputs(destination,audit,sources,raw):
+    destination,outputs=artifact_outputs(destination,audit,sources,raw)
+    destination.mkdir(parents=True,exist_ok=True)
+    for name,data in outputs.items():atomic(destination/name,data)
 
 
 def main(argv=None):
@@ -276,10 +286,14 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--check-only',action='store_true')
     mode.add_argument('--output-dir',type=Path)
+    mode.add_argument('--verify-output-dir',type=Path)
     args = parser.parse_args(argv)
     try:
         audit,sources,raw = analyze(args.results)
         if args.output_dir is not None: write_outputs(args.output_dir,audit,sources,raw)
+        if args.verify_output_dir is not None:
+            destination,outputs=artifact_outputs(args.verify_output_dir,audit,sources,raw)
+            for name,data in outputs.items():require((destination/name).read_bytes()==data,'Auxiliary telemetry export differs: '+name)
         overall = audit['groups'][0]
         print(json.dumps(dict(state=audit['dataset_state'],timing_units=audit['successful_timing_units'],
             periods=audit['observed_periods'],samples=audit['observed_samples'],

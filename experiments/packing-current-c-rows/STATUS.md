@@ -1,3 +1,5 @@
-# Registered source, GPU not started
+# Fresh pilot qualified; held-out timing not started
 
-Both registration flags are true, with completed preceding18/144cohort publication0072a7ae2814bf715c1ff530fcb65ec2b94b795d.69local Mac CPU tests pass. Source qualification pin, actual Linux/source/build proof and fresh8400GPU pilot are still required. No current C++ speedup claim exists for512rows.
+Actual8400pilot closed positively with12conditions/60R8samples. A times the qualified current C++ operator and B the unchanged original four-physical candidate. Full2048output/tail/alias/graph/source/binary/headroom checks pass. Original candidate cubin495862... and full reset952f66... remain identical;512reset cubin322c7f... was positively qualified. All69local Mac CPU tests and actual69Linux CPU/source/build checks passed before pilot.
+
+The original30sfastest-event/90smax-wall projection rule derives384R8at512rows and78R8at2048rows from all12conditions. These are pilot projections, not guaranteed actual bounds or held-out performance results. Timing source pin/publication/native proof and implementing-root review must precede fresh8401..8406×3pools. Original full-memory telemetry and5%criterion remain unchanged.
