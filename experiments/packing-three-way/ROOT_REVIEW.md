@@ -26,6 +26,10 @@ their exact candidate commits. They are separate from the qualification
 controller source maps and are checked directly before the loaders can import
 them.
 
+The main-branch registration command can refresh these bindings after a
+controller PR lands; it rebuilds source hashes from the current main tree
+before writing a new pin.
+
 The measurements compare C++, four-warp Triton, and two-warp Triton using the
 same two timed output objects. A separate C++ reference pair supports full-row
 checks and prefix-tail validation. The report computes the four/two and

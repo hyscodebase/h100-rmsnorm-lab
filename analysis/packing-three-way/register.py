@@ -130,8 +130,11 @@ def prepare_registration():
     revision = main_revision()
     path = ROOT / "experiments/packing-three-way/design.json"
     plan = json.loads(path.read_bytes())
-    if plan.get("registered") is not False:
-        raise ValueError("Only the prospective unregistered plan can enter initial registration")
+    if (type(plan.get("registered")) is not bool
+            or plan.get("phase") != ("registered_runtime" if plan["registered"] else "prospective_design_only")):
+        raise ValueError("Registration state and phase must be a valid current plan")
+    # Rebuild all publication bindings from current main so merged controller
+    # changes can receive a fresh source pin without hand-editing old hashes.
     plan["registered"] = True
     plan["phase"] = "registered_runtime"
     plan["registration"] = registration_from_main(plan, revision)
