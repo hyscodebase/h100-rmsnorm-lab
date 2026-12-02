@@ -77,6 +77,15 @@ samples and is not accepted as a pilot. The coordinator now reports a nonzero
 remote CLI result explicitly while preserving that attempt and still refusing
 automatic retry.
 
+After PR #133 published the refreshed source pin, a source-path review found
+two additional dispatch defects before another pilot was submitted: the
+qualification loader referenced an undefined `capability` name instead of the
+validated `prepared` object, and the runtime requested helper key `two` while
+the loader returns `two_physical`. Both paths are corrected in the current
+source change. Python syntax compilation and `git diff --check` pass for the
+changed runtime files. No unit-test suite or new GPU work was run for this
+source correction; a fresh registered source pin is required after it lands.
+
 The CUDA graph API does not expose opaque kernel argument pointers through the
 used inspection surface. The run records tensor addresses passed at capture,
 graph topology metadata, source hashes, replay results, and full-output checks;
