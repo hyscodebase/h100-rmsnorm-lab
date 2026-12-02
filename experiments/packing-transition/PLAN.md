@@ -1,17 +1,21 @@
-# 후속 계획 초안: 768/2048행의 패킹 비교
+# Registered paired768/2048-row packing comparison
 
-상태: CPU 검토용 초안. 실행 구현·등록·소스 고정·서버 검증·GPU 파일럿은 아직 없다. 현재 V2의25개 고정 소스, native checkout, 작업량과 측정 대기열을 변경하지 않는다.
+Issue119/PR120. Prospectively registered after completed512/2048 and1024/2048 cohorts. This data-informed follow-up is not global preregistration. Source implementation and CPU tests exist; actual source pin, server/source/build preparation and fresh pilot remain required before held-out GPU measurements. Execution-state metadata is a snapshot at source registration.
 
-기존 완결 자료에서512행의4packing 성능 요소는 모든6시드·두 시계에서5% 기준을 통과했으나1024행과2048행은 통과하지 못했다. 다음은 그 사이의768행을 고르고2048행을 같은 실행의 내부 기준으로 유지한다. 후속 크기는 이전 데이터에 따라 골랐으며 전체 연구가 사전에 등록됐다고 주장하지 않는다.
+## Question and controls
 
-- 질문: 같은72GiB 저장과 입력에서768행과2048행의4/2packing 상대 처리량이 어떻게 다른가?
-- A=기존4packing, B=기존2packing. 원래 커널 소스·PTX/cubin·레지스터/스필 검사 유지. 현재 C++는 측정 밖의 정확도 기준.
-- 동일한 전체2048행 입력의 앞768행을 사용한다. 모든 측정 전후 두 구현의 전체2048행 출력과 미변경 꼬리를 검사한다. 새768행의 원래 후보 바이너리 및 reset 비트 복사는 실제 파일럿에서 먼저 검증한다.
--72GiB의4개 전체 출력 텐서, 풀1/64/1152, 슬롯당1152serial reset/norm pair,8회 그래프 재생을 유지한다. 최소4GiB 여유와 자동 축소 금지를 유지한다.
-- 새8300 파일럿:2행크기×2구현×3풀×5R8. 크기별 최단 중앙값의30초/최장 wall90초 규칙으로 실행량을 고정한다. 기존79/202를 복사하지 않는다.
-- 새8301..8306×3풀=18단위144구간. 기존6개 풀 순열과 크기/구현 순서 균형을 소스 검토 전 고정한다.
-- 주 결과는 각 크기·풀의 짝지은 wall/CUDA 비율과 단위 내 두 크기의 비율 대비다. 모든 시드를 보존한다. 독립 표본 CI나 전체 전이점·워프/캐시/HBM 인과를 주장하지 않는다.
-- 기존5% 성능 요소·정확도·여유·전체 메모리 계측 기준을 유지한다. 계측 누락은 그대로 공개하며 성능 요소와 전체 채택을 구분한다. 좁은3항목 정책을 쓰기로 바꾸려면 별도 명시적 방법 변경과 소스/native 검증이 필요하고, 기존 전체 계측 기준을 소급 통과시키지 않는다.
-- 각 단위 뒤 저장·재개할 수 있어야 하며 오류는 원본과 함께 보존하고 자동 재실행하지 않는다. 다른 GPU 실행과 겹치지 않는다.
+Does the within-unit four/two-physical-variant throughput ratio differ between768 and2048 rows? Use the original A=four-physical and B=two-physical candidate sources and their original PTX/cubin/register/spill identities. Current C++ is an untimed exactness reference. The new768-row condition was not part of the earlier standalone qualification; its actual candidate/reset/full-output checks must pass in the new pilot. Neither packing variant is retuned.
 
-다음 실행 전 현재 V2가 GPU를 사용하는 동안 이 별도 브랜치에서 CPU 준비를 수행한다. 실제 실행은 현재 V2의 종료 확인과 새 소스·서버·파일럿 검증 뒤에만 허용한다.
+Keep four full[1152,2048,4096]BF16 output tensors totaling72GiB and active pools1/64/1152. Prefix graphs operate on the first768 rows of the same immutable full2048-row source and slot views. Full2048-row graphs initialize both active outputs first. Every period validates both complete2048-row outputs before and after timing, including unchanged tails. Preserve source hashes/pointers, explicit alias/disjoint relationships, chunked<=64MiB comparison temporaries and>=4GiB postcapture headroom. No automatic shrink.
+
+The reset JIT body is unchanged:8warps and block1024; the prefix wrapper supplies3145728 per-slot elements and3072blocks. Validate the new prefix reset bit copy and freeze its actual pilot codegen; the original2048 reset binary remains mandatory. Each graph has1152serial reset/norm pairs,2304nodes and2303edges on one stream. Candidate binaries must match original qualification at both sizes.
+
+## Schedule and analysis
+
+Fresh8300pilot:2sizes×2variants×3pools×5R8 samples. Derive per-size B=ceil(30/minimum of all six condition median event seconds), require B×maximum median wall<=90s, and publish all12condition medians plus both work counts before timing. These are projections, not guaranteed actual duration bounds. Never copy previous79/202 counts.
+
+Fresh8301..8306×3pools gives18units/144periods,8periods per unit. The literal design.json fixes six pool permutations and balanced marginal size/backend orders; it is not a fully orthogonal factorial design. Same work within each size, Python R8 collector and blocking end events. Preserve all raw bursts, periods, timestamps, exactness/source/binary/graph/headroom observations and telemetry gaps.900s unit deadline plus30s cleanup; stop on error, preserve original bytes and never automatically reuse a failed output name. Store a checkpoint after each complete unit and support pause/stop/resume. No overlapping GPU workload.
+
+Primary analysis:all paired wall/event B/A rates per size/pool and within-unit(B/A768)/(B/A2048). Original>=5% preference requires all6seeds on both clocks plus exactness, headroom and complete full-memory telemetry. Performance-component outcomes remain separate from complete adoption. Keep the original full-query per-period sampler; no narrow policy substitution or retrospective telemetry pass.
+
+Both completed selection cohorts are exact-SHA/literal-publication/inventory-bound to main bb28248f3b0bfc9bb4a9ea473f3f7dcab6db5ab1, in source preparation and offline reports. The interrupted midpoint6periods stay outside admitted counts. Different sizes change grid, reset work and active working set together; no isolated warp/register/cache/HBM cause, populationCI, energy saving or serving default claim. Scope is one H100 and the frozen software/synthetic workload.

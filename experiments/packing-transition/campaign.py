@@ -29,8 +29,8 @@ DATA = PurePosixPath("/root/Data/h100-vllm034-cu126")
 LAB = str(DATA / "lab")
 PRIMARY = str(DATA / "env")
 UPSTREAM_LOCAL_DISK = "/tmp/h100-vllm034-cu126/src/vllm"
-MAX_ARCHIVE = 64 * 768 * 768
-MAX_MEMBER = 16 * 768 * 768
+MAX_ARCHIVE = 64 * 1024 * 1024
+MAX_MEMBER = 16 * 1024 * 1024
 EVIDENCE_NAMES = ("source_pin", "pipeline_pin", "build_manifest", "ablation_summary", "matched_audit")
 
 REMOTE_CODE = r'''
