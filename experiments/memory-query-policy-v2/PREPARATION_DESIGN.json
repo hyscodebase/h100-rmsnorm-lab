@@ -1,0 +1,78 @@
+{
+  "study_id": "matched-process-memory-query-policy-v2-20261202",
+  "registered": false,
+  "gpu_runtime_implemented": false,
+  "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/117",
+  "preceding_diagnostic": {
+    "summary_path": "results/process-sampler-diagnostic/summary.json",
+    "sha256": null,
+    "publication_revision": null
+  },
+  "question": "Does omitting live nvmlDeviceGetMemoryInfo polling improve common utilization/power/temperature start-gap coverage without reducing matched GPU throughput?",
+  "profiles": {
+    "A": "full_scalar",
+    "B": "omit_memory_info"
+  },
+  "placement": {
+    "A": "independent_process",
+    "B": "independent_process"
+  },
+  "common_required_fields": [
+    "utilization_percent",
+    "power_watts",
+    "temperature_c"
+  ],
+  "memory_fields": [
+    "memory_used_bytes",
+    "memory_total_bytes",
+    "memory_free_bytes"
+  ],
+  "gpu_work": {
+    "rows": 2048,
+    "width": 4096,
+    "dtype": "bfloat16",
+    "allocation_gib": 72,
+    "pools": [
+      1,
+      64,
+      1152
+    ],
+    "same_original_four_packing": true,
+    "graph_pairs": 1152,
+    "replays_per_burst": 8,
+    "same_work_in_both_arms": true
+  },
+  "pilot": {
+    "seed": 8200,
+    "samples_per_condition": 5,
+    "conditions": 6,
+    "derive_one_common_B": true,
+    "target_fastest_projected_event_seconds": 30,
+    "max_projected_wall_seconds": 90
+  },
+  "timing": {
+    "seeds": [
+      8201,
+      8202,
+      8203,
+      8204,
+      8205,
+      8206
+    ],
+    "units": 18,
+    "periods_per_unit": 4,
+    "order": "ABBA/BAAB with six pool permutations, fixed before registration"
+  },
+  "criterion": {
+    "all_36_B_periods_common_coverage": true,
+    "lifecycle": true,
+    "no_query_end_overrun": true,
+    "no_missing_query_end": true,
+    "all_18_B_over_A_wall_and_event_at_least": 0.99,
+    "exactness": true,
+    "headroom": true
+  },
+  "original_full_field_criterion_preserved": true,
+  "omitted_memory_is_never_zero_filled_cached_or_interpolated": true,
+  "scope": "Unregistered CPU-only policy prototype. No GPU/SSH/native action or profile adoption is authorized by this file. Different information coverage is a tradeoff; this does not satisfy the earlier full-memory criterion or isolate API/driver/GIL causality."
+}

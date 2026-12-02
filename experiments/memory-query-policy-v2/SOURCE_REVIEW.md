@@ -1,0 +1,9 @@
+# Root-agent V2 source review before qualification
+
+V1 stopped after one successfully closed8101/pool1 physical GPU unit because its local whole-record validator accessed values[3] for the omission profile three-field shape. Four raw periods, original IndexError receipt, successful SSH archive and all downloaded bytes stay under the original namespace, unadmitted. The original25 controls were not edited and no GPU output name is retried.
+
+V2 replaces only that erroneous positional nonnegative access with the same nonnegative rule across every selected required value. It retains common/full-field, lifecycle, gap/query-end, throughput>=.99, exactness/headroom and graph/work criteria. Namespace/study/source/pin/output and fresh8200/8201..8206 inputs are distinct. A new source/native qualification and fresh pilot are required; V1 native/GPU evidence cannot qualify V2.
+
+112 Mac CPU tests pass, including a whole-record three-field regression, missing/negative common values, missing full-profile memory and stale/zero omission rejection. This is CPU/source work, not native/GPU proof or independent review. Both sampler placements remain independent processes. Explicit null memory, profile-bound READY, raw no-memory-call enforcement, shared lock/private output/owned-child wait/owner-only death safeguards and identical original GPU kernels are preserved.
+
+Bind the actual complete method diagnostic at main bb28248f3b0bfc9bb4a9ea473f3f7dcab6db5ab1 / summary a759f1d5fa8c08c0cc30fddba32ff33c789f81f9eecdce5a556ec566594a23e1, freeze25 V2 controls, qualify actual Linux/source/native/profile/lifecycle behavior, publish Q and bind only its two proof fields, then qualify a fresh8200 GPU pilot and freeze work before8201..8206. No source/runtime tuning during a cohort, zero fill, energy, isolated API/GIL/driver or default-engine claim.
