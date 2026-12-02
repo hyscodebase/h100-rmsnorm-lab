@@ -201,6 +201,7 @@ def controls_from_pin(root, plan):
     if sha(pin_bytes) != binding["sha256"]:
         raise ValueError("Local source pin differs from the registered plan")
     pin = json.loads(pin_bytes)
+    preparation.require_source_pin_on_main(root, binding["publication_revision"])
     if set(pin.get("controller", {})) != set(preparation.CONTROL_NAMES):
         raise ValueError("Published source pin controller inventory differs from source")
     files = {}

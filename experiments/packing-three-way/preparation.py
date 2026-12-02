@@ -407,6 +407,7 @@ def prepare(plan, args, root=None):
         raise PreparationError("Unregistered prospective prototype: preparation is blocked")
     registration = validate_registered_shape(plan)
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
+    require_source_pin_on_main(root, registration["three_way_source_pin"]["publication_revision"])
     plan_relative = "experiments/packing-three-way/design.json"
     plan_bytes = _read_root_file(root, plan_relative, "three-way plan")
     if json.loads(plan_bytes) != dict(plan):
@@ -663,6 +664,16 @@ def _git_blob(root, revision, relative):
     result = subprocess.run(["git", "-C", str(Path(root).resolve()), "cat-file", "blob",
                             revision + ":" + relative], check=True, capture_output=True, timeout=30)
     return result.stdout
+
+
+def require_source_pin_on_main(root, revision):
+    """Refuse local/remote execution until the registered pin is on origin/main."""
+    _hex(revision, _HEX40, "three-way source-pin publication revision")
+    result = subprocess.run(["git", "-C", str(Path(root).resolve()), "merge-base", "--is-ancestor",
+                             revision, "origin/main"], capture_output=True, timeout=30)
+    if result.returncode != 0:
+        raise PreparationError("Registered source pin is not published on origin/main")
+    return True
 
 
 def published_blobs(root, revision, relatives):
