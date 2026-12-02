@@ -106,6 +106,25 @@ archived outside the reusable pilot path at
 The failed attempt is not accepted as a pilot and cannot be resumed under the
 changed source pin.
 
+## Positive pilot and timing-pin admission
+
+After the codegen metadata shape was aligned, the seed-8500 pilot closed
+qualified with 45/45 samples, 18 graph configurations, and bit-exact output
+checks. Its fixed output pools peaked at 77,342,973,952 allocator bytes, with
+6,530,269,184 bytes free after graph capture. The full record, supervisor
+receipts, 12 compiler artifacts, and H100 telemetry observations were
+published in PR #138. The calibration fixes 384 replay bursts per held-out
+period; the 39.775-second wall projection applies to one period, not the full
+108-period cohort.
+
+The pinned `pin_timing.py` helper rejected the published pilot because it
+compared `git branch -r --contains` output lines without stripping their
+indentation. The pilot is already on `origin/main`. To preserve the source pin
+and pilot identity, `results/packing-three-way/pilot/supervisor/pin_timing_compat.py`
+normalizes only those output lines and delegates all validation and derivation
+to the unchanged pinned helper. The PR publishes the resulting timing pin
+before held-out timing begins.
+
 The CUDA graph API does not expose opaque kernel argument pointers through the
 used inspection surface. The run records tensor addresses passed at capture,
 graph topology metadata, source hashes, replay results, and full-output checks;
