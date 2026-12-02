@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -40,6 +41,38 @@ class RegisteredShapeTests(unittest.TestCase):
         gate.assert_called_once_with(
             ROOT,
             self.plan["registration"]["three_way_source_pin"]["publication_revision"],
+        )
+
+    def test_prepare_includes_registered_selection_in_public_proof(self):
+        extension_bytes = b"CPU-only test extension"
+        with tempfile.TemporaryDirectory() as directory:
+            extension = Path(directory) / "test-extension.so"
+            extension.write_bytes(extension_bytes)
+            original_git_blob = preparation._git_blob
+
+            def git_blob(root, revision, relative):
+                if relative == "experiments/packing-three-way-2048/preparation.py":
+                    return (Path(root) / relative).read_bytes()
+                return original_git_blob(root, revision, relative)
+
+            with (
+                patch.object(preparation, "EXTENSION_SHA256", preparation.sha(extension_bytes)),
+                patch.object(preparation, "require_source_pin_on_main"),
+                patch.object(preparation, "_git_blob", side_effect=git_blob),
+                patch.object(preparation, "validate_three_way_source_pin",
+                             return_value={"pin_sha256": self.plan["registration"]["three_way_source_pin"]["sha256"]}),
+                patch.object(preparation, "validate_qualification_package",
+                             return_value={"codegen": {}}),
+                patch.object(preparation, "validate_qualification_pair"),
+                patch.object(preparation, "qualified_source_hashes", return_value={}),
+            ):
+                args = SimpleNamespace(mode="pilot", timing_pin=None, extension=extension)
+                prepared = preparation.prepare(self.plan, args, root=ROOT)
+                proof = preparation.require_prepared(prepared, self.plan)
+
+        self.assertEqual(
+            proof["selection_evidence_sha256"],
+            self.plan["registration"]["selection_evidence"][0]["sha256"],
         )
 
 
