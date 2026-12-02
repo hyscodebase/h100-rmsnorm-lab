@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 3/18 timing units, 24/144 periods, 737 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 4/18 timing units, 32/144 periods, 987 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 24 | 737 | 25 | 0.000264268 / 4.40311 | 4.13929 | 0 | 0.00292617 | 0.00530674 |
-| A | 12 | 367 | 10 | 0.000265803 / 4.40311 | 4.13929 | 0 | 0.00295885 | 0.00543147 |
-| B | 12 | 370 | 15 | 0.000261296 / 2.72701 | 4.10142 | 0 | 0.00289355 | 0.00518221 |
-| m512-A | 6 | 189 | 7 | 0.000267798 / 4.40311 | 4.13929 | 0 | 0.00477229 | 0.00801544 |
-| m512-B | 6 | 188 | 7 | 0.000261716 / 2.51499 | 1.5498 | 0 | 0.00467243 | 0.00759344 |
-| m2048-A | 6 | 178 | 3 | 0.000264632 / 2.53341 | 3.30078 | 0 | 0.00105988 | 0.00272561 |
-| m2048-B | 6 | 182 | 8 | 0.000260895 / 2.72701 | 4.10142 | 0 | 0.0010496 | 0.00268279 |
+| all | 32 | 987 | 31 | 0.000263839 / 4.40311 | 4.13929 | 2 | 0.00294715 | 0.00551449 |
+| A | 16 | 491 | 14 | 0.000265803 / 4.40311 | 4.13929 | 1 | 0.00297564 | 0.00545308 |
+| B | 16 | 496 | 17 | 0.000260899 / 2.72701 | 4.10142 | 1 | 0.00291878 | 0.00557562 |
+| m512-A | 8 | 253 | 8 | 0.000266938 / 4.40311 | 4.13929 | 1 | 0.00479764 | 0.0080298 |
+| m512-B | 8 | 252 | 8 | 0.000261883 / 2.51499 | 1.5498 | 1 | 0.00470186 | 0.00767284 |
+| m2048-A | 8 | 238 | 6 | 0.000265025 / 2.59804 | 3.30078 | 0 | 0.00106505 | 0.00275107 |
+| m2048-B | 8 | 244 | 9 | 0.000259825 / 2.72701 | 4.10142 | 0 | 0.00105973 | 0.00338903 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
