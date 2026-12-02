@@ -1,18 +1,18 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 14/18 timing units, 112/144 periods, 3604 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 16/18 timing units, 128/144 periods, 4107 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 112 | 3604 | 135 | 0.000261565 / 4.09866 | 4.32124 | 19 | 0.00178856 | 0.00380431 |
-| A | 56 | 1775 | 72 | 0.000260921 / 3.90872 | 4.32124 | 5 | 0.00180369 | 0.00382851 |
-| B | 56 | 1829 | 63 | 0.000262007 / 4.09866 | 4.00491 | 14 | 0.00177392 | 0.00378089 |
+| all | 128 | 4107 | 151 | 0.000261387 / 4.09866 | 4.32124 | 23 | 0.00179189 | 0.00381347 |
+| A | 64 | 2023 | 81 | 0.000260717 / 3.90872 | 4.32124 | 8 | 0.00180658 | 0.00383895 |
+| B | 64 | 2084 | 70 | 0.000261988 / 4.09866 | 4.00491 | 15 | 0.00177767 | 0.00378881 |
 | original_20261201 | 88 | 2804 | 104 | 0.000262025 / 4.09866 | 4.32124 | 14 | 0.00180999 | 0.00384421 |
-| continuation_20261202 | 24 | 800 | 31 | 0.00025985 / 3.59268 | 3.66866 | 5 | 0.00171346 | 0.00366453 |
-| m1024-A | 28 | 922 | 27 | 0.000262105 / 3.50504 | 4.32124 | 5 | 0.00251423 | 0.00483382 |
-| m1024-B | 28 | 950 | 32 | 0.000262611 / 3.59268 | 2.61653 | 10 | 0.0024667 | 0.00471961 |
-| m2048-A | 28 | 853 | 45 | 0.000259758 / 3.90872 | 3.92033 | 0 | 0.00103705 | 0.00274383 |
-| m2048-B | 28 | 879 | 31 | 0.000261366 / 4.09866 | 4.00491 | 4 | 0.00103406 | 0.00277838 |
+| continuation_20261202 | 40 | 1303 | 47 | 0.000260147 / 3.59268 | 4.14973 | 9 | 0.00175289 | 0.00374726 |
+| m1024-A | 32 | 1050 | 35 | 0.000261776 / 3.50504 | 4.32124 | 6 | 0.00251518 | 0.0048446 |
+| m1024-B | 32 | 1080 | 35 | 0.00026227 / 3.59268 | 2.61653 | 10 | 0.00247819 | 0.00473635 |
+| m2048-A | 32 | 973 | 46 | 0.000259577 / 3.90872 | 3.92033 | 2 | 0.00104426 | 0.00275705 |
+| m2048-B | 32 | 1004 | 35 | 0.000261589 / 4.09866 | 4.00491 | 5 | 0.0010326 | 0.00278101 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
