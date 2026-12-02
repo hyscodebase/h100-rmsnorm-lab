@@ -6,15 +6,15 @@ The 1.5s wrapper count is descriptive only; the frozen criterion applies to samp
 
 | Method | Function | Measured-sample call envelopes | Median / maximum wrapper (s) | Wrappers >1.5s |
 | --- | --- | ---: | ---: | ---: |
-| independent_process | nvmlDeviceGetClockInfo | 428 | 3.118e-05 / 0.000132685 | 0 |
-| independent_process | nvmlDeviceGetMemoryInfo | 428 | 0.00013172 / 2.62385 | 21 |
-| independent_process | nvmlDeviceGetPowerUsage | 428 | 3.54652e-05 / 9.7326e-05 | 0 |
-| independent_process | nvmlDeviceGetTemperature | 428 | 3.55339e-05 / 0.000230993 | 0 |
-| independent_process | nvmlDeviceGetUtilizationRates | 428 | 0.000194608 / 0.000304558 | 0 |
-| same_process_thread | nvmlDeviceGetClockInfo | 426 | 3.15006e-05 / 6.9031e-05 | 0 |
-| same_process_thread | nvmlDeviceGetMemoryInfo | 426 | 0.000132277 / 2.69367 | 15 |
-| same_process_thread | nvmlDeviceGetPowerUsage | 426 | 3.58648e-05 / 0.000135114 | 0 |
-| same_process_thread | nvmlDeviceGetTemperature | 426 | 3.64291e-05 / 7.13691e-05 | 0 |
-| same_process_thread | nvmlDeviceGetUtilizationRates | 426 | 0.000193267 / 0.00134983 | 0 |
+| independent_process | nvmlDeviceGetClockInfo | 549 | 3.11383e-05 / 0.000132685 | 0 |
+| independent_process | nvmlDeviceGetMemoryInfo | 549 | 0.000131629 / 2.83881 | 27 |
+| independent_process | nvmlDeviceGetPowerUsage | 549 | 3.5462e-05 / 0.00227434 | 0 |
+| independent_process | nvmlDeviceGetTemperature | 549 | 3.55458e-05 / 0.000230993 | 0 |
+| independent_process | nvmlDeviceGetUtilizationRates | 549 | 0.000194987 / 0.000304558 | 0 |
+| same_process_thread | nvmlDeviceGetClockInfo | 545 | 3.13981e-05 / 0.00038136 | 0 |
+| same_process_thread | nvmlDeviceGetMemoryInfo | 545 | 0.000132302 / 2.69367 | 19 |
+| same_process_thread | nvmlDeviceGetPowerUsage | 545 | 3.56492e-05 / 0.000135114 | 0 |
+| same_process_thread | nvmlDeviceGetTemperature | 545 | 3.6207e-05 / 7.13691e-05 | 0 |
+| same_process_thread | nvmlDeviceGetUtilizationRates | 545 | 0.000193863 / 0.00134983 | 0 |
 
 Full initialization, outside-window and unreferenced/shutdown groups are preserved in inventory.json and envelopes.csv. A sample may start inside a period while a later function starts or ends outside it; both flags remain in the CSV. No observations are removed from the scientific report.
