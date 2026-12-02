@@ -9,6 +9,7 @@ import unittest
 import controller
 import design
 import protocol
+import runtime
 
 
 def tensor(address):
@@ -30,6 +31,14 @@ def telemetry():
 
 
 class ProtocolChecks(unittest.TestCase):
+    def test_pilot_seed_is_not_checked_as_a_held_out_timing_seed(self):
+        self.assertIsNone(runtime._validated_bursts("pilot", 8600, None, None))
+        self.assertEqual(runtime._validated_bursts("timing", 8601, 1, 12), 12)
+        with self.assertRaisesRegex(ValueError, "pilot8600"):
+            runtime._validated_bursts("pilot", 8601, None, None)
+        with self.assertRaisesRegex(ValueError, "timing unit"):
+            runtime._validated_bursts("timing", 8600, None, 12)
+
     def test_exactly_four_full_tensors_make_72_gib(self):
         self.assertEqual(protocol.POOL_BYTES[1152], 18 * (1 << 30))
         self.assertEqual(protocol.validate_output_roles(layout())["persistent_bytes"], 72 * (1 << 30))

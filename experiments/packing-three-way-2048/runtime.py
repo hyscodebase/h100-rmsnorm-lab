@@ -25,6 +25,20 @@ def validation_order(target):
     return [name for name in protocol.BACKENDS if name!=target]+[target]
 
 
+def _validated_bursts(mode,seed,pool,timing_bursts):
+    """Keep the seed-8600 calibration pilot separate from held-out units."""
+    if mode=='pilot':
+        if seed!=8600 or pool is not None:raise ValueError('Fresh pilot8600 with no pool required')
+        return None
+    if mode=='timing':
+        if seed not in range(8601,8607) or pool not in protocol.POOLS:
+            raise ValueError('Unregistered timing unit')
+        if type(timing_bursts) is not int or timing_bursts<=0:
+            raise RuntimeError('Positive pilot-frozen timing work is missing')
+        return timing_bursts
+    raise ValueError('Unknown runtime stage')
+
+
 def post_measure_guard(check_measured,validate_all):
     """Observe measured output before any validation replay can overwrite it."""
     observation=check_measured()
@@ -165,14 +179,7 @@ def run_prepared(plan,prepared,args,record,compiled_artifacts,checkpoint):
     # Missing bridge fields refuse before any framework import.
     codegen=prepared.qualified_codegen;source_hashes=prepared.expected_source_hashes;manifest=prepared.manifest
     if set(codegen)!=set(adapters.EXPECTED_CODEGEN):raise RuntimeError('Both original qualified codegen identities required')
-    if args.mode=='timing':
-        bursts=prepared.timing_bursts
-        if type(bursts) is not int or bursts<=0:raise RuntimeError('Positive pilot-frozen timing work is missing')
-    if args.seed not in range(8601,8607) or args.pool not in protocol.POOLS:raise ValueError('Unregistered timing unit')
-    elif args.mode=='pilot':
-        if args.seed!=8600 or args.pool is not None:raise ValueError('Fresh pilot8600 with no pool required')
-        bursts=None
-    else:raise ValueError('Unknown runtime stage')
+    bursts=_validated_bursts(args.mode,args.seed,args.pool,prepared.timing_bursts)
     helpers = preparation.load_qualification_helpers(prepared, plan)
     q = helpers["two_physical"]
     import torch
