@@ -17,6 +17,10 @@ SSH transport and compiled artifacts, and refuses automatic retry after an
 ambiguous unit. The fixed output allocation remains 72 GiB and refuses to
 shrink if the host lacks the declared reserve.
 
+Both the local coordinator and the remote worker require the registered
+source-pin commit to be an ancestor of `origin/main`; a local or unpublished
+registration branch cannot submit a GPU unit.
+
 The measurements compare C++, four-warp Triton, and two-warp Triton using the
 same two timed output objects. A separate C++ reference pair supports full-row
 checks and prefix-tail validation. The report computes the four/two and
@@ -37,6 +41,9 @@ separate.
   registration evidence check passed with the batched reader.
 - After that change, syntax compilation succeeded for the two updated Python
   sources and registration evidence validation passed again.
+- After adding the main-publication gate, syntax compilation succeeded for the
+  updated preparation and coordinator sources; the design-only CLI still
+  reported `registered: false` and `gpu_queried: false`.
 - Public campaign, registration, timing-pin, and publication help commands
   loaded successfully.
 - No unit-test suite was run for this continuation. Earlier design and adapter
