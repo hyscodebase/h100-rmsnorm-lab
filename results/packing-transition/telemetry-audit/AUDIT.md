@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 13/18 timing units, 104/144 periods, 3333 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 14/18 timing units, 112/144 periods, 3602 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 104 | 3333 | 127 | 0.000262792 / 4.01424 | 4.74807 | 9 | 0.0023506 | 0.00459043 |
-| A | 52 | 1625 | 66 | 0.000262736 / 4.01424 | 4.74807 | 6 | 0.00240093 | 0.00466163 |
-| B | 52 | 1708 | 61 | 0.000262822 / 4.00458 | 3.98098 | 3 | 0.0023025 | 0.00452238 |
-| m768-A | 26 | 836 | 30 | 0.00026377 / 2.66398 | 3.3179 | 3 | 0.00365626 | 0.00640519 |
-| m768-B | 26 | 889 | 35 | 0.000262708 / 3.36801 | 3.98098 | 3 | 0.00347476 | 0.00613663 |
-| m2048-A | 26 | 789 | 36 | 0.000261757 / 4.01424 | 4.74807 | 3 | 0.00107959 | 0.0028264 |
-| m2048-B | 26 | 819 | 26 | 0.00026317 / 4.00458 | 3.14996 | 0 | 0.00104902 | 0.00279626 |
+| all | 112 | 3602 | 134 | 0.000262724 / 4.01424 | 4.74807 | 9 | 0.00234297 | 0.00457638 |
+| A | 56 | 1757 | 70 | 0.000262527 / 4.01424 | 4.74807 | 6 | 0.00240046 | 0.0046618 |
+| B | 56 | 1845 | 64 | 0.00026295 / 4.00458 | 3.98098 | 3 | 0.00228801 | 0.00449473 |
+| m768-A | 28 | 906 | 32 | 0.000263338 / 2.66398 | 3.3179 | 3 | 0.00365403 | 0.00640867 |
+| m768-B | 28 | 962 | 35 | 0.000262426 / 3.36801 | 3.98098 | 3 | 0.00344662 | 0.00609478 |
+| m2048-A | 28 | 851 | 38 | 0.00026184 / 4.01424 | 4.74807 | 3 | 0.00107544 | 0.00281535 |
+| m2048-B | 28 | 883 | 29 | 0.000263758 / 4.00458 | 3.14996 | 0 | 0.0010445 | 0.00277743 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
