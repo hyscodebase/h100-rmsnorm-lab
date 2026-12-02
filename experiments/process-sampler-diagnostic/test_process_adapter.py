@@ -1,5 +1,8 @@
 """Real CPU-only fake children and refusal checks; no NVML/Linux qualification."""
 import os
+import json
+import shutil
+import protocol
 from pathlib import Path
 import tempfile
 import unittest
@@ -21,7 +24,8 @@ print(json.dumps(dict(kind='closed',sample_count=0,reason='requested_stop')),flu
 
 class ProcessCPU(unittest.TestCase):
     def test_false_registration_refuses_before_os_guard_or_output(self):
-        with mock.patch.object(entry, 'bind_output') as bind:
+        plan=protocol.load_plan();plan['registered']=False
+        with mock.patch.object(protocol,'load_plan',return_value=plan),mock.patch.object(entry, 'bind_output') as bind:
             with self.assertRaisesRegex(ValueError, 'registered=false'):
                 entry.main()
             bind.assert_not_called()
@@ -80,10 +84,14 @@ class ProcessCPU(unittest.TestCase):
                 self.assertTrue(sampler.child.result['child_waited'])
                 self.assertGreater(sampler.child.result['trace_bytes'],0)
 
-    def test_real_draft_child_exits_before_native_initialization(self):
+    def test_copied_false_draft_child_exits_before_native_initialization(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            with (root / 'CPU_ONLY_lock').open('w') as lock:
+            snapshot=root/'snapshot/experiments/process-sampler-diagnostic';snapshot.mkdir(parents=True)
+            for source in Path(__file__).parent.iterdir():
+                if source.is_file() and source.suffix in ('.py','.json','.md'):shutil.copyfile(source,snapshot/source.name)
+            plan=json.loads((snapshot/'plan.json').read_bytes());plan['registered']=False;(snapshot/'plan.json').write_text(json.dumps(plan))
+            with (root / 'CPU_ONLY_lock').open('w') as lock,mock.patch.object(adapter,'ENTRY',snapshot/'sampler_entry.py'):
                 sampler = adapter.ProcessSampler('CPU-only', root / 'run', lock.fileno(),
                     pipeline_pin='CPU_ONLY_NOT_EXECUTED',pipeline_pin_sha256='a'*64,require_capability=lambda: None, assert_supervised_worker=lambda: None, assert_retained_lock=lambda: None)
                 self.addCleanup(sampler.close)

@@ -18,7 +18,7 @@ def raw(values):return b''.join(c.encode(v) for v in values)
 
 class StreamCPU(unittest.TestCase):
     def test_draft_guard_refuses_before_any_runtime(self):
-        plan=json.loads(Path(__file__).with_name('plan.json').read_bytes())
+        plan=json.loads(Path(__file__).with_name('plan.json').read_bytes());plan['registered']=False
         with self.assertRaisesRegex(ValueError,'registered=false'):c.require_registered(plan)
         plan['registered']=True
         with self.assertRaisesRegex(ValueError,'no implemented'):c.require_registered(plan)

@@ -16,7 +16,8 @@ def run_loop(reader,append,poll_stop,ready_metadata,*,interval_seconds=1,maximum
         reader.close();raise ValueError('Reader not initialized; no ready acknowledgement')
     begin=time.perf_counter();thread_begin=time.thread_time_ns();process_begin=time.process_time_ns();scheduled=begin;count=0;reason=None;payload=None
     ready=dict(ready_metadata,kind='ready',schema_version=1,status='initialized',
-        ready_monotonic_seconds=begin,initialization_trace=list(reader.trace))
+        ready_monotonic_seconds=begin,initialization_trace=list(reader.trace),
+        nvml_library_mapping=getattr(reader,'library_mapping',dict(status='unavailable',reason='Reader did not provide mapping metadata')))
     try:
         append(ready)
         while count<maximum_samples:

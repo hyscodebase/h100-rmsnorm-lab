@@ -14,7 +14,8 @@ class ChildSourceCPU(unittest.TestCase):
     def test_actual_false_registration_precedes_pin_and_git_reads(self):
         with mock.patch.object(cap.protocol, 'pipeline_pin_identity') as literal:
             with self.assertRaisesRegex(ValueError, 'registered=false'):
-                cap.verify(cap.protocol.load_plan(), '/DOES_NOT_EXIST', '0'*64)
+                plan=cap.protocol.load_plan();plan['registered']=False
+                cap.verify(plan, '/DOES_NOT_EXIST', '0'*64)
             literal.assert_not_called()
 
     def fixture(self, root):

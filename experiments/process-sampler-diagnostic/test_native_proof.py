@@ -14,6 +14,8 @@ sha=lambda raw:hashlib.sha256(raw).hexdigest()
 def fixture(root):
     old=copy.deepcopy(protocol.load_plan());old['registered']=True;old['gpu_runtime_implemented']=True
     old['CPU_ONLY_SYNTHETIC']=True
+    old['sampler_diagnostic']['native_qualification_sha256']=None
+    old['sampler_diagnostic']['native_qualification_publication_revision']=None
     plan_raw=(json.dumps(old,indent=2)+'\n').encode();controls=protocol.CONTROL_NAMES
     source={}
     for name in controls:
@@ -74,9 +76,9 @@ class NativeProofCPU(unittest.TestCase):
         self.assertNotEqual(n.normalized_plan(plan),n.normalized_plan(changed))
 
     def test_unpublished_proof_refuses_before_evidence_reads(self):
-        read=mock.Mock()
+        read=mock.Mock();plan=protocol.load_plan();plan['sampler_diagnostic']['native_qualification_sha256']=None;plan['sampler_diagnostic']['native_qualification_publication_revision']=None
         with self.assertRaisesRegex(ValueError,'published native qualification'):
-            n.check(protocol.load_plan(),Path('/CPU_ONLY_NOT_EXECUTED'),protocol.CONTROL_NAMES,read=read)
+            n.check(plan,Path('/CPU_ONLY_NOT_EXECUTED'),protocol.CONTROL_NAMES,read=read)
         read.assert_not_called()
 
     def test_complete_cpu_tape_rejects_control_or_criterion_change(self):

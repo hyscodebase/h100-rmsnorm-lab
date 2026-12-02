@@ -8,6 +8,31 @@ native sampler qualification and is not imported by the active study.
 import ctypes as C
 import math
 import time
+import hashlib
+import os
+from pathlib import Path
+
+def mapped_nvml_library():
+    """Observational backing-file provenance only; never loads or queries NVML."""
+    try:
+        text=Path('/proc/self/maps').read_text()
+        if len(text.encode())>4*(1<<20):raise ValueError('Process maps byte bound exceeded')
+        paths={}
+        for line in text.splitlines():
+            fields=line.split(maxsplit=5)
+            if len(fields)==6 and fields[5].startswith('/') and Path(fields[5]).name.startswith('libnvidia-ml.so'):
+                paths.setdefault(fields[5],set()).add((fields[3],fields[4]))
+        records=[]
+        for name,identities in sorted(paths.items()):
+            path=Path(name);info=path.stat()
+            if info.st_size>64*(1<<20):raise ValueError('NVML backing-file byte bound exceeded')
+            records.append(dict(mapped_path=name,resolved_path=str(path.resolve()),size_bytes=info.st_size,
+                pathname_file_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                pathname_matches_maps_identity=all(int(inode)==info.st_ino and tuple(int(part,16) for part in device.split(':'))==(os.major(info.st_dev),os.minor(info.st_dev)) for device,inode in identities)))
+        return dict(status='recorded',libraries=records,scope='Observed mapped backing-file identity, not mapped memory bytes or a new eligibility criterion')
+    except (OSError,ValueError) as exc:
+        return dict(status='unavailable',reason=type(exc).__name__+': '+str(exc)[:512])
+
 
 class NvmlReader:
     """Optional, period-bounded one-second ctypes observations, never kernel counters."""
@@ -23,6 +48,7 @@ class NvmlReader:
         self.lib, self.handle = None, C.c_void_p()
         try:
             self.lib = C.CDLL("libnvidia-ml.so.1")
+            self.library_mapping=mapped_nvml_library()
             init = self.fn("nvmlInit_v2")
             code = init()
             if code:

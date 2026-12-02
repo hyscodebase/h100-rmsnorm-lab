@@ -1,5 +1,9 @@
 """Synthetic ctypes ABI fixtures. No actual NVML library/device/process calls."""
 import ctypes as C
+import hashlib
+import os
+from pathlib import Path
+import tempfile
 import types
 import unittest
 from unittest import mock
@@ -28,6 +32,18 @@ def library(*,power_status=0,handle_status=0):
 
 
 class ReaderCPU(unittest.TestCase):
+    def test_nvml_mapping_metadata_uses_real_temporary_backing_file_without_library_load(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'libnvidia-ml.so.CPU_ONLY';path.write_bytes(b'CPU_ONLY_NOT_A_LIBRARY');info=path.stat()
+            line=f'1000-2000 r--p 0000 {os.major(info.st_dev):x}:{os.minor(info.st_dev):x} {info.st_ino} {path}\n'
+            with mock.patch.object(Path,'read_text',return_value=line),mock.patch.object(n.C,'CDLL',side_effect=AssertionError('No load')):
+                result=n.mapped_nvml_library()
+            self.assertEqual(result['status'],'recorded');item=result['libraries'][0]
+            self.assertTrue(item['pathname_matches_maps_identity']);self.assertEqual(item['pathname_file_sha256'],hashlib.sha256(path.read_bytes()).hexdigest())
+    def test_nvml_mapping_failure_is_explicit_observational_metadata(self):
+        with mock.patch.object(Path,'read_text',side_effect=FileNotFoundError('CPU fixture')):
+            self.assertEqual(n.mapped_nvml_library()['status'],'unavailable')
+
     def test_capability_refusal_precedes_dynamic_library_loading(self):
         def refuse():raise ValueError('CPU-only unprepared fixture')
         with mock.patch.object(n.C,'CDLL') as loader:
