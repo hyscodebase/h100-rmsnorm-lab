@@ -68,10 +68,10 @@ def main():
                    xticklabels=range(8401, 8407))
             ax.grid(axis='y', alpha=.2)
     for ax in axes[:, 0]:
-        ax.set_ylabel('Four / current-C throughput ratio change (%)')
+        ax.set_ylabel('Four / C++ rate change (%)')
     for ax in axes[-1]:
         ax.set_xlabel('Matched input seed')
-    axes[0, 1].legend(frameon=False, loc='upper right')
+    axes[0, 1].legend(frameon=True, facecolor='white', edgecolor='none', framealpha=1., loc='upper right')
     fig.suptitle('Same 72 GiB allocation, paired 512 / 2048 active rows', fontsize=14)
     fig.text(.5, .015, '18 conditions per size. Dashed: +5% for four packing over qualified current C++.\n'
              'Threshold crossing alone is not adoption: all six seeds, both clocks, coverage and correctness gates apply.',
@@ -94,12 +94,12 @@ def main():
         ax.set(title=title, xlabel='Matched input seed', xticks=range(1, 7), xticklabels=range(8401, 8407))
         ax.grid(axis='y', alpha=.2)
     axes[0].set_ylabel('Change in B/A ratio: 512 vs 2048 rows (%)')
-    axes[1].legend(frameon=False, loc='upper right')
+    fig.legend(*axes[1].get_legend_handles_labels(), frameon=False, loc='upper center', bbox_to_anchor=(.5, .92), ncol=3)
     fig.suptitle('Within-unit descriptive row-size interaction', fontsize=14)
     fig.text(.5, .015, '18 paired conditions per panel; (B/A at 512) / (B/A at 2048) - 1.\n'
              'Rows jointly change grid, reset work and active bytes; no isolated hardware cause or independent-sample CI.',
              ha='center', fontsize=9)
-    fig.tight_layout(rect=(0, .08, 1, .94))
+    fig.tight_layout(rect=(0, .08, 1, .82))
     for suffix in ('png', 'svg'):
         path = destination / ('within-unit-row-size-interaction.' + suffix)
         fig.savefig(path, **({'dpi': 180} if suffix == 'png' else {}))

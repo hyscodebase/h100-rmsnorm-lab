@@ -2,6 +2,14 @@
 
 **[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [12/1 packing supplement (한국어 PDF, 10쪽)](output/pdf/H100_20261201_패킹비교_재현성_보충보고서.pdf) · [Latest current-C evidence and offline verifier (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
+**Latest experiment: four physical warps versus the qualified C++ baseline.** Completed **18/18 units and 144 periods** with the same 72 GiB full storage. Median paired wall-throughput changes for the four-warp implementation are **-1.12% / -1.39% / -1.42% at 512 rows** and **-0.14% / -0.95% / -1.07% at 2048 rows** (pools 1 / 64 / 1152; positive means four warps is faster).
+
+The consistent 5% performance requirement passes in **0/6 groups**; the full requirement, including original memory telemetry, passes in **0/6 groups**. Every full-output, tail-preservation, source, graph, original-binary and headroom check passes. [Results and limits](results/packing-current-c-rows/OBSERVATIONS.md) · [Raw data and reconstruction](results/packing-current-c-rows/REPORT.md) · [Complete evidence ZIP](output/bundles/packing-current-c-rows-complete.zip)
+
+![Paired 512/2048-row comparison against the qualified C++ baseline](results/packing-current-c-rows/figures/paired-row-size-ratios.png)
+
+Fresh inputs 8401–8406 and pilot-frozen 384 / 78 R8 bursts keep row sizes paired within each unit. The measured CUDA-event sum is **74.468 minutes**. This is a synthetic reset-plus-normalization comparison on one H100. Earlier four-versus-two gains are selection evidence; they do not establish speedup over C++. The cohorts stay separate, with no pooled confidence interval, isolated hardware cause, energy or serving-default claim. The PDFs above retain their earlier scope. [Pause, stop and resume](analysis/packing-current-c-rows/SESSION.md)
+
 **Latest paired packing study completed18/18 units and144periods.** With the same72GiB full storage, four-physical versus two-physical variants show median per-input wall-throughput gains of **5.06% / 5.40% / 5.79% at768rows**, versus **3.48% / 4.16% / 4.15% at2048rows** (pools1/64/1152). All full2048-row output/tail,original-binary,source/graph and headroom checks pass. The registered complete criterion is eligible in **0/6 size/pool groups**; performance components and full-memory telemetry remain separate. [Results and limits](results/packing-transition/OBSERVATIONS.md) · [Every period and raw reconstruction](results/packing-transition/REPORT.md) · [Complete portable ZIP](output/bundles/packing-transition-complete.zip)
 
 ![All paired768/2048packing conditions](results/packing-transition/figures/paired-row-size-ratios.png)
