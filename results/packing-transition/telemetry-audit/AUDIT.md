@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 1/18 timing units, 8/144 periods, 236 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 2/18 timing units, 16/144 periods, 502 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 8 | 236 | 7 | 0.000263475 / 2.66398 | 2.47013 | 0 | 0.00258165 | 0.00497154 |
-| A | 4 | 115 | 4 | 0.000263545 / 2.66398 | 2.47013 | 0 | 0.00263486 | 0.00505036 |
-| B | 4 | 121 | 3 | 0.000262854 / 2.41635 | 1.41652 | 0 | 0.0025304 | 0.00489562 |
-| m768-A | 2 | 57 | 2 | 0.000263294 / 2.66398 | 2.47013 | 0 | 0.00419783 | 0.0073004 |
-| m768-B | 2 | 60 | 2 | 0.000260898 / 2.41635 | 1.41652 | 0 | 0.00397571 | 0.00693889 |
-| m2048-A | 2 | 58 | 2 | 0.000284259 / 2.1412 | 1.14138 | 0 | 0.00111365 | 0.00286045 |
-| m2048-B | 2 | 61 | 1 | 0.000272915 / 1.58844 | 0.59426 | 0 | 0.00111836 | 0.00289938 |
+| all | 16 | 502 | 17 | 0.00026167 / 2.66398 | 3.45213 | 0 | 0.00239458 | 0.00466759 |
+| A | 8 | 245 | 7 | 0.000262194 / 2.66398 | 2.47013 | 0 | 0.00246279 | 0.00480245 |
+| B | 8 | 257 | 10 | 0.000260895 / 2.50118 | 3.45213 | 0 | 0.00232917 | 0.00453825 |
+| m768-A | 4 | 125 | 4 | 0.000262049 / 2.66398 | 2.47013 | 0 | 0.00378117 | 0.00669275 |
+| m768-B | 4 | 132 | 6 | 0.000260451 / 2.50118 | 3.45213 | 0 | 0.00356959 | 0.00626616 |
+| m2048-A | 4 | 120 | 3 | 0.000262262 / 2.43145 | 1.43173 | 0 | 0.0010984 | 0.00284616 |
+| m2048-B | 4 | 125 | 4 | 0.000261761 / 2.15401 | 1.15421 | 0 | 0.00103731 | 0.0027387 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
