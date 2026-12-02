@@ -63,12 +63,19 @@ separate.
 
 ## Limits before results
 
-The current PR still leaves registration false; the passing evidence check did
-not generate a source pin or enable execution. The H100 host's repository
-checkout must be advanced from its stale source revision before registration
-and remote source-byte checks can pass. The H100 runtime has not yet admitted a
-pilot, and no graph capture, numerical equality, headroom, telemetry coverage,
-or performance conclusion is established by this review.
+The registered plan and its source pin are now published on main. The H100 lab
+checkout is synchronized to that main revision, and its CPU-only source/build
+admission passed. There is no positive pilot result yet, and no graph capture,
+numerical equality, memory headroom, telemetry coverage, or performance
+conclusion is established.
+
+The first seed-8500 supervisor attempt closed with return code 2 before Torch
+or CUDA imports. The helper loader read `root_path` from the public proof
+mapping instead of the process-local prepared capability. Its runtime-rejection
+record and transport are retained; it contains no compiled artifacts or timing
+samples and is not accepted as a pilot. The coordinator now reports a nonzero
+remote CLI result explicitly while preserving that attempt and still refusing
+automatic retry.
 
 The CUDA graph API does not expose opaque kernel argument pointers through the
 used inspection surface. The run records tensor addresses passed at capture,

@@ -615,8 +615,8 @@ def load_qualification_helpers(prepared, plan):
     capability. Calls to `load_baseline` and `load_candidate` are deliberately
     left to a future guarded runtime.
     """
-    capability = require_prepared(prepared, plan)
-    root = Path(capability.root_path).resolve()
+    require_prepared(prepared, plan)
+    root = Path(prepared.root_path).resolve()
     loaded = {}
     for kind in EXPECTED_QUALIFICATIONS:
         source_map = capability.qualification_controller_hashes[kind]

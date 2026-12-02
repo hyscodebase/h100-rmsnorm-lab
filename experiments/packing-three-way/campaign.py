@@ -548,6 +548,9 @@ def run_campaign(stage, config_path):
                 path = attempt / "downloaded" / name
                 atomic(path, data)
             transport = json.loads(files["transport.json"])
+            if transport.get("timed_out") is True or transport.get("cli_returncode") != 0:
+                raise ValueError("Remote CLI unit did not succeed (returncode %r, timed_out %r); its raw attempt is retained and will not be retried automatically" % (
+                    transport.get("cli_returncode"), transport.get("timed_out")))
             expected_transport = dict(schema_version=1, cli_returncode=0, timed_out=False,
                                       mode=mode, pool=pool, seed=seed, binding_sha256=binding_hash,
                                       remote_record_path=request["output"],
