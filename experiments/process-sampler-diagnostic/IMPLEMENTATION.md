@@ -1,6 +1,6 @@
 # Integration status: CPU prototype, not native qualification
 
-Both registered and gpu_runtime_implemented remain false. The 66 CPU tests pass with fabricated proof tapes, mocked NVML/guards, actual fake-reader threads and owned CPU-only child processes. No native diagnostic, parent-death probe or GPU diagnostic has executed. The active midpoint study uses a separate checkout and unchanged 15 controls.
+Both registered and gpu_runtime_implemented remain false. The 76 CPU tests pass with fabricated proof tapes, mocked NVML/guards, actual fake-reader threads and owned CPU-only child processes. No native diagnostic, parent-death probe or GPU diagnostic has executed. The active midpoint study uses a separate checkout and unchanged 15 controls.
 
 The prospective supervisor, coordinator and four/four GPU runtime now bind initialized sampler sessions to published source pins. Both GPU graph arms use the same original four-packing candidate, full 72 GiB allocation, reset, exactness and headroom gates. A narrow sampler-native token cannot enter CUDA runtime. Native initialization/readiness/closure must pass before any diagnostic pilot; native startup qualification does not condition admission on the coverage outcome under study.
 
@@ -8,4 +8,8 @@ Both methods use the same instrumented scalar reader and one-second loop. Privat
 
 The source-only native supervisor implements a planned owner-only SIGKILL probe, observing its already guarded child before group cleanup. The retained-byte validator rechecks raw READY, parent guard, ownership, PID/start-time and death-observation clocks. CPU tapes exercise these rejection boundaries; they are not evidence that the Linux guard or native ABI works.
 
-Remaining work: independent evidence reporter and complete transport/admission tests; completion and binding of the preceding midpoint cohort; reviewed registration and immutable source pin; actual Linux CPU/source/build checks; actual native-only sampler/parent-death qualification and publication; positive GPU pilot and frozen work; then held-out timing. Every stage retains failures without relaxing criteria or retrying a failed GPU unit under its old name.
+An independent offline reporter and raw transport admission checks now exist. Their CPU fixtures rederive sampler frames, require retained ownership/receipt bytes and test that one bad process period or one failing paired ratio blocks the global criterion. All36 process periods and all18 wall/event pairs are required; thread coverage remains a descriptive comparison. These are fabricated CPU tests, not registered native or GPU evidence.
+
+Remaining work: full source/admission review; completion and binding of the preceding midpoint cohort; reviewed registration and immutable source pin; actual Linux CPU/source/build checks; actual native-only sampler/parent-death qualification and publication; positive GPU pilot and frozen work; then held-out timing. Every stage retains failures without relaxing criteria or retrying a failed GPU unit under its old name.
+
+The preceding midpoint parent now points to the separately disclosed two-date continuation report. Its complete18/144 summary hash and publication remain unset until collection and review finish. No old partial snapshot can activate the diagnostic.

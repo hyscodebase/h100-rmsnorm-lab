@@ -413,6 +413,14 @@ def accept_transport(plan, config, binding, evidence, mode, pool, seed, files):
         if descriptor != dict(path=request["unit_dir"] + "/" + member, sha256=k.sha(files[member])):
             raise ValueError("Actual compiled artifact hash/path differs")
         wanted_files.add(member)
+    if code==0:
+        import sampler_metrics
+        raw_artifacts={name:files['record-artifacts/'+name] for name in record['compiled_artifacts']}
+        if mode=='pilot':
+            blocks=[(condition['backend'],sample) for condition in record['pilot_conditions'] for sample in condition['samples']]
+        else:blocks=[(period['backend'],period) for period in record['periods']]
+        for backend,block in blocks:
+            sampler_metrics.verify_observation(block,backend,record,plan,binding['controller'],binding['public_proof']['pipeline_pin_sha256'],raw_artifacts)
     if set(files) != wanted_files:
         raise ValueError("Unexpected/missing transported evidence file")
     return code, record

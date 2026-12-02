@@ -71,3 +71,45 @@ def classify(raw, receipt, begin, end, expected_ready):
         lifecycle_rejection_reasons=reasons, method=method,
         period_start_monotonic_seconds=begin, period_end_monotonic_seconds=end,
         scope='Period-start point classification; lifecycle and no-query-end-overrun guards are separately declared. No time-weighted utilization, energy or isolated hardware/GIL/NVML/driver cause.')
+
+
+def verify_observation(block,backend,record,plan,controller,pin_sha256,artifacts):
+    """Independently rederive a positive unit's telemetry from transported bytes."""
+    def require(ok,message):
+        if not ok:raise ValueError(message)
+    observed=block.get('telemetry',{});method=plan['sampler_diagnostic'][backend]
+    worker,parent=record.get('worker_pid'),record.get('sampler_parent_parent_pid')
+    require(type(worker) is int and worker>1 and record.get('sampler_parent_pid')==worker
+        and type(parent) is int and parent>1,'Sampler worker ownership missing')
+    receipt=observed.get('lifecycle_receipt',{});independent=method=='independent_process'
+    child=receipt.get('pid') if independent else worker
+    if independent:require(type(child) is int and child>1 and child!=worker and receipt.get('parent_pid')==worker,'Sampler child ownership missing')
+    source='sampler_entry.py' if independent else 'thread_adapter.py'
+    expected=dict(method=method,source_sha256=controller['experiments/process-sampler-diagnostic/'+source],
+        pipeline_pin_sha256=pin_sha256,worker_pid=child,parent_pid=worker if independent else parent)
+    require(observed.get('expected_ready_identity')==expected,'Recorded sampler expected identity differs')
+    files=observed.get('raw_files',{});required={'trace.jsonl','calls.jsonl','OWNERSHIP.json','CHILD_RECEIPT.json','PROCESS_RECEIPT.json'} if independent else {'snapshot-trace.jsonl','snapshot-calls.jsonl','THREAD_RECEIPT.json'}
+    require(required.issubset(files),'Required sampler raw files missing')
+    names=set()
+    for descriptor in files.values():
+        name=descriptor.get('artifact');require(name in artifacts and name not in names,'Sampler artifact missing or duplicated');names.add(name)
+        raw=artifacts[name]
+        require(isinstance(raw,bytes) and len(raw)<=framing.MAX_BYTES and descriptor.get('truncated') is False
+            and descriptor.get('retained_bytes')==len(raw)==descriptor.get('observed_file_bytes')
+            and descriptor.get('sha256')==hashlib.sha256(raw).hexdigest(),'Sampler raw bytes/size/hash differ')
+    def raw(name):return artifacts[files[name]['artifact']]
+    trace=raw('trace.jsonl' if independent else 'snapshot-trace.jsonl');parsed=framing.parse(trace)
+    derived=classify(trace,receipt,block['period_start_monotonic_seconds'],block['period_end_monotonic_seconds'],expected)
+    require(derived['lifecycle_qualified'] is True,'Transported sampler lifecycle incomplete')
+    require(all(observed.get(key)==value for key,value in derived.items()),'Recorded telemetry differs from retained raw classification')
+    saved=framing.strict_json(raw('PROCESS_RECEIPT.json' if independent else 'THREAD_RECEIPT.json'))
+    require(saved==receipt,'Retained sampler receipt differs')
+    if independent:
+        child_receipt=framing.strict_json(raw('CHILD_RECEIPT.json'))
+        require(child_receipt=={key:value for key,value in receipt.items() if key!='method'},'Owned child receipt differs')
+        ready=parsed['ready'];guard=ready.get('parent_guard',{});owner=framing.strict_json(raw('OWNERSHIP.json'))
+        require(guard.get('pid')==child and guard.get('parent_pid')==worker and guard.get('linux_parent_death_signal')==9
+            and type(guard.get('host_lock_fd')) is int and owner.get('pass_fds')==[guard['host_lock_fd']]
+            and owner.get('pid')==child and owner.get('parent_pid')==worker and owner.get('source_sha256')==expected['source_sha256'],
+            'Transported sampler guard/ownership differs')
+    return dict(classification=derived,closed=parsed['closed'],ready=parsed['ready'])

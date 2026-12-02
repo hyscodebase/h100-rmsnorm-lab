@@ -134,7 +134,7 @@ def validate_plan(plan: dict) -> dict:
     if any(spec.get(name)!=value for name,value in expected.items()):
         raise ValueError('Sampler method/lifecycle/operational design differs')
     prior=spec.get('preceding_midpoint',{})
-    if prior.get('path')!='results/packing-midpoint/summary.json' or prior.get('complete_units')!=18 or prior.get('complete_periods')!=144:
+    if prior.get('path')!='results/packing-midpoint-continuation/summary.json' or prior.get('complete_units')!=18 or prior.get('complete_periods')!=144:
         raise ValueError('Explicit complete preceding midpoint design is required')
     registration = plan.get("registration")
     if not isinstance(registration, dict):

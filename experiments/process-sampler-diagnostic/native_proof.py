@@ -35,7 +35,7 @@ def safe_read(root,name):
 
 def closed_midpoint(plan,root,*,published=None,read=None):
     read=read or (lambda name:safe_read(root,name));prior=plan['sampler_diagnostic']['preceding_midpoint']
-    require(prior.get('path')=='results/packing-midpoint/summary.json','Wrong preceding study path')
+    require(prior.get('path')=='results/packing-midpoint-continuation/summary.json','Wrong preceding study path')
     require(re.fullmatch('[a-f0-9]{64}',str(prior.get('sha256'))) and re.fullmatch('[a-f0-9]{40}',str(prior.get('publication_revision'))),'Complete midpoint publication not bound')
     raw=read(prior['path']);require(sha(raw)==prior['sha256'],'Preceding midpoint bytes changed')
     if published:require(published(prior['publication_revision'],prior['path'])==raw,'Preceding midpoint literal publication changed')

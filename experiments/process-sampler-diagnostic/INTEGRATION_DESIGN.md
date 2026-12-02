@@ -1,6 +1,6 @@
 # Remaining registered-runtime integration design
 
-This is a source design, not execution evidence. Both registered and gpu_runtime_implemented remain false. The current1024/2048 H100 cohort retains its15frozen controls and native checkout. Existing42component CPU tests and the false public-controller dry-run pass; copied full-controller scaffolding has not been qualified or run.
+This is a source design, not execution evidence. Both registered and gpu_runtime_implemented remain false. The current1024/2048 H100 cohort retains its15frozen controls and native checkout. The76CPU tests now cover component lifecycles, raw transport reclassification, method identity, global36period/18pair aggregation and draft refusal. Full source has not been natively qualified or run.
 
 Use the original four-packing qualification/controller as the source/build predecessor. Both prospective graph arms call the identical original four-packing function, with72GiB disjoint output allocation and untimed fresh current-C full2048-row references. Capture/validation/binary identities stay independent of the sampling method. Remove the inherited optional sampler path before activation; every pilot/timing period must use the selected ready adapter and preserve every raw frame/call envelope.
 
@@ -16,7 +16,7 @@ Classify the raw stream after measured end. Preserve sample starts in the period
 
 CPU scope must be explicit: the GPU-calling thread and parent-process counters do not include the separate sampler process's CPU time. Record child whole-lifecycle CPU separately and do not claim a total CPU saving from parent-only counters. Neither host API envelopes nor process comparisons isolate a GIL/NVML/driver cause, and point power readings are not energy.
 
-Native startup qualification, full GPU runtime, reporting/admission tests, source review, immutable source pin, native checks and fresh positive7900pilot are all outstanding. No7901..7906held-out GPU work is authorized by these prototype files alone.
+Full GPU-runtime source, offline reporter and CPU admission fixtures exist; actual native startup qualification, source/admission review, immutable source pin, native checks and a fresh positive7900pilot remain outstanding. No7901..7906held-out GPU work is authorized by these prototype files alone.
 
 Native startup windows qualify scalar ABI/readiness/closure, not the later coverage outcome. Include retained out-of-window startup points in ABI checks and keep their timing classification explicit. Do not condition admission on meeting one-second coverage before the coverage comparison itself; preserve startup gaps and query-end overruns as observations. Held-out process eligibility still uses all36process periods, legacy gap/status criteria, lifecycle and the separately declared no-overrun guard.
 
