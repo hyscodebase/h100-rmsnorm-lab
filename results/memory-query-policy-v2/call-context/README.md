@@ -6,14 +6,14 @@ The 1.5s wrapper count is descriptive only; the frozen criterion applies to samp
 
 | Profile | Function | Measured-sample call envelopes | Median / maximum wrapper (s) | Wrappers >1.5s |
 | --- | --- | ---: | ---: | ---: |
-| full_scalar | nvmlDeviceGetClockInfo | 544 | 3.09772e-05 / 0.000108732 | 0 |
-| full_scalar | nvmlDeviceGetMemoryInfo | 544 | 0.000129114 / 4.14813 | 20 |
-| full_scalar | nvmlDeviceGetPowerUsage | 544 | 3.48676e-05 / 0.00011617 | 0 |
-| full_scalar | nvmlDeviceGetTemperature | 544 | 3.5465e-05 / 8.17329e-05 | 0 |
-| full_scalar | nvmlDeviceGetUtilizationRates | 544 | 0.000192859 / 0.000267397 | 0 |
-| omit_memory_info | nvmlDeviceGetClockInfo | 552 | 3.10435e-05 / 0.000103636 | 0 |
-| omit_memory_info | nvmlDeviceGetPowerUsage | 552 | 4.29605e-05 / 0.000136688 | 0 |
-| omit_memory_info | nvmlDeviceGetTemperature | 552 | 3.67202e-05 / 0.000112886 | 0 |
-| omit_memory_info | nvmlDeviceGetUtilizationRates | 552 | 0.000194463 / 0.0017099 | 0 |
+| full_scalar | nvmlDeviceGetClockInfo | 602 | 3.09881e-05 / 0.000108732 | 0 |
+| full_scalar | nvmlDeviceGetMemoryInfo | 602 | 0.000129342 / 4.14813 | 22 |
+| full_scalar | nvmlDeviceGetPowerUsage | 602 | 3.48445e-05 / 0.00011617 | 0 |
+| full_scalar | nvmlDeviceGetTemperature | 602 | 3.5486e-05 / 8.17329e-05 | 0 |
+| full_scalar | nvmlDeviceGetUtilizationRates | 602 | 0.000193419 / 0.000267397 | 0 |
+| omit_memory_info | nvmlDeviceGetClockInfo | 612 | 3.10154e-05 / 0.000103636 | 0 |
+| omit_memory_info | nvmlDeviceGetPowerUsage | 612 | 4.29896e-05 / 0.000136688 | 0 |
+| omit_memory_info | nvmlDeviceGetTemperature | 612 | 3.67111e-05 / 0.000112886 | 0 |
+| omit_memory_info | nvmlDeviceGetUtilizationRates | 612 | 0.000194463 / 0.0017099 | 0 |
 
 Full initialization, outside-window and unreferenced/shutdown groups are preserved in inventory.json and envelopes.csv. A sample may start inside a period while a later function starts or ends outside it; both flags remain in the CSV. No observations are removed from the scientific report.
