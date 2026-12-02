@@ -63,13 +63,14 @@ class ProtocolTests(unittest.TestCase):
                     conditions.append(dict(rows=rows,backend=backend,pool=pool,samples=samples,pre_validation=[{'active_pool_outputs_bit_exact':True} for _ in range(5)]))
         r['periods']=[];r['pilot_conditions']=conditions;r['calibration']=contract.calibrate(conditions);r['compiled_codegen']={name:{'CPU_ONLY_SYNTHETIC':True,'label':name} for name in ('reset_m512','reset_m2048')};return r
     def test_false_registration_refuses_before_positive_publication_reads(self):
-        p=k.load_plan();self.assertFalse(p['registered']);self.assertFalse(p['row_factorial']['registered'])
+        p=k.load_plan();p['registered']=False  # Explicit negative fixture in either live phase.
         with mock.patch.object(k,'_git_blob',side_effect=AssertionError('No Git before registration')) as git:
             with self.assertRaisesRegex(ValueError,'registered=false'):k.verify_positive_prerequisite(p)
             git.assert_not_called()
     def test_outer_true_cannot_override_inner_false(self):
-        p=k.load_plan();p['registered']=True
-        with self.assertRaisesRegex(ValueError,'registered=false'):k.require_registered(p)
+        p=k.load_plan();p['registered']=True;p['row_factorial']['registered']=False
+        with mock.patch('contract.load_plan',return_value=p['row_factorial']):
+            with self.assertRaisesRegex(ValueError,'registered=false'):k.require_registered(p)
     def test_original_operator_and_byte_unit_literals_are_fixed(self):
         p=k.load_plan();old=json.loads((k.ROOT/'experiments/four-physical-c-buffer-pipeline/plan.json').read_bytes())
         self.assertEqual(p['operator'],old['operator'])
@@ -86,8 +87,9 @@ class ProtocolTests(unittest.TestCase):
     def test_parent_incomplete_refuses_before_reads(self):
         import parent_evidence
         read=mock.Mock(side_effect=AssertionError('No parent read before closed publication metadata'))
+        metadata=copy.deepcopy(k.load_plan()['row_factorial']['registration']);metadata['preceding_active_study'].update(sha256=None,publication_revision=None)
         with self.assertRaisesRegex(ValueError,'Completed preceding GPU cohort'):
-            parent_evidence.check(k.ROOT,k.load_plan()['row_factorial']['registration'],read=read)
+            parent_evidence.check(k.ROOT,metadata,read=read)
         read.assert_not_called()
     def test_publication_report_bytes_checked_before_runtime_import(self):
         p,s,a=synthetic_positive_fixture();reg=p['registration'];payload={reg['prior_ablation_summary_path']:k.canonical(s),reg['matched_predecessor_path']:k.canonical(a),reg['prior_qualification_report_path']:b'CPU-only synthetic reporter'}

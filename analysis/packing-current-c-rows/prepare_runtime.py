@@ -1,7 +1,10 @@
 """Local CPU-only source composition; never activates native/GPU work."""
-import ast,re
+import ast,re,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];DST=ROOT/'experiments/packing-current-c-rows'
+plan=json.loads((DST/'plan.json').read_bytes())
+if plan.get('registered') is True or plan.get('row_factorial',{}).get('registered') is True:raise ValueError('Source composition is allowed only before registration')
+
 def function(text,name):
  n=next(n for n in ast.parse(text).body if isinstance(n,ast.FunctionDef) and n.name==name)
  return ''.join(text.splitlines(keepends=True)[n.lineno-1:n.end_lineno])
