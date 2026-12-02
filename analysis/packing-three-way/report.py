@@ -17,6 +17,10 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def is_publishable(path):
+    return path.is_file() and path.suffix != ".pyc" and "__pycache__" not in path.parts
+
+
 def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 
@@ -160,7 +164,7 @@ def reconstruct(plan, records):
 def write_csv(path, rows):
     path = Path(path)
     with path.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -214,7 +218,7 @@ def write_outputs():
     summary["inputs_sha256"] = {
         path.relative_to(destination).as_posix(): sha(path.read_bytes())
         for path in sorted(destination.rglob("*"))
-        if path.is_file() and path.name not in {"summary.json", "REPORT.md", "SHA256SUMS"}
+        if is_publishable(path) and path.name not in {"summary.json", "REPORT.md", "SHA256SUMS"}
     }
     (destination / "summary.json").write_bytes(canonical(summary) + b"\n")
     report = [
@@ -244,7 +248,7 @@ def write_outputs():
     (destination / "REPORT.md").write_text("\n".join(report), encoding="utf-8")
     checksums = []
     for path in sorted(destination.rglob("*")):
-        if path.is_file() and path.name != "SHA256SUMS":
+        if is_publishable(path) and path.name != "SHA256SUMS":
             checksums.append((path.relative_to(destination).as_posix(), sha(path.read_bytes())))
     (destination / "SHA256SUMS").write_text(
         "".join(digest + "  " + name + "\n" for name, digest in checksums), encoding="utf-8")
