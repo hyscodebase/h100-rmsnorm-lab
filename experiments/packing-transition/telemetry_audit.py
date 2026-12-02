@@ -18,7 +18,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 RESULT = ROOT/'results/packing-transition'
-REPORTER_SHA256 = '5000e8ec88f51c5582975e462597146cfb5eb3e13ac66a164c3ae019c74f12c7'
+REPORTER_SHA256 = '35f1235c72e8bf32c1a0ea557362e8dee1e660243ae374b5618b8c32f0ef59dd'
 RESOURCE_FIELDS = ('utilization_percent','memory_utilization_percent','power_watts',
                    'memory_used_bytes','memory_total_bytes','memory_free_bytes',
                    'temperature_c','sm_clock_mhz')

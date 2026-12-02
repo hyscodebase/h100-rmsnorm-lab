@@ -384,6 +384,10 @@ def audit_stage(reader, plan, inputs, stage_dir, config_path, canonical_dir, sta
                     ('status','mode','pool','seed','supervisor_closed','supervisor_returncode','rejection_stage','error','runtime_stage')}
             continue
         job = receipt.get('mode'),receipt.get('pool'),receipt.get('seed')
+        if any((directory/name).exists() for name in ('original-failure','recovery','RECONCILIATION.json')):
+            from recovery_audit import audit_reconciliation
+            reader.read(Path(__file__).with_name('recovery_audit.py'))
+            row['transport_recovered']=audit_reconciliation(directory,reader,c.request_for(plan,config,binding,*job),receipt)
         require(job in c.jobs(plan,stage) and job not in records, 'Duplicate/unregistered accepted unit')
         require(receipt.get('attempt') == directory.name and receipt.get('binding_sha256') == binding['binding_sha256'], 'Receipt identity differs')
         require(set(receipt.get('transport_sha256',{})) == {'request.json','ssh.json','ssh.stdout.tar.gz','ssh.stderr'}, 'Transport inventory set differs')
