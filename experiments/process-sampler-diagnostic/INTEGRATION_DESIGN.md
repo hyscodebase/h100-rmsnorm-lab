@@ -1,3 +1,5 @@
+> Historical implementation/design notes below. Current activation and observed evidence are tracked in [STATUS.md](STATUS.md), the closed native qualification and [live scientific report](../../results/process-sampler-diagnostic/REPORT.md). Earlier statements such as draft flags, no GPU execution or remaining qualification describe their recorded stage; they are not current status.
+
 # Remaining registered-runtime integration design
 
 This is a source design, not execution evidence. Both registered and gpu_runtime_implemented remain false. The current1024/2048 H100 cohort retains its15frozen controls and native checkout. The82CPU tests now cover component lifecycles, raw transport reclassification, method identity, global36period/18pair aggregation and draft refusal. Full source has not been natively qualified or run.

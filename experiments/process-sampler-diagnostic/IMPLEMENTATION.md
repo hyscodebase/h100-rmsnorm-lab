@@ -1,3 +1,5 @@
+> Historical implementation/design notes below. Current activation and observed evidence are tracked in [STATUS.md](STATUS.md), the closed native qualification and [live scientific report](../../results/process-sampler-diagnostic/REPORT.md). Earlier statements such as draft flags, no GPU execution or remaining qualification describe their recorded stage; they are not current status.
+
 # S1b private-local source status
 
 Current S1b source uses output-bound fresh local/tmp directories with actual process uid and mode0700 for both sampler methods.82 Mac CPU tests pass. The original four-packing/reset GPU work, coverage/throughput criteria, parent/lock/descriptor checks and bounded raw preservation are unchanged.
