@@ -2,7 +2,7 @@
 
 Original 11 plus resumed 7 complete units across two dates. Cancelled 6 checkpointed periods remain separate and unadmitted; no partial-period stitching, new-seed replication, same-day or causal hardware claim. Same immutable pilot counts, original 15 controls and exact binaries; no calibration or threshold changes.
 
-State: **collecting**. Closed pilot: 1/1; successful held-out units:16/18; admitted periods:128/144.
+State: **collecting**. Closed pilot: 1/1; successful held-out units:17/18; admitted periods:136/144.
 
 A=four packing;B=two packing;C is an untimed fresh full2048-row reference. Four disjoint full output tensors allocate72GiB at both sizes.1024-prefix and2048-full views intentionally share each backend slot base; every period validates full2048-row active outputs, including the1024-row tail.
 
@@ -12,7 +12,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 5/6 | 0.9659 [0.9423, 0.9833] | 0.9659 [0.9420, 0.9831] | 0/6 |
+| 1 | 6/6 | 0.9646 [0.9423, 0.9833] | 0.9645 [0.9420, 0.9831] | 0/6 |
 | 64 | 6/6 | 0.9780 [0.9618, 0.9958] | 0.9778 [0.9620, 0.9957] | 0/6 |
 | 1152 | 5/6 | 0.9711 [0.9559, 0.9879] | 0.9710 [0.9557, 0.9878] | 0/6 |
 
@@ -20,7 +20,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 5/6 | 0.9677 [0.9600, 0.9750] | 0.9678 [0.9600, 0.9751] | 0/6 |
+| 1 | 6/6 | 0.9673 [0.9600, 0.9750] | 0.9674 [0.9600, 0.9751] | 0/6 |
 | 64 | 6/6 | 0.9599 [0.9525, 0.9684] | 0.9599 [0.9524, 0.9684] | 0/6 |
 | 1152 | 5/6 | 0.9607 [0.9549, 0.9659] | 0.9608 [0.9547, 0.9659] | 0/6 |
 
