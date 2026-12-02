@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "study_id": "same-output-2048-three-backend-independent-replication-20261203",
-  "registered": false,
-  "phase": "prospective_design_only",
+  "registered": true,
+  "phase": "registered_runtime",
   "question": "Across 18 fresh independent inputs, does the four-physical versus two-physical 2048-row throughput contrast reproduce the prior descriptive result on the same pinned H100 stack?",
   "workload": {
     "rows": 2048,
@@ -712,5 +712,60 @@
   ],
   "comparison_with_prior_rows": "Keep the completed six-seed 2048-row study as a separate cohort. Do not pool periods or use the prior six seeds as replication observations.",
   "preregistered_registration_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/155",
-  "registration_issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/155"
+  "registration_issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/155",
+  "registration": {
+    "issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/155",
+    "selection_evidence": [
+      {
+        "path": "results/packing-three-way-2048/summary.json",
+        "sha256": "baa2ce16b93577402da2f78e51d88951bf9ba00a71c7a478a38344a4a0747025",
+        "publication_revision": "c45fb2be8470eb4d8bd6450708ab5bcc51040569",
+        "expected_study_id": "same-output-2048-three-backend-20261203",
+        "successful_timing_units": 18,
+        "observed_admitted_periods": 108
+      }
+    ],
+    "preceding_current_c": {
+      "path": "results/packing-current-c-rows/summary.json",
+      "publication_revision": "2e785a79f2ed131354838d0a4a20355c879f88e7",
+      "sha256": "6b89b014af15b33c8fed9546768ee03d08d4713cf20ff2c438381d0669f2acc8",
+      "complete_units_required": 18,
+      "complete_periods_required": 144
+    },
+    "qualifications": {
+      "four_physical": {
+        "summary_path": "results/current-four-physical-qualification/summary.json",
+        "summary_sha256": "1792d13e1df2879b1bec7d409b9fca514841b7b78e4223b04f1f8b8aad69384a",
+        "summary_publication_revision": "b642e105041e8ecb695be6fc5d3c22e25e810e58",
+        "pin_path": "results/current-four-physical-qualification/SOURCE_PIN.json",
+        "pin_sha256": "ee701ff6d50bebc16af07a46027e72c11c4f8f4f6a9ae5b429dbf957a7e3cdd3",
+        "pin_publication_revision": "b642e105041e8ecb695be6fc5d3c22e25e810e58",
+        "manifest_path": "results/current-four-physical-qualification/BUILD_MANIFEST.json",
+        "manifest_sha256": "eddb89e54b61fe50b704a43f93498f8b21ce471c0bd2a58487cba5d7136fa69b",
+        "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+        "device_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+        "driver": "550.144.03"
+      },
+      "two_physical": {
+        "summary_path": "results/current-two-physical-qualification/summary.json",
+        "summary_sha256": "3e922d1facec50b67025f0e9bb5aeaa6a55f6d22edc272379396f5472b74bd75",
+        "summary_publication_revision": "b642e105041e8ecb695be6fc5d3c22e25e810e58",
+        "pin_path": "results/current-two-physical-qualification/SOURCE_PIN.json",
+        "pin_sha256": "f208c79a4979ca5327a46b10863b356bc687f62b4d6c4acc85155f80bfb0700b",
+        "pin_publication_revision": "b642e105041e8ecb695be6fc5d3c22e25e810e58",
+        "manifest_path": "results/current-two-physical-qualification/BUILD_MANIFEST.json",
+        "manifest_sha256": "762d59a53aa0be2cc3ca96aecdee7532302c49448735d69c4ebbf22d4ffe5c3e",
+        "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+        "device_uuid": "GPU-db5027cb-57e9-388b-012f-f4fb5cb28c2c",
+        "driver": "550.144.03"
+      }
+    },
+    "three_way_source_pin": {
+      "path": "results/packing-three-way-2048-replication/SOURCE_PIN.json",
+      "sha256": "8ddb77cdc80ccb03e87433d7a76caed6a63262426331580e293e8109ed7411ab",
+      "publication_revision": null
+    },
+    "pilot_record_path": "results/packing-three-way-2048-replication/pilot/record.json",
+    "timing_pin_path": "results/packing-three-way-2048-replication/TIMING_PIN.json"
+  }
 }
