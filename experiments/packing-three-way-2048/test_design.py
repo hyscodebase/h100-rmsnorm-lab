@@ -18,9 +18,15 @@ class DesignChecks(unittest.TestCase):
     def test_swapped_source_identity_is_rejected(self):
         p=copy.deepcopy(self.p);p['backends']['four_physical']['num_warps']=2
         with self.assertRaisesRegex(ValueError,'Triton identity'):design.validate(p)
-    def test_no_registration_state_can_launch_this_prototype(self):
-        with self.assertRaisesRegex(ValueError,'Unregistered'):design.require_executable(self.p)
-        p=copy.deepcopy(self.p);p['registered']=True;p['phase']='registered_runtime'
+    def test_prospective_design_is_not_executable(self):
+        p=copy.deepcopy(self.p);p['registered']=False;p['phase']='prospective_design_only'
+        p.pop('registration',None)
+        with self.assertRaisesRegex(ValueError,'Unregistered'):design.require_executable(p)
+
+    def test_registration_requires_reviewed_evidence(self):
+        p=copy.deepcopy(self.p);p['registered']=False;p['phase']='prospective_design_only'
+        p.pop('registration',None)
+        p['registered']=True;p['phase']='registered_runtime'
         with self.assertRaisesRegex(ValueError,'reviewed evidence'):design.require_executable(p)
 
 
