@@ -26,15 +26,17 @@ def main():
         return ' / '.join(f"{statistics.median(100*(float(r['wall_ratio_B_over_A'])-1) for r in rows if int(r['rows'])==size and int(r['pool'])==pool):+.2f}%" for pool in (1,64,1152))
     perf=sum(d['all_six_both_ratios_at_least_1_05'] for d in s['recommendations'])
     eligible=sum(d['eligible'] for d in s['recommendations'])
-    block=f'''**Latest direct current-C comparison completed18/18 units and144periods.** The unchanged four-physical implementation B versus qualified current-C A shows median paired wall-throughput changes of **{changes(512)} at512rows**, and **{changes(2048)} at2048rows** (pools1/64/1152; positive means B is faster). The all-six/both-clock5% performance component passes in **{perf}/6groups**; the original full-memory composite preference passes in **{eligible}/6groups**. All full2048output/tail,original-binary,source/graph and headroom checks pass. [Results and limits](results/packing-current-c-rows/OBSERVATIONS.md) · [Raw periods and reconstruction](results/packing-current-c-rows/REPORT.md) · [Complete portable ZIP](output/bundles/packing-current-c-rows-complete.zip)
+    block=f'''**Latest experiment: four physical warps versus the qualified C++ baseline.** Completed **18/18 units and 144 periods** with the same 72 GiB full storage. Median paired wall-throughput changes for the four-warp implementation are **{changes(512)} at 512 rows** and **{changes(2048)} at 2048 rows** (pools 1 / 64 / 1152; positive means four warps is faster).
 
-![All paired512/2048four-versus-current-C conditions](results/packing-current-c-rows/figures/paired-row-size-ratios.png)
+The consistent 5% performance requirement passes in **{perf}/6 groups**; the full requirement, including original memory telemetry, passes in **{eligible}/6 groups**. Every full-output, tail-preservation, source, graph, original-binary and headroom check passes. [Results and limits](results/packing-current-c-rows/OBSERVATIONS.md) · [Raw data and reconstruction](results/packing-current-c-rows/REPORT.md) · [Complete evidence ZIP](output/bundles/packing-current-c-rows-complete.zip)
 
-Both sizes retain72GiB full storage and the same reset+normalization workload; fresh8401..8406inputs and pilot-frozen384/78R8bursts keep row sizes paired inside each unit. Measured CUDA-event sum: **{s['total_admitted_cuda_event_seconds']/60:.3f}minutes**. Earlier four-versus-two gains are selection evidence, not proof of speedup over current C++. Different cohorts remain separate; no pooled CI, isolated hardware cause, energy or serving-default claim. The PDFs above retain their earlier scope. [Pause/stop/resume](analysis/packing-current-c-rows/SESSION.md)
+![Paired 512/2048-row comparison against the qualified C++ baseline](results/packing-current-c-rows/figures/paired-row-size-ratios.png)
+
+Fresh inputs 8401–8406 and pilot-frozen 384 / 78 R8 bursts keep row sizes paired within each unit. The measured CUDA-event sum is **{s['total_admitted_cuda_event_seconds']/60:.3f} minutes**. This is a synthetic reset-plus-normalization comparison on one H100. Earlier four-versus-two gains are selection evidence; they do not establish speedup over C++. The cohorts stay separate, with no pooled confidence interval, isolated hardware cause, energy or serving-default claim. The PDFs above retain their earlier scope. [Pause, stop and resume](analysis/packing-current-c-rows/SESSION.md)
 
 '''
     p=ROOT/'README.md';text=p.read_text();needle='**Latest paired packing study completed'
-    if '**Latest direct current-C comparison completed' in text:raise ValueError('Final block already exists')
+    if '**Latest experiment: four physical warps versus the qualified C++ baseline.' in text:raise ValueError('Final block already exists')
     if needle not in text or '26쪽' not in text.splitlines()[2]:raise ValueError('Expected PDF-first and preceding result header missing')
     p.write_text(text.replace(needle,block+needle,1))
     p=ROOT/'GOAL.md';lines=p.read_text().splitlines()
