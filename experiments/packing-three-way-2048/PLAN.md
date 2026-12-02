@@ -46,10 +46,14 @@ Commands after registration:
 ```bash
 python3 -B experiments/packing-three-way-2048/cli.py dryrun
 python3 -B experiments/packing-three-way-2048/campaign.py pilot --config .lab/packing-three-way-2048/campaign-config.json
+python3 -B analysis/packing-three-way-2048/publish.py pilot --config .lab/packing-three-way-2048/campaign-config.json
+# Publish and merge a PR containing the closed pilot bundle; wait until it is on origin/main.
 python3 -B analysis/packing-three-way-2048/pin_timing.py --pilot-record results/packing-three-way-2048/pilot/record.json
+# Publish and merge a PR containing TIMING_PIN.json; timing must wait for that main commit.
 python3 -B experiments/packing-three-way-2048/campaign.py timing --config .lab/packing-three-way-2048/campaign-config.json
-python3 -B analysis/packing-three-way-2048/report.py
 python3 -B analysis/packing-three-way-2048/publish.py timing --config .lab/packing-three-way-2048/campaign-config.json
+python3 -B analysis/packing-three-way-2048/report.py
+# Publish and merge a final PR with the closed timing records and reconstructed report.
 ```
 
 Use the coordinator's accepted-unit state to resume; never start a second H100 job while a unit is active.
