@@ -1,0 +1,3 @@
+# Unregistered CPU/source implementation
+
+Prospective paired512/2048C-versus-original-four controller/runtime/offline reporter source is implemented.69local CPU tests pass, including false-registration/missing-parent refusal,12condition pilot/8period timing schema,original historical literals and fake-graph Cvoid/Triton codegen role separation. Both registration flags remain false. Source registration/pin,literal completed preceding cohort binding,actual Linux/source/build qualification and fresh8400GPU pilot remain pending. This is not native/GPU evidence,CI or independent review. The active768/2048GPUsource/work remain unchanged.
