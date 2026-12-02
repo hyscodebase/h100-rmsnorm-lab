@@ -1,16 +1,16 @@
 # Period NVML observation-quality audit
 
-State: **collecting**; 15/18 timing units, 120/144 periods, 3837 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
+State: **collecting**; 16/18 timing units, 128/144 periods, 4104 recorded samples. Partial data remains partial. Frozen eligibility is unchanged.
 
 | Group | Periods | Samples | Internal gaps >1.5 s | Query envelope median/max (s) | Maximum scheduled lateness (s) | Query ends past period | Calling-thread CPU/wall | Process CPU/wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| all | 120 | 3837 | 143 | 0.000262309 / 4.01424 | 4.74807 | 10 | 0.00235421 | 0.00458981 |
-| A | 60 | 1872 | 76 | 0.000262167 / 4.01424 | 4.74807 | 6 | 0.00241041 | 0.00467426 |
-| B | 60 | 1965 | 67 | 0.0002625 / 4.00458 | 3.98098 | 4 | 0.00230045 | 0.00450902 |
-| m768-A | 30 | 963 | 34 | 0.000262736 / 2.66398 | 3.3179 | 3 | 0.0036774 | 0.0064444 |
-| m768-B | 30 | 1022 | 36 | 0.000261917 / 3.36801 | 3.98098 | 3 | 0.00347719 | 0.0061362 |
-| m2048-A | 30 | 909 | 42 | 0.000261673 / 4.01424 | 4.74807 | 3 | 0.00107684 | 0.00281111 |
-| m2048-B | 30 | 943 | 31 | 0.000263469 / 4.00458 | 3.14996 | 1 | 0.00104424 | 0.00277196 |
+| all | 128 | 4104 | 156 | 0.000262358 / 4.01424 | 4.74807 | 10 | 0.00234293 | 0.00457825 |
+| A | 64 | 2002 | 85 | 0.000262094 / 4.01424 | 4.74807 | 6 | 0.00239689 | 0.00465226 |
+| B | 64 | 2102 | 71 | 0.000262769 / 4.00458 | 3.98098 | 4 | 0.00229135 | 0.00450748 |
+| m768-A | 32 | 1031 | 41 | 0.00026263 / 2.66398 | 3.43083 | 3 | 0.00364888 | 0.00639876 |
+| m768-B | 32 | 1094 | 37 | 0.000262409 / 3.36801 | 3.98098 | 3 | 0.00346007 | 0.00612154 |
+| m2048-A | 32 | 971 | 44 | 0.000261588 / 4.01424 | 4.74807 | 3 | 0.0010767 | 0.00281065 |
+| m2048-B | 32 | 1008 | 34 | 0.000263472 / 4.00458 | 3.31125 | 1 | 0.00104165 | 0.00278159 |
 
 A sample can have valid resource fields and still leave a long observation gap. The query envelope spans Python, scheduling and all included queries, so this audit does not identify NVML-call latency or the cause of a gap.
 
