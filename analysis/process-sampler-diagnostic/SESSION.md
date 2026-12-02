@@ -1,0 +1,9 @@
+# Resumable diagnostic controls
+
+The authoritative finite queue remains the frozen `experiments/process-sampler-diagnostic/campaign.py` with reviewed timing configuration. At most one remote unit runs under the shared H100 lock. No automatic failed GPU-output retry is allowed.
+
+`python3 -B analysis/process-sampler-diagnostic/session.py --status` reads local receipts. `--pause` writes the durable no-next-submission marker and lets the current atomic unit close. `--stop` first writes that marker, then identifies only the matching public supervisor by exact script, qualify mode and output path; it requests termination and records whether the supervisor is absent and the public record closed. A stop is not complete until the coordinator also exits and ownership/closure are verified, including the unit-boundary race. No broad process kill or other workload management is authorized by this helper.
+
+`--resume` only removes the marker when all local receipts are accepted; launch the unchanged finite campaign explicitly after checking ownership. An uncertain/interrupted record requires explicit review and preserved history. A closed successful remote record after SSH failure may be downloaded with the exact read-only recovery helper; preserve original connection bytes and run the offline reconciliation audit. Never rerun the same GPU output name.
+
+`monitor.py` reads durable native JSON without extra GPU or NVML queries. `publish.py --stage timing` copies only closed receipts and admitted canonical units, reconstructs all scientific exports and verifies them. `call_audit.py` and `diagnostic.py` add descriptive raw envelopes, status/coverage components, resource counts, scoped CPU counters, every R8 burst and lifecycle clocks. These do not alter frozen scientific criteria. `bundle.py` tests fresh relocation without .git, .lab, SSH, GPU or native execution; final figures require all18units/72periods.
