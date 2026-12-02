@@ -54,7 +54,7 @@ def synthetic_positive_fixture():
 class ProtocolTests(unittest.TestCase):
     def pilot(self):
         import contract
-        r=base_record('pilot',None,8400);r['supervisor_returncode']=0;r['public_proof']={'eligibility_sha256':'d'*64,'CPU_ONLY_SYNTHETIC':True}
+        r=base_record('pilot',None,8400);r['timed_backends']={'A':'qualified_current_C','B':'original_four_physical'};r['supervisor_returncode']=0;r['public_proof']={'eligibility_sha256':'d'*64,'CPU_ONLY_SYNTHETIC':True}
         conditions=[]
         for rows in (512,2048):
             for backend in 'AB':
@@ -73,6 +73,8 @@ class ProtocolTests(unittest.TestCase):
     def test_original_operator_and_byte_unit_literals_are_fixed(self):
         p=k.load_plan();old=json.loads((k.ROOT/'experiments/four-physical-c-buffer-pipeline/plan.json').read_bytes())
         self.assertEqual(p['operator'],old['operator'])
+        import campaign
+        self.assertEqual(campaign.MAX_ARCHIVE,64*(1<<20));self.assertEqual(campaign.MAX_MEMBER,16*(1<<20))
         current=dict(p['registration']);original=dict(old['registration']);current.pop('issue_url');original.pop('issue_url');self.assertEqual(current,original)
         p['operator']['candidate_kernel_sha256']='0'*64
         with self.assertRaisesRegex(ValueError,'frozen workload'):k.validate_plan(p)

@@ -399,6 +399,7 @@ def validate_completed_record(plan: dict, record: dict, *, mode: str, pool, seed
             or checks.get("source_pointers_stable") is not True
             or checks.get("graph_topology_valid") is not True):
         raise ValueError("Successful result lacks exactness, immutability, or graph checks")
+    if record.get('timed_backends')!={'A':'qualified_current_C','B':'original_four_physical'}:raise ValueError('Selected timed implementation roles differ')
     import contract as rows_contract
     if mode == 'pilot':
         if pool is not None or seed!=8400 or record.get('periods'):

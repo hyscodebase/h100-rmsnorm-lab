@@ -89,6 +89,7 @@ def unit_files(plan, config, binding, job, code=0):
         validation=dict(active_pool_outputs_bit_exact=True,element_comparisons=4*pool*2048*4096)
         record['periods']=[dict(index=i,backend=b,pool=pool,**rows_contract.work(rows,counts[str(rows)]),
             wall_seconds=30.,cuda_event_seconds=29.,pre_validation=dict(validation),validation=dict(validation)) for i,(rows,b) in enumerate(order)]
+    record['timed_backends']={'A':'qualified_current_C','B':'original_four_physical'}
     record['compiled_codegen']={name:dict(CPU_ONLY_SYNTHETIC=True) for name in ('reset_m512','reset_m2048')}
     binary = b"CPU-ONLY-NOT-A-CUDA-BINARY"
     record["compiled_artifacts"]["fixture.cubin"] = dict(path=request["unit_dir"] + "/record-artifacts/fixture.cubin", sha256=c.k.sha(binary))

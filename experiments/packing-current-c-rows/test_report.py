@@ -177,6 +177,7 @@ def timing_record(plan, pool=1, seed=8401, *, wall_gain=1.10, cuda_gain=1.10):
                   telemetry=dict(status="recorded", interval_seconds=1, sample_count=len(samples),
                                  samples=samples, coverage_complete=True,
                                  periods=[period["telemetry"] for period in periods]))
+    record["timed_backends"]={"A":"qualified_current_C","B":"original_four_physical"}
     manifest = manifest_fixture()
     record["environment"] = dict(**manifest["gpu"], **manifest["software"])
     driver = dict(mapped_path="/synthetic/libcuda.so.550", resolved_path=manifest["runtime_driver_file"]["resolved_path"],

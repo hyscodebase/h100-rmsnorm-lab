@@ -247,6 +247,7 @@ def scientific_record(plan, record, manifest):
     """Audit actual raw observations beyond the frozen minimum admission schema."""
     if record.get('status') not in ('qualified','measured'):
         return dict(scientific_passed=False, telemetry_complete=False)
+    require(record.get('timed_backends')=={'A':'qualified_current_C','B':'original_four_physical'},'Selected timed implementation roles differ')
     expected_env = dict(**manifest['gpu'], **{n:manifest['software'][n] for n in ('torch','torch_cuda','python','triton')})
     require(record.get('environment') == expected_env, 'Observed runtime software/GPU differs from manifest')
     for stage in ('after_environment_query','after_extension_load'):
