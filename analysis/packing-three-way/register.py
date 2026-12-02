@@ -58,8 +58,8 @@ def registration_from_main(plan, revision):
             or parent_obj.get("observed_admitted_periods") != 144):
         raise ValueError("Published current-C parent is not the closed 18/144 cohort")
     parent_revision = CURRENT_C_PUBLICATION_REVISION
-    retained = {relative: git_bytes("cat-file", "blob", parent_revision + ":" + relative)
-                for relative in parent_obj.get("inputs_sha256", {})}
+    retained = preparation.published_blobs(
+        ROOT, parent_revision, parent_obj.get("inputs_sha256", {}))
     for relative, raw in retained.items():
         if sha(raw) != parent_obj["inputs_sha256"][relative]:
             raise ValueError("Retained current-C input differs from its published SHA256: " + relative)

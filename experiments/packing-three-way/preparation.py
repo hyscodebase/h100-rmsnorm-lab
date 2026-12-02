@@ -102,7 +102,8 @@ def _safe_relative(value, label):
     if not isinstance(value, str):
         raise PreparationError("Invalid " + label + " path")
     path = PurePosixPath(value)
-    if path.is_absolute() or ".." in path.parts or str(path) != value or "\\" in value:
+    if (path.is_absolute() or ".." in path.parts or str(path) != value or "\\" in value
+            or any(ord(char) < 32 for char in value)):
         raise PreparationError("Unsafe " + label + " path")
     return path
 
@@ -419,13 +420,10 @@ def prepare(plan, args, root=None):
     inventory = parent_object.get("inputs_sha256")
     if not isinstance(inventory, dict) or not inventory:
         raise PreparationError("Preceding current-C summary lacks its retained input inventory")
-    retained = {}
-    for relative in inventory:
-        # The parent summary inventories the exact historical inputs used for
-        # that completed cohort. Later PRs may legitimately edit those paths,
-        # so authenticate the retained Git object at the parent's publication
-        # revision instead of comparing it with today's checkout bytes.
-        retained[relative] = _git_blob(root, parent["publication_revision"], relative)
+    # The parent summary inventories the exact historical inputs used for that
+    # completed cohort. Later PRs may legitimately edit those paths, so batch
+    # read the historical Git objects instead of comparing today's checkout.
+    retained = published_blobs(root, parent["publication_revision"], inventory)
     parent_identity = validate_parent_summary_bytes(
         parent_bytes, parent["sha256"], published_parent, retained)
 
@@ -665,6 +663,38 @@ def _git_blob(root, revision, relative):
     result = subprocess.run(["git", "-C", str(Path(root).resolve()), "cat-file", "blob",
                             revision + ":" + relative], check=True, capture_output=True, timeout=30)
     return result.stdout
+
+
+def published_blobs(root, revision, relatives):
+    """Read many immutable Git blobs in one binary-safe cat-file invocation."""
+    _hex(revision, _HEX40, "publication revision")
+    names = list(relatives)
+    if len(set(names)) != len(names):
+        raise PreparationError("Published blob request contains duplicate paths")
+    for relative in names:
+        _safe_relative(relative, "published blob")
+    if not names:
+        return {}
+    requests = b"".join((revision + ":" + name + "\n").encode("utf-8") for name in names)
+    result = subprocess.run(["git", "-C", str(Path(root).resolve()), "cat-file", "--batch"],
+                            input=requests, check=True, capture_output=True, timeout=120)
+    raw, offset, output = result.stdout, 0, {}
+    for name in names:
+        newline = raw.find(b"\n", offset)
+        if newline < 0:
+            raise PreparationError("Published blob batch ended before its object header")
+        header = raw[offset:newline].split()
+        if len(header) != 3 or header[1] != b"blob" or not header[2].isdigit():
+            raise PreparationError("A requested historical Git object is missing or is not a blob: " + name)
+        size = int(header[2])
+        begin, end = newline + 1, newline + 1 + size
+        if end >= len(raw) or raw[end:end + 1] != b"\n":
+            raise PreparationError("Published blob batch contains a truncated object")
+        output[name] = raw[begin:end]
+        offset = end + 1
+    if offset != len(raw):
+        raise PreparationError("Published blob batch contains unexpected trailing bytes")
+    return output
 
 
 def _published_file(root, revision, relative):
