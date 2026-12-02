@@ -16,15 +16,15 @@ def run(plan, prepared, args, record, artifacts, checkpoint):
     if identity.get('capability_scope')!='sampler_native':
         raise ValueError('Native sampler qualification requires its narrow source capability')
     gpu_lock.assert_supervised_worker();gpu_lock.assert_retained_for_runtime()
-    from sampler_session import Session
+    from sampler_session import Session,create_private_root
     from nvml_reader import NvmlReader
     import lifecycle_fixture
     pin_raw=Path(args.pipeline_pin).read_bytes()
     if protocol.sha(pin_raw)!=identity['pipeline_pin_sha256']:
         raise ValueError('Native sampler source pin changed after preparation')
     pin=json.loads(pin_raw)
-    directory=Path(args.output).parent/(Path(args.output).stem+'-samplers')
-    directory.mkdir(mode=0o700,exist_ok=False)
+    directory=create_private_root(args.output)
+    record['sampler_private_root']=str(directory)
     record.update(gpu_work_started=False,native_sampler_parent_pid=os.getppid(),requested_gpu_uuid=plan['registration']['required_gpu_uuid'],
         native_sampler_methods=[],native_sampler_source_controller=pin['controller'],
         native_registration_plan_sha256=protocol.sha(protocol.canonical(plan)),

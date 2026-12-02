@@ -12,15 +12,15 @@ def prepare():
     prior=json.loads(Path(config['local']['source_pin']).read_bytes());source=json.loads(Path(config['local']['source_identity']).read_bytes());source=source.get('source_identity',source)
     files={name:descriptor['sha256'] for category in ('candidate','fixture_origins') for name,descriptor in source[category]['sources'].items()}
     if any(k.sha((ROOT/name).read_bytes())!=digest for name,digest in (prior['controller']|files).items()):raise ValueError('Original source bytes changed')
-    preflight=json.loads((BASE/'preflight/native-S1.json').read_bytes())
+    preflight=json.loads((BASE/'preflight/native-CURRENT.json').read_bytes())
     if (preflight.get('status')!='pass' or preflight.get('cpu_returncode')!=0 or preflight.get('gpu_execution') is not False
         or preflight.get('public_proof',{}).get('capability_scope')!='sampler_native'
         or preflight['public_proof']['pipeline_pin_sha256']!=identity['pipeline_pin_sha256']):raise ValueError('Actual S1 Linux/source/native-only prepared proof required')
     remote=config['remote'];paths={name:remote[name] for name in c.EVIDENCE_NAMES};paths.update(upstream_source=remote['upstream_source'],extension=remote['extension'])
-    binding=k.sha(k.canonical(dict(mode='sampler-native',pin_sha256=identity['pipeline_pin_sha256'],configuration_sha256=k.sha(raw),actual_preflight_sha256=k.sha((BASE/'preflight/native-S1.json').read_bytes()))))
+    binding=k.sha(k.canonical(dict(mode='sampler-native',pin_sha256=identity['pipeline_pin_sha256'],configuration_sha256=k.sha(raw),actual_preflight_sha256=k.sha((BASE/'preflight/native-CURRENT.json').read_bytes()))))
     request=dict(lab=c.LAB,python=c.PRIMARY+'/bin/python',mode='sampler-native',pool=None,seed=7900,cli_paths=paths,
         input_files={remote[name]:k.sha(Path(config['local'][name]).read_bytes()) for name in c.EVIDENCE_NAMES},
-        unit_dir=remote['output_dir']+'/sampler-native-s7900-S1',controller=pin['controller'],dependency_controller=prior['controller'],
+        unit_dir=remote['output_dir']+'/sampler-native-s7900',controller=pin['controller'],dependency_controller=prior['controller'],
         source_files=files,binding_sha256=binding,environment=config['runtime_environment'],
         outer_timeout_seconds=plan['maximum_unit_seconds']+plan['cleanup_grace_seconds']+30,max_member=c.MAX_MEMBER,max_archive=c.MAX_ARCHIVE)
     return plan,config,pin,preflight,request

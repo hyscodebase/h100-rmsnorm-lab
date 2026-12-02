@@ -31,10 +31,10 @@ def arm_probe(plan,prepared,args,record,artifacts,checkpoint):
     identity=protocol.require_prepared(prepared,plan)
     if identity.get('capability_scope')!='sampler_native':raise ValueError('Probe requires native-only scope')
     gpu_lock.assert_supervised_worker();gpu_lock.assert_retained_for_runtime()
-    from sampler_session import Session
+    from sampler_session import Session,checked_private_root
     raw=Path(args.pipeline_pin).read_bytes()
     if protocol.sha(raw)!=identity['pipeline_pin_sha256']:raise ValueError('Probe source pin changed')
-    pin=json.loads(raw);directory=Path(args.output).parent/(Path(args.output).stem+'-samplers')/'parent-death-probe'
+    pin=json.loads(raw);directory=checked_private_root(args.output)/'parent-death-probe'
     probe=Session('independent_process',plan['registration']['required_gpu_uuid'],directory,'parent-death-probe',artifacts,
         pipeline_pin=args.pipeline_pin,pipeline_pin_sha256=identity['pipeline_pin_sha256'],
         expected_source_sha256=pin['controller']['experiments/process-sampler-diagnostic/sampler_entry.py'],
@@ -60,8 +60,8 @@ def _cleanup_group(process):
 
 
 def _retain_probe_files(output,record):
-    from sampler_session import FILES,MAX_FILE_BYTES
-    directory=output.parent/(output.stem+'-samplers')/'parent-death-probe'
+    from sampler_session import FILES,MAX_FILE_BYTES,checked_private_root
+    directory=checked_private_root(output)/'parent-death-probe'
     artifacts=output.parent/(output.stem+'-artifacts');artifacts.mkdir(exist_ok=True);inventory={}
     for name in FILES:
         path=directory/name
@@ -95,7 +95,8 @@ def monitor_owned_worker(process,output,timeout,pin_sha256,atomic):
             or ready.get('pipeline_pin_sha256')!=pin_sha256
             or ready.get('parent_guard',{}).get('linux_parent_death_signal')!=int(signal.SIGKILL)):
             raise ValueError('Owned native probe identity differs')
-        expected=output.parent/(output.stem+'-samplers')/'parent-death-probe'
+        from sampler_session import checked_private_root
+        expected=checked_private_root(output)/'parent-death-probe'
         if probe.get('directory')!=str(expected):raise ValueError('Probe escaped its private output tree')
         original=snapshot(probe['child_pid'])
         if (original is None or dead(original,original) or original['parent_pid']!=process.pid

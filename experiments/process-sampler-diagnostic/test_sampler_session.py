@@ -12,6 +12,19 @@ import thread_adapter
 
 
 class SessionCPU(unittest.TestCase):
+    def test_fresh_output_bound_private_root_cannot_reuse_existing_data(self):
+        with tempfile.TemporaryDirectory() as directory,mock.patch.object(session,'PRIVATE_BASE',Path(directory)):
+            root=session.create_private_root('/CPU_ONLY_SOURCE/record.json')
+            self.assertEqual(root,session.checked_private_root('/CPU_ONLY_SOURCE/record.json'))
+            self.assertNotEqual(root,session.private_root_path('/CPU_ONLY_SOURCE/other.json'))
+            with self.assertRaises(FileExistsError):session.create_private_root('/CPU_ONLY_SOURCE/record.json')
+    def test_private_root_refuses_permissive_modes_and_symlink(self):
+        with tempfile.TemporaryDirectory() as directory,mock.patch.object(session,'PRIVATE_BASE',Path(directory)):
+            root=session.private_root_path('/CPU_ONLY_SOURCE/record.json');root.mkdir(mode=0o755)
+            with self.assertRaisesRegex(ValueError,'identity/mode'):session.checked_private_root('/CPU_ONLY_SOURCE/record.json')
+            root.rmdir();target=Path(directory)/'outside';target.mkdir(mode=0o700);root.symlink_to(target,target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'identity/mode'):session.checked_private_root('/CPU_ONLY_SOURCE/record.json')
+
     def test_refused_capability_precedes_output_or_adapter_creation(self):
         with tempfile.TemporaryDirectory() as directory, mock.patch.object(session, 'ThreadSampler') as thread:
             def refuse(): raise ValueError('CPU guard refusal')

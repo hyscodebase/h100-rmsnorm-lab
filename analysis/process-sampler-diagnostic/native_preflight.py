@@ -28,10 +28,10 @@ try:
  print(json.dumps(dict(status='pass',started_unix=started,finished_unix=time.time(),native_head=git('rev-parse','HEAD').stdout.decode().strip(),
   cpu_returncode=p.returncode,cpu_stdout=p.stdout,cpu_stderr=p.stderr,public_proof=proof,gpu_execution=False,
   git_fetch_stdout=fetch.stdout.decode(),git_fetch_stderr=fetch.stderr.decode(),git_switch_stdout=switch.stdout.decode(),git_switch_stderr=switch.stderr.decode(),
-  scope='Actual80 Linux CPU tests and source/build narrow sampler-native prepared capability; no native NVML reader, Torch/Triton import, explicit CUDA context/allocation/replay or GPU performance experiment')))
+  scope='Actual Linux CPU tests and source/build narrow sampler-native prepared capability; no native NVML reader, Torch/Triton import, explicit CUDA context/allocation/replay or GPU performance experiment')))
 finally:os.close(fd)
 '''
 p=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=12',cfg['host'],shlex.join([cfg['remote']['primary_prefix']+'/bin/python','-B','-',payload])],input=code.encode(),capture_output=True,timeout=220)
-out=BASE/'preflight';out.mkdir(parents=True,exist_ok=True);(out/'native-S1.json').write_bytes(p.stdout);(out/'native-S1.stderr').write_bytes(p.stderr)
+out=BASE/'preflight';out.mkdir(parents=True,exist_ok=True);(out/'native-CURRENT.json').write_bytes(p.stdout);(out/'native-CURRENT.stderr').write_bytes(p.stderr)
 if p.returncode:print(p.stdout.decode());print(p.stderr.decode());raise SystemExit(p.returncode)
 d=json.loads(p.stdout);print(json.dumps({key:d[key] for key in ('status','native_head','cpu_returncode','cpu_stderr','gpu_execution','scope')}))

@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import threading
+import stat
 
 from process_adapter import ProcessSampler
 from thread_adapter import ThreadSampler
@@ -14,6 +15,26 @@ import stream_contract as framing
 MAX_FILE_BYTES = framing.MAX_BYTES
 FILES = ('trace.jsonl', 'calls.jsonl', 'stderr.log', 'OWNERSHIP.json', 'CHILD_RECEIPT.json',
          'PROCESS_RECEIPT.json', 'THREAD_RECEIPT.json', 'snapshot-trace.jsonl', 'snapshot-calls.jsonl')
+
+
+PRIVATE_BASE=Path('/tmp')
+
+
+def private_root_path(output):
+    digest=hashlib.sha256(str(Path(output).resolve()).encode()).hexdigest()
+    return PRIVATE_BASE.resolve()/('h100-process-sampler-'+digest)
+
+
+def checked_private_root(output):
+    root=private_root_path(output);info=root.stat(follow_symlinks=False)
+    if (not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.getuid() or stat.S_IMODE(info.st_mode)!=0o700
+            or root.resolve()!=root):raise ValueError('Local private sampler root identity/mode differs')
+    return root
+
+
+def create_private_root(output):
+    root=private_root_path(output);root.mkdir(mode=0o700,exist_ok=False)
+    return checked_private_root(output)
 
 
 class Session:

@@ -297,12 +297,12 @@ def run_prepared(plan, prepared, args, record, compiled_artifacts, checkpoint):
             raise ValueError("Timing pin changed after prepared admission")
     elif args.mode != "pilot":
         raise ValueError("Unknown pipeline runtime mode")
-    from sampler_session import Session
+    from sampler_session import Session,create_private_root
     pin_raw=Path(args.pipeline_pin).read_bytes()
     if protocol.sha(pin_raw)!=identity['pipeline_pin_sha256']:raise ValueError('Sampler pin changed after admission')
     controller=json.loads(pin_raw)['controller']
-    sampler_root=Path(args.output).parent/(Path(args.output).stem+'-samplers')
-    sampler_root.mkdir(mode=0o700,exist_ok=False)
+    sampler_root=create_private_root(args.output)
+    record['sampler_private_root']=str(sampler_root)
     record['sampler_parent_pid'],record['sampler_parent_parent_pid']=os.getpid(),os.getppid()
     def measure_with_method(graph,stream,bursts,backend,label):
         method=plan['sampler_diagnostic'][backend]

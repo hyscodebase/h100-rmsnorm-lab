@@ -134,6 +134,7 @@ def validate_plan(plan: dict) -> dict:
         include_query_end_overruns_as_separate_stricter_operational_guard=True)
     if any(spec.get(name)!=value for name,value in expected.items()):
         raise ValueError('Sampler method/lifecycle/operational design differs')
+    if spec.get('private_sampler_storage')!='local_tmp_output_digest_uid0700':raise ValueError('Local private sampler storage is required')
     prior=spec.get('preceding_midpoint',{})
     if prior.get('path')!='results/packing-midpoint-continuation/summary.json' or prior.get('complete_units')!=18 or prior.get('complete_periods')!=144:
         raise ValueError('Explicit complete preceding midpoint design is required')
