@@ -1,3 +1,3 @@
-# Unregistered CPU/source implementation
+# Registered source, GPU not started
 
-Prospective paired512/2048C-versus-original-four controller/runtime/offline reporter source is implemented.69local CPU tests pass, including false-registration/missing-parent refusal,12condition pilot/8period timing schema,original historical literals and fake-graph Cvoid/Triton codegen role separation. Both registration flags remain false. Source registration/pin,literal completed preceding cohort binding,actual Linux/source/build qualification and fresh8400GPU pilot remain pending. This is not native/GPU evidence,CI or independent review. The active768/2048GPUsource/work remain unchanged.
+Both registration flags are true, with completed preceding18/144cohort publication0072a7ae2814bf715c1ff530fcb65ec2b94b795d.69local Mac CPU tests pass. Source qualification pin, actual Linux/source/build proof and fresh8400GPU pilot are still required. No current C++ speedup claim exists for512rows.
