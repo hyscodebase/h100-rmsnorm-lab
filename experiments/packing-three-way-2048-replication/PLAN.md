@@ -31,7 +31,7 @@ The prior six-seed 2048-row cohort found median four-vs-two throughput ratios of
 
 ## Admission and resumption
 
-No H100 allocation until issue #155 and this source/runtime design are reviewed and merged, source-pinned, and bound to their publication commit; the H100 checkout passes CPU/source/build admission; seed 9700 qualifies; and the pilot-derived timing pin is published. Use the existing shared per-user GPU lock and one bounded unit at a time. Preserve failed, partial and ambiguous attempts. Resume only from accepted closed checkpoints; never auto-retry. Stop at the authorized five-hour boundary, retaining a resumable point if all 54 units do not fit.
+No H100 allocation until issue #155 and this source/runtime design are reviewed and merged, source-pinned, and bound to their publication commit; the H100 checkout passes CPU/source/build admission; seed 9700 qualifies; and the pilot-derived timing pin is published. Use the existing shared per-user GPU lock and one bounded unit at a time. Invoke the coordinator with `--max-units 1` so it exits after each newly accepted checkpoint; the next invocation skips completed units. Preserve failed, partial and ambiguous attempts. Resume only from accepted closed checkpoints; never auto-retry. Stop at the authorized five-hour boundary, retaining a resumable point if all 54 units do not fit.
 
 ## Estimate
 

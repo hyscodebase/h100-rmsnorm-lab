@@ -506,7 +506,9 @@ def build_binding(root, plan, config, config_hash, stage):
     return binding, source_files, inputs
 
 
-def run_campaign(stage, config_path):
+def run_campaign(stage, config_path, max_units=None):
+    if max_units is not None and (type(max_units) is not int or max_units <= 0):
+        raise ValueError("--max-units must be a positive integer")
     root = Path(__file__).resolve().parents[2]
     plan = design.load()
     design.require_executable(plan)
@@ -529,10 +531,13 @@ def run_campaign(stage, config_path):
         else:
             write_json(binding_path, binding)
         completed = read_completed(plan, config, stage, binding)
+        invocation_units = 0
         for mode, pool, seed in jobs(plan, stage):
             job = (mode, pool, seed)
             if job in completed:
                 continue
+            if max_units is not None and invocation_units >= max_units:
+                break
             unit_key = key(mode, pool, seed)
             attempt = attempts / (unit_key + "-" + str(uuid.uuid4()))
             attempt.mkdir(parents=True)
@@ -587,10 +592,14 @@ def run_campaign(stage, config_path):
                            execution_status="Closed public supervisor record accepted")
             write_json(attempt / "receipt.json", receipt)
             completed[job] = record
+            invocation_units += 1
             print(json.dumps(dict(stage=stage, completed=len(completed), total=len(jobs(plan, stage)),
                                   unit=unit_key, record=str(canonical_record), status=record["status"])))
-    return dict(stage=stage, completed_units=len(completed), total_units=len(jobs(plan, stage)),
-                next_stage="timing-pin" if stage == "pilot" else "analysis")
+    total_units = len(jobs(plan, stage))
+    next_stage = stage if len(completed) < total_units else ("timing-pin" if stage == "pilot" else "analysis")
+    return dict(stage=stage, completed_units=len(completed), total_units=total_units,
+                units_this_invocation=invocation_units, remaining_units=total_units-len(completed),
+                next_stage=next_stage)
 
 
 def main(argv=None):
@@ -599,8 +608,10 @@ def main(argv=None):
     for name in ("pilot", "timing"):
         command = sub.add_parser(name)
         command.add_argument("--config", type=Path, default=Path(__file__).with_name("campaign-config.json"))
+        command.add_argument("--max-units", type=int,
+                             help="Stop after this many new accepted units; completed checkpoints are skipped next time")
     args = parser.parse_args(argv)
-    result = run_campaign(args.command, args.config)
+    result = run_campaign(args.command, args.config, args.max_units)
     print(json.dumps(dict(status="complete", **result), indent=2))
     return 0
 
