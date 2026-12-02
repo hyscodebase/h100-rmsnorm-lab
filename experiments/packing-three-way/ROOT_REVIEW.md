@@ -86,6 +86,26 @@ source change. Python syntax compilation and `git diff --check` pass for the
 changed runtime files. No unit-test suite or new GPU work was run for this
 source correction; a fresh registered source pin is required after it lands.
 
+## H100 pilot attempt after PR #135
+
+The next attempt passed preparation, loaded the H100 runtime and allocated all
+four fixed output tensors. The allocator peak reached 77,342,973,952 bytes
+(about 72 GiB); after the final treatment allocation it reported 7,031,488,512
+free bytes. The first four-physical normalization compilation then stopped at
+the runtime codegen metadata check. The candidate launch's cubin/resource
+check had passed; the failure came from mismatched internal schemas: prepared
+expectations exposed a flat `cubin_sha256`, while runtime compared a nested
+`artifact_sha256` map containing PTX and cubin hashes. The preparation identity
+now carries that same PTX/cubin map so the full runtime comparison can succeed
+when both match the qualified evidence.
+
+The record has zero graph captures, pilot conditions, or timing periods. Its
+seven files, including three reset-kernel artifacts, were hash-verified and
+archived outside the reusable pilot path at
+`/root/Data/h100-vllm034-cu126/qualification/same-output-512-three-backend-20261202/failed-attempts/pilot-s8500-codegen-metadata-shape-20261202`.
+The failed attempt is not accepted as a pilot and cannot be resumed under the
+changed source pin.
+
 The CUDA graph API does not expose opaque kernel argument pointers through the
 used inspection surface. The run records tensor addresses passed at capture,
 graph topology metadata, source hashes, replay results, and full-output checks;

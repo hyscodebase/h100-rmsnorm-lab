@@ -275,8 +275,14 @@ def validate_qualification_metadata(kind, expected, summary, pin, manifest, cont
         "qualification_revision": spec["qualification_revision"],
         "source_identity_sha256": pin["source_identity_sha256"],
         "controller": dict(controller), "device_uuid": gpu["uuid"], "driver": gpu["driver"],
-        "codegen": {"num_warps": spec["num_warps"], "n_regs": spec["n_regs"],
-                    "n_spills": spec["n_spills"], "cubin_sha256": spec["candidate_cubin_sha256"]},
+        "codegen": {
+            "num_warps": spec["num_warps"], "n_regs": spec["n_regs"],
+            "n_spills": spec["n_spills"],
+            "artifact_sha256": {
+                "ptx": spec["candidate_ptx_sha256"],
+                "cubin": spec["candidate_cubin_sha256"],
+            },
+        },
     }
     return MappingProxyType(identity)
 
