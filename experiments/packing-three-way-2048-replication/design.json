@@ -1,0 +1,716 @@
+{
+  "schema_version": 1,
+  "study_id": "same-output-2048-three-backend-independent-replication-20261203",
+  "registered": false,
+  "phase": "prospective_design_only",
+  "question": "Across 18 fresh independent inputs, does the four-physical versus two-physical 2048-row throughput contrast reproduce the prior descriptive result on the same pinned H100 stack?",
+  "workload": {
+    "rows": 2048,
+    "full_validation_rows": 2048,
+    "width": 4096,
+    "dtype": "bfloat16",
+    "pools": [
+      1,
+      64,
+      1152
+    ],
+    "persistent_output_bytes": 77347160064,
+    "minimum_free_bytes": 4294967296,
+    "same_output_addresses_for_all_timed_backends": true,
+    "reference_output_group": "reference",
+    "timed_output_group": "treatment",
+    "untimed_reference_separate": true,
+    "full_outputs_and_tail_every_period": true,
+    "reset_plus_normalization": true,
+    "guard_rows_per_output": 1,
+    "guard_pattern_bf16_bits": "3f80"
+  },
+  "backends": {
+    "qualified_cpp": {
+      "kind": "qualified_vllm_cpp",
+      "operator": "torch.ops._C.fused_add_rms_norm",
+      "extension_sha256": "86163ea37b6c491815470e3852d2584b203eb18842a6273ed81fbe109500e32a",
+      "upstream_revision": "62d4bc3c7e33b1b6c906e233e6af2d3506c482ca",
+      "same_operator_as_untimed_reference": true
+    },
+    "four_physical": {
+      "kind": "original_triton",
+      "source": "experiments/current-four-physical-qualification/candidate_kernel.py",
+      "num_warps": 4,
+      "n_regs": 56,
+      "n_spills": 0,
+      "cubin_sha256": "495862213228f5dc88854ae3b31d76e86f38dd6f77e0843e368d053b2cf12873"
+    },
+    "two_physical": {
+      "kind": "original_triton",
+      "source": "experiments/current-two-physical-qualification/candidate_kernel.py",
+      "num_warps": 2,
+      "n_regs": 96,
+      "n_spills": 0,
+      "cubin_sha256": "e2e2085c38de51ed9806b947d8701233e312efc03ac7f8d35c3bd315090b1901"
+    }
+  },
+  "pilot": {
+    "seed": 9700,
+    "conditions": 9,
+    "r8_samples_per_condition": 5,
+    "work_rule": "One ceil(30/minimum of all9 backend/pool median R8 CUDA-event seconds); all9 projected wall durations<=90seconds; publish before timing pin"
+  },
+  "timing": {
+    "seeds": [
+      9701,
+      9702,
+      9703,
+      9704,
+      9705,
+      9706,
+      9707,
+      9708,
+      9709,
+      9710,
+      9711,
+      9712,
+      9713,
+      9714,
+      9715,
+      9716,
+      9717,
+      9718
+    ],
+    "units": 54,
+    "periods_per_unit": 6,
+    "periods": 324,
+    "orders": {
+      "9701": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ]
+        }
+      },
+      "9702": {
+        "pool_order": [
+          1,
+          1152,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "1152": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ]
+        }
+      },
+      "9703": {
+        "pool_order": [
+          64,
+          1,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "64": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ]
+        }
+      },
+      "9704": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "64": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ]
+        }
+      },
+      "9705": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "64": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "9706": {
+        "pool_order": [
+          1152,
+          64,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "64": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "9707": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ]
+        }
+      },
+      "9708": {
+        "pool_order": [
+          1,
+          1152,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "1152": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ]
+        }
+      },
+      "9709": {
+        "pool_order": [
+          64,
+          1,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "64": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ]
+        }
+      },
+      "9710": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "64": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ]
+        }
+      },
+      "9711": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "64": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "9712": {
+        "pool_order": [
+          1152,
+          64,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "64": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "9713": {
+        "pool_order": [
+          1,
+          64,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ]
+        }
+      },
+      "9714": {
+        "pool_order": [
+          1,
+          1152,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ],
+          "64": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "1152": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ]
+        }
+      },
+      "9715": {
+        "pool_order": [
+          64,
+          1,
+          1152
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "qualified_cpp",
+            "two_physical",
+            "two_physical",
+            "qualified_cpp",
+            "four_physical"
+          ],
+          "64": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ]
+        }
+      },
+      "9716": {
+        "pool_order": [
+          64,
+          1152,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "four_physical",
+            "two_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "two_physical",
+            "four_physical"
+          ],
+          "64": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "1152": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ]
+        }
+      },
+      "9717": {
+        "pool_order": [
+          1152,
+          1,
+          64
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "qualified_cpp",
+            "four_physical",
+            "four_physical",
+            "qualified_cpp",
+            "two_physical"
+          ],
+          "64": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ]
+        }
+      },
+      "9718": {
+        "pool_order": [
+          1152,
+          64,
+          1
+        ],
+        "backends_by_pool": {
+          "1": [
+            "two_physical",
+            "four_physical",
+            "qualified_cpp",
+            "qualified_cpp",
+            "four_physical",
+            "two_physical"
+          ],
+          "64": [
+            "qualified_cpp",
+            "four_physical",
+            "two_physical",
+            "two_physical",
+            "four_physical",
+            "qualified_cpp"
+          ],
+          "1152": [
+            "qualified_cpp",
+            "two_physical",
+            "four_physical",
+            "four_physical",
+            "two_physical",
+            "qualified_cpp"
+          ]
+        }
+      }
+    },
+    "queue_rule": "Seeds ascending; pool position uses each of six permutations three times; within each pool every one of six backend permutations appears three times, followed by its reverse."
+  },
+  "analysis": {
+    "rate": "Median of two period norm_calls/actual_duration per backend in each input/pool; wall and CUDA events separately",
+    "ratios": [
+      "four_physical/two_physical",
+      "four_physical/qualified_cpp",
+      "two_physical/qualified_cpp"
+    ],
+    "performance_component": "Within each pool, all eighteen fresh input ratios must be>=1.05 on both clocks for each direct comparison",
+    "baseline_component_disagreement": "four/two performance component passes and four/qualified_cpp component fails; original complete-memory composite preference reported separately",
+    "primary_contrast": "Compare component booleans on the same triplets; preserve every per-input ratio and every raw period",
+    "telemetry": "Original full-memory thread sampler, unmodified coverage rules; missing values never filled",
+    "inference": "Descriptive six matched inputs; no population CI, energy, serving-default, isolated hardware cause or universal row threshold"
+  },
+  "lifecycle": {
+    "maximum_unit_seconds": 900,
+    "cleanup_grace_seconds": 30,
+    "closed_units_resumable": true,
+    "automatic_failed_gpu_retry": false,
+    "overlap_other_gpu_study": false,
+    "native_source_frozen_for_whole_cohort": true
+  },
+  "prerequisite": "New issue #155 and source/runtime plan review and merge, source registration/pinning, fresh no-allocation H100 preparation, positive seed-9700 calibration pilot and a published timing pin before any held-out timing.",
+  "selection_evidence": [
+    {
+      "path": "results/packing-three-way-2048/summary.json",
+      "sha256": "baa2ce16b93577402da2f78e51d88951bf9ba00a71c7a478a38344a4a0747025",
+      "publication_revision": "c45fb2be8470eb4d8bd6450708ab5bcc51040569",
+      "expected_study_id": "same-output-2048-three-backend-20261203",
+      "successful_timing_units": 18,
+      "observed_admitted_periods": 108
+    }
+  ],
+  "comparison_with_prior_rows": "Keep the completed six-seed 2048-row study as a separate cohort. Do not pool periods or use the prior six seeds as replication observations.",
+  "preregistered_registration_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/155",
+  "registration_issue_url": "https://github.com/hyscodebase/h100-rmsnorm-lab/issues/155"
+}
