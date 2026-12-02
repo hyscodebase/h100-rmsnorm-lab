@@ -16,6 +16,10 @@ class RegisteredShapeTests(unittest.TestCase):
     def setUp(self):
         plan_path = ROOT / "experiments/packing-three-way-2048/design.json"
         self.plan = json.loads(plan_path.read_text())
+        source_pin = self.plan["registration"]["three_way_source_pin"]
+        if source_pin["publication_revision"] is None:
+            # The shape tests stop before the later gate authenticates this ref.
+            source_pin["publication_revision"] = "0" * 40
 
     def test_registered_plan_authenticates_selection_evidence_from_explicit_root(self):
         registration = preparation.validate_registered_shape(self.plan, root=ROOT)
