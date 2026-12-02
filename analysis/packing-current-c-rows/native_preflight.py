@@ -45,7 +45,7 @@ try:
 finally:os.close(fd)
 '''
     bootstrap="import json,sys;message=json.load(sys.stdin);sys.argv=['preflight',message['payload']];exec(message['code'])"
-    run=subprocess.run(['ssh','-o','BatchMode=yes','-o','ConnectTimeout=12',cfg['host'],shlex.join([cfg['remote']['primary_prefix']+'/bin/python','-B','-c',bootstrap])],input=json.dumps(dict(payload=payload,code=code)).encode(),capture_output=True,timeout=240)
+    run=subprocess.run(['ssh','-S','none','-o','ControlMaster=no','-o','BatchMode=yes','-o','ConnectTimeout=12',cfg['host'],shlex.join([cfg['remote']['primary_prefix']+'/bin/python','-B','-c',bootstrap])],input=json.dumps(dict(payload=payload,code=code)).encode(),capture_output=True,timeout=240)
     out=BASE/'preflight';out.mkdir(parents=True,exist_ok=True);(out/('native-'+stage+'.json')).write_bytes(run.stdout);(out/('native-'+stage+'.stderr')).write_bytes(run.stderr)
     if run.returncode:print(run.stdout.decode());print(run.stderr.decode());raise SystemExit(run.returncode)
     observed=json.loads(run.stdout)

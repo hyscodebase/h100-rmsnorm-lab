@@ -1,6 +1,6 @@
-# Unregistered strong-C-baseline follow-up design
+# Registered strong-C-baseline follow-up design
 
-Current state:design only; no executable registered runtime,pin,native preparation,pilot or new GPU observation. The active768/2048study stays frozen and must fully close before this study can activate.
+Current state:registered source with13control hashes and complete18/144preceding cohort bound to publication0072a7ae2814bf715c1ff530fcb65ec2b94b795d.69local Mac CPU tests pass. Actual Linux/source/build preparation and a new positive8400pilot remain required before held-out timing. Source review/pin and native/GPU evidence are separate.
 
 ## Motivation
 
