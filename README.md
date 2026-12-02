@@ -1,6 +1,6 @@
 # H100 RMSNorm Lab
 
-**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [12/1 packing supplement (한국어 PDF, 10쪽)](output/pdf/H100_20261201_패킹비교_재현성_보충보고서.pdf) · [Latest current-C evidence and offline verifier (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
+**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [12/1 packing supplement (한국어 PDF, 10쪽)](output/pdf/H100_20261201_패킹비교_재현성_보충보고서.pdf) · [Latest paired current-C evidence (ZIP)](output/bundles/packing-current-c-rows-complete.zip) · [Earlier two-warp/current-C evidence (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
 **Latest experiment: four physical warps versus the qualified C++ baseline.** Completed **18/18 units and 144 periods** with the same 72 GiB full storage. Median paired wall-throughput changes for the four-warp implementation are **-1.12% / -1.39% / -1.42% at 512 rows** and **-0.14% / -0.95% / -1.07% at 2048 rows** (pools 1 / 64 / 1152; positive means four warps is faster).
 
