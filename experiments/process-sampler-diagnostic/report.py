@@ -581,7 +581,10 @@ def build(root=ROOT, result=RESULT, transport=None, pilot_config=None, timing_co
     prose += pool_table(primary,plan['tensor']['pool_sizes'])+'\n'
     prose += 'The global chosen operational criterion requires all36 process periods to satisfy the original start/status/1.5s-gap component, explicit orderly lifecycle and the separately added no-query-end-overrun guard. All18 paired B/A wall and event throughput ratios must also be >=.99 with exactness/headroom. A method comparison changes IPC, interpreter placement and scheduling jointly; it does not isolate GIL/NVML/driver causes.\n\n'
     prose += 'Every retained frame is reclassified from transported raw bytes. Missing fields, errors, out-of-window points, query-end overruns and failures remain visible. Point observations are not time-weighted usage or energy. Parent replay CPU excludes the separate reader process; reader-loop/whole-process counters have separate scopes. No total CPU savings, independent-sample CI or serving/default-engine claim.\n\n'
-    for item in recommendations:prose += 'Global process-method eligibility: '+str(item['eligible'])+'. Partial or failed coverage remains pending/review-required.\n'
+    for item in recommendations:
+        prose += 'Global process-method eligibility: '+str(item['eligible'])+'. '
+        prose += ('All registered units are collected; an unmet operational criterion is a completed negative result.\n'
+                  if dataset=='complete' else 'Partial data remain pending; collection does not imply eligibility.\n')
     outputs = {'summary.json':k.canonical(summary)+b'\n','REPORT.md':prose.encode(),
         'primary.csv':csv_bytes(primary),'periods.csv':csv_bytes(periods),'pool-contrast.csv':csv_bytes(contrasts),
         'pilot.csv':csv_bytes(pilot_rows),'nvml.csv':csv_bytes(nvml),'units.csv':csv_bytes(unit_rows)}

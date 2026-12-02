@@ -23,7 +23,7 @@ def main():
     # Only the scientific inventory selects live timing canonical/transport
     # files, so a unit closing during packaging cannot enter an older snapshot.
     names.update(p.relative_to(ROOT).as_posix() for p in BASE.iterdir() if p.is_file())
-    folders=('native-transport','native-qualification','failed-native-S1','call-audit',
+    folders=('native-transport','native-qualification','failed-native-S1','call-audit','call-context',
              'diagnostic-audit','preflight','monitoring','figures','pilot')
     for folder in folders:
         names.update(p.relative_to(ROOT).as_posix() for p in (BASE/folder).rglob('*') if p.is_file())
@@ -46,7 +46,8 @@ def main():
             archive.writestr(info,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
     commands=[['experiments/process-sampler-diagnostic/report.py','--verify'],
               ['analysis/process-sampler-diagnostic/diagnostic.py','--verify'],
-              ['analysis/process-sampler-diagnostic/call_audit.py']]
+              ['analysis/process-sampler-diagnostic/call_audit.py'],
+              ['analysis/process-sampler-diagnostic/call_context.py','--verify']]
     checks=[]
     with tempfile.TemporaryDirectory(prefix='h100-sampler-portable-') as directory:
         relocated=Path(directory)

@@ -1,6 +1,6 @@
 # Qualified source chain and current collection
 
-Current stage: held-out collection in progress,18 registered seed/pool units and72 measured periods. This file is a status index outside the24 frozen scientific controls. The frozen PLAN text includes its historical prototype wording; effective registration is the pinned plan.json plus the native-proof and pilot/timing chain below.
+Current stage: complete18/18 held-out seed/pool units and72/72 measured periods. The operational process criterion is unmet; this is a completed negative result. This file is a status index outside the24 frozen scientific controls. The frozen PLAN text includes its historical prototype wording; effective registration is the pinned plan.json plus the native-proof and pilot/timing chain below.
 
 | Stage | Actual evidence | Immutable identity |
 | --- | --- | --- |
@@ -13,6 +13,6 @@ Current stage: held-out collection in progress,18 registered seed/pool units and
 
 The second timing unit closed successfully on the server but its original SSH returned255. Its exact original output was later downloaded read-only under the shared lock and admitted by the unchanged validator, with original failed bytes and exact downloader retained. No GPU output name was retried. The added recovery/offline-audit path has three CPU mutation tests; the current Mac suite passes85 CPU tests. Three host-call parser tests are separate. These are not new native proof or independent review.
 
-Both methods have already shown observation gaps, so the chosen all36-process-period criterion is unmet. Complete method-wide distributions and all18 paired throughput ratios remain pending. See the authoritative [scientific report](../../results/process-sampler-diagnostic/REPORT.md), [method/resource/burst inventory](../../results/process-sampler-diagnostic/diagnostic-audit/README.md), [reconciliation](../../results/process-sampler-diagnostic/TRANSPORT_RECONCILIATION.md) and [resumable controls](../../analysis/process-sampler-diagnostic/SESSION.md).
+Both methods have already shown observation gaps, so the chosen all36-process-period criterion is unmet. All method-wide distributions and18 paired throughput ratios are now available in the complete scientific/auxiliary exports. See the authoritative [scientific report](../../results/process-sampler-diagnostic/REPORT.md), [method/resource/burst inventory](../../results/process-sampler-diagnostic/diagnostic-audit/README.md), [reconciliation](../../results/process-sampler-diagnostic/TRANSPORT_RECONCILIATION.md) and [resumable controls](../../analysis/process-sampler-diagnostic/SESSION.md).
 
 Reviews are by the working root agent. Host envelopes include Python, scheduling and included calls; process placement changes multiple factors jointly. No isolated GIL/NVML/driver explanation, total CPU-saving, energy, population-CI or serving-default claim is made.

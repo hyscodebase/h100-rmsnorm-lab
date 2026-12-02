@@ -54,7 +54,7 @@ def main():
         ax.grid(axis='y',alpha=.2)
     axes[0].set_ylabel('Process / thread throughput change (%)')
     fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.5,.91),ncol=3,frameon=False)
-    fig.suptitle('Identical GPU work: initialized thread vs independent process',fontsize=13)
+    fig.suptitle('H100 2048x4096 BF16, 72 GiB: initialized thread vs process',fontsize=13)
     fig.text(.5,.02,'18 paired seed/pool conditions per panel. Dashed line: frozen B/A >= 0.99 throughput component.\n'
              'Coverage, lifecycle, exactness and headroom are separate requirements. One H100; descriptive points, no population CI.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.095,1,.86));save(fig,'paired-method-throughput')
@@ -72,7 +72,7 @@ def main():
         ax.grid(axis='y',alpha=.2);ax.set_axisbelow(True)
     axes[0].set_ylabel('Measured periods satisfying component')
     fig.legend(*axes[0].get_legend_handles_labels(),loc='upper center',bbox_to_anchor=(.5,.91),ncol=2,frameon=False)
-    fig.suptitle('Coverage components kept separate: all 72 periods retained',fontsize=13)
+    fig.suptitle('H100 2048x4096 BF16, 72 GiB: coverage components',fontsize=13)
     fig.text(.5,.025,'12 periods per method/pool: 6 matched seeds x 2 periods. Counts are descriptive, with no independent-trial model.\n'
              'The global process criterion requires all 36 process periods plus all 18 paired rates and correctness/headroom.',ha='center',fontsize=9)
     fig.tight_layout(rect=(0,.1,1,.86));save(fig,'method-coverage-components')
