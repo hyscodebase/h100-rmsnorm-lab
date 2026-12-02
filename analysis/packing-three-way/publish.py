@@ -16,6 +16,10 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def is_publishable(path):
+    return path.is_file() and path.suffix != ".pyc" and "__pycache__" not in path.parts
+
+
 def copy_file(source, target):
     source, target = Path(source), Path(target)
     if source.is_symlink() or not source.is_file() or target.exists() or target.is_symlink():
@@ -118,7 +122,7 @@ def publish(stage, config_path):
                     copy_file(item, records / "artifacts" / identity / item.name)
     inventory = []
     for item in sorted(destination.rglob("*")):
-        if item.is_file() and item.name != "SHA256SUMS":
+        if is_publishable(item) and item.name != "SHA256SUMS":
             inventory.append((item.relative_to(destination).as_posix(), sha(item.read_bytes())))
     (destination / "SHA256SUMS").write_text("".join(digest + "  " + name + "\n" for name, digest in inventory))
     return dict(stage=stage, published_units=len(accepted), path=str(destination), files=len(inventory),
