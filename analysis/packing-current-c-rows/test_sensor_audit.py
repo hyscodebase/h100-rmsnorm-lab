@@ -44,6 +44,10 @@ class RowSensorsCPU(unittest.TestCase):
         self.assertTrue(by_size[512]['frozen_unit_complete_telemetry'])
         self.assertFalse(by_size[2048]['frozen_unit_complete_telemetry'])
         self.assertEqual(audit['registered_periods'], 144)
+        groups={g['group']:g for g in audit['groups']}
+        self.assertIn('m512-A',groups)
+        self.assertNotIn('m768-A',groups)
+        self.assertEqual(groups['m512-A']['sample_count'],1)
         self.assertEqual(audit['groups'][0]['query_end_after_period_end_count'], 2)
         self.assertEqual(audit['groups'][0]['resource_summary']['power_watts']['n'], 0)
         self.assertIsNone(audit['groups'][0]['resource_summary']['power_watts']['median'])

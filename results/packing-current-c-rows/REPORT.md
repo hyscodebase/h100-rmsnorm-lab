@@ -1,6 +1,6 @@
 # Paired512/2048-row qualified-C-versus-four comparison
 
-State: **collecting**. Closed pilot: 1/1; successful held-out units:0/18; admitted periods:0/144.
+State: **collecting**. Closed pilot: 1/1; successful held-out units:1/18; admitted periods:8/144.
 
 A=qualified current C;B=original four-physical implementation. The same C operator is the untimed fresh full2048-row reference. Four disjoint full output tensors allocate72GiB at both sizes.512-prefix and2048-full views intentionally share each backend slot base; every period validates full2048-row active outputs, including the512-row tail.
 
@@ -10,7 +10,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0/6 | — | — | 0/6 |
+| 1 | 1/6 | 1.0000 [1.0000, 1.0000] | 0.9995 [0.9995, 0.9995] | 0/6 |
 | 64 | 0/6 | — | — | 0/6 |
 | 1152 | 0/6 | — | — | 0/6 |
 
@@ -18,7 +18,7 @@ A fresh12-condition pilot freezes separate work counts per size. Each unit has t
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 0/6 | — | — | 0/6 |
+| 1 | 1/6 | 1.0011 [1.0011, 1.0011] | 1.0011 [1.0011, 1.0011] | 0/6 |
 | 64 | 0/6 | — | — | 0/6 |
 | 1152 | 0/6 | — | — | 0/6 |
 
