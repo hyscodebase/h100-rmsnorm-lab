@@ -31,6 +31,12 @@ separate.
 - Registration evidence validation passed against `origin/main`: it authenticated
   the current-C summary at publication `2e785a79f2ed131354838d0a4a20355c879f88e7`,
   its historical input blobs, and both published positive qualification packages.
+- The parent contains 2,115 retained input files (about 281 MB). The runtime
+  admission now reads those immutable objects in one binary-safe `git
+  cat-file --batch` call instead of starting one Git process per file; the
+  registration evidence check passed with the batched reader.
+- After that change, syntax compilation succeeded for the two updated Python
+  sources and registration evidence validation passed again.
 - Public campaign, registration, timing-pin, and publication help commands
   loaded successfully.
 - No unit-test suite was run for this continuation. Earlier design and adapter
