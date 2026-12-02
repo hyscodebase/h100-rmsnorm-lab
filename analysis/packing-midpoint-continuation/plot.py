@@ -94,7 +94,7 @@ def main():
         ax.set(title=title, xlabel='Matched input seed', xticks=range(1, 7), xticklabels=range(8001, 8007))
         ax.grid(axis='y', alpha=.2)
     axes[0].set_ylabel('Change in B/A ratio: 1024 vs 2048 rows (%)')
-    axes[1].legend(frameon=False, loc='upper right')
+    axes[1].legend(frameon=False, loc='upper center')
     fig.suptitle('Resumed cohort: within-unit row-size interaction', fontsize=14)
     fig.text(.5, .015, 'Two collection dates; 18 paired conditions per panel; (B/A at 1024) / (B/A at 2048) - 1.\n'
              'Rows jointly change grid, reset work and active bytes; no isolated hardware cause or independent-sample CI.',
