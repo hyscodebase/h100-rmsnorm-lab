@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 PLAN_PATH = HERE / "plan.json"
 STUDY_ID = "isolated-process-telemetry-diagnostic-20261201"
 CONTROL_NAMES = tuple("experiments/process-sampler-diagnostic/" + name for name in ('PLAN.md', 'plan.json', 'protocol.py', 'runtime.py', 'reset_kernel.py', 'graph_metadata.py', 'cli.py', 'gpu_lock.py', 'campaign.py', 'stream_contract.py', 'nvml_reader.py', 'event_log.py', 'owned_child.py', 'sampler_guard.py', 'sampler_core.py', 'thread_adapter.py', 'sampler_entry.py', 'process_adapter.py', 'sampler_capability.py', 'sampler_metrics.py', 'native_qualification.py', 'lifecycle_fixture.py', 'sampler_session.py', 'native_proof.py'))
+RESET_CODEGEN = {'num_warps': 8, 'n_regs': 18, 'n_spills': 0, 'artifact_sha256': {'ptx': '5dd08a714a58a1ccc84e7c4023dee21145d50c2aae1ab17009d61125ce23a7f7', 'cubin': '952f66b8c4627750e50d29c347ab49728e1e34f9398a101551891493f402375b'}}
 _SEAL = object()
 
 
@@ -141,6 +142,7 @@ def validate_plan(plan: dict) -> dict:
         raise ValueError("Explicit registration and eligibility metadata are required")
     if registration.get("prior_ablation_candidate_sha256") != plan["operator"]["candidate_kernel_sha256"]:
         raise ValueError("Registered candidate source hash differs from the declared candidate bytes")
+    if registration.get('qualified_reset_codegen')!=RESET_CODEGEN:raise ValueError('Original reset binary identity differs')
     known = {
         "prior_ablation_qualification_revision":"25474ebdbd01a0231c170d86dc3f38d459a7d8dc",
         "prior_ablation_source_pin_sha256":"ee701ff6d50bebc16af07a46027e72c11c4f8f4f6a9ae5b429dbf957a7e3cdd3",

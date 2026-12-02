@@ -273,7 +273,9 @@ def scientific_record(plan, record, manifest):
     actual = dict(num_warps=candidate.get('num_warps'),n_regs=candidate.get('n_regs'),n_spills=candidate.get('n_spills'),
                   artifact_sha256={name:candidate.get('artifact_sha256',{}).get(name) for name in ('ptx','cubin')})
     require(actual == expected, 'Candidate compiled identity/resources differ')
-    require(codegen.get('reset',{}).get('num_warps') == 8, 'Unchanged reset must retain eight physical warps')
+    reset_codegen=codegen.get('reset',{})
+    actual_reset=dict(num_warps=reset_codegen.get('num_warps'),n_regs=reset_codegen.get('n_regs'),n_spills=reset_codegen.get('n_spills'),artifact_sha256={name:reset_codegen.get('artifact_sha256',{}).get(name) for name in ('ptx','cubin')})
+    require(actual_reset==k.RESET_CODEGEN,'Original reset binary/resources differ')
     require(set(codegen) == {'reset','candidate'}, 'Missing reset/candidate code generation metadata')
     for label,metadata in codegen.items():
         for kind,digest in metadata.get('artifact_sha256',{}).items():

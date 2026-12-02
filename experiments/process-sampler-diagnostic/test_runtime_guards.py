@@ -24,6 +24,11 @@ class RuntimeGuardsCPU(unittest.TestCase):
             worker.assert_not_called();lock.assert_not_called()
         self.assertNotIn('torch',sys.modules);self.assertNotIn('triton',sys.modules)
 
+    def test_eight_warps_alone_cannot_admit_a_changed_reset_binary(self):
+        metadata=dict(num_warps=8,n_regs=18,n_spills=0,artifact_sha256=dict(ptx='0'*64,cubin='1'*64))
+        with mock.patch.object(runtime,'_codegen',return_value=(metadata,{})):
+            with self.assertRaisesRegex(RuntimeError,'Original reset compiled identity'):runtime._save_codegen(None,None,'reset',{})
+
     def test_ready_sampler_is_closed_if_cuda_context_entry_fails(self):
         class Context:
             def __enter__(self):raise RuntimeError('CPU-only context entry failure')

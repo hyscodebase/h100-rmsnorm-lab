@@ -95,8 +95,10 @@ def _save_codegen(q, kernel, label, artifacts, *, candidate=False, expected_iden
                       artifact_sha256={n:metadata["artifact_sha256"][n] for n in ("ptx","cubin")})
         if actual != expected_identity:
             raise RuntimeError("Candidate compiled identity/resources differ from the future positive four-warp qualification: "+str(actual))
-    elif metadata["num_warps"] != 8:
-        raise RuntimeError("Unchanged reset kernel must compile with eight warps")
+    else:
+        actual=dict(num_warps=metadata['num_warps'],n_regs=metadata.get('n_regs'),n_spills=metadata.get('n_spills'),
+            artifact_sha256={name:metadata['artifact_sha256'][name] for name in ('ptx','cubin')})
+        if label!='reset' or actual!=protocol.RESET_CODEGEN:raise RuntimeError('Original reset compiled identity/resources differ')
     binary = metadata["artifact_sha256"]["cubin"]
     for kind, data in payloads.items():
         if metadata["artifact_sha256"].get(kind) != protocol.sha(data):

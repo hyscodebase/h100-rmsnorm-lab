@@ -1,6 +1,6 @@
 # Remaining registered-runtime integration design
 
-This is a source design, not execution evidence. Both registered and gpu_runtime_implemented remain false. The current1024/2048 H100 cohort retains its15frozen controls and native checkout. The79CPU tests now cover component lifecycles, raw transport reclassification, method identity, global36period/18pair aggregation and draft refusal. Full source has not been natively qualified or run.
+This is a source design, not execution evidence. Both registered and gpu_runtime_implemented remain false. The current1024/2048 H100 cohort retains its15frozen controls and native checkout. The80CPU tests now cover component lifecycles, raw transport reclassification, method identity, global36period/18pair aggregation and draft refusal. Full source has not been natively qualified or run.
 
 Use the original four-packing qualification/controller as the source/build predecessor. Both prospective graph arms call the identical original four-packing function, with72GiB disjoint output allocation and untimed fresh current-C full2048-row references. Capture/validation/binary identities stay independent of the sampling method. Remove the inherited optional sampler path before activation; every pilot/timing period must use the selected ready adapter and preserve every raw frame/call envelope.
 
