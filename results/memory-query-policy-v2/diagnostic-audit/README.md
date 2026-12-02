@@ -1,11 +1,11 @@
 # Full/omitted-memory query policy inventory
 
-State: **collecting**; 1/18 closed units, 4/72 periods, 316 R8 bursts.
+State: **collecting**; 3/18 closed units, 12/72 periods, 948 R8 bursts.
 
 | Profile | Periods | Original full-field passes | Lifecycle passes | Original strict passes | Internal gaps >1.5s | Query-end overruns | Valid profile points |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| full_scalar | 2 | 1 | 2 | 1 | 3 | 0 | 58 |
-| omit_memory_info | 2 | 0 | 2 | 0 | 0 | 0 | 60 |
+| full_scalar | 6 | 2 | 6 | 1 | 7 | 2 | 179 |
+| omit_memory_info | 6 | 0 | 6 | 0 | 0 | 0 | 184 |
 
 Post-hoc descriptive inventory; all admitted periods/bursts retained. No threshold tuning, outlier exclusion, population CI, isolated hardware/API mechanism, total CPU-saving or energy claim.
 
