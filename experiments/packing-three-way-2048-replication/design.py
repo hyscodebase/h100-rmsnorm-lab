@@ -96,5 +96,8 @@ def require_executable(p):
 
 
 if __name__=='__main__':
-    p=load();print(json.dumps(dict(status='CPU_DESIGN_CHECK_ONLY',registered=False,
-        units=p['timing']['units'],periods=p['timing']['periods'],gpu_executed=False)))
+    p=load();print(json.dumps(dict(
+        status='REGISTERED_PLAN_CHECK_ONLY' if p['registered'] else 'PROSPECTIVE_DESIGN_CHECK_ONLY',
+        registered=p['registered'],phase=p['phase'],study_id=p['study_id'],
+        units=p['timing']['units'],periods=p['timing']['periods'],
+        gpu_queried=False,gpu_executed=False)))
