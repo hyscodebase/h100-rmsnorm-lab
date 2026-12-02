@@ -1,11 +1,11 @@
 # Thread/process diagnostic inventory
 
-State: **collecting**; 15/18 closed units, 60/72 periods, 4740 R8 bursts.
+State: **complete**; 18/18 closed units, 72/72 periods, 5688 R8 bursts.
 
 | Method | Periods | Original coverage passes | Lifecycle passes | Strict passes | Internal gaps >1.5s | Query-end overruns | Valid points |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| same_process_thread | 30 | 8 | 30 | 6 | 29 | 4 | 908 |
-| independent_process | 30 | 11 | 30 | 10 | 33 | 7 | 917 |
+| same_process_thread | 36 | 11 | 36 | 9 | 32 | 5 | 1092 |
+| independent_process | 36 | 13 | 36 | 12 | 38 | 8 | 1100 |
 
 Post-hoc descriptive inventory; all admitted periods/bursts retained. No threshold tuning, outlier exclusion, population CI, isolated hardware/API mechanism, total CPU-saving or energy claim.
 

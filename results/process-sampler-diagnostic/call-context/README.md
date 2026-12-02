@@ -6,15 +6,15 @@ The 1.5s wrapper count is descriptive only; the frozen criterion applies to samp
 
 | Method | Function | Measured-sample call envelopes | Median / maximum wrapper (s) | Wrappers >1.5s |
 | --- | --- | ---: | ---: | ---: |
-| independent_process | nvmlDeviceGetClockInfo | 917 | 3.11718e-05 / 0.000132685 | 0 |
-| independent_process | nvmlDeviceGetMemoryInfo | 917 | 0.000131527 / 2.83881 | 38 |
-| independent_process | nvmlDeviceGetPowerUsage | 917 | 3.54769e-05 / 0.00227434 | 0 |
-| independent_process | nvmlDeviceGetTemperature | 917 | 3.56431e-05 / 0.000230993 | 0 |
-| independent_process | nvmlDeviceGetUtilizationRates | 917 | 0.000196334 / 0.00129042 | 0 |
-| same_process_thread | nvmlDeviceGetClockInfo | 908 | 3.14664e-05 / 0.00038136 | 0 |
-| same_process_thread | nvmlDeviceGetMemoryInfo | 908 | 0.000132722 / 4.01701 | 33 |
-| same_process_thread | nvmlDeviceGetPowerUsage | 908 | 3.56536e-05 / 0.000175607 | 0 |
-| same_process_thread | nvmlDeviceGetTemperature | 908 | 3.63439e-05 / 7.13691e-05 | 0 |
-| same_process_thread | nvmlDeviceGetUtilizationRates | 908 | 0.000194845 / 0.00134983 | 0 |
+| independent_process | nvmlDeviceGetClockInfo | 1100 | 3.11581e-05 / 0.000132685 | 0 |
+| independent_process | nvmlDeviceGetMemoryInfo | 1100 | 0.000131803 / 3.54699 | 44 |
+| independent_process | nvmlDeviceGetPowerUsage | 1100 | 3.54699e-05 / 0.00227434 | 0 |
+| independent_process | nvmlDeviceGetTemperature | 1100 | 3.56371e-05 / 0.00169662 | 0 |
+| independent_process | nvmlDeviceGetUtilizationRates | 1100 | 0.000196695 / 0.00174162 | 0 |
+| same_process_thread | nvmlDeviceGetClockInfo | 1092 | 3.1407e-05 / 0.00038136 | 0 |
+| same_process_thread | nvmlDeviceGetMemoryInfo | 1092 | 0.000132721 / 4.01701 | 37 |
+| same_process_thread | nvmlDeviceGetPowerUsage | 1092 | 3.55258e-05 / 0.000175607 | 0 |
+| same_process_thread | nvmlDeviceGetTemperature | 1092 | 3.6303e-05 / 7.49421e-05 | 0 |
+| same_process_thread | nvmlDeviceGetUtilizationRates | 1092 | 0.000195772 / 0.00134983 | 0 |
 
 Full initialization, outside-window and unreferenced/shutdown groups are preserved in inventory.json and envelopes.csv. A sample may start inside a period while a later function starts or ends outside it; both flags remain in the CSV. No observations are removed from the scientific report.
