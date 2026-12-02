@@ -1,0 +1,2004 @@
+{
+  "schema_version": 1,
+  "study_id": "paired-transition-four-two-packing-20261202",
+  "dataset_state": "collecting",
+  "successful_timing_units": 1,
+  "registered_timing_units": 18,
+  "observed_periods": 8,
+  "registered_periods": 144,
+  "observed_samples": 236,
+  "source_files": {
+    "summary": {
+      "path": "results/packing-transition/summary.json",
+      "sha256": "1115097193af8d48261fdebbabf39fd67e0f7c861c849c2080d69f874ee527ec"
+    },
+    "nvml": {
+      "path": "results/packing-transition/nvml.csv",
+      "sha256": "bc2e8747b1c38c7d35fc05874537ca7eda0f90ce3628b6897a7e3ada243b9f28"
+    },
+    "periods": {
+      "path": "results/packing-transition/periods.csv",
+      "sha256": "4e685db0b9ab6237ff7e8305ab69b436a9f0ecbafcd22f8a9f12419153e83267"
+    },
+    "primary": {
+      "path": "results/packing-transition/primary.csv",
+      "sha256": "c1af4e0a92d24668a58d465af59e1cc141575d70ce041bcd99c1d933f60fef33"
+    },
+    "plan": {
+      "path": "experiments/packing-transition/plan.json",
+      "sha256": "5c54f052e48eb0296b8f5807822f8c533566af9729bdc9e529fed8c5d71278ad"
+    },
+    "reporter": {
+      "path": "experiments/packing-transition/report.py",
+      "sha256": "5000e8ec88f51c5582975e462597146cfb5eb3e13ac66a164c3ae019c74f12c7"
+    },
+    "script": {
+      "path": "experiments/packing-transition/telemetry_audit.py",
+      "sha256": "65297a827cd032a6ff484df2ee90472b493d9bb9d807dd9ba635485761b9535e"
+    }
+  },
+  "source_verification": "Every frozen reporter export reproduced byte-for-byte before analysis; no runtime or Git-object re-execution",
+  "classification": "Sample-start timestamp inside each measured period; query completion can extend past period end",
+  "aggregate_weighting": "CPU/wall uses sum CPU divided by sum measured wall; resource/quality distributions are pooled recorded values, not time weighted",
+  "memory_origin": "memory_total/free/used are NVML Memory struct readings; they are not Torch allocator or mem_get_info totals",
+  "interval_seconds": 1,
+  "quality_gap_reference_seconds": 1.5,
+  "eligibility_unchanged": true,
+  "frozen_engineering_recommendations": [
+    {
+      "pool": 1,
+      "complete_six_seed_coverage": false,
+      "all_exact": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "preferred_packing": "pending_or_ineligible",
+      "headroom_passed": false,
+      "complete_telemetry": false,
+      "all_six_both_ratios_at_least_1_05": false,
+      "eligible": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "rows": 768
+    },
+    {
+      "pool": 64,
+      "complete_six_seed_coverage": false,
+      "all_exact": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "preferred_packing": "pending_or_ineligible",
+      "headroom_passed": false,
+      "complete_telemetry": false,
+      "all_six_both_ratios_at_least_1_05": false,
+      "eligible": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "rows": 768
+    },
+    {
+      "pool": 1152,
+      "complete_six_seed_coverage": false,
+      "all_exact": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "preferred_packing": "pending_or_ineligible",
+      "headroom_passed": false,
+      "complete_telemetry": false,
+      "all_six_both_ratios_at_least_1_05": false,
+      "eligible": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "rows": 768
+    },
+    {
+      "pool": 1,
+      "complete_six_seed_coverage": false,
+      "all_exact": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "preferred_packing": "pending_or_ineligible",
+      "headroom_passed": false,
+      "complete_telemetry": false,
+      "all_six_both_ratios_at_least_1_05": false,
+      "eligible": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "rows": 2048
+    },
+    {
+      "pool": 64,
+      "complete_six_seed_coverage": false,
+      "all_exact": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "preferred_packing": "pending_or_ineligible",
+      "headroom_passed": false,
+      "complete_telemetry": false,
+      "all_six_both_ratios_at_least_1_05": false,
+      "eligible": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "rows": 2048
+    },
+    {
+      "pool": 1152,
+      "complete_six_seed_coverage": false,
+      "all_exact": false,
+      "all_six_reciprocal_ratios_at_least_1_05": false,
+      "preferred_packing": "pending_or_ineligible",
+      "headroom_passed": false,
+      "complete_telemetry": false,
+      "all_six_both_ratios_at_least_1_05": false,
+      "eligible": false,
+      "criterion": "chosen operational criterion; not a confidence interval or population claim",
+      "rows": 2048
+    }
+  ],
+  "interpretation_limits": [
+    "Samples are rolling device observations, not independent or time-weighted full-session measurements.",
+    "Only sample starts inside measured-period bounds were exported by the frozen classifier; query ends may extend beyond those bounds.",
+    "Query envelopes include Python execution, GIL/OS scheduling and all included queries; they are not pure NVML-call latency and do not identify a cause.",
+    "Scheduled lateness is sample start minus its intended scheduled start, not a diagnosis of GPU or host behavior.",
+    "No interpolation, energy integration, DRAM-bandwidth estimate or whole-session utilization claim is made.",
+    "Capture, validation, setup and between-unit gaps are outside sampled periods; missing samples do not establish GPU idleness.",
+    "Resource summaries use each finite present field and state its count; absent/partial values are never filled with zero.",
+    "Calling-thread CPU covers the replay loop and inter-burst bookkeeping. Process CPU also includes other process threads and can exceed wall time.",
+    "Frozen scientific eligibility and coverage decisions remain unchanged; this is a descriptive sensor-quality audit.",
+    "This is the paired row-size/four-versus-two packing study; grid/reset/active-byte changes are joint, with no isolated hardware cause."
+  ],
+  "groups": [
+    {
+      "group": "all",
+      "period_count": 8,
+      "sample_count": 236,
+      "sample_status_counts": {
+        "valid": 236,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 240.40387475444004,
+      "calling_thread_cpu_seconds": 0.620639264,
+      "process_cpu_seconds": 1.195177645,
+      "calling_thread_cpu_over_wall": 0.002581652498879024,
+      "process_cpu_over_wall": 0.004971540688438618,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 8,
+        "minimum": 0.0010863029096206264,
+        "median": 0.0025265323734650165,
+        "maximum": 0.004366765148930679
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 8,
+        "minimum": 0.0028283484056960745,
+        "median": 0.004847384972545147,
+        "maximum": 0.007431546608263135
+      },
+      "first_start_delay_seconds": {
+        "n": 8,
+        "minimum": 0.9998915572650731,
+        "median": 0.9999931252095848,
+        "maximum": 1.0000347872264683
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 8,
+        "minimum": 0.049060672987252474,
+        "median": 0.5888906163163483,
+        "maximum": 0.8892886517569423
+      },
+      "internal_start_gap_seconds": {
+        "n": 228,
+        "minimum": 0.00013851001858711243,
+        "median": 0.9999973555095494,
+        "maximum": 2.6640466451644897
+      },
+      "internal_gaps_over_1_5_seconds": 7,
+      "periods_with_internal_gap_over_1_5_seconds": 6,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 236,
+        "minimum": 6.567128002643585e-05,
+        "median": 0.00026347488164901733,
+        "maximum": 2.663979168049991
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 236,
+        "minimum": 7.81049020588398e-05,
+        "median": 0.00017422554083168507,
+        "maximum": 2.4701265217736363
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 236,
+          "minimum": 98.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 236,
+          "minimum": 1.0,
+          "median": 92.0,
+          "maximum": 98.0
+        },
+        "power_watts": {
+          "n": 236,
+          "minimum": 347.633,
+          "median": 452.56050000000005,
+          "maximum": 491.001
+        },
+        "memory_used_bytes": {
+          "n": 236,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 236,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 236,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 236,
+          "minimum": 35.0,
+          "median": 44.0,
+          "maximum": 49.0
+        },
+        "sm_clock_mhz": {
+          "n": 236,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    },
+    {
+      "group": "A",
+      "period_count": 4,
+      "sample_count": 115,
+      "sample_status_counts": {
+        "valid": 115,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 117.95292841875926,
+      "calling_thread_cpu_seconds": 0.310789043,
+      "process_cpu_seconds": 0.595704572,
+      "calling_thread_cpu_over_wall": 0.0026348565242621993,
+      "process_cpu_over_wall": 0.005050358477621816,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 4,
+        "minimum": 0.0011097463123050802,
+        "median": 0.002575574886805953,
+        "maximum": 0.004366765148930679
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 4,
+        "minimum": 0.002845344566980879,
+        "median": 0.005024226790643877,
+        "maximum": 0.007431546608263135
+      },
+      "first_start_delay_seconds": {
+        "n": 4,
+        "minimum": 0.9998915572650731,
+        "median": 0.9999657701700926,
+        "maximum": 1.0000347872264683
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 4,
+        "minimum": 0.49866447877138853,
+        "median": 0.7831178882624954,
+        "maximum": 0.8882114146836102
+      },
+      "internal_start_gap_seconds": {
+        "n": 111,
+        "minimum": 0.00013851001858711243,
+        "median": 0.9999986509792507,
+        "maximum": 2.6640466451644897
+      },
+      "internal_gaps_over_1_5_seconds": 4,
+      "periods_with_internal_gap_over_1_5_seconds": 3,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 115,
+        "minimum": 7.047923281788826e-05,
+        "median": 0.0002635451965034008,
+        "maximum": 2.663979168049991
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 115,
+        "minimum": 0.00011482182890176773,
+        "median": 0.00017561158165335655,
+        "maximum": 2.4701265217736363
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 115,
+          "minimum": 99.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 115,
+          "minimum": 1.0,
+          "median": 97.0,
+          "maximum": 98.0
+        },
+        "power_watts": {
+          "n": 115,
+          "minimum": 347.633,
+          "median": 454.689,
+          "maximum": 491.001
+        },
+        "memory_used_bytes": {
+          "n": 115,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 115,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 115,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 115,
+          "minimum": 35.0,
+          "median": 46.0,
+          "maximum": 48.0
+        },
+        "sm_clock_mhz": {
+          "n": 115,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    },
+    {
+      "group": "B",
+      "period_count": 4,
+      "sample_count": 121,
+      "sample_status_counts": {
+        "valid": 121,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 122.45094633568078,
+      "calling_thread_cpu_seconds": 0.309850221,
+      "process_cpu_seconds": 0.599473073,
+      "calling_thread_cpu_over_wall": 0.002530402828824143,
+      "process_cpu_over_wall": 0.004895618130680959,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 4,
+        "minimum": 0.0010863029096206264,
+        "median": 0.0025265323734650165,
+        "maximum": 0.004048904562646668
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 4,
+        "minimum": 0.0028283484056960745,
+        "median": 0.004847384972545147,
+        "maximum": 0.007153676389852877
+      },
+      "first_start_delay_seconds": {
+        "n": 4,
+        "minimum": 0.9999005747959018,
+        "median": 1.0000061355531216,
+        "maximum": 1.0000209691934288
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 4,
+        "minimum": 0.049060672987252474,
+        "median": 0.25644749542698264,
+        "maximum": 0.8892886517569423
+      },
+      "internal_start_gap_seconds": {
+        "n": 117,
+        "minimum": 0.00014190515503287315,
+        "median": 0.9999965210445225,
+        "maximum": 2.4164172508753836
+      },
+      "internal_gaps_over_1_5_seconds": 3,
+      "periods_with_internal_gap_over_1_5_seconds": 3,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 121,
+        "minimum": 6.567128002643585e-05,
+        "median": 0.0002628541551530361,
+        "maximum": 2.4163527619093657
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 121,
+        "minimum": 7.81049020588398e-05,
+        "median": 0.00017292378470301628,
+        "maximum": 1.4165208041667938
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 121,
+          "minimum": 98.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 121,
+          "minimum": 3.0,
+          "median": 92.0,
+          "maximum": 94.0
+        },
+        "power_watts": {
+          "n": 121,
+          "minimum": 354.071,
+          "median": 450.432,
+          "maximum": 477.426
+        },
+        "memory_used_bytes": {
+          "n": 121,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 121,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 121,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 121,
+          "minimum": 40.0,
+          "median": 43.0,
+          "maximum": 49.0
+        },
+        "sm_clock_mhz": {
+          "n": 121,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    },
+    {
+      "group": "m768-A",
+      "period_count": 2,
+      "sample_count": 57,
+      "sample_status_counts": {
+        "valid": 57,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 58.17770111281425,
+      "calling_thread_cpu_seconds": 0.244220121,
+      "process_cpu_seconds": 0.424720776,
+      "calling_thread_cpu_over_wall": 0.004197830377079097,
+      "process_cpu_over_wall": 0.00730040492965527,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.004033588198699017,
+        "median": 0.004200176673814848,
+        "maximum": 0.004366765148930679
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.007172906045115981,
+        "median": 0.0073022263266895576,
+        "maximum": 0.007431546608263135
+      },
+      "first_start_delay_seconds": {
+        "n": 2,
+        "minimum": 0.9998915572650731,
+        "median": 0.9999392502941191,
+        "maximum": 0.9999869433231652
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 2,
+        "minimum": 0.49866447877138853,
+        "median": 0.5888906163163483,
+        "maximum": 0.6791167538613081
+      },
+      "internal_start_gap_seconds": {
+        "n": 55,
+        "minimum": 0.0001416797749698162,
+        "median": 0.999999541323632,
+        "maximum": 2.6640466451644897
+      },
+      "internal_gaps_over_1_5_seconds": 2,
+      "periods_with_internal_gap_over_1_5_seconds": 1,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 57,
+        "minimum": 7.047923281788826e-05,
+        "median": 0.00026329420506954193,
+        "maximum": 2.663979168049991
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 57,
+        "minimum": 0.00013289786875247955,
+        "median": 0.0001812707632780075,
+        "maximum": 2.4701265217736363
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 57,
+          "minimum": 99.0,
+          "median": 99.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 57,
+          "minimum": 1.0,
+          "median": 1.0,
+          "maximum": 1.0
+        },
+        "power_watts": {
+          "n": 57,
+          "minimum": 347.633,
+          "median": 382.021,
+          "maximum": 385.874
+        },
+        "memory_used_bytes": {
+          "n": 57,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 57,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 57,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 57,
+          "minimum": 35.0,
+          "median": 41.0,
+          "maximum": 44.0
+        },
+        "sm_clock_mhz": {
+          "n": 57,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    },
+    {
+      "group": "m768-B",
+      "period_count": 2,
+      "sample_count": 60,
+      "sample_status_counts": {
+        "valid": 60,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 60.51270802086219,
+      "calling_thread_cpu_seconds": 0.240581098,
+      "process_cpu_seconds": 0.419890785,
+      "calling_thread_cpu_over_wall": 0.003975711976351446,
+      "process_cpu_over_wall": 0.006938886041180633,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.0039024859826709227,
+        "median": 0.003975695272658795,
+        "maximum": 0.004048904562646668
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.006723997655476223,
+        "median": 0.006938837022664551,
+        "maximum": 0.007153676389852877
+      },
+      "first_start_delay_seconds": {
+        "n": 2,
+        "minimum": 0.9999005747959018,
+        "median": 0.9999567694030702,
+        "maximum": 1.0000129640102386
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 2,
+        "minimum": 0.24956749007105827,
+        "median": 0.25644749542698264,
+        "maximum": 0.263327500782907
+      },
+      "internal_start_gap_seconds": {
+        "n": 58,
+        "minimum": 0.00014190515503287315,
+        "median": 0.9999961878638715,
+        "maximum": 2.4164172508753836
+      },
+      "internal_gaps_over_1_5_seconds": 2,
+      "periods_with_internal_gap_over_1_5_seconds": 2,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 60,
+        "minimum": 7.18110240995884e-05,
+        "median": 0.00026089814491569996,
+        "maximum": 2.4163527619093657
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 60,
+        "minimum": 9.229825809597969e-05,
+        "median": 0.00016978313215076923,
+        "maximum": 1.4165208041667938
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 60,
+          "minimum": 98.0,
+          "median": 99.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 60,
+          "minimum": 3.0,
+          "median": 3.0,
+          "maximum": 3.0
+        },
+        "power_watts": {
+          "n": 60,
+          "minimum": 354.071,
+          "median": 372.937,
+          "maximum": 374.179
+        },
+        "memory_used_bytes": {
+          "n": 60,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 60,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 60,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 60,
+          "minimum": 40.0,
+          "median": 42.0,
+          "maximum": 43.0
+        },
+        "sm_clock_mhz": {
+          "n": 60,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    },
+    {
+      "group": "m2048-A",
+      "period_count": 2,
+      "sample_count": 58,
+      "sample_status_counts": {
+        "valid": 58,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 59.77522730594501,
+      "calling_thread_cpu_seconds": 0.066568922,
+      "process_cpu_seconds": 0.170983796,
+      "calling_thread_cpu_over_wall": 0.001113654016893706,
+      "process_cpu_over_wall": 0.002860445768359205,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.0011097463123050802,
+        "median": 0.0011136539436089846,
+        "maximum": 0.001117561574912889
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.002845344566980879,
+        "median": 0.002860446051576326,
+        "maximum": 0.002875547536171773
+      },
+      "first_start_delay_seconds": {
+        "n": 2,
+        "minimum": 0.99994459701702,
+        "median": 0.9999896921217442,
+        "maximum": 1.0000347872264683
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 2,
+        "minimum": 0.8871190226636827,
+        "median": 0.8876652186736465,
+        "maximum": 0.8882114146836102
+      },
+      "internal_start_gap_seconds": {
+        "n": 56,
+        "minimum": 0.00013851001858711243,
+        "median": 0.9999981380533427,
+        "maximum": 2.1412619249895215
+      },
+      "internal_gaps_over_1_5_seconds": 2,
+      "periods_with_internal_gap_over_1_5_seconds": 2,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 58,
+        "minimum": 8.519832044839859e-05,
+        "median": 0.00028425850905478,
+        "maximum": 2.141196550335735
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 58,
+        "minimum": 0.00011482182890176773,
+        "median": 0.00016910606063902378,
+        "maximum": 1.1413767468184233
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 58,
+          "minimum": 99.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 58,
+          "minimum": 97.0,
+          "median": 98.0,
+          "maximum": 98.0
+        },
+        "power_watts": {
+          "n": 58,
+          "minimum": 454.689,
+          "median": 487.868,
+          "maximum": 491.001
+        },
+        "memory_used_bytes": {
+          "n": 58,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 58,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 58,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 58,
+          "minimum": 46.0,
+          "median": 47.0,
+          "maximum": 48.0
+        },
+        "sm_clock_mhz": {
+          "n": 58,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    },
+    {
+      "group": "m2048-B",
+      "period_count": 2,
+      "sample_count": 61,
+      "sample_status_counts": {
+        "valid": 61,
+        "partial": 0,
+        "error": 0
+      },
+      "measured_period_wall_seconds": 61.93823831481859,
+      "calling_thread_cpu_seconds": 0.069269123,
+      "process_cpu_seconds": 0.17958228799999998,
+      "calling_thread_cpu_over_wall": 0.0011183579786031388,
+      "process_cpu_over_wall": 0.0028993767482895184,
+      "per_period_calling_thread_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.0010863029096206264,
+        "median": 0.0011184408369398684,
+        "maximum": 0.0011505787642591104
+      },
+      "per_period_process_cpu_over_wall": {
+        "n": 2,
+        "minimum": 0.0028283484056960745,
+        "median": 0.0028995603476550716,
+        "maximum": 0.002970772289614069
+      },
+      "first_start_delay_seconds": {
+        "n": 2,
+        "minimum": 0.9999993070960045,
+        "median": 1.0000101381447166,
+        "maximum": 1.0000209691934288
+      },
+      "last_start_to_period_end_seconds": {
+        "n": 2,
+        "minimum": 0.049060672987252474,
+        "median": 0.4691746623720974,
+        "maximum": 0.8892886517569423
+      },
+      "internal_start_gap_seconds": {
+        "n": 59,
+        "minimum": 0.4058898310177028,
+        "median": 0.9999974090605974,
+        "maximum": 1.5885013458319008
+      },
+      "internal_gaps_over_1_5_seconds": 1,
+      "periods_with_internal_gap_over_1_5_seconds": 1,
+      "periods_without_observations": 0,
+      "query_envelope_seconds": {
+        "n": 61,
+        "minimum": 6.567128002643585e-05,
+        "median": 0.00027291523292660713,
+        "maximum": 1.588438285049051
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 61,
+        "minimum": 7.81049020588398e-05,
+        "median": 0.0001748558133840561,
+        "maximum": 0.5942603559233248
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 61,
+          "minimum": 99.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 61,
+          "minimum": 92.0,
+          "median": 93.0,
+          "maximum": 94.0
+        },
+        "power_watts": {
+          "n": 61,
+          "minimum": 450.432,
+          "median": 473.54,
+          "maximum": 477.426
+        },
+        "memory_used_bytes": {
+          "n": 61,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 61,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 61,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 61,
+          "minimum": 43.0,
+          "median": 46.0,
+          "maximum": 49.0
+        },
+        "sm_clock_mhz": {
+          "n": 61,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      }
+    }
+  ],
+  "periods": [
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 0,
+      "backend": "A",
+      "wall_seconds": 29.49854921689257,
+      "period_start_monotonic_seconds": 3456530.535071577,
+      "period_end_monotonic_seconds": 3456560.033620794,
+      "period_start_unix_time_seconds": 1796184325.9710248,
+      "period_end_unix_time_seconds": 1796184355.469574,
+      "sample_count": 29,
+      "sample_status_counts": {
+        "valid": 29,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456531.534963134,
+      "last_sample_start_monotonic_seconds": 3456559.534956315,
+      "first_start_delay_seconds": 0.9998915572650731,
+      "last_start_to_period_end_seconds": 0.49866447877138853,
+      "internal_start_gap_seconds": {
+        "n": 28,
+        "minimum": 0.0001416797749698162,
+        "median": 1.0000021695159376,
+        "maximum": 2.6640466451644897
+      },
+      "internal_gaps_over_1_5_seconds": 2,
+      "query_envelope_seconds": {
+        "n": 29,
+        "minimum": 7.047923281788826e-05,
+        "median": 0.00026353495195508003,
+        "maximum": 2.663979168049991
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 29,
+        "minimum": 0.00013289786875247955,
+        "median": 0.0002468246966600418,
+        "maximum": 2.4701265217736363
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 29,
+          "minimum": 99.0,
+          "median": 99.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 29,
+          "minimum": 1.0,
+          "median": 1.0,
+          "maximum": 1.0
+        },
+        "power_watts": {
+          "n": 29,
+          "minimum": 347.633,
+          "median": 371.921,
+          "maximum": 382.021
+        },
+        "memory_used_bytes": {
+          "n": 29,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 29,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 29,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 29,
+          "minimum": 35.0,
+          "median": 39.0,
+          "maximum": 41.0
+        },
+        "sm_clock_mhz": {
+          "n": 29,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.118985,
+      "process_cpu_seconds": 0.211590322,
+      "calling_thread_cpu_over_wall": 0.004033588198699017,
+      "process_cpu_over_wall": 0.007172906045115981,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 768
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 1,
+      "backend": "B",
+      "wall_seconds": 30.249450612813234,
+      "period_start_monotonic_seconds": 3456560.523771814,
+      "period_end_monotonic_seconds": 3456590.773222427,
+      "period_start_unix_time_seconds": 1796184355.959725,
+      "period_end_unix_time_seconds": 1796184386.2091756,
+      "sample_count": 30,
+      "sample_status_counts": {
+        "valid": 30,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456561.523672389,
+      "last_sample_start_monotonic_seconds": 3456590.523654937,
+      "first_start_delay_seconds": 0.9999005747959018,
+      "last_start_to_period_end_seconds": 0.24956749007105827,
+      "internal_start_gap_seconds": {
+        "n": 29,
+        "minimum": 0.00014275917783379555,
+        "median": 0.9999968754127622,
+        "maximum": 2.297443331684917
+      },
+      "internal_gaps_over_1_5_seconds": 1,
+      "query_envelope_seconds": {
+        "n": 30,
+        "minimum": 7.488392293453217e-05,
+        "median": 0.0002602124586701393,
+        "maximum": 2.2973766457289457
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 30,
+        "minimum": 9.229825809597969e-05,
+        "median": 0.00016255653463304043,
+        "maximum": 1.2975729699246585
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 30,
+          "minimum": 99.0,
+          "median": 99.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 30,
+          "minimum": 3.0,
+          "median": 3.0,
+          "maximum": 3.0
+        },
+        "power_watts": {
+          "n": 30,
+          "minimum": 354.071,
+          "median": 372.469,
+          "maximum": 373.326
+        },
+        "memory_used_bytes": {
+          "n": 30,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 30,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 30,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 30,
+          "minimum": 40.0,
+          "median": 42.0,
+          "maximum": 42.0
+        },
+        "sm_clock_mhz": {
+          "n": 30,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.118048057,
+      "process_cpu_seconds": 0.203397235,
+      "calling_thread_cpu_over_wall": 0.0039024859826709227,
+      "process_cpu_over_wall": 0.006723997655476223,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 768
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 2,
+      "backend": "B",
+      "wall_seconds": 30.263257408048958,
+      "period_start_monotonic_seconds": 3456591.100883736,
+      "period_end_monotonic_seconds": 3456621.364141144,
+      "period_start_unix_time_seconds": 1796184386.5368369,
+      "period_end_unix_time_seconds": 1796184416.8000944,
+      "sample_count": 30,
+      "sample_status_counts": {
+        "valid": 30,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456592.1008967,
+      "last_sample_start_monotonic_seconds": 3456621.100813643,
+      "first_start_delay_seconds": 1.0000129640102386,
+      "last_start_to_period_end_seconds": 0.263327500782907,
+      "internal_start_gap_seconds": {
+        "n": 29,
+        "minimum": 0.00014190515503287315,
+        "median": 0.9999925629235804,
+        "maximum": 2.4164172508753836
+      },
+      "internal_gaps_over_1_5_seconds": 1,
+      "query_envelope_seconds": {
+        "n": 30,
+        "minimum": 7.18110240995884e-05,
+        "median": 0.0002630571834743023,
+        "maximum": 2.4163527619093657
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 30,
+        "minimum": 0.00010355329141020775,
+        "median": 0.00018720957450568676,
+        "maximum": 1.4165208041667938
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 30,
+          "minimum": 98.0,
+          "median": 99.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 30,
+          "minimum": 3.0,
+          "median": 3.0,
+          "maximum": 3.0
+        },
+        "power_watts": {
+          "n": 30,
+          "minimum": 366.442,
+          "median": 373.31100000000004,
+          "maximum": 374.179
+        },
+        "memory_used_bytes": {
+          "n": 30,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 30,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 30,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 30,
+          "minimum": 42.0,
+          "median": 43.0,
+          "maximum": 43.0
+        },
+        "sm_clock_mhz": {
+          "n": 30,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.122533041,
+      "process_cpu_seconds": 0.21649355,
+      "calling_thread_cpu_over_wall": 0.004048904562646668,
+      "process_cpu_over_wall": 0.007153676389852877,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 768
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 3,
+      "backend": "A",
+      "wall_seconds": 28.679151895921677,
+      "period_start_monotonic_seconds": 3456621.713007691,
+      "period_end_monotonic_seconds": 3456650.392159587,
+      "period_start_unix_time_seconds": 1796184417.1489604,
+      "period_end_unix_time_seconds": 1796184445.8281124,
+      "sample_count": 28,
+      "sample_status_counts": {
+        "valid": 28,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456622.712994634,
+      "last_sample_start_monotonic_seconds": 3456649.713042833,
+      "first_start_delay_seconds": 0.9999869433231652,
+      "last_start_to_period_end_seconds": 0.6791167538613081,
+      "internal_start_gap_seconds": {
+        "n": 27,
+        "minimum": 0.9999332358129323,
+        "median": 0.999997585080564,
+        "maximum": 1.0000975979492068
+      },
+      "internal_gaps_over_1_5_seconds": 0,
+      "query_envelope_seconds": {
+        "n": 28,
+        "minimum": 0.00018724706023931503,
+        "median": 0.0002626907080411911,
+        "maximum": 0.2742490819655359
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 28,
+        "minimum": 0.000141992699354887,
+        "median": 0.00017646723426878452,
+        "maximum": 0.00025505758821964264
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 28,
+          "minimum": 99.0,
+          "median": 99.0,
+          "maximum": 99.0
+        },
+        "memory_utilization_percent": {
+          "n": 28,
+          "minimum": 1.0,
+          "median": 1.0,
+          "maximum": 1.0
+        },
+        "power_watts": {
+          "n": 28,
+          "minimum": 383.952,
+          "median": 384.76300000000003,
+          "maximum": 385.874
+        },
+        "memory_used_bytes": {
+          "n": 28,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 28,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 28,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 28,
+          "minimum": 43.0,
+          "median": 44.0,
+          "maximum": 44.0
+        },
+        "sm_clock_mhz": {
+          "n": 28,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.125235121,
+      "process_cpu_seconds": 0.213130454,
+      "calling_thread_cpu_over_wall": 0.004366765148930679,
+      "process_cpu_over_wall": 0.007431546608263135,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 768
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 4,
+      "backend": "B",
+      "wall_seconds": 31.04896406084299,
+      "period_start_monotonic_seconds": 3456650.872026301,
+      "period_end_monotonic_seconds": 3456681.920990362,
+      "period_start_unix_time_seconds": 1796184446.3079793,
+      "period_end_unix_time_seconds": 1796184477.3569436,
+      "sample_count": 31,
+      "sample_status_counts": {
+        "valid": 31,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456651.87204727,
+      "last_sample_start_monotonic_seconds": 3456681.871929689,
+      "first_start_delay_seconds": 1.0000209691934288,
+      "last_start_to_period_end_seconds": 0.049060672987252474,
+      "internal_start_gap_seconds": {
+        "n": 30,
+        "minimum": 0.4058898310177028,
+        "median": 0.9999993573874235,
+        "maximum": 1.5885013458319008
+      },
+      "internal_gaps_over_1_5_seconds": 1,
+      "query_envelope_seconds": {
+        "n": 31,
+        "minimum": 6.567128002643585e-05,
+        "median": 0.00029993802309036255,
+        "maximum": 1.588438285049051
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 31,
+        "minimum": 7.81049020588398e-05,
+        "median": 0.0001772698014974594,
+        "maximum": 0.5942603559233248
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 31,
+          "minimum": 99.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 31,
+          "minimum": 92.0,
+          "median": 93.0,
+          "maximum": 94.0
+        },
+        "power_watts": {
+          "n": 31,
+          "minimum": 450.432,
+          "median": 472.155,
+          "maximum": 474.493
+        },
+        "memory_used_bytes": {
+          "n": 31,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 31,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 31,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 31,
+          "minimum": 43.0,
+          "median": 45.0,
+          "maximum": 46.0
+        },
+        "sm_clock_mhz": {
+          "n": 31,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.03372858,
+      "process_cpu_seconds": 0.087817288,
+      "calling_thread_cpu_over_wall": 0.0010863029096206264,
+      "process_cpu_over_wall": 0.0028283484056960745,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 2048
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 5,
+      "backend": "A",
+      "wall_seconds": 29.888174172956496,
+      "period_start_monotonic_seconds": 3456682.325202725,
+      "period_end_monotonic_seconds": 3456712.213376898,
+      "period_start_unix_time_seconds": 1796184477.761156,
+      "period_end_unix_time_seconds": 1796184507.6493304,
+      "sample_count": 29,
+      "sample_status_counts": {
+        "valid": 29,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456683.325147322,
+      "last_sample_start_monotonic_seconds": 3456711.325165483,
+      "first_start_delay_seconds": 0.99994459701702,
+      "last_start_to_period_end_seconds": 0.8882114146836102,
+      "internal_start_gap_seconds": {
+        "n": 28,
+        "minimum": 0.00013851001858711243,
+        "median": 0.9999988714698702,
+        "maximum": 2.1412619249895215
+      },
+      "internal_gaps_over_1_5_seconds": 1,
+      "query_envelope_seconds": {
+        "n": 29,
+        "minimum": 8.519832044839859e-05,
+        "median": 0.00026096031069755554,
+        "maximum": 2.141196550335735
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 29,
+        "minimum": 0.00011482182890176773,
+        "median": 0.00017718877643346786,
+        "maximum": 1.1413767468184233
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 29,
+          "minimum": 100.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 29,
+          "minimum": 97.0,
+          "median": 98.0,
+          "maximum": 98.0
+        },
+        "power_watts": {
+          "n": 29,
+          "minimum": 454.689,
+          "median": 487.198,
+          "maximum": 489.903
+        },
+        "memory_used_bytes": {
+          "n": 29,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 29,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 29,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 29,
+          "minimum": 46.0,
+          "median": 47.0,
+          "maximum": 48.0
+        },
+        "sm_clock_mhz": {
+          "n": 29,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.033401875,
+      "process_cpu_seconds": 0.085042154,
+      "calling_thread_cpu_over_wall": 0.001117561574912889,
+      "process_cpu_over_wall": 0.002845344566980879,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 2048
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 6,
+      "backend": "A",
+      "wall_seconds": 29.887053132988513,
+      "period_start_monotonic_seconds": 3456712.611995083,
+      "period_end_monotonic_seconds": 3456742.499048216,
+      "period_start_unix_time_seconds": 1796184508.0479484,
+      "period_end_unix_time_seconds": 1796184537.9350016,
+      "sample_count": 29,
+      "sample_status_counts": {
+        "valid": 29,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456713.61202987,
+      "last_sample_start_monotonic_seconds": 3456741.611929193,
+      "first_start_delay_seconds": 1.0000347872264683,
+      "last_start_to_period_end_seconds": 0.8871190226636827,
+      "internal_start_gap_seconds": {
+        "n": 28,
+        "minimum": 0.30370179237797856,
+        "median": 0.9999966262839735,
+        "maximum": 1.696288258768618
+      },
+      "internal_gaps_over_1_5_seconds": 1,
+      "query_envelope_seconds": {
+        "n": 29,
+        "minimum": 0.00019046617671847343,
+        "median": 0.00029039662331342697,
+        "maximum": 1.6962274690158665
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 29,
+        "minimum": 0.0001161620020866394,
+        "median": 0.00016207201406359673,
+        "maximum": 0.6964301089756191
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 29,
+          "minimum": 99.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 29,
+          "minimum": 97.0,
+          "median": 98.0,
+          "maximum": 98.0
+        },
+        "power_watts": {
+          "n": 29,
+          "minimum": 474.734,
+          "median": 488.395,
+          "maximum": 491.001
+        },
+        "memory_used_bytes": {
+          "n": 29,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 29,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 29,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 29,
+          "minimum": 47.0,
+          "median": 48.0,
+          "maximum": 48.0
+        },
+        "sm_clock_mhz": {
+          "n": 29,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.033167047,
+      "process_cpu_seconds": 0.085941642,
+      "calling_thread_cpu_over_wall": 0.0011097463123050802,
+      "process_cpu_over_wall": 0.002875547536171773,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 2048
+    },
+    {
+      "pool": 1,
+      "seed": 8301,
+      "period": 7,
+      "backend": "B",
+      "wall_seconds": 30.8892742539756,
+      "period_start_monotonic_seconds": 3456742.859455701,
+      "period_end_monotonic_seconds": 3456773.748729955,
+      "period_start_unix_time_seconds": 1796184538.2954082,
+      "period_end_unix_time_seconds": 1796184569.1846826,
+      "sample_count": 30,
+      "sample_status_counts": {
+        "valid": 30,
+        "partial": 0,
+        "error": 0
+      },
+      "first_sample_start_monotonic_seconds": 3456743.859455008,
+      "last_sample_start_monotonic_seconds": 3456772.859441303,
+      "first_start_delay_seconds": 0.9999993070960045,
+      "last_start_to_period_end_seconds": 0.8892886517569423,
+      "internal_start_gap_seconds": {
+        "n": 29,
+        "minimum": 0.9999034758657217,
+        "median": 0.9999946388415992,
+        "maximum": 1.0001239283010364
+      },
+      "internal_gaps_over_1_5_seconds": 0,
+      "query_envelope_seconds": {
+        "n": 30,
+        "minimum": 0.00023288791999220848,
+        "median": 0.0002609502989798784,
+        "maximum": 0.0002753729932010174
+      },
+      "query_envelope_missing_count": 0,
+      "query_end_before_start_count": 0,
+      "scheduled_lateness_seconds": {
+        "n": 30,
+        "minimum": 0.0001285318285226822,
+        "median": 0.0001736076083034277,
+        "maximum": 0.00025648903101682663
+      },
+      "scheduled_lateness_missing_count": 0,
+      "negative_scheduled_lateness_count": 0,
+      "query_end_after_period_end_count": 0,
+      "query_end_overrun_seconds": {
+        "n": 0,
+        "minimum": null,
+        "median": null,
+        "maximum": null
+      },
+      "maximum_query_end_overrun_seconds": 0,
+      "resource_summary": {
+        "utilization_percent": {
+          "n": 30,
+          "minimum": 100.0,
+          "median": 100.0,
+          "maximum": 100.0
+        },
+        "memory_utilization_percent": {
+          "n": 30,
+          "minimum": 93.0,
+          "median": 93.5,
+          "maximum": 94.0
+        },
+        "power_watts": {
+          "n": 30,
+          "minimum": 459.622,
+          "median": 475.5145,
+          "maximum": 477.426
+        },
+        "memory_used_bytes": {
+          "n": 30,
+          "minimum": 78835351552.0,
+          "median": 78835351552.0,
+          "maximum": 78835351552.0
+        },
+        "memory_total_bytes": {
+          "n": 30,
+          "minimum": 85520809984.0,
+          "median": 85520809984.0,
+          "maximum": 85520809984.0
+        },
+        "memory_free_bytes": {
+          "n": 30,
+          "minimum": 6685458432.0,
+          "median": 6685458432.0,
+          "maximum": 6685458432.0
+        },
+        "temperature_c": {
+          "n": 30,
+          "minimum": 48.0,
+          "median": 48.0,
+          "maximum": 49.0
+        },
+        "sm_clock_mhz": {
+          "n": 30,
+          "minimum": 1980.0,
+          "median": 1980.0,
+          "maximum": 1980.0
+        }
+      },
+      "resource_missing_count": {
+        "utilization_percent": 0,
+        "memory_utilization_percent": 0,
+        "power_watts": 0,
+        "memory_used_bytes": 0,
+        "memory_total_bytes": 0,
+        "memory_free_bytes": 0,
+        "temperature_c": 0,
+        "sm_clock_mhz": 0
+      },
+      "calling_thread_cpu_seconds": 0.035540543,
+      "process_cpu_seconds": 0.091765,
+      "calling_thread_cpu_over_wall": 0.0011505787642591104,
+      "process_cpu_over_wall": 0.002970772289614069,
+      "frozen_unit_complete_telemetry": false,
+      "rows": 2048
+    }
+  ]
+}

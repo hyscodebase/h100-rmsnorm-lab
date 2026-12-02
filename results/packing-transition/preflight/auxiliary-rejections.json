@@ -1,0 +1,22 @@
+{
+  "scope": "Local post-hoc analysis/packaging setup only; no GPU/controller/native/criterion changes",
+  "rejections": [
+    {
+      "error": "Frozen reporter source differs",
+      "reason": "Copied sensor audit still referenced the preceding reporter hash",
+      "correction": "Bind to literal published new reporter at2018c53488ff9ba831186cb5a8b64b1558d57530",
+      "old_reporter_sha256": "dd2cf41601fb18a7b35905121b28e3cfd33aa5903eea48e58149e2a4503f7fa3",
+      "new_reporter_sha256": "5000e8ec88f51c5582975e462597146cfb5eb3e13ac66a164c3ae019c74f12c7"
+    },
+    {
+      "error": "Relocated verification failed: ValueError: Export differs: REPORT.md",
+      "reason": "Added complete-parent reporter checks also require their exported top-level tables/prose",
+      "correction": "Include every top-level export of all three parent namespaces; verify unchanged bytes in fresh extraction",
+      "unverified_packaging_archive": {
+        "sha256": "347ab6bd8e7feee64d209243b47dfeaa83550513879ceb143edf15c82d876a01",
+        "bytes": 31451285,
+        "private_path": ".lab/packing-transition/unverified-packaging/packing-transition-progress-1u-missing-parent-exports.zip"
+      }
+    }
+  ]
+}
