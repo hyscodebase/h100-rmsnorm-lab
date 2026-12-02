@@ -2,6 +2,10 @@
 import base64,json,shlex,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];BASE=ROOT/'results/memory-query-policy'
+sys.path.insert(0,str(ROOT/'experiments/memory-query-policy'))
+import protocol as k
+k.require_registered(k.load_plan())
+k.verify_positive_prerequisite(k.load_plan())
 cfg=json.loads((ROOT/'experiments/memory-query-policy/reviewed-native-config.json').read_bytes())
 head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip();pin_raw=Path(cfg['local']['pipeline_pin']).read_bytes()
 payload=base64.b64encode(json.dumps(dict(config=cfg,checkout=head,pin_base64=base64.b64encode(pin_raw).decode())).encode()).decode()

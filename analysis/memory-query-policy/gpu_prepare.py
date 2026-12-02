@@ -1,7 +1,13 @@
 """Actual CPU/source/native-proof preparation for GPU pilot; no GPU execution."""
-import argparse,base64,json,shlex,subprocess
+import argparse,base64,json,shlex,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];BASE=ROOT/'results/memory-query-policy'
+sys.path.insert(0,str(ROOT/'experiments/memory-query-policy'))
+import protocol as k
+import native_proof
+k.require_registered(k.load_plan())
+k.verify_positive_prerequisite(k.load_plan())
+native_proof.check(k.load_plan(),ROOT,k.CONTROL_NAMES,published=lambda rev,name:subprocess.check_output(['git','cat-file','blob',rev+':'+name],cwd=ROOT))
 parser=argparse.ArgumentParser();parser.add_argument('--stage',choices=('pilot','timing'),default='pilot');args=parser.parse_args();stage=args.stage
 cfg=json.loads((ROOT/('experiments/memory-query-policy/reviewed-'+stage+'-config.json')).read_bytes());head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT).decode().strip()
 inputs={cfg['remote']['pipeline_pin']:base64.b64encode(Path(cfg['local']['pipeline_pin']).read_bytes()).decode()}
