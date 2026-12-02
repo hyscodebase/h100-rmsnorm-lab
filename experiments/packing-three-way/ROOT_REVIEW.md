@@ -1,0 +1,9 @@
+# Implementing-root review of the blocked prototype
+
+The Luna source draft (requested subagent model:gpt-6-luna) was reviewed by the implementing root. This is not blinded independent review or GitHub CI. The root actually reran21local CPU tests, the design check and the controller refusal:all passed in their narrow scopes, with controller2/EXECUTION_BLOCKED. The Luna receipt hashes matched before a final EOF-only formatting correction. Its original protocol bytes are archived, and ROOT_CPU_PROOF.json binds the corrected source and actual root21-test/controller rerun. No native or GPU experiment ran.
+
+Review corrected a missing global fixed-work guard, tuple-key pilot output that could not be serialized to JSON, a missing two/C++ descriptive ratio and nonfinite-ratio handling. Tests cover those corrections. The initial agent-owned receipt was written outside its worktree; only that exact file was relocated byte-for-byte with original hash/provenance retained. No user file was removed.
+
+The planned implementations share a common timed pair and a disjoint untimed reference pair, retaining four full18GiB tensors. CPU-described address ranges must be full-size, nonoverlapping and identical across treatments. Actual captured graph pointers, adapters, numerical/full2048/tail checks, source/build bindings, server preparation, pilot/timing data and a runnable controller are still absent. CPU structure does not prove those physical properties.
+
+Registration remains false, and the preceding-current-C publication/SHA are unbound while its GPU cohort runs. Flipping a flag cannot enable this prototype. Future implementation must bind the completed parent and sources, then qualify a new runtime and pilot. Denominator-specific5%components remain separate from the intentionally common whole-triplet/all-six-period full-memory gate.
