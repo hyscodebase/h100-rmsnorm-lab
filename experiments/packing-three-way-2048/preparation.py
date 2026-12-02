@@ -438,6 +438,7 @@ def prepare(plan, args, root=None):
         raise PreparationError("Unregistered prospective prototype: preparation is blocked")
     root = Path(root or Path(__file__).resolve().parents[2]).resolve()
     registration = validate_registered_shape(plan, root)
+    evidence = registration["selection_evidence"][0]
     require_source_pin_on_main(root, registration["three_way_source_pin"]["publication_revision"])
     plan_relative = "experiments/packing-three-way-2048/design.json"
     plan_bytes = _read_root_file(root, plan_relative, "three-way plan")
