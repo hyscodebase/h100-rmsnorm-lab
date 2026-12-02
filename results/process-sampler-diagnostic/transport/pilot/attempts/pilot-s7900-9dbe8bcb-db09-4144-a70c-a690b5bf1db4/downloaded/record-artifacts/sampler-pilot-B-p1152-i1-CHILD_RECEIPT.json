@@ -1,0 +1,161 @@
+{
+  "child_waited": true,
+  "events": [
+    {
+      "event": "spawned",
+      "monotonic_seconds": 3446650.353027546,
+      "pid": 3302407
+    },
+    {
+      "event": "ready",
+      "monotonic_seconds": 3446655.71953943
+    }
+  ],
+  "forced_kill": false,
+  "parent_pid": 3301883,
+  "parse_error": null,
+  "pid": 3302407,
+  "reason": "requested_stop",
+  "returncode": 0,
+  "scope": "Lifecycle/framing only; no GPU or observation-coverage eligibility follows",
+  "stream": {
+    "closed": {
+      "cpu_scope": "Loop counters exclude reader initialization; process counters include all parent threads in the thread arm. Usage-at-close covers the whole owning process and its waited children; no total sampler/energy comparison is inferred.",
+      "finished_monotonic_seconds": 3446656.237239229,
+      "kind": "closed",
+      "process_usage_at_close": {
+        "maxrss": 1182340,
+        "platform": "linux",
+        "system_seconds": 0.09822199999999999,
+        "user_seconds": 0.109556,
+        "waited_children_system_seconds": 0.048802,
+        "waited_children_user_seconds": 0.051329
+      },
+      "reason": "requested_stop",
+      "sample_count": 1,
+      "sampler_loop_process_cpu_ns": 68779391,
+      "sampler_loop_thread_cpu_ns": 68781714,
+      "scope": "Framing/lifecycle completion is not coverage eligibility",
+      "stop_payload": {
+        "payload": {
+          "period_end_monotonic_seconds": 3446656.119931211
+        },
+        "requested": true
+      }
+    },
+    "ready": {
+      "initialization_trace": [
+        {
+          "end_monotonic_seconds": 3446655.495611568,
+          "error": null,
+          "function": "nvmlInit_v2",
+          "start_monotonic_seconds": 3446650.661256646,
+          "status": 0
+        },
+        {
+          "end_monotonic_seconds": 3446655.711995943,
+          "error": null,
+          "function": "nvmlDeviceGetHandleByUUID",
+          "start_monotonic_seconds": 3446655.49592826,
+          "status": 0
+        }
+      ],
+      "kind": "ready",
+      "method": "independent_process",
+      "nvml_library_mapping": {
+        "libraries": [
+          {
+            "mapped_path": "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.144.03",
+            "pathname_file_sha256": "51d4ac8866536c6d21b1e91af63b658a4d24042cd3a686cc9283fdbcd946be65",
+            "pathname_matches_maps_identity": true,
+            "resolved_path": "/usr/lib/x86_64-linux-gnu/libnvidia-ml.so.550.144.03",
+            "size_bytes": 2082456
+          }
+        ],
+        "scope": "Observed mapped backing-file identity, not mapped memory bytes or a new eligibility criterion",
+        "status": "recorded"
+      },
+      "parent_guard": {
+        "host_lock_fd": 3,
+        "linux_parent_death_signal": 9,
+        "parent_pid": 3301883,
+        "pid": 3302407
+      },
+      "parent_pid": 3301883,
+      "pipeline_pin_sha256": "7ebfc7da66104d28b4687ccfc419794069fee1bb3532b5e6c1c7849ed888ef81",
+      "ready_monotonic_seconds": 3446655.712594557,
+      "schema_version": 1,
+      "source_sha256": "359bdbcf1a4811de5d93e556f3534a493566a61e1d3cbe7f9ba7e76c7e4d01e2",
+      "status": "initialized",
+      "worker_pid": 3302407
+    },
+    "samples": [
+      {
+        "errors": {},
+        "function_envelope_scope": "Host wrapper intervals include Python/scheduling/C call; not isolated NVML API latency",
+        "function_envelopes": [
+          {
+            "end_monotonic_seconds": 3446655.714343868,
+            "error": null,
+            "function": "nvmlDeviceGetUtilizationRates",
+            "start_monotonic_seconds": 3446655.712893431,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3446655.714850706,
+            "error": null,
+            "function": "nvmlDeviceGetMemoryInfo",
+            "start_monotonic_seconds": 3446655.714475936,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3446655.714933564,
+            "error": null,
+            "function": "nvmlDeviceGetPowerUsage",
+            "start_monotonic_seconds": 3446655.714911811,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3446655.714978608,
+            "error": null,
+            "function": "nvmlDeviceGetTemperature",
+            "start_monotonic_seconds": 3446655.714957567,
+            "status": 0
+          },
+          {
+            "end_monotonic_seconds": 3446655.715014489,
+            "error": null,
+            "function": "nvmlDeviceGetClockInfo",
+            "start_monotonic_seconds": 3446655.714998862,
+            "status": 0
+          }
+        ],
+        "function_statuses": {
+          "nvmlDeviceGetClockInfo": 0,
+          "nvmlDeviceGetMemoryInfo": 0,
+          "nvmlDeviceGetPowerUsage": 0,
+          "nvmlDeviceGetTemperature": 0,
+          "nvmlDeviceGetUtilizationRates": 0
+        },
+        "memory_free_bytes": 6639321088,
+        "memory_total_bytes": 85520809984,
+        "memory_used_bytes": 78881488896,
+        "memory_utilization_percent": 0.0,
+        "monotonic_seconds": 3446655.712782359,
+        "power_watts": 120.006,
+        "query_end_monotonic_seconds": 3446655.715034703,
+        "scheduled_monotonic_seconds": 3446655.712594557,
+        "sm_clock_mhz": 1980.0,
+        "status": "valid",
+        "temperature_c": 32.0,
+        "unix_time_seconds": 1796174451.148736,
+        "utilization_percent": 0.0
+      }
+    ],
+    "stream_complete": true,
+    "trailing_bytes_hex": ""
+  },
+  "stream_complete": true,
+  "trace_bytes": 3525,
+  "trace_sha256": "a3e66472cd3880cb1cc24bf74d7d76b0cf8ffff58290baf1807e9a1fd951c505"
+}
