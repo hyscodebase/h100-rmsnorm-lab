@@ -1,14 +1,14 @@
 # Matched full versus explicitly memory-omitting process queries
 
-State: **collecting**. Closed pilot:1/1; held-out units:6/18; admitted periods:24/72.
+State: **collecting**. Closed pilot:1/1; held-out units:8/18; admitted periods:32/72.
 
 A=initialized independent process with full scalar queries; B=initialized independent process omitting only live memory-information queries. Both GPU arms execute the identical original four-packing/reset, full2048-row exactness checks and72GiB allocation. READY/profile identity precedes measured GPU work. Native lifecycle qualification is separate from loaded coverage.
 
 | Pool | Paired seeds n/6 | Wall B/A median [min, max] | CUDA-event B/A median [min, max] | Complete telemetry n/6 |
 | ---: | ---: | ---: | ---: | ---: |
-| 1 | 2/6 | 0.9973 [0.9943, 1.0004] | 0.9973 [0.9943, 1.0004] | 0/6 |
+| 1 | 3/6 | 0.9943 [0.9942, 1.0004] | 0.9943 [0.9941, 1.0004] | 0/6 |
 | 64 | 2/6 | 1.0006 [1.0005, 1.0006] | 1.0006 [1.0006, 1.0006] | 0/6 |
-| 1152 | 2/6 | 1.0002 [1.0001, 1.0003] | 1.0002 [1.0002, 1.0003] | 0/6 |
+| 1152 | 3/6 | 1.0003 [1.0001, 1.0003] | 1.0003 [1.0002, 1.0003] | 0/6 |
 
 The table retains the earlier full-field telemetry criterion; B cannot satisfy it because used/total/free memory are explicitly null. Separate A/B common-field period counts are in primary.csv. The narrower chosen criterion requires all36 B periods to pass actual utilization/power/temperature fields/API statuses, original1.5s start/edge gaps, orderly lifecycle and no missing/backwards/query-end-overrun guard; all18 paired wall/event ratios must be>=.99 with exactness/headroom.
 
