@@ -16,8 +16,9 @@ import time
 REVISION = "b968826d9c46dd6066d109eabc6255188de91218"
 CASES = {"prefill512": (1, 512, 32), "batch512": (4, 128, 32),
          "prefill2048": (1, 2048, 32), "decode": (16, 64, 96),
-         "decode256": (256, 8, 32)}
+         "decode256": (256, 8, 32), "decode256-phase": (256, 8, 32)}
 TIMING_SEEDS = (4601, 4602, 4603)
+PHASE_SEEDS = (4701, 4702, 4703)
 TIMING_REPEATS = 8
 EPSILON = 1e-6
 ROOT = Path(__file__).resolve().parent
@@ -79,7 +80,7 @@ class NormDispatcher:
         valid = self.eligible(x, residual, weight, epsilon)
         shape = str(tuple(x.shape))
         self.call_shapes[(shape, valid)] += 1
-        if valid and self.mode == "candidate":
+        if valid and (self.mode == "candidate" or (self.mode == "prefill_only" and x.shape[0] == 2048)):
             self.candidate_calls += 1
             self.candidate(x, residual, weight)
             return None
@@ -129,9 +130,32 @@ def run_generation(torch, engine, sampler, dispatcher, inputs, mode, cutoff):
 def has_registered_calls(case, shadow):
     if shadow["checked_calls"] == 0:
         return False
-    if case == "decode256":
-        return any(x["shape"] == "(256, 4096)" and x["eligible"] for x in shadow["shape_counts"])
+    if case in {"decode256", "decode256-phase"}:
+        eligible = {x["shape"] for x in shadow["shape_counts"] if x["eligible"]}
+        return {"(256, 4096)", "(2048, 4096)"}.issubset(eligible)
     return True
+
+
+def registered_seeds(case):
+    return PHASE_SEEDS if case == "decode256-phase" else TIMING_SEEDS
+
+
+def timing_order(case, seed):
+    if case == "decode256-phase":
+        arms = ("stock", "prefill_only", "candidate")
+        index = PHASE_SEEDS.index(seed)
+        ordered = arms[index:] + arms[:index]
+        return ordered + ordered[::-1]
+    return (("candidate", "stock", "stock", "candidate") if seed % 2 == 0
+            else ("stock", "candidate", "candidate", "stock"))
+
+
+def expected_calls(shadow, mode):
+    if mode == "candidate":
+        return shadow["checked_calls"]
+    if mode == "prefill_only":
+        return sum(x["calls"] for x in shadow["shape_counts"] if x["eligible"] and x["shape"] == "(2048, 4096)")
+    return 0
 
 
 def main():
@@ -187,15 +211,17 @@ def main():
         valid = (has_registered_calls(args.case, shadow) and not any(shadow["bit_mismatches"].values())
                  and stock["output_hash"] == shadow["output_hash"])
         if valid:
-            candidate = run_generation(torch, engine, sample, dispatcher, inputs, "candidate", args.cutoff)
-            record["runs"].append(candidate)
-            valid = (candidate["candidate_calls"] == shadow["checked_calls"]
-                     and candidate["output_hash"] == stock["output_hash"])
+            modes = ("prefill_only", "candidate") if args.case == "decode256-phase" else ("candidate",)
+            for mode in modes:
+                candidate = run_generation(torch, engine, sample, dispatcher, inputs, mode, args.cutoff)
+                record["runs"].append(candidate)
+                valid &= (candidate["candidate_calls"] == expected_calls(shadow, mode)
+                          and candidate["output_hash"] == stock["output_hash"])
         record["status"] = "qualification_passed" if valid else "qualification_rejected"
     else:
         qual = json.loads(args.qualification.read_text())
         if not (qual["status"] == "qualification_passed" and qual["case"] == args.case
-                and qual["model_revision"] == REVISION and args.seed in TIMING_SEEDS
+                and qual["model_revision"] == REVISION and args.seed in registered_seeds(args.case)
                 and qual["seed"] != args.seed and qual["options"] == opts):
             raise ValueError("No matching qualification for timing")
         # Check the exact timing inputs too. This shadow pass is excluded from timing.
@@ -203,8 +229,7 @@ def main():
         record["shadow"] = shadow
         valid = has_registered_calls(args.case, shadow) and not any(shadow["bit_mismatches"].values())
         if valid:
-            modes = (("candidate", "stock", "stock", "candidate") if args.seed % 2 == 0
-                     else ("stock", "candidate", "candidate", "stock"))
+            modes = timing_order(args.case, args.seed)
             warm_inputs = prompts(count, length, args.seed + 100_000)
             for mode in dict.fromkeys(modes):
                 run_generation(torch, engine, sample, dispatcher, warm_inputs, mode, args.cutoff)
@@ -214,7 +239,7 @@ def main():
                     record["runs"].append({"period": period, "repeat": repeat, **entry})
             valid = all(run["output_hash"] == shadow["output_hash"]
                         and run["output_tokens"] == count * tokens
-                        and (run["mode"] != "candidate" or run["candidate_calls"] == shadow["checked_calls"])
+                        and run["candidate_calls"] == expected_calls(shadow, run["mode"])
                         for run in record["runs"])
         record["status"] = "measured" if valid else "timing_rejected"
         if valid:
@@ -227,6 +252,9 @@ def main():
             rates = {mode: statistics.median(p["tokens_per_s"] for p in periods if p["mode"] == mode)
                      for mode in dict.fromkeys(modes)}
             record["throughput_gain"] = rates["candidate"] / rates["stock"] - 1.0
+            if "prefill_only" in rates:
+                record["prefill_only_gain"] = rates["prefill_only"] / rates["stock"] - 1.0
+                record["decode_increment_gain"] = rates["candidate"] / rates["prefill_only"] - 1.0
     record["finished_utc"] = datetime.now(timezone.utc).isoformat()
     atomic_record(args.output, record)
     print(json.dumps({k: record[k] for k in ("status", "case", "seed")}), flush=True)

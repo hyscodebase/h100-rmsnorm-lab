@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import statistics
 
-from model_transfer import CASES, REVISION, TIMING_REPEATS, TIMING_SEEDS, digest, prompts
+from model_transfer import CASES, REVISION, TIMING_REPEATS, digest, expected_calls, prompts, registered_seeds, timing_order
 
 
 def summarize(directory):
@@ -30,18 +30,22 @@ def summarize(directory):
                         "shapes": shadow["shape_counts"]})
         if data["status"] == "measured":
             expected = count * tokens
-            if (seed not in TIMING_SEEDS or len(data["runs"]) != 4 * TIMING_REPEATS
+            if seed not in registered_seeds(case):
+                raise ValueError(f"Unexpected timing seed: {path}")
+            modes = timing_order(case, seed)
+            if (len(data["runs"]) != len(modes) * TIMING_REPEATS
+                    or tuple(p["mode"] for p in data["periods"]) != modes
                     or any(data["shadow"]["bit_mismatches"].values())
                     or not data["shadow"]["checked_calls"]):
                 raise ValueError(f"Incomplete measured record: {path}")
-            rates = {"stock": [], "candidate": []}
+            rates = {mode: [] for mode in dict.fromkeys(modes)}
             for p in data["periods"]:
                 runs = [run for run in data["runs"] if run["period"] == p["period"]]
                 if (len(runs) != TIMING_REPEATS or {run["repeat"] for run in runs} != set(range(TIMING_REPEATS))
                     or any(
                     run["mode"] != p["mode"] or run["output_tokens"] != expected
                     or run["output_hash"] != data["shadow"]["output_hash"]
-                    or run["candidate_calls"] != (data["shadow"]["checked_calls"] if p["mode"] == "candidate" else 0)
+                    or run["candidate_calls"] != expected_calls(data["shadow"], p["mode"])
                     for run in runs
                 )):
                     raise ValueError(f"Incomplete or inconsistent period: {path}")
@@ -51,11 +55,25 @@ def summarize(directory):
             gain = candidate / stock - 1
             if abs(data["throughput_gain"] - gain) > 1e-10:
                 raise ValueError(f"Throughput calculation differs: {path}")
+            medians = {mode: statistics.median(r["output_tokens"] / r["wall_s"]
+                                               for r in data["runs"] if r["mode"] == mode)
+                       for mode in rates}
             row.update({"stock_tokens_per_s": stock, "candidate_tokens_per_s": candidate,
-                        "gain_pct": 100 * gain, "timed_wall_s": sum(r["wall_s"] for r in data["runs"]),
+                        "gain_pct": 100 * gain,
+                        "median_run_sensitivity_pct": 100 * (medians["candidate"] / medians["stock"] - 1),
+                        "timed_wall_s": sum(r["wall_s"] for r in data["runs"]),
                         "generated_tokens": sum(r["output_tokens"] for r in data["runs"]),
                         "eligible_calls_per_generation": data["shadow"]["checked_calls"],
                         "stock_period_change_pct": 100 * (rates["stock"][1] / rates["stock"][0] - 1)})
+            if "prefill_only" in rates:
+                prefill = statistics.median(rates["prefill_only"])
+                prefill_gain = prefill / stock - 1
+                decode_gain = candidate / prefill - 1
+                if (abs(data["prefill_only_gain"] - prefill_gain) > 1e-10
+                        or abs(data["decode_increment_gain"] - decode_gain) > 1e-10):
+                    raise ValueError(f"Phase calculation differs: {path}")
+                row.update({"prefill_only_tokens_per_s": prefill, "prefill_only_gain_pct": 100 * prefill_gain,
+                            "decode_increment_gain_pct": 100 * decode_gain})
             for mode in rates:
                 metrics = [m for run in data["runs"] if run["mode"] == mode for m in run["request_metrics"]]
                 row[f"{mode}_request_metrics_count"] = len(metrics)
