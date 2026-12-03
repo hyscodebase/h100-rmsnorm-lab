@@ -105,10 +105,12 @@ def run_generation(torch, engine, sampler, dispatcher, inputs, mode, cutoff):
     dispatcher.mode = mode
     dispatcher.reset()
     torch.cuda.synchronize()
+    started_utc = datetime.now(timezone.utc).isoformat()
     start = time.perf_counter()
     generated = engine.generate(inputs, sampler, use_tqdm=False)
     torch.cuda.synchronize()
     elapsed = time.perf_counter() - start
+    finished_utc = datetime.now(timezone.utc).isoformat()
     outputs = [list(request.outputs[0].token_ids) for request in generated]
     if len(outputs) != len(inputs):
         raise RuntimeError("Incomplete output count")
@@ -118,7 +120,8 @@ def run_generation(torch, engine, sampler, dispatcher, inputs, mode, cutoff):
         if m and m.first_token_time and m.finished_time and m.arrival_time:
             metrics.append({"ttft_s": m.first_token_time - m.arrival_time,
                             "end_to_end_s": m.finished_time - m.arrival_time})
-    return {"mode": mode, "wall_s": elapsed, "output_tokens": sum(map(len, outputs)),
+    return {"mode": mode, "wall_s": elapsed, "started_utc": started_utc, "finished_utc": finished_utc,
+            "output_tokens": sum(map(len, outputs)),
             "tokens_per_s": sum(map(len, outputs)) / elapsed, "output_hash": digest(outputs),
             "request_metrics": metrics, **dispatcher.telemetry()}
 
