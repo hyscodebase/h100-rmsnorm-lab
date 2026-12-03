@@ -15,7 +15,8 @@ import time
 
 REVISION = "b968826d9c46dd6066d109eabc6255188de91218"
 CASES = {"prefill512": (1, 512, 32), "batch512": (4, 128, 32),
-         "prefill2048": (1, 2048, 32), "decode": (16, 64, 96)}
+         "prefill2048": (1, 2048, 32), "decode": (16, 64, 96),
+         "decode256": (256, 8, 32)}
 TIMING_SEEDS = (4601, 4602, 4603)
 TIMING_REPEATS = 8
 EPSILON = 1e-6
@@ -122,6 +123,14 @@ def run_generation(torch, engine, sampler, dispatcher, inputs, mode, cutoff):
             "request_metrics": metrics, **dispatcher.telemetry()}
 
 
+def has_registered_calls(case, shadow):
+    if shadow["checked_calls"] == 0:
+        return False
+    if case == "decode256":
+        return any(x["shape"] == "(256, 4096)" and x["eligible"] for x in shadow["shape_counts"])
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=Path, required=True)
@@ -157,7 +166,7 @@ def main():
     inputs = prompts(count, length, args.seed)
     sample = SamplingParams(temperature=0.0, max_tokens=tokens, ignore_eos=True, detokenize=False)
     opts = {"dtype": "bfloat16", "enforce_eager": True, "enable_prefix_caching": False,
-            "max_model_len": 2304, "max_num_batched_tokens": 4096, "max_num_seqs": 32,
+            "max_model_len": 2304, "max_num_batched_tokens": 4096, "max_num_seqs": max(32, count),
             "gpu_memory_utilization": 0.65, "disable_log_stats": True}
     record = {"schema": 1, "case": args.case, "seed": args.seed, "model_revision": REVISION,
               "started_utc": datetime.now(timezone.utc).isoformat(), "inputs_hash": digest(inputs),
@@ -172,7 +181,7 @@ def main():
         stock = run_generation(torch, engine, sample, dispatcher, inputs, "stock", args.cutoff)
         shadow = run_generation(torch, engine, sample, dispatcher, inputs, "shadow", args.cutoff)
         record["runs"].extend((stock, shadow))
-        valid = (shadow["checked_calls"] > 0 and not any(shadow["bit_mismatches"].values())
+        valid = (has_registered_calls(args.case, shadow) and not any(shadow["bit_mismatches"].values())
                  and stock["output_hash"] == shadow["output_hash"])
         if valid:
             candidate = run_generation(torch, engine, sample, dispatcher, inputs, "candidate", args.cutoff)
@@ -189,7 +198,7 @@ def main():
         # Check the exact timing inputs too. This shadow pass is excluded from timing.
         shadow = run_generation(torch, engine, sample, dispatcher, inputs, "shadow", args.cutoff)
         record["shadow"] = shadow
-        valid = shadow["checked_calls"] > 0 and not any(shadow["bit_mismatches"].values())
+        valid = has_registered_calls(args.case, shadow) and not any(shadow["bit_mismatches"].values())
         if valid:
             modes = (("candidate", "stock", "stock", "candidate") if args.seed % 2 == 0
                      else ("stock", "candidate", "candidate", "stock"))
