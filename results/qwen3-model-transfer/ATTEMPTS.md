@@ -1,0 +1,8 @@
+# Setup and recovery
+
+- The experiment used the released vLLM 0.10.0 wheel in an isolated Python environment on the assigned H100. It reused the existing Torch 2.7.1+cu128 environment. The exact deployed source hashes and model shard hashes are in `provenance.json`.
+- The initial readiness wait expired while pip was still installing dependencies. It did not start any model work or create a GPU checkpoint.
+- The first seed 4600 launch for `prefill512` loaded the model and encountered `RuntimeError: Failed to find C compiler. Please specify via CC environment variable.` during Triton runtime preparation. The process exited with status 1 and produced no accepted JSON or timing result.
+- The retry sourced the existing H100 lab compiler configuration and used the locally staged model files after verifying every weight shard against the pinned upstream SHA-256. This changed setup and model loading time. Setup is outside the timing windows. The successful checkpoint has the `a2` suffix.
+- Each launch uses the shared GPU lock, a per-unit timeout, a wall cutoff and a pause marker. Each completed JSON is retrieved before the next GPU job. The 2,048-token qualification closed successfully while its SSH session remained open. Its archived JSON and successful remote exit marker were recovered through a separate read, without repeating GPU work. Subsequent units used detached supervisors with per-unit lease and exit files.
+- Device CSVs span each unit from startup through exit, including setup, exactness checks and timed work. The high-batch protocols also record matched UTC windows for individual timed generations; their point samples can be attributed to those windows. Device samples supply no integrated energy measurement.

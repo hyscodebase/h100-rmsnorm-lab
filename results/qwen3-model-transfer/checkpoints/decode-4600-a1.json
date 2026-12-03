@@ -1,0 +1,303 @@
+{
+  "case": "decode",
+  "cuda": "12.8",
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_V1": "0"
+  },
+  "finished_utc": "2026-12-03T06:18:19.340481+00:00",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "inputs_hash": "a980e868a67cc1fe606ca7d471fc74abc12cb09684a0f4d31e2c7c444776896d",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "num_prompts": 16,
+  "options": {
+    "disable_log_stats": true,
+    "dtype": "bfloat16",
+    "enable_prefix_caching": false,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.65,
+    "max_model_len": 2304,
+    "max_num_batched_tokens": 4096,
+    "max_num_seqs": 32
+  },
+  "output_length": 96,
+  "prompt_length": 64,
+  "runs": [
+    {
+      "bit_mismatches": {},
+      "candidate_calls": 0,
+      "checked_calls": 0,
+      "mode": "stock",
+      "output_hash": "16d2fb756a4a353fd8e413785d33d09c3ec288b6fcbd74d265745e59ca35596e",
+      "output_tokens": 1536,
+      "request_metrics": [
+        {
+          "end_to_end_s": 1.1626055240631104,
+          "ttft_s": 0.033446311950683594
+        },
+        {
+          "end_to_end_s": 1.1623928546905518,
+          "ttft_s": 0.03320002555847168
+        },
+        {
+          "end_to_end_s": 1.1623163223266602,
+          "ttft_s": 0.033106327056884766
+        },
+        {
+          "end_to_end_s": 1.1622495651245117,
+          "ttft_s": 0.03302931785583496
+        },
+        {
+          "end_to_end_s": 1.1621918678283691,
+          "ttft_s": 0.03296089172363281
+        },
+        {
+          "end_to_end_s": 1.1621365547180176,
+          "ttft_s": 0.032895803451538086
+        },
+        {
+          "end_to_end_s": 1.1620867252349854,
+          "ttft_s": 0.03283882141113281
+        },
+        {
+          "end_to_end_s": 1.1620440483093262,
+          "ttft_s": 0.03277945518493652
+        },
+        {
+          "end_to_end_s": 1.1619913578033447,
+          "ttft_s": 0.03271889686584473
+        },
+        {
+          "end_to_end_s": 1.1619410514831543,
+          "ttft_s": 0.03265881538391113
+        },
+        {
+          "end_to_end_s": 1.1618928909301758,
+          "ttft_s": 0.03260231018066406
+        },
+        {
+          "end_to_end_s": 1.1618425846099854,
+          "ttft_s": 0.032544612884521484
+        },
+        {
+          "end_to_end_s": 1.1617884635925293,
+          "ttft_s": 0.032483577728271484
+        },
+        {
+          "end_to_end_s": 1.1617417335510254,
+          "ttft_s": 0.03242850303649902
+        },
+        {
+          "end_to_end_s": 1.1616911888122559,
+          "ttft_s": 0.03236961364746094
+        },
+        {
+          "end_to_end_s": 1.1616439819335938,
+          "ttft_s": 0.03231525421142578
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(1024, 4096)"
+        },
+        {
+          "calls": 6840,
+          "eligible": false,
+          "shape": "(16, 4096)"
+        }
+      ],
+      "tokens_per_s": 1320.6337752065424,
+      "wall_s": 1.1630779318511486
+    },
+    {
+      "bit_mismatches": {
+        "activation": 0,
+        "residual": 0
+      },
+      "candidate_calls": 0,
+      "checked_calls": 72,
+      "mode": "shadow",
+      "output_hash": "16d2fb756a4a353fd8e413785d33d09c3ec288b6fcbd74d265745e59ca35596e",
+      "output_tokens": 1536,
+      "request_metrics": [
+        {
+          "end_to_end_s": 1.456627607345581,
+          "ttft_s": 0.35445690155029297
+        },
+        {
+          "end_to_end_s": 1.4565105438232422,
+          "ttft_s": 0.35431432723999023
+        },
+        {
+          "end_to_end_s": 1.4564483165740967,
+          "ttft_s": 0.35424089431762695
+        },
+        {
+          "end_to_end_s": 1.456392765045166,
+          "ttft_s": 0.35417652130126953
+        },
+        {
+          "end_to_end_s": 1.4563391208648682,
+          "ttft_s": 0.35411524772644043
+        },
+        {
+          "end_to_end_s": 1.4562866687774658,
+          "ttft_s": 0.35405516624450684
+        },
+        {
+          "end_to_end_s": 1.4561691284179688,
+          "ttft_s": 0.3539309501647949
+        },
+        {
+          "end_to_end_s": 1.4561147689819336,
+          "ttft_s": 0.3538689613342285
+        },
+        {
+          "end_to_end_s": 1.4560632705688477,
+          "ttft_s": 0.3538093566894531
+        },
+        {
+          "end_to_end_s": 1.4560132026672363,
+          "ttft_s": 0.35375118255615234
+        },
+        {
+          "end_to_end_s": 1.4559645652770996,
+          "ttft_s": 0.35369420051574707
+        },
+        {
+          "end_to_end_s": 1.4559104442596436,
+          "ttft_s": 0.35363292694091797
+        },
+        {
+          "end_to_end_s": 1.455859899520874,
+          "ttft_s": 0.3535757064819336
+        },
+        {
+          "end_to_end_s": 1.455812931060791,
+          "ttft_s": 0.35352158546447754
+        },
+        {
+          "end_to_end_s": 1.4557652473449707,
+          "ttft_s": 0.3534667491912842
+        },
+        {
+          "end_to_end_s": 1.4557175636291504,
+          "ttft_s": 0.3534121513366699
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(1024, 4096)"
+        },
+        {
+          "calls": 6840,
+          "eligible": false,
+          "shape": "(16, 4096)"
+        }
+      ],
+      "tokens_per_s": 1054.2898798835072,
+      "wall_s": 1.4569048127159476
+    },
+    {
+      "bit_mismatches": {},
+      "candidate_calls": 72,
+      "checked_calls": 0,
+      "mode": "candidate",
+      "output_hash": "16d2fb756a4a353fd8e413785d33d09c3ec288b6fcbd74d265745e59ca35596e",
+      "output_tokens": 1536,
+      "request_metrics": [
+        {
+          "end_to_end_s": 1.1302015781402588,
+          "ttft_s": 0.026845216751098633
+        },
+        {
+          "end_to_end_s": 1.130091667175293,
+          "ttft_s": 0.026704788208007812
+        },
+        {
+          "end_to_end_s": 1.1300268173217773,
+          "ttft_s": 0.026629209518432617
+        },
+        {
+          "end_to_end_s": 1.1299679279327393,
+          "ttft_s": 0.02656245231628418
+        },
+        {
+          "end_to_end_s": 1.1299142837524414,
+          "ttft_s": 0.026500463485717773
+        },
+        {
+          "end_to_end_s": 1.1298625469207764,
+          "ttft_s": 0.026440858840942383
+        },
+        {
+          "end_to_end_s": 1.1297404766082764,
+          "ttft_s": 0.026311635971069336
+        },
+        {
+          "end_to_end_s": 1.1296875476837158,
+          "ttft_s": 0.026250600814819336
+        },
+        {
+          "end_to_end_s": 1.1296372413635254,
+          "ttft_s": 0.026192665100097656
+        },
+        {
+          "end_to_end_s": 1.1295890808105469,
+          "ttft_s": 0.026136159896850586
+        },
+        {
+          "end_to_end_s": 1.129542350769043,
+          "ttft_s": 0.026082515716552734
+        },
+        {
+          "end_to_end_s": 1.1294951438903809,
+          "ttft_s": 0.026027202606201172
+        },
+        {
+          "end_to_end_s": 1.1294469833374023,
+          "ttft_s": 0.025972366333007812
+        },
+        {
+          "end_to_end_s": 1.129401683807373,
+          "ttft_s": 0.025919437408447266
+        },
+        {
+          "end_to_end_s": 1.1293532848358154,
+          "ttft_s": 0.0258636474609375
+        },
+        {
+          "end_to_end_s": 1.1293060779571533,
+          "ttft_s": 0.025809764862060547
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(1024, 4096)"
+        },
+        {
+          "calls": 6840,
+          "eligible": false,
+          "shape": "(16, 4096)"
+        }
+      ],
+      "tokens_per_s": 1358.6995150219402,
+      "wall_s": 1.1304927859455347
+    }
+  ],
+  "schema": 1,
+  "seed": 4600,
+  "started_utc": "2026-12-03T06:17:58.527247+00:00",
+  "status": "qualification_passed",
+  "torch": "2.7.1+cu128",
+  "vllm": "0.10.0"
+}

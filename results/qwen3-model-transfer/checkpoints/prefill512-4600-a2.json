@@ -1,0 +1,123 @@
+{
+  "case": "prefill512",
+  "cuda": "12.8",
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_V1": "0"
+  },
+  "finished_utc": "2026-12-03T06:06:06.318577+00:00",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "inputs_hash": "fb73080d6eecd810f7e56c370fa8992b51312cb203b25b6227f363b11429be5f",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "num_prompts": 1,
+  "options": {
+    "disable_log_stats": true,
+    "dtype": "bfloat16",
+    "enable_prefix_caching": false,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.65,
+    "max_model_len": 2304,
+    "max_num_batched_tokens": 4096,
+    "max_num_seqs": 32
+  },
+  "output_length": 32,
+  "prompt_length": 512,
+  "runs": [
+    {
+      "bit_mismatches": {},
+      "candidate_calls": 0,
+      "checked_calls": 0,
+      "mode": "stock",
+      "output_hash": "197a2fe74f01ce63b40b0fd4d2987152dd659b7e1a39a62a96a2e7d9dea88b16",
+      "output_tokens": 32,
+      "request_metrics": [
+        {
+          "end_to_end_s": 0.38477301597595215,
+          "ttft_s": 0.026327848434448242
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 2232,
+          "eligible": false,
+          "shape": "(1, 4096)"
+        },
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(512, 4096)"
+        }
+      ],
+      "tokens_per_s": 83.05918274476915,
+      "wall_s": 0.3852674555964768
+    },
+    {
+      "bit_mismatches": {
+        "activation": 0,
+        "residual": 0
+      },
+      "candidate_calls": 0,
+      "checked_calls": 72,
+      "mode": "shadow",
+      "output_hash": "197a2fe74f01ce63b40b0fd4d2987152dd659b7e1a39a62a96a2e7d9dea88b16",
+      "output_tokens": 32,
+      "request_metrics": [
+        {
+          "end_to_end_s": 2.0757932662963867,
+          "ttft_s": 1.7286596298217773
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 2232,
+          "eligible": false,
+          "shape": "(1, 4096)"
+        },
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(512, 4096)"
+        }
+      ],
+      "tokens_per_s": 15.414542441567564,
+      "wall_s": 2.075961717404425
+    },
+    {
+      "bit_mismatches": {},
+      "candidate_calls": 72,
+      "checked_calls": 0,
+      "mode": "candidate",
+      "output_hash": "197a2fe74f01ce63b40b0fd4d2987152dd659b7e1a39a62a96a2e7d9dea88b16",
+      "output_tokens": 32,
+      "request_metrics": [
+        {
+          "end_to_end_s": 0.35881710052490234,
+          "ttft_s": 0.015273094177246094
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 2232,
+          "eligible": false,
+          "shape": "(1, 4096)"
+        },
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(512, 4096)"
+        }
+      ],
+      "tokens_per_s": 89.13431857934722,
+      "wall_s": 0.35900874668732285
+    }
+  ],
+  "schema": 1,
+  "seed": 4600,
+  "started_utc": "2026-12-03T06:05:39.770964+00:00",
+  "status": "qualification_passed",
+  "torch": "2.7.1+cu128",
+  "vllm": "0.10.0"
+}
