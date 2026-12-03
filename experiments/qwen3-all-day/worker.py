@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import random
-import statistics
 import sys
 import time
 
@@ -29,6 +28,7 @@ class ScopedDispatch(NormDispatcher):
         self.batch = batch
         self.target = target
         self.capture_rows = Counter()
+        self.audit_capture = False
 
     def eligible(self, x, residual, weight, eps):
         if not super().eligible(x, residual, weight, eps):
@@ -40,7 +40,7 @@ class ScopedDispatch(NormDispatcher):
         return True
 
     def __call__(self, x, residual, weight, epsilon):
-        if self.mode == 'candidate' and self.eligible(x, residual, weight, epsilon):
+        if self.audit_capture and self.eligible(x, residual, weight, epsilon):
             if self.torch.cuda.is_current_stream_capturing():
                 self.capture_rows[x.shape[0]] += 1
         return super().__call__(x, residual, weight, epsilon)
@@ -156,6 +156,7 @@ def main():
     if args.arm == 'candidate':
         dispatcher.mode = 'candidate'
         if spec['lane'] == 'graph' and spec['target'] == 'decode':
+            dispatcher.audit_capture = True
             x = torch.zeros((n, 4096), dtype=torch.bfloat16, device='cuda')
             residual = torch.zeros_like(x)
             weight = torch.ones((4096,), dtype=torch.bfloat16, device='cuda')
@@ -164,6 +165,7 @@ def main():
             del x, residual, weight
     started = utc()
     engine = LLM(model=str(args.model), **opts)
+    dispatcher.audit_capture = False
     captured = dict(dispatcher.capture_rows)
     record = {'schema': 1, 'model_revision': REVISION, 'spec': spec, 'input_hash': digest(inputs),
               'prompt_lengths': [len(x['prompt_token_ids']) for x in inputs], 'seed': args.seed,
