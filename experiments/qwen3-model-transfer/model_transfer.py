@@ -140,8 +140,8 @@ def main():
     setup = {"VLLM_USE_V1": "0", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
              "VLLM_NO_USAGE_STATS": "1", "TOKENIZERS_PARALLELISM": "false"}
     os.environ.update(setup)
-    sys.path.insert(0, str(ROOT))
     sys.path.insert(0, str(ROOT.parent / "rmsnorm-residual" / "vllm"))
+    sys.path.insert(0, str(ROOT.parent / "current-vllm-qualification"))
     from gpu_lock import acquire
     lock = acquire()
     lock.retain_until_process_exit()
