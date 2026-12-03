@@ -17,6 +17,7 @@ REVISION = "b968826d9c46dd6066d109eabc6255188de91218"
 CASES = {"prefill512": (1, 512, 32), "batch512": (4, 128, 32),
          "prefill2048": (1, 2048, 32), "decode": (16, 64, 96)}
 TIMING_SEEDS = (4601, 4602, 4603)
+TIMING_REPEATS = 8
 EPSILON = 1e-6
 ROOT = Path(__file__).resolve().parent
 
@@ -195,19 +196,25 @@ def main():
             warm_inputs = prompts(count, length, args.seed + 100_000)
             for mode in dict.fromkeys(modes):
                 run_generation(torch, engine, sample, dispatcher, warm_inputs, mode, args.cutoff)
-            for mode in modes:
-                record["runs"].append(run_generation(
-                    torch, engine, sample, dispatcher, inputs, mode, args.cutoff))
+            for period, mode in enumerate(modes):
+                for repeat in range(TIMING_REPEATS):
+                    entry = run_generation(torch, engine, sample, dispatcher, inputs, mode, args.cutoff)
+                    record["runs"].append({"period": period, "repeat": repeat, **entry})
             valid = all(run["output_hash"] == shadow["output_hash"]
                         and run["output_tokens"] == count * tokens
                         and (run["mode"] != "candidate" or run["candidate_calls"] == shadow["checked_calls"])
                         for run in record["runs"])
         record["status"] = "measured" if valid else "timing_rejected"
         if valid:
-            record["throughput_gain"] = (statistics.median(run["tokens_per_s"] for run in record["runs"]
-                                         if run["mode"] == "candidate") /
-                                         statistics.median(run["tokens_per_s"] for run in record["runs"]
-                                         if run["mode"] == "stock") - 1.0)
+            periods = []
+            for period, mode in enumerate(modes):
+                runs = [run for run in record["runs"] if run["period"] == period]
+                rate = sum(r["output_tokens"] for r in runs) / sum(r["wall_s"] for r in runs)
+                periods.append({"mode": mode, "period": period, "tokens_per_s": rate})
+            record["periods"] = periods
+            rates = {mode: statistics.median(p["tokens_per_s"] for p in periods if p["mode"] == mode)
+                     for mode in dict.fromkeys(modes)}
+            record["throughput_gain"] = rates["candidate"] / rates["stock"] - 1.0
     record["finished_utc"] = datetime.now(timezone.utc).isoformat()
     atomic_record(args.output, record)
     print(json.dumps({k: record[k] for k in ("status", "case", "seed")}), flush=True)
