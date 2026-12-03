@@ -15,7 +15,7 @@ import subprocess
 import tarfile
 import time
 
-from schedule import schedule
+from schedule import continuation_schedule, schedule
 
 HERE = Path(__file__).resolve().parent
 
@@ -53,8 +53,9 @@ def stop_process(process):
 
 
 @contextmanager
-def sensor(path, errors):
-    command = ['nvidia-smi', '--query-gpu=timestamp,name,memory.total,memory.used,utilization.gpu,utilization.memory,power.draw,temperature.gpu,clocks.sm,clocks.mem', '--format=csv', '-l', '2']
+def sensor(path, errors, gpu_uuid=None):
+    device = ['-i', gpu_uuid] if gpu_uuid else []
+    command = ['nvidia-smi', *device, '--query-gpu=timestamp,name,memory.total,memory.used,utilization.gpu,utilization.memory,power.draw,temperature.gpu,clocks.sm,clocks.mem', '--format=csv', '-l', '2']
     with path.open('w') as log, errors.open('w') as err:
         process = subprocess.Popen(command, stdout=log, stderr=err, stdin=subprocess.DEVNULL,
                                    start_new_session=True)
@@ -97,7 +98,7 @@ def run_arm(args, spec, seed, arm, index, dest, schedule_hash):
     if log_path.exists():
         raise RuntimeError('previous attempt has no closed result')
     runtime = args.modern if spec['lane'] == 'modern' else args.runtime
-    within = min(args.cutoff, time.time() + 9 * 60)
+    within = min(args.cutoff - 12, time.time() + 9 * 60)
     hard_limit = max(1, int(within - time.time()))
     cmd = ['timeout', '-k', '8s', f'{hard_limit}s', str(runtime), str(HERE / 'worker.py'),
            '--spec', json.dumps(spec, sort_keys=True),
@@ -106,10 +107,14 @@ def run_arm(args, spec, seed, arm, index, dest, schedule_hash):
            '--schedule-hash', schedule_hash, '--source-id', args.source]
     write(dest / f'{index:02d}-start.json', {'time_utc': now(), 'arm': arm, 'case': spec['name'], 'seed': seed})
     process = None
-    with log_path.open('w') as log, sensor(stem.with_suffix('.csv'), stem.with_suffix('.sensor.stderr')):
+    env = os.environ.copy()
+    if args.expected_gpu:
+        env['CUDA_VISIBLE_DEVICES'] = args.expected_gpu
+    with log_path.open('w') as log, sensor(stem.with_suffix('.csv'), stem.with_suffix('.sensor.stderr'),
+                                           args.expected_gpu):
         try:
             process = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                                       start_new_session=True)
+                                       start_new_session=True, env=env)
             while process.poll() is None:
                 if args.stop.exists() or time.time() >= within:
                     stop_process(process)
@@ -166,9 +171,62 @@ def one(args, row, dest, schedule_hash):
 def archive(root):
     tmp = root / 'final-evidence.tar.gz.partial'
     with tarfile.open(tmp, 'w:gz', compresslevel=3) as tar:
-        for name in ('status.json', 'summary.json', 'registration.json', 'units'):
-            tar.add(root / name, arcname=name)
+        for name in ('status.json', 'summary.json', 'registration.json', 'handoff.json', 'units'):
+            if (root / name).exists():
+                tar.add(root / name, arcname=name)
     tmp.replace(root / 'final-evidence.tar.gz')
+
+
+def assigned_gpu_is_idle(gpu_uuid):
+    gpu = subprocess.run(['nvidia-smi', '-i', gpu_uuid, '--query-gpu=name,uuid',
+                          '--format=csv,noheader'], capture_output=True, text=True, timeout=8, check=True)
+    name, actual_uuid = map(str.strip, gpu.stdout.strip().split(','))
+    if 'H100' not in name or actual_uuid != gpu_uuid:
+        raise RuntimeError('original H100 assignment is unavailable')
+    jobs = subprocess.run(['nvidia-smi', '-i', gpu_uuid, '--query-compute-apps=pid',
+                           '--format=csv,noheader'], capture_output=True, text=True, timeout=8, check=True)
+    return not jobs.stdout.strip()
+
+
+def wait_for_handoff(args):
+    predecessor = args.after
+    registered = predecessor / 'registration.json'
+    prior_registration = json.loads(registered.read_text())
+    if prior_registration['work'] != schedule():
+        raise RuntimeError('original schedule changed')
+    for name in ('worker.py', 'schedule.py'):
+        if not (HERE / name).is_file():
+            raise RuntimeError(f'continuation source missing: {name}')
+    if sha(HERE / 'worker.py') != prior_registration['files']['worker.py']:
+        raise RuntimeError('worker bytes differ from the original run')
+    write(args.root / 'status.json', {'state': 'armed', 'utc': now(),
+                                      'predecessor_cutoff_utc': prior_registration['cutoff_utc'],
+                                      'cutoff_utc': args.cutoff_text})
+    prior_lock = (predecessor / 'coordinator.lock').open('r+')
+    while time.time() < args.cutoff - 45:
+        if args.stop.exists() or (predecessor / 'paused').exists():
+            return 'predecessor_or_continuation_paused', None
+        status = json.loads((predecessor / 'status.json').read_text())
+        if status['state'] == 'paused':
+            return 'predecessor_paused', None
+        try:
+            fcntl.flock(prior_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            time.sleep(12)
+            continue
+        try:
+            idle = assigned_gpu_is_idle(args.expected_gpu)
+        except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
+            return 'original_gpu_unavailable', None
+        if not idle:
+            fcntl.flock(prior_lock, fcntl.LOCK_UN)
+            time.sleep(12)
+            continue
+        write(args.root / 'handoff.json', {'utc': now(), 'predecessor_state': status['state'],
+                                           'predecessor_registration_sha256': sha(registered),
+                                           'device_binding_sha256': hashlib.sha256(args.expected_gpu.encode()).hexdigest()})
+        return 'ready', prior_lock
+    return 'deadline_before_handoff', None
 
 
 def main():
@@ -177,7 +235,11 @@ def main():
         cli.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
     cli.add_argument('--cutoff', type=float, required=True)
     cli.add_argument('--source', required=True)
+    cli.add_argument('--after', type=Path)
+    cli.add_argument('--expected-gpu')
     args = cli.parse_args()
+    if bool(args.after) != bool(args.expected_gpu):
+        cli.error('--after and --expected-gpu must be supplied together')
     args.cutoff_text = datetime.fromtimestamp(args.cutoff, timezone.utc).isoformat()
     args.root.mkdir(exist_ok=True, parents=True)
     (args.root / 'units').mkdir(exist_ok=True)
@@ -185,8 +247,13 @@ def main():
     lock = (args.root / 'coordinator.lock').open('a+')
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     rows = schedule()
+    if args.after:
+        rows += continuation_schedule()
     registration = {'source': args.source, 'cutoff_utc': args.cutoff_text, 'work': rows,
                     'files': {path.name: sha(path) for path in sorted(HERE.glob('*.py'))}}
+    if args.after:
+        registration['continuation'] = {'registration_sha256': sha(args.after / 'registration.json'),
+                                         'device_binding_sha256': hashlib.sha256(args.expected_gpu.encode()).hexdigest()}
     registered = args.root / 'registration.json'
     if registered.exists():
         if json.loads(registered.read_text()) != registration:
@@ -194,17 +261,26 @@ def main():
     else:
         write(registered, registration)
     registration_hash = sha(registered)
-    disabled = {row['case'] for row in read_status(args.root) if row['status'] in
-                ('worker_failure', 'numerical_rejection', 'cross_process_output_rejection', 'timing_rejection')}
     started = time.monotonic()
     state = 'schedule_exhausted'
     try:
+        prior = []
+        if args.after:
+            state, prior_lock = wait_for_handoff(args)
+            if state != 'ready':
+                return
+            prior = read_status(args.after)
+        state = 'schedule_exhausted'
+        previously_closed = {(row['case'], row['seed']) for row in prior
+                             if row['status'] != 'partial_at_boundary'}
+        disabled = {row['case'] for row in prior + read_status(args.root) if row['status'] in
+                    ('worker_failure', 'numerical_rejection', 'cross_process_output_rejection', 'timing_rejection')}
         for row in rows:
             if args.stop.exists() or time.time() >= args.cutoff - 45:
                 state = 'paused' if args.stop.exists() else 'deadline'
                 break
             spec, seed = row['spec'], row['seed']
-            if spec['name'] in disabled:
+            if spec['name'] in disabled or (spec['name'], seed) in previously_closed:
                 continue
             dest = args.root / 'units' / f'{spec["name"]}-s{seed}'
             if (dest / 'receipt.json').exists():

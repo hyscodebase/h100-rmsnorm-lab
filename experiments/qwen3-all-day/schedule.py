@@ -49,3 +49,14 @@ def schedule():
                 continue
             units.append(dict(seed=5100 + round_no, spec=spec))
     return units
+
+
+def continuation_schedule():
+    """Extra independent seeds, reached only after all original pending units."""
+    ring = PRIMARY + [x for x in EXTENDED if not x['name'].endswith('control')]
+    units = []
+    for round_no in range(14, 36):
+        shift = round_no % len(ring)
+        for spec in ring[shift:] + ring[:shift]:
+            units.append(dict(seed=5100 + round_no, spec=spec))
+    return units

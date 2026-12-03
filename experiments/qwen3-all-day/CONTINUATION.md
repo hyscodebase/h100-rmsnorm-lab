@@ -1,0 +1,7 @@
+# December 4 morning continuation
+
+The existing campaign keeps its December 3, 23:52 KST cutoff. Its continuation is registered independently and starts after the original coordinator releases its lock and the original H100 has no compute processes. A pause marker on either campaign prevents the handoff. No assignment is requested from another machine. The continuing workers can see only the bound H100. If that assignment is unavailable, the continuation records the outcome and exits.
+
+Run unfinished units from the original frozen order first. Skip every complete case/seed receipt, including numerical or other terminal rejections, and keep previously rejected cases disabled. If the previous clock boundary interrupted a unit, preserve its partial evidence in the original archive and rerun that unit from the beginning. Original results and the continuation receive separate rollups and archives. Both use the same pinned worker bytes. If the remaining original work is exhausted, the follow-up schedule adds independently seeded repetitions of the registered workload cases.
+
+The final cutoff is **December 4, 2026, 11:59 KST (02:59 UTC)**. Leave a termination window before that deadline for an in-flight GPU process and do not start a new arm in the final 30 seconds. The archive may be written after the GPU cutoff. Both campaign records preserve the cutoff and a digest of the handoff registration. Provider lease expiry remains outside the coordinator's control.
