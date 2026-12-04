@@ -1,0 +1,159 @@
+{
+  "case": "batch512",
+  "cuda": "12.8",
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_V1": "0"
+  },
+  "finished_utc": "2026-12-03T06:10:27.074935+00:00",
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "inputs_hash": "44cec954d426071ee32368138955a224cca3a7883fc62674c2d2d556d0882dba",
+  "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "num_prompts": 4,
+  "options": {
+    "disable_log_stats": true,
+    "dtype": "bfloat16",
+    "enable_prefix_caching": false,
+    "enforce_eager": true,
+    "gpu_memory_utilization": 0.65,
+    "max_model_len": 2304,
+    "max_num_batched_tokens": 4096,
+    "max_num_seqs": 32
+  },
+  "output_length": 32,
+  "prompt_length": 128,
+  "runs": [
+    {
+      "bit_mismatches": {},
+      "candidate_calls": 0,
+      "checked_calls": 0,
+      "mode": "stock",
+      "output_hash": "8ebd6c207d220a9e240f14cec1494664fe443c5a83d23da2945b4ce1bf0554f7",
+      "output_tokens": 128,
+      "request_metrics": [
+        {
+          "end_to_end_s": 0.4821774959564209,
+          "ttft_s": 0.02672719955444336
+        },
+        {
+          "end_to_end_s": 0.48179054260253906,
+          "ttft_s": 0.026296138763427734
+        },
+        {
+          "end_to_end_s": 0.48169875144958496,
+          "ttft_s": 0.026189804077148438
+        },
+        {
+          "end_to_end_s": 0.48161911964416504,
+          "ttft_s": 0.026100635528564453
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 2232,
+          "eligible": false,
+          "shape": "(4, 4096)"
+        },
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(512, 4096)"
+        }
+      ],
+      "tokens_per_s": 265.1468630208089,
+      "wall_s": 0.4827513271011412
+    },
+    {
+      "bit_mismatches": {
+        "activation": 0,
+        "residual": 0
+      },
+      "candidate_calls": 0,
+      "checked_calls": 72,
+      "mode": "shadow",
+      "output_hash": "8ebd6c207d220a9e240f14cec1494664fe443c5a83d23da2945b4ce1bf0554f7",
+      "output_tokens": 128,
+      "request_metrics": [
+        {
+          "end_to_end_s": 0.7055416107177734,
+          "ttft_s": 0.35297203063964844
+        },
+        {
+          "end_to_end_s": 0.7053658962249756,
+          "ttft_s": 0.3527710437774658
+        },
+        {
+          "end_to_end_s": 0.7052905559539795,
+          "ttft_s": 0.35268497467041016
+        },
+        {
+          "end_to_end_s": 0.7052240371704102,
+          "ttft_s": 0.35260963439941406
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 2232,
+          "eligible": false,
+          "shape": "(4, 4096)"
+        },
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(512, 4096)"
+        }
+      ],
+      "tokens_per_s": 181.3720815108414,
+      "wall_s": 0.7057315488345921
+    },
+    {
+      "bit_mismatches": {},
+      "candidate_calls": 72,
+      "checked_calls": 0,
+      "mode": "candidate",
+      "output_hash": "8ebd6c207d220a9e240f14cec1494664fe443c5a83d23da2945b4ce1bf0554f7",
+      "output_tokens": 128,
+      "request_metrics": [
+        {
+          "end_to_end_s": 0.36835336685180664,
+          "ttft_s": 0.01549839973449707
+        },
+        {
+          "end_to_end_s": 0.36822509765625,
+          "ttft_s": 0.01534581184387207
+        },
+        {
+          "end_to_end_s": 0.36815476417541504,
+          "ttft_s": 0.01526498794555664
+        },
+        {
+          "end_to_end_s": 0.3680908679962158,
+          "ttft_s": 0.015191078186035156
+        }
+      ],
+      "shape_counts": [
+        {
+          "calls": 2232,
+          "eligible": false,
+          "shape": "(4, 4096)"
+        },
+        {
+          "calls": 72,
+          "eligible": true,
+          "shape": "(512, 4096)"
+        }
+      ],
+      "tokens_per_s": 347.33980202114867,
+      "wall_s": 0.3685152097605169
+    }
+  ],
+  "schema": 1,
+  "seed": 4600,
+  "started_utc": "2026-12-03T06:10:02.311129+00:00",
+  "status": "qualification_passed",
+  "torch": "2.7.1+cu128",
+  "vllm": "0.10.0"
+}
