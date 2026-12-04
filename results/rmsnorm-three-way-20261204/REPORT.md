@@ -1,5 +1,12 @@
-# H100 native and wrapped vLLM RMSNorm comparison
+# Native and routed fused residual RMSNorm in vLLM 0.34.0
 
-Interim checkpoint. The server deadline is 2026-12-04 15:00 UTC. The current table contains 37 completed three-arm comparisons. Each record pairs one model, mode and seed across all three providers. Within a triple the input and complete ordered output hashes match. The runner and auditor validated eight synchronized batch generations per arm.
+All 48 preregistered model × mode × seed comparisons have completed on the assigned H100. The three paths agreed on all timed output tokens in each comparison. The server continues into the time-limited extension. [Study protocol](../../experiments/qwen3-modern/THREE_WAY.md) · [Worker digests and observations](triples.csv)
 
-The first twelve seeds, 9600–9611, form the registered primary cohort. A seed measured on both models and in both modes yields four triples. The final report will include the primary and time-limited extension separately. See the [protocol](../../experiments/qwen3-modern/THREE_WAY.md) and the [per-seed observations](triples.csv).
+| Model | Execution mode | Wrapped C versus original C | Triton versus original C |
+|---|---|---:|---:|
+| Qwen3-8B | eager | -3.14% [-4.08, -2.35] | -6.50% [-6.79, -5.05] |
+| Qwen3-8B | graph | -0.37% [-2.64, +0.43] | +0.05% [-1.00, +2.88] |
+| Mistral-7B | eager | -3.15% [-3.36, -2.41] | -5.68% [-6.33, -4.26] |
+| Mistral-7B | graph | +0.10% [-0.94, +0.32] | +0.18% [-0.11, +0.77] |
+
+Each entry is the median of 12 within-seed throughput changes, followed by the third and tenth ordered changes. These pointwise median intervals have 96.14% nominal coverage under independent continuous sampling.
