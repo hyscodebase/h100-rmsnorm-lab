@@ -11,7 +11,7 @@ import sys
 import time
 
 
-def process_groups(worker, state):
+def process_groups(worker_paths, state):
     groups, workers = set(), set()
     for stat_path in Path("/proc").glob("[0-9]*/stat"):
         try:
@@ -26,7 +26,7 @@ def process_groups(worker, state):
             if pid != group:
                 continue
             argv = os.fsdecode(stat_path.with_name("cmdline").read_bytes()).split("\0")
-            if str(worker) in argv and "--result" in argv:
+            if worker_paths.intersection(argv) and "--result" in argv:
                 result = Path(argv[argv.index("--result") + 1])
                 if result.is_relative_to(state / "units"):
                     workers.add(group)
@@ -61,12 +61,15 @@ def write(path, data):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", type=Path, required=True)
-    parser.add_argument("--worker", type=Path, required=True)
+    parser.add_argument("--worker", type=Path, required=True, action="append",
+                        help="Worker executable script to guard. Repeat for each worker type.")
+    parser.add_argument("--stay-armed", action="store_true",
+                        help="Keep guarding this state directory through coordinator restarts.")
     parser.add_argument("--gpu", required=True)
     parser.add_argument("--cutoff", type=float, required=True)
     args = parser.parse_args()
     state = args.state.resolve(strict=True)
-    worker = args.worker.resolve(strict=True)
+    worker_paths = {str(path.resolve(strict=True)) for path in args.worker}
     receipt = state / "cutoff-guard.json"
     write(receipt, {"state": "armed", "cutoff": datetime.fromtimestamp(args.cutoff, timezone.utc).isoformat()})
     known = set()
@@ -75,16 +78,16 @@ def main():
             status = json.loads((state / "status.json").read_text())["state"]
         except FileNotFoundError:
             status = "waiting_for_previous_gpu_work"
-        if status not in ("running", "waiting_for_previous_gpu_work"):
+        if not args.stay_armed and status not in ("running", "waiting_for_previous_gpu_work"):
             write(receipt, {"state": "campaign_closed_before_cutoff", "campaign_state": status,
                             "gpu": gpu_sample(args.gpu)})
             return
         remaining = args.cutoff - time.time()
         if remaining <= 90:
-            groups, workers = process_groups(worker, state)
+            groups, workers = process_groups(worker_paths, state)
             known = (known & groups) | workers
         time.sleep(min(1 if remaining <= 90 else 30, max(0, remaining - 2)))
-    groups, workers = process_groups(worker, state)
+    groups, workers = process_groups(worker_paths, state)
     killed = []
     for group in sorted((known & groups) | workers):
         try:
