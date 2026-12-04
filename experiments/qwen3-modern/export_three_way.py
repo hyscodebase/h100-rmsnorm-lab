@@ -224,8 +224,9 @@ def report_text(audit, medians):
              "## Primary and time-limited cohorts", "",
              f"The registered primary cohort completed {len(primary)}/{planned_primary} triples for seeds "
              f"{analysis.PRIMARY.start}–{analysis.PRIMARY.stop - 1}. The extension uses later seeds. "
-             "The primary endpoint is the B/A change. The table reports separate medians for each contrast.", "",
-             "| Cohort | Model | Mode | Complete / planned | B/A | C/B | C/A |",
+             "The primary endpoint is the B/A change. The table reports separate medians for each contrast. "
+             "Extension denominators are schedule ceilings. Collection ended at the registered time limit.", "",
+             "| Cohort | Model | Mode | Complete / registered | B/A | C/B | C/A |",
              "|---|---|---|---:|---:|---:|---:|"]
     for cohort, label in (("primary_9600_9611", "Primary"), ("extension_9612_onward", "Extension"), ("all_registered", "All")):
         for short, model in analysis.MODELS.items():
