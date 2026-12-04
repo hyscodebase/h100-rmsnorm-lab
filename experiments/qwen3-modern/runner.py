@@ -12,6 +12,8 @@ from pathlib import Path
 import statistics
 import subprocess
 import sys
+import tarfile
+import tempfile
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -71,6 +73,40 @@ def schedule(stage="primary", focus_512=False):
 
 def closed_units(root):
     return [json.loads(path.read_text()) for path in sorted(root.glob("units/*/receipt.json"))]
+
+
+def verified_completed_pairs(windows):
+    from audit_results import audit
+
+    accepted = set()
+    digests = []
+    for window in windows:
+        archive_path = window / "final-evidence.tar.gz"
+        with tempfile.TemporaryDirectory(prefix="h100-closed-window-") as directory:
+            extracted = Path(directory)
+            with tarfile.open(archive_path, "r:gz") as retained:
+                retained.extractall(extracted, filter="data")
+            for name in ("registration.json", "status.json"):
+                if sha(extracted / name) != sha(window / name):
+                    raise RuntimeError("The archived registration or terminal status differs from the live copy.")
+            status = json.loads((extracted / "status.json").read_text())["state"]
+            if status not in ("deadline", "schedule_exhausted", "schedule_finished_with_exclusions"):
+                raise RuntimeError("A prior campaign window is not closed.")
+            if digests:
+                linked = json.loads((extracted / "handoff.json").read_text())
+                if any(linked[f"previous_{field}"] != digests[-1][field]
+                       for field in ("registration_sha256", "archive_sha256")):
+                    raise RuntimeError("Prior handoff does not match the retained archive and registration.")
+            reviewed = audit(extracted)
+            measured = {(unit["case"], unit["seed"]) for unit in closed_units(extracted)
+                        if unit["status"] == "measured"}
+        if reviewed["receipts"].get("measured", 0) != len(measured) or accepted & measured:
+            raise RuntimeError("Prior experiment receipts did not reconcile across windows.")
+        accepted.update(measured)
+        digests.append({"registration_sha256": sha(window / "registration.json"),
+                        "archive_sha256": sha(archive_path),
+                        "measured_pairs": len(measured)})
+    return accepted, digests
 
 
 def transfer_workload(spec):
@@ -239,6 +275,7 @@ def main():
     parser.add_argument("--mistral-model", type=Path)
     parser.add_argument("--focus-512", action="store_true")
     parser.add_argument("--resume-registered", action="store_true")
+    parser.add_argument("--completed-window", type=Path, action="append", default=[])
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if (args.stage == "larger-batches") != bool(args.after_exhaustion):
@@ -251,9 +288,12 @@ def main():
         parser.error("--focus-512 applies to the natural-text transfer experiment")
     if args.resume_registered and not args.focus_512:
         parser.error("--resume-registered requires the pinned 512-request workload")
+    if args.completed_window and not args.resume_registered:
+        parser.error("--completed-window applies to a registered 512-request continuation")
+    args.completed_window = [path.resolve() for path in args.completed_window]
     predecessor = args.after_exhaustion or args.after_previous_window
     if predecessor:
-        args.predecessor.insert(0, predecessor)
+        args.predecessor = [predecessor, *reversed(args.completed_window), *args.predecessor]
     args.root = args.root.resolve()
     args.predecessor = list(dict.fromkeys(path.resolve() for path in args.predecessor))
     if args.root in args.predecessor:
@@ -304,6 +344,20 @@ def main():
                     raise RuntimeError("The prior window was not registered for the 512-request study.")
                 rows = [(unit["seed"], unit["spec"]) for unit in prior["work"]]
                 registration["resumed_registered_work"] = True
+                child = prior
+                completed_digests = []
+                for path in reversed(args.completed_window):
+                    ancestor = path / "registration.json"
+                    digest = sha(ancestor)
+                    earlier = json.loads(ancestor.read_text())
+                    if (child.get("previous_registration_sha256") != digest
+                            or earlier["device_sha256"] != registration["device_sha256"]
+                            or earlier["work"] != prior["work"]):
+                        raise RuntimeError("The completed window does not belong to this 512-request sequence.")
+                    completed_digests.insert(0, digest)
+                    child = earlier
+                if completed_digests:
+                    registration["completed_registration_sha256"] = completed_digests
             registration["previous_cutoff_utc"] = prior["cutoff_utc"]
         registration["previous_registration_sha256"] = sha(prior_registration)
     rows = rows[:args.limit]
@@ -346,22 +400,18 @@ def main():
                         return
                     if not gpu_is_idle(args):
                         raise RuntimeError("H100 is occupied after the predecessor window closed.")
-                    from audit_results import audit
-
-                    reviewed = audit(predecessor)
-                    accepted = {(unit["case"], unit["seed"]) for unit in closed_units(predecessor)
-                                if unit["status"] == "measured"}
-                    if reviewed["receipts"].get("measured", 0) != len(accepted):
-                        raise RuntimeError("Prior experiment receipts did not reconcile.")
+                    accepted, archived = verified_completed_pairs([*args.completed_window, predecessor])
                     write(args.root / "handoff.json", {"utc": now(), "previous_state": previous_state,
                           "previous_registration_sha256": registration["previous_registration_sha256"],
                           "previous_archive_sha256": sha(predecessor / "final-evidence.tar.gz"),
+                          "completed_windows": archived,
                           "already_measured_pairs": len(accepted)})
             state = "schedule_exhausted"
             unavailable = set()
             rejected_workloads = previous_transfer_rejections(args.root, specs) if args.stage == "transfer" else set()
             if args.resume_registered:
-                rejected_workloads.update(previous_transfer_rejections(predecessor, specs))
+                for window in (*args.completed_window, predecessor):
+                    rejected_workloads.update(previous_transfer_rejections(window, specs))
             if args.stage == "transfer":
                 marker = args.mistral_model.parent / "download.complete"
                 if not marker.exists() or marker.read_text().strip() != TRANSFER_MODELS[0][2]:

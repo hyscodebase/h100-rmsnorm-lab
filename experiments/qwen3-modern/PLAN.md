@@ -39,3 +39,7 @@ The first two handoff attempts timed out while querying GPU process state with `
 ## Continue the registered 512-request sequence through 18:30 KST
 
 After the 17:56 KST archive closes, bind to its registration and the same H100. Audit all earlier receipts, then run its remaining case and seed pairs in the original order. Repeat both arms of any interrupted pair. Mark eager and Graph comparisons that straddle the handoff and retain them alongside same-window results. The extended cutoff is December 4, 2026 at 18:30 KST (09:30 UTC).
+
+## Carry completed pairs across both windows through 20:00 KST
+
+The next continuation uses the same ordered 512-request registration. It verifies the earlier registration and archive digests against the previous handoff and audits every completed pair in both windows. Each case, seed and mode can contribute one measured receipt across the sequence. Only unfinished pairs enter the final window, which closes December 4, 2026 at 20:00 KST (11:00 UTC).
