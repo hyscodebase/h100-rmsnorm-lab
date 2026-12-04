@@ -6,6 +6,7 @@
 - December 4, 2026. A timeout in the GPU process query interrupted the 16:26 handoff. The retry used NVML to verify the assigned H100 and resumed at 16:29:41 KST under the 17:56 KST cutoff.
 - December 4, 2026. Registered a continuation through 18:30 KST. It verifies the previous archive and resumes the same case and seed order after skipping completed pairs.
 - December 4, 2026. Registered the final window through 20:00 KST on the same H100 with the same 128-entry order. The coordinator verifies both retained predecessor archives and excludes their completed pairs. Checked the cutoff and source digests and confirmed both detached processes on the server before the handoff.
+- December 4, 2026. The final window resumed at 18:30 KST and closed at 19:59:03 KST under the 20:00 cutoff. NVML confirmed that the assigned H100 was idle after the cutoff. Reconciled archived receipts across the three 512-request windows, verified server and local archive digests, and retained the partial attempt at the boundary with the completed measurements.
 
 ## Reproduction inputs
 
