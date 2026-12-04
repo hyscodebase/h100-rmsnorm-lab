@@ -4,6 +4,7 @@
 - December 4, 2026. Finished the primary Qwen3-8B workload grid, then ran the remaining batch and input-length conditions under separate registrations. The coordinator preserved cutoff receipts during each handoff.
 - December 4, 2026. Added a held-out comparison on common Dolly text using Qwen3-8B and Mistral-7B-Instruct-v0.3. Both models completed actual graph replay and same-mode token equality checks. The first 512-request repeats showed different directions across models, motivating a new seed block at 512 requests.
 - December 4, 2026. A timeout in the GPU process query interrupted the 16:26 handoff. The retry used NVML to verify the assigned H100 and resumed at 16:29:41 KST. The 512-request confirmation is running toward the 17:56 KST cutoff.
+- December 4, 2026. Registered a continuation through 18:30 KST. It verifies the previous archive and resumes the same case and seed order after skipping completed pairs.
 
 ## Reproduction inputs
 

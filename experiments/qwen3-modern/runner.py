@@ -238,6 +238,7 @@ def main():
     parser.add_argument("--after-previous-window", type=Path)
     parser.add_argument("--mistral-model", type=Path)
     parser.add_argument("--focus-512", action="store_true")
+    parser.add_argument("--resume-registered", action="store_true")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     if (args.stage == "larger-batches") != bool(args.after_exhaustion):
@@ -248,6 +249,8 @@ def main():
         parser.error("the transfer window requires the Mistral model directory")
     if args.focus_512 and args.stage != "transfer":
         parser.error("--focus-512 applies to the natural-text transfer experiment")
+    if args.resume_registered and not args.focus_512:
+        parser.error("--resume-registered requires the pinned 512-request workload")
     predecessor = args.after_exhaustion or args.after_previous_window
     if predecessor:
         args.predecessor.insert(0, predecessor)
@@ -296,6 +299,11 @@ def main():
                 prior["files"][name] != sources[name] for name in ("transfer_worker.py", "transfer_patch.py")
             )):
                 raise RuntimeError("The 512-request repeat needs the same text, transfer worker, and candidate bytes.")
+            if args.resume_registered:
+                if prior.get("focused_concurrency") != 512:
+                    raise RuntimeError("The prior window was not registered for the 512-request study.")
+                rows = [(unit["seed"], unit["spec"]) for unit in prior["work"]]
+                registration["resumed_registered_work"] = True
             registration["previous_cutoff_utc"] = prior["cutoff_utc"]
         registration["previous_registration_sha256"] = sha(prior_registration)
     rows = rows[:args.limit]
@@ -352,6 +360,8 @@ def main():
             state = "schedule_exhausted"
             unavailable = set()
             rejected_workloads = previous_transfer_rejections(args.root, specs) if args.stage == "transfer" else set()
+            if args.resume_registered:
+                rejected_workloads.update(previous_transfer_rejections(predecessor, specs))
             if args.stage == "transfer":
                 marker = args.mistral_model.parent / "download.complete"
                 if not marker.exists() or marker.read_text().strip() != TRANSFER_MODELS[0][2]:

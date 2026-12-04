@@ -35,3 +35,7 @@ Choose the same seeded Dolly rows in each model, concatenate each instruction an
 Close and preserve the 16:26 archive before starting a separate run on the same H100. Focus on 512 concurrent requests and 48 generated tokens for both Qwen3 and Mistral. Use new Dolly row selections starting at seed 9400. Keep the same source bytes for the transfer worker, the model-specific candidates, and the input corpus. Complete two model arms by two runtime modes for each input seed and preserve all available receipts at 17:56 KST (08:56 UTC). The run tests the workload where the two models showed different directions in the first few matched samples.
 
 The first two handoff attempts timed out while querying GPU process state with `nvidia-smi`. Both collected zero timing results. Their records remain in the failed attempt directory. The successful retry verified the same H100 UUID and idle status through NVML and started at 16:29:41 KST. The transfer worker, models, seed order, and 17:56 cutoff stayed fixed.
+
+## Continue the registered 512-request sequence through 18:30 KST
+
+After the 17:56 KST archive closes, bind to its registration and the same H100. Audit all earlier receipts, then run its remaining case and seed pairs in the original order. Repeat both arms of any interrupted pair. Mark eager and Graph comparisons that straddle the handoff and retain them alongside same-window results. The extended cutoff is December 4, 2026 at 18:30 KST (09:30 UTC).
