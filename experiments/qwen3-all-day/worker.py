@@ -17,6 +17,8 @@ for folder in ('qwen3-model-transfer', 'rmsnorm-residual/vllm', 'current-vllm-qu
 
 from model_transfer import NormDispatcher, REVISION, atomic_record, deadline, digest
 
+DOLLY_SHA256 = '2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec'
+
 
 def utc():
     return datetime.now(timezone.utc).isoformat()
@@ -51,16 +53,21 @@ def input_tokens(spec, seed, model, dataset):
     n, length = spec['requests'], spec['prompt']
     if spec['workload'] == 'token':
         ids = [[rnd.randrange(100, 50_000) for _ in range(length)] for _ in range(n)]
-    else:
+    elif spec['workload'] == 'dolly':
+        raw = Path(dataset).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != DOLLY_SHA256:
+            raise ValueError('Dolly file differs from the registered dataset')
         from transformers import AutoTokenizer
         tokenizer = AutoTokenizer.from_pretrained(str(model), local_files_only=True)
-        rows = Path(dataset).read_text().splitlines()
+        rows = raw.decode('utf-8').splitlines()
         ids = []
         for index in rnd.sample(range(len(rows)), n):
             row = json.loads(rows[index])
             message = row['instruction'] + ('\n' + row['context'] if row.get('context') else '')
             tokens = tokenizer.encode(message, add_special_tokens=False)
             ids.append(tokens[:length] or [100])
+    else:
+        raise ValueError(f"unsupported workload {spec['workload']}")
     return [{'prompt_token_ids': x} for x in ids]
 
 

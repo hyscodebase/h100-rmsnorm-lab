@@ -90,12 +90,28 @@ def rollup(root):
     return out
 
 
+def read_closed_arm(result, exit_path, identity):
+    if not result.is_file() or not exit_path.is_file():
+        raise RuntimeError('previous attempt has no closed result and successful exit receipt')
+    process_exit = json.loads(exit_path.read_text())
+    record = json.loads(result.read_text())
+    if process_exit.get('returncode') != 0:
+        raise RuntimeError('previous worker did not exit successfully')
+    if process_exit.get('result_sha256') not in (None, sha(result)):
+        raise RuntimeError('previous worker result differs from its exit receipt')
+    if any(record.get(key) != value for key, value in identity.items()):
+        raise RuntimeError('previous worker result belongs to a different registered arm')
+    return record
+
+
 def run_arm(args, spec, seed, arm, index, dest, schedule_hash):
     stem = dest / f'{index:02d}-{arm}'
     result, log_path = stem.with_suffix('.json'), stem.with_suffix('.log')
+    exit_path = dest / f'{index:02d}-exit.json'
+    identity = {'spec': spec, 'seed': seed, 'arm': arm, 'schedule_hash': schedule_hash, 'source_id': args.source}
     if result.exists():
-        return json.loads(result.read_text())
-    if log_path.exists():
+        return read_closed_arm(result, exit_path, identity)
+    if log_path.exists() or exit_path.exists():
         raise RuntimeError('previous attempt has no closed result')
     runtime = args.modern if spec['lane'] == 'modern' else args.runtime
     within = min(args.cutoff - 12, time.time() + 9 * 60)
@@ -122,10 +138,11 @@ def run_arm(args, spec, seed, arm, index, dest, schedule_hash):
                 time.sleep(2)
         finally:
             stop_process(process)
-    write(dest / f'{index:02d}-exit.json', {'time_utc': now(), 'returncode': process.returncode})
+    write(exit_path, {'time_utc': now(), 'returncode': process.returncode,
+                      'result_sha256': sha(result) if result.is_file() else None})
     if process.returncode or not result.exists():
         raise RuntimeError('worker failed or hit a stop boundary; see retained log')
-    return json.loads(result.read_text())
+    return read_closed_arm(result, exit_path, identity)
 
 
 def one(args, row, dest, schedule_hash):
@@ -199,6 +216,10 @@ def wait_for_handoff(args):
             raise RuntimeError(f'continuation source missing: {name}')
     if sha(HERE / 'worker.py') != prior_registration['files']['worker.py']:
         raise RuntimeError('worker bytes differ from the original run')
+    device_binding = hashlib.sha256(args.expected_gpu.encode()).hexdigest()
+    registered_device = prior_registration.get('device_binding_sha256')
+    if registered_device is not None and registered_device != device_binding:
+        raise RuntimeError('the original registration names a different H100')
     write(args.root / 'status.json', {'state': 'armed', 'utc': now(),
                                       'predecessor_cutoff_utc': prior_registration['cutoff_utc'],
                                       'cutoff_utc': args.cutoff_text})
@@ -214,6 +235,9 @@ def wait_for_handoff(args):
         except BlockingIOError:
             time.sleep(12)
             continue
+        status = json.loads((predecessor / 'status.json').read_text())
+        if status['state'] not in ('schedule_exhausted', 'deadline'):
+            return 'predecessor_not_closed', None
         try:
             idle = assigned_gpu_is_idle(args.expected_gpu)
         except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
@@ -224,7 +248,8 @@ def wait_for_handoff(args):
             continue
         write(args.root / 'handoff.json', {'utc': now(), 'predecessor_state': status['state'],
                                            'predecessor_registration_sha256': sha(registered),
-                                           'device_binding_sha256': hashlib.sha256(args.expected_gpu.encode()).hexdigest()})
+                                           'device_binding_sha256': device_binding,
+                                           'predecessor_device_verified': registered_device is not None})
         return 'ready', prior_lock
     return 'deadline_before_handoff', None
 
@@ -238,8 +263,10 @@ def main():
     cli.add_argument('--after', type=Path)
     cli.add_argument('--expected-gpu')
     args = cli.parse_args()
-    if bool(args.after) != bool(args.expected_gpu):
-        cli.error('--after and --expected-gpu must be supplied together')
+    if args.after and not args.expected_gpu:
+        cli.error('--after requires --expected-gpu')
+    if args.after and args.after.resolve() == args.root.resolve():
+        cli.error('the same directory cannot be its own predecessor')
     args.cutoff_text = datetime.fromtimestamp(args.cutoff, timezone.utc).isoformat()
     args.root.mkdir(exist_ok=True, parents=True)
     (args.root / 'units').mkdir(exist_ok=True)
@@ -254,6 +281,8 @@ def main():
     if args.after:
         registration['continuation'] = {'registration_sha256': sha(args.after / 'registration.json'),
                                          'device_binding_sha256': hashlib.sha256(args.expected_gpu.encode()).hexdigest()}
+    elif args.expected_gpu:
+        registration['device_binding_sha256'] = hashlib.sha256(args.expected_gpu.encode()).hexdigest()
     registered = args.root / 'registration.json'
     if registered.exists():
         if json.loads(registered.read_text()) != registration:
@@ -270,6 +299,9 @@ def main():
             if state != 'ready':
                 return
             prior = read_status(args.after)
+        elif args.expected_gpu and not assigned_gpu_is_idle(args.expected_gpu):
+            state = 'bound_gpu_busy'
+            return
         state = 'schedule_exhausted'
         previously_closed = {(row['case'], row['seed']) for row in prior
                              if row['status'] != 'partial_at_boundary'}
