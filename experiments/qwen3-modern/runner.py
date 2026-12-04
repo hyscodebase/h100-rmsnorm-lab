@@ -79,6 +79,7 @@ def verified_completed_pairs(windows):
     from audit_results import audit
 
     accepted = set()
+    rejected = set()
     digests = []
     for window in windows:
         archive_path = window / "final-evidence.tar.gz"
@@ -98,15 +99,18 @@ def verified_completed_pairs(windows):
                        for field in ("registration_sha256", "archive_sha256")):
                     raise RuntimeError("Prior handoff does not match the retained archive and registration.")
             reviewed = audit(extracted)
-            measured = {(unit["case"], unit["seed"]) for unit in closed_units(extracted)
+            receipts = closed_units(extracted)
+            measured = {(unit["case"], unit["seed"]) for unit in receipts
                         if unit["status"] == "measured"}
+            rejected.update((unit["case"], unit["seed"]) for unit in receipts
+                            if unit["status"] in TRANSFER_REJECTIONS)
         if reviewed["receipts"].get("measured", 0) != len(measured) or accepted & measured:
             raise RuntimeError("Prior experiment receipts did not reconcile across windows.")
         accepted.update(measured)
         digests.append({"registration_sha256": sha(window / "registration.json"),
                         "archive_sha256": sha(archive_path),
                         "measured_pairs": len(measured)})
-    return accepted, digests
+    return accepted, rejected, digests
 
 
 def transfer_workload(spec):
@@ -288,6 +292,8 @@ def main():
         parser.error("--focus-512 applies to the natural-text transfer experiment")
     if args.resume_registered and not args.focus_512:
         parser.error("--resume-registered requires the pinned 512-request workload")
+    if args.resume_registered and args.limit is not None:
+        parser.error("--resume-registered keeps the full previous work order")
     if args.completed_window and not args.resume_registered:
         parser.error("--completed-window applies to a registered 512-request continuation")
     args.completed_window = [path.resolve() for path in args.completed_window]
@@ -350,12 +356,15 @@ def main():
                     ancestor = path / "registration.json"
                     digest = sha(ancestor)
                     earlier = json.loads(ancestor.read_text())
-                    if (child.get("previous_registration_sha256") != digest
+                    if (not child.get("resumed_registered_work")
+                            or child.get("previous_registration_sha256") != digest
                             or earlier["device_sha256"] != registration["device_sha256"]
                             or earlier["work"] != prior["work"]):
                         raise RuntimeError("The completed window does not belong to this 512-request sequence.")
                     completed_digests.insert(0, digest)
                     child = earlier
+                if child.get("resumed_registered_work"):
+                    raise RuntimeError("Supply all completed windows back to the original 512-request registration.")
                 if completed_digests:
                     registration["completed_registration_sha256"] = completed_digests
             registration["previous_cutoff_utc"] = prior["cutoff_utc"]
@@ -380,6 +389,7 @@ def main():
         registration_hash = sha(registered)
         state = "waiting_for_previous_gpu_work"
         accepted = set()
+        archived_rejections = set()
         write(args.root / "status.json", {"state": state, "utc": now(), "cutoff_utc": args.cutoff_text})
         try:
             if not acquire_previous(args, stack):
@@ -400,7 +410,8 @@ def main():
                         return
                     if not gpu_is_idle(args):
                         raise RuntimeError("H100 is occupied after the predecessor window closed.")
-                    accepted, archived = verified_completed_pairs([*args.completed_window, predecessor])
+                    accepted, archived_rejections, archived = verified_completed_pairs(
+                        [*args.completed_window, predecessor])
                     write(args.root / "handoff.json", {"utc": now(), "previous_state": previous_state,
                           "previous_registration_sha256": registration["previous_registration_sha256"],
                           "previous_archive_sha256": sha(predecessor / "final-evidence.tar.gz"),
@@ -410,8 +421,7 @@ def main():
             unavailable = set()
             rejected_workloads = previous_transfer_rejections(args.root, specs) if args.stage == "transfer" else set()
             if args.resume_registered:
-                for window in (*args.completed_window, predecessor):
-                    rejected_workloads.update(previous_transfer_rejections(window, specs))
+                rejected_workloads.update(transfer_workload(specs[pair]) for pair in archived_rejections)
             if args.stage == "transfer":
                 marker = args.mistral_model.parent / "download.complete"
                 if not marker.exists() or marker.read_text().strip() != TRANSFER_MODELS[0][2]:

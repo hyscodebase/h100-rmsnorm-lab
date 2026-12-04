@@ -42,4 +42,4 @@ After the 17:56 KST archive closes, bind to its registration and the same H100. 
 
 ## Carry completed pairs across both windows through 20:00 KST
 
-The next continuation uses the same ordered 512-request registration. It verifies the earlier registration and archive digests against the previous handoff and audits every completed pair in both windows. Each case, seed and mode can contribute one measured receipt across the sequence. Only unfinished pairs enter the final window, which closes December 4, 2026 at 20:00 KST (11:00 UTC).
+The next continuation uses the same ordered 512-request registration. With `--resume-registered`, pass the latest run to `--after-previous-window` and every earlier run in the same sequence to `--completed-window`, oldest first. The coordinator requires the complete chain, verifies each registration and archive digest against the previous handoff, and reads completed pairs and rejected workloads from the verified archives. Each case, seed and mode can contribute one measured receipt across the sequence. Only unfinished pairs enter the final window, which closes December 4, 2026 at 20:00 KST (11:00 UTC).
