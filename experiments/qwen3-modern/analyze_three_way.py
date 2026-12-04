@@ -12,7 +12,8 @@ interval has no finite distribution-free two-sided endpoints, so cells are blank
 
 With --state, verify the registration and worker-file SHA-256 fingerprints and
 recompute gains from the first four, last four or seven fastest generations in
-each arm. The registered primary estimate always uses all eight. Dropping each
+each arm. --repeat-csv performs the same reconstruction from the SHA-256-bound
+portable repetition export produced by export_three_way.py. The registered primary estimate always uses all eight. Dropping each
 arm's slowest observation is a post-hoc influence diagnostic.
 
 Usage: python3 analyze_three_way.py AUDIT.json --output-dir RESULTS [--state STATE]
@@ -158,16 +159,21 @@ def rates_from_repeats(raw, audit_row, arm):
                    or not math.isfinite(r["wall_s"]) or r["wall_s"] <= 0 for r in runs)):
         raise ValueError("Raw arm differs from the audited eight full-generation repeats")
     times = [r["wall_s"] for r in runs]
+    return repeat_rates(times, sum(lengths))
+
+
+def repeat_rates(times, tokens_per_run):
+    if len(times) != 8 or tokens_per_run != 512 * 48 or any(not math.isfinite(x) or x <= 0 for x in times):
+        raise ValueError("Expected eight positive finite repeat durations for a 512 × 48-token batch")
     subsets = {"all_8": times, "first_4": times[:4], "last_4": times[4:],
                "omit_slowest_1": sorted(times)[:-1]}
-    return {rule: len(xs) * sum(lengths) / sum(xs) for rule, xs in subsets.items()}
+    return {rule: len(xs) * tokens_per_run / sum(xs) for rule, xs in subsets.items()}
 
 
 def repeat_table(report, state):
     if hashlib.sha256((state / "registration.json").read_bytes()).hexdigest() != report["registration_sha256"]:
         raise ValueError("Raw state registration does not match the audit")
-    by_rule = {rule: [] for rule in ("all_8", "first_4", "last_4", "omit_slowest_1")}
-    for row in report["measured_units"]:
+    def load_rates(row):
         unit = state / "units" / f"{row['case']}-s{row['seed']}"
         rates = {}
         for index, arm in enumerate(row["order"]):
@@ -175,8 +181,51 @@ def repeat_table(report, state):
             if hashlib.sha256(content).hexdigest() != row["arms"][arm]["result_sha256"]:
                 raise ValueError(f"Raw arm checksum mismatch in {unit} for {arm}")
             rates[arm] = rates_from_repeats(json.loads(content), row, arm)
+        return rates
+    return summarize_repeats(report, load_rates)
+
+
+def repeat_csv_table(report, path):
+    expected_hash = report["evidence"]["repeats_sha256"]
+    with path.open("rb") as handle:
+        if hashlib.file_digest(handle, "sha256").hexdigest() != expected_hash:
+            raise ValueError("Repeat CSV checksum differs from the compact audit")
+    repeats = defaultdict(dict)
+    with path.open(newline="") as handle:
+        for item in csv.DictReader(handle):
+            key = (item["case"], int(item["seed"]), item["arm"])
+            index = int(item["repeat"])
+            if index in repeats[key]:
+                raise ValueError(f"Duplicate repeat for {key}")
+            repeats[key][index] = item
+
+    def load_rates(row):
+        rates = {}
+        for arm in ARMS:
+            key = (row["case"], row["seed"], arm)
+            values = repeats.pop(key, {})
+            if set(values) != set(range(8)):
+                raise ValueError(f"Missing or extra repeats for {key}")
+            runs = [values[i] for i in range(8)]
+            if any(int(r["output_tokens"]) != 512 * 48 or
+                   r["result_sha256"] != row["arms"][arm]["result_sha256"] for r in runs):
+                raise ValueError(f"Repeat identity differs for {key}")
+            rates[arm] = repeat_rates([float(r["wall_s"]) for r in runs], int(runs[0]["output_tokens"]))
+        return rates
+
+    output = summarize_repeats(report, load_rates)
+    if repeats:
+        raise ValueError("Repeat CSV contains unregistered arms")
+    return output
+
+
+def summarize_repeats(report, load_rates):
+    by_rule = {rule: [] for rule in ("all_8", "first_4", "last_4", "omit_slowest_1")}
+    for row in report["measured_units"]:
+        rates = load_rates(row)
+        for arm in ARMS:
             if not math.isclose(rates[arm]["all_8"], row["rates_tok_per_s"][arm], rel_tol=1e-10):
-                raise ValueError(f"All-repeat reconstruction failed for {unit} and {arm}")
+                raise ValueError(f"All-repeat reconstruction failed for {row['case']}, seed {row['seed']}, arm {arm}")
         for rule in by_rule:
             selected = {arm: vals[rule] for arm, vals in rates.items()}
             gains = {f"{a}_vs_{b}": 100 * (selected[a] / selected[b] - 1) for a, b in CONTRASTS}
@@ -219,11 +268,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("audit", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--state", type=Path, help="Raw state directory for optional repeat sensitivity")
+    repeats_input = parser.add_mutually_exclusive_group()
+    repeats_input.add_argument("--repeat-csv", type=Path, help="Portable repeat export bound to compact audit")
+    repeats_input.add_argument("--state", type=Path, help="Raw state directory for optional repeat sensitivity")
     args = parser.parse_args()
     report = json.loads(args.audit.read_text())
     summaries, orders = tables(report)
-    repeats = repeat_table(report, args.state) if args.state else None
+    repeats = (repeat_csv_table(report, args.repeat_csv) if args.repeat_csv else
+               repeat_table(report, args.state) if args.state else None)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     save(args.output_dir / "median_contrasts.csv", summaries, list(summaries[0]))
     save(args.output_dir / "order_sensitivity.csv", orders,
