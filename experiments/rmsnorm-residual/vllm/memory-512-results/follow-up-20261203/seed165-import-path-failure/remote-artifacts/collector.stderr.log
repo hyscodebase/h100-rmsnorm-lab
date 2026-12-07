@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/memory_profile.py", line 307, in <module>
+    row = collect(args.seed, args.asset_dir, args.ncu, args.artifact_dir, qualification, revision)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/memory_profile.py", line 277, in collect
+    report, profile_sha256 = verified_capture(seed, asset_dir, ncu, artifact_dir, identity)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/memory_profile.py", line 246, in verified_capture
+    raise RuntimeError("Nsight Compute exited with status " + str(result.returncode) + "\n" + "\n".join(tail))
+RuntimeError: Nsight Compute exited with status 1
+Traceback (most recent call last):
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/memory_profile.py", line 302, in <module>
+    execute_target(args.seed, args.asset_dir, args.execution_dir)
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/memory_profile.py", line 179, in execute_target
+    verified = copy_free.verify_input_graphs(torch, seed, device, WORKLOAD, methods, vllm)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/copy_free_run.py", line 179, in verify_input_graphs
+    fixtures = verify_fixtures(torch, {REFERENCE: vllm, **{name: inplace_fixture(fn) for name, fn in methods.items()}},
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/h100-rmsnorm-lab/source-checkouts/74462375505bec0ce29fe7099112d08a25802fb9/experiments/rmsnorm-residual/vllm/bounded_timing.py", line 44, in verify_fixtures
+    for case in (*check.FIXTURES, "weight_rounding", "signed_zero"):
+                  ^^^^^^^^^^^^^^
+AttributeError: module 'check' has no attribute 'FIXTURES'
+==PROF== Disconnected from process 3504773
+==ERROR== The application returned an error code (1).
+==WARNING== See https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#application-range-replay for range-based replay mode requirements and limitations.

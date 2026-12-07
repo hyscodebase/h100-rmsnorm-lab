@@ -23,7 +23,7 @@ import run
 import sustained_run as base
 from wheel import MEMBER
 
-sys.path.insert(1, str(run.ROOT))
+sys.path.append(str(run.ROOT))
 from lab import save_json
 
 WORKLOAD = copy_free.ROWS_512
