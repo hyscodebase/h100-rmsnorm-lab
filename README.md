@@ -1,8 +1,19 @@
 # H100 RMSNorm Lab
 
-**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [12/1 packing supplement (한국어 PDF, 10쪽)](output/pdf/H100_20261201_패킹비교_재현성_보충보고서.pdf) · [2048-row three-way supplement (PDF, Dec 3)](output/pdf/H100_20261203_2048row_three_way_supplement.pdf) · [Latest paired current-C evidence (ZIP)](output/bundles/packing-current-c-rows-complete.zip) · [Earlier two-warp/current-C evidence (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
+How does RMSNorm latency change with row count, hidden width, and the choice of kernel? This repository compares Triton and PyTorch on NVIDIA H100 GPUs and tracks follow-up measurements in vLLM.
+
+[Findings](#findings) · [Reproduce on a GPU](#reproduce-on-a-gpu) · [Measurement method](#kernel-and-measurement) · [Recheck recorded runs on CPU](#recheck-measurements-with-their-original-runner)
+
+**Start with the shape.** At one row and width 4,096, the eight-warp Triton kernel measured 1.82–1.83 µs across two runs, about 14% below compiled PyTorch latency. At 1,024 rows and width 8,192, compiled PyTorch was faster than both custom kernels. The application study below measures end-to-end throughput separately.
+
+**[Research report (한국어 PDF, 26쪽)](output/pdf/H100_RMSNorm_연구누적기록.pdf)** · [12/1 packing supplement (한국어 PDF, 10쪽)](output/pdf/H100_20261201_패킹비교_재현성_보충보고서.pdf) · [2048-row three-way supplement (PDF, Dec 3)](output/pdf/H100_20261203_2048row_three_way_supplement.pdf)
 
 **December 4 · vLLM 0.34.0 application study.** At 512 requests, routing the original fused residual RMSNorm through the experiment wrapper changed median eager throughput by -3.14% / -3.15% on Qwen3-8B / Mistral-7B. The routed Triton candidate changed throughput versus the original provider by -6.50% / -5.68% in eager and +0.05% / +0.18% with full decode graph replay. All 48 registered primary comparisons completed. The time-limited collection closed with 74 complete comparisons. [Results and uncertainty](results/rmsnorm-three-way-20261204/REPORT.md) · [Per-generation timings](results/rmsnorm-three-way-20261204/repeats.csv) · [Study protocol](experiments/qwen3-modern/THREE_WAY.md)
+
+<details>
+<summary>Experiment log, comparison plots, and reproduction archives</summary>
+
+[Latest paired current-C evidence (ZIP)](output/bundles/packing-current-c-rows-complete.zip) · [Earlier two-warp/current-C evidence (ZIP)](output/bundles/two-physical-current-c-reproduction.zip) · [Direct packing evidence (ZIP)](output/bundles/four-two-packing-reproduction.zip) · [Earlier projection measurements (ZIP)](https://raw.githubusercontent.com/hyscodebase/h100-rmsnorm-lab/aaffbb6b293428971856e3cf327930b6205b340a/results/vram-scaling/session-data.zip)
 
 **New held-out 512-row three-way comparison (Dec 2):** Completed **18/18 matched units and 108/108 timing periods** across six seeds and pools 1 / 64 / 1152. Four physical warps met the preregistered 5% throughput criterion against two physical warps in all three pools, but did not meet it against the qualified C++ baseline in any pool. Exact output and tail checks passed. The separate formal full-memory coverage criterion remains incomplete. Across **3,517/3,517** valid one-second NVML samples, median utilization was **99%**, median device memory use **73.43 GiB**, and median power **372.8 W**; these are sampled snapshots, not energy measurements. [Reconstruction report](results/packing-three-way/REPORT.md) · [Pool-level results](results/packing-three-way/primary.csv) · [All 108 periods](results/packing-three-way/periods.csv) · [Raw records, receipts and compiled artifacts](results/packing-three-way/timing/)
 
@@ -105,6 +116,8 @@ Four fresh matched seeds confirmed R8/blocking against R32/spin at 3,328 × 4,09
 [Version-matched timing-method sources](docs/host-timing-method-sources.md) and a [reproducible post-hoc stage analysis](docs/replay-stage-context.md) document the API, clock and CPU-scope limits separately from the prospective outcomes.
 
 The archived **7.43–7.58% operator latency reduction** compares against vLLM **0.10.0** at 1,024 × 4,096. A separately source-built vLLM **0.34.0** C-operator comparison completed all eight exact-output units in the custom Torch2.14.0+cu126 / CUDA12.9 compiler lane. The unchanged candidate failed all eight units: first-pass normalized outputs contained **40,228,532 bitwise element mismatches**, while updated residuals matched exactly. Both passes reproduced identical output hashes. That failed exactness experiment collected no timing. The separate final-rounding ablation above tests the changed BF16 rounding boundary under its registered matrix. [Complete negative result and reproducible audit](results/current-vllm-qualification/REPORT.md) · [Every fixture and both outputs](results/current-vllm-qualification/figures/current-c-exactness.png) · [Build, source and preserved failures](results/current-vllm-qualification/STATUS.md) · [C-operator versus compiled-engine scope](docs/current-vllm-dispatch-scope.md)
+
+</details>
 
 ## Findings
 
